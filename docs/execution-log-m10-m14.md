@@ -177,3 +177,4 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - W3 的 19 条随机记录改用 ADR 0011 性质断言，2 条非稳态随机分支/空白端点案例转入 skipped。
 - TINV 补充探针显示有效形式 `=TINV` 返回 `#NAME?`，目录修正为未注册，M10 分母由 440 调整为 **439**。
 - 14 个离线宿主依赖函数按 [ADR 0012](adr/0012-offline-host-function-degradation.md) 书面降级；ENCODEURL/FILTERXML/HYPERLINK 保持本地实现。
+- 证据检查点本地提交：`c661362`（`test(corpus): collect M10 real-Excel wave evidence`）。

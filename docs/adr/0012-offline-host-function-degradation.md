@@ -41,3 +41,9 @@ XML/XPath 结果与超链接友好名均可离线计算，因此**不降级**，
 - `#BLOCKED!` 与 `#GETTING_DATA` 作为公式错误值纳入值模型；COM 错误码
   `-2146826237`/`-2146826241` 在转换器归一为这两个名称。
 - M14 汇总报告必须列出本 ADR 与 14 项函数，不得把它们混入“已实现”数量。
+
+## 参考
+
+- [Excel IMAGE 函数与 #BLOCKED!](https://support.microsoft.com/office/7e112975-5e52-4f2a-b9da-1d913d51f5d5)
+- [Excel ERROR.TYPE 错误值编号](https://exceljet.net/functions/errortype-function)
+- 本机实机证据：`corpus/probes/w6.results.json`（Excel 2611 / Build 20625）。
