@@ -73,6 +73,8 @@ pub(all) struct RangeValue {
   origin_row : Int32
   origin_col : Int32
   areas : Array[RangeArea]
+  full_height : Bool
+  full_width : Bool
 }
 pub fn RangeValue::array(Int32, Int32, Array[Value]) -> Self
 pub fn RangeValue::as_single_area(Self) -> RangeArea?

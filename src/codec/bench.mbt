@@ -64,9 +64,32 @@ fn rel_diff(a : Double, b : Double) -> Double {
   if scale == 0.0 { 0.0 } else { (a - b).abs() / scale }
 }
 
+fn optional_double_json(v : Double?) -> Json {
+  match v {
+    Some(d) => Json::number(d)
+    None => Json::null()
+  }
+}
+
+fn property_to_json(p : CaseProperty) -> Json {
+  obj([
+    ("kind", Json::string(p.kind)),
+    ("min", Json::number(p.min)),
+    ("max", Json::number(p.max)),
+    ("max_inclusive", Json::boolean(p.max_inclusive)),
+    ("integer", Json::boolean(p.integer)),
+    ("mean_min", optional_double_json(p.mean_min)),
+    ("mean_max", optional_double_json(p.mean_max)),
+    ("min_unique", Json::number(p.min_unique.to_double())),
+  ])
+}
+
 fn compare_case(rec : CaseRecord, tol : Double, clock_tol : Double) -> CaseResult {
   let is_clock = rec.tags.contains("clock")
-  let expected_json = value_to_json(rec.expected)
+  let expected_json = match rec.property {
+    Some(p) => property_to_json(p)
+    None => value_to_json(rec.expected)
+  }
   let base : CaseResult = {
     id: rec.id,
     formula: rec.formula,
@@ -195,6 +218,74 @@ fn compare_scalar(
   }
 }
 
+fn compare_property(rec : CaseRecord, p : CaseProperty, actual : Value, base : CaseResult) -> CaseResult {
+  let cells = match actual {
+    Range(r) => r.cells
+    v => [v]
+  }
+  let mut failure = ""
+  if rec.array is Some(spec) {
+    match actual {
+      Range(r) =>
+        if r.rows != spec.rows || r.cols != spec.cols {
+          failure = "random shape expected " + spec.rows.to_string() + "x" +
+            spec.cols.to_string() + ", got " + r.rows.to_string() + "x" + r.cols.to_string()
+        }
+      _ => failure = "random property expected a range"
+    }
+  }
+  let nums : Array[Double] = []
+  let mut sum = 0.0
+  for v in cells {
+    match v {
+      Num(d) => {
+        if !d.is_finite() {
+          failure = "random value is not finite"
+        } else if d < p.min || d > p.max || (!p.max_inclusive && d == p.max) {
+          failure = "random value outside [" + p.min.to_string() + ", " +
+            p.max.to_string() + (if p.max_inclusive { "]" } else { ")" })
+        } else if p.integer && d != d.trunc() {
+          failure = "random value is not an integer"
+        }
+        nums.push(d)
+        sum += d
+      }
+      _ => failure = "random property expected numeric cells"
+    }
+  }
+  if failure == "" && p.min_unique > 0 {
+    let sorted = nums.copy()
+    sorted.sort()
+    let mut unique = 0
+    let mut previous : Double? = None
+    for d in sorted {
+      if previous is None || previous != Some(d) {
+        unique += 1
+      }
+      previous = Some(d)
+    }
+    if unique < p.min_unique {
+      failure = "random unique count " + unique.to_string() + " < " + p.min_unique.to_string()
+    }
+  }
+  if failure == "" && (p.mean_min is Some(lo) || p.mean_max is Some(hi)) {
+    let mean = if cells.length() == 0 { 0.0 } else { sum / cells.length().to_double() }
+    if p.mean_min is Some(lo) && mean < lo {
+      failure = "random mean " + mean.to_string() + " below " + lo.to_string()
+    }
+    if p.mean_max is Some(hi) && mean > hi {
+      failure = "random mean " + mean.to_string() + " above " + hi.to_string()
+    }
+  }
+  {
+    ..base,
+    passed: failure == "",
+    bucket: if failure == "" { "random-property" } else { "random-property-mismatch" },
+    actual: value_to_json(actual),
+    detail: failure,
+  }
+}
+
 fn compare_actual(
   rec : CaseRecord,
   actual : Value,
@@ -203,6 +294,10 @@ fn compare_actual(
   is_clock : Bool,
   base : CaseResult
 ) -> CaseResult {
+  match rec.property {
+    Some(p) => return compare_property(rec, p, actual, base)
+    None => ()
+  }
   let (passed, bucket, detail) = match (rec.expected, actual) {
     (Range(e), Range(a)) => {
       if e.rows != a.rows || e.cols != a.cols {
@@ -248,36 +343,47 @@ fn actual_for_array(rec : CaseRecord, spec : CaseArray) -> Value raise CodecErro
   if out.parse_errors.length() > 0 {
     raise CodecError(out.parse_errors[0].1)
   }
-  match rec.expected {
-    Range(_) => {
-      let (sheet, text) = @value.split_key(spec.anchor)
-      let host = match @value.parse_addr(text) {
-        Some(a) => a
-        None => raise CodecError("invalid array anchor: " + spec.anchor)
-      }
-      let cells : Array[Value] = []
-      for dr in 0..<spec.rows {
-        for dc in 0..<spec.cols {
-          let a : @value.CellAddr = {
-            row: host.row + dr,
-            col: host.col + dc,
-            abs_row: false,
-            abs_col: false,
-          }
-          let key = @value.sheet_key(sheet, a)
-          cells.push(match out.values.get(key) {
-            Some(v) => v
-            None => Value::Blank
-          })
-        }
-      }
-      Value::Range(@value.RangeValue::array(spec.rows, spec.cols, cells))
+  let expected_range = match rec.expected {
+    Range(_) => true
+    _ => false
+  }
+  let wants_range = expected_range || rec.property is Some(_)
+  if wants_range {
+    let (sheet, text) = @value.split_key(spec.anchor)
+    let host = match @value.parse_addr(text) {
+      Some(a) => a
+      None => raise CodecError("invalid array anchor: " + spec.anchor)
     }
-    _ =>
-      match out.cells.get(spec.anchor) {
-        Some(o) => o.value
-        None => Value::Blank
+    let (rows, cols) = if rec.property is Some(_) {
+      match out.ranges.get(spec.anchor) {
+        Some(size) => size
+        None => raise CodecError("missing random array range")
       }
+    } else {
+      (spec.rows, spec.cols)
+    }
+    let cells : Array[Value] = []
+    for dr in 0..<rows {
+      for dc in 0..<cols {
+        let a : @value.CellAddr = {
+          row: host.row + dr,
+          col: host.col + dc,
+          abs_row: false,
+          abs_col: false,
+        }
+        let key = @value.sheet_key(sheet, a)
+        cells.push(match out.values.get(key) {
+          Some(v) => v
+          None => Value::Blank
+        })
+      }
+    }
+    Value::Range(@value.RangeValue::array(rows, cols, cells))
+  } else {
+    match out.cells.get(spec.anchor) {
+      Some(o) => o.value
+      None => Value::Blank
+    }
   }
 }
 

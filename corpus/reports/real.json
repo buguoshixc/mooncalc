@@ -1,13 +1,13 @@
 {
-  "total": 1603,
-  "passed": 1603,
+  "total": 1731,
+  "passed": 1731,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 1603,
-      "passed": 1603,
+      "total": 1731,
+      "passed": 1731,
       "rate": 1
     }
   },
@@ -223,8 +223,8 @@
       "rate": 1
     },
     "probe": {
-      "total": 419,
-      "passed": 419,
+      "total": 547,
+      "passed": 547,
       "rate": 1
     },
     "before-epoch": {
@@ -1578,8 +1578,8 @@
       "rate": 1
     },
     "normal": {
-      "total": 188,
-      "passed": 188,
+      "total": 222,
+      "passed": 222,
       "rate": 1
     },
     "intersection": {
@@ -1588,13 +1588,13 @@
       "rate": 1
     },
     "dynamic": {
-      "total": 99,
-      "passed": 99,
+      "total": 193,
+      "passed": 193,
       "rate": 1
     },
     "array": {
-      "total": 195,
-      "passed": 195,
+      "total": 256,
+      "passed": 256,
       "rate": 1
     },
     "cse": {
@@ -1907,6 +1907,46 @@
       "passed": 1,
       "rate": 1
     },
+    "filter": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "sort": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "sortby": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "unique": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "randarray": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "random-property": {
+      "total": 14,
+      "passed": 14,
+      "rate": 1
+    },
+    "rows": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "columns": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
     "generic": {
       "total": 237,
       "passed": 237,
@@ -1969,10 +2009,11 @@
     }
   },
   "buckets": {
-    "match": 1583,
+    "match": 1697,
     "clock-tolerance": 3,
     "excel-precision": 16,
-    "surrogate-representation": 1
+    "surrogate-representation": 1,
+    "random-property": 14
   },
   "failures": []
 }

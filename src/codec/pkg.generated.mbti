@@ -57,6 +57,18 @@ pub(all) struct CaseArray {
 }
 
 #derive(Show, @debug.Debug)
+pub(all) struct CaseProperty {
+  kind : String
+  min : Double
+  max : Double
+  max_inclusive : Bool
+  integer : Bool
+  mean_min : Double?
+  mean_max : Double?
+  min_unique : Int32
+}
+
+#derive(Show, @debug.Debug)
 pub(all) struct CaseRecord {
   id : String
   formula : String
@@ -71,6 +83,7 @@ pub(all) struct CaseRecord {
   array : CaseArray?
   setup_arrays : Array[CaseSetupArray]
   anchor : String?
+  property : CaseProperty?
 }
 
 #derive(Show, @debug.Debug)

@@ -22,6 +22,14 @@ const SEQ_KEY : String = "REPORT!J4"
 const SEQ_FORMULA : String = "SEQUENCE(3)"
 const SUM_SEQ_ADDR : String = "E2"
 const SUM_SEQ_FORMULA : String = "SUM(J4#)"
+const FILTER_KEY : String = "REPORT!L4"
+const FILTER_FORMULA : String = "FILTER(Data!A1:A3,Data!A1:A3>1)"
+const SORT_KEY : String = "REPORT!N4"
+const SORT_FORMULA : String = "SORT(Data!A1:A3,1,-1)"
+const SUM_FILTER_ADDR : String = "E6"
+const SUM_FILTER_FORMULA : String = "SUM(L4#)"
+const SUM_SORT_ADDR : String = "E7"
+const SUM_SORT_FORMULA : String = "SUM(N4#)"
 
 fn[T] die(msg : String) -> T {
   println(msg)
@@ -147,6 +155,10 @@ fn gen_fixture() -> Unit raise @xlsx.XlsxError {
   // 第二个动态锚点：SEQUENCE(3) 溢出 J4:J6；E2 用 spill 引用聚合 = 6。
   report.set_cell_formula("J4", SEQ_FORMULA)
   report.set_cell_formula(SUM_SEQ_ADDR, SUM_SEQ_FORMULA)
+  report.set_cell_formula("L4", FILTER_FORMULA)
+  report.set_cell_formula("N4", SORT_FORMULA)
+  report.set_cell_formula(SUM_FILTER_ADDR, SUM_FILTER_FORMULA)
+  report.set_cell_formula(SUM_SORT_ADDR, SUM_SORT_FORMULA)
   let bytes = try @mbtexcel.write(wb) catch { _ => die("mbtexcel write failed") }
   write_file(INPUT_PATH, bytes)
   println("generated fixture: " + INPUT_PATH + " (" + bytes.length().to_string() + " bytes)")
@@ -207,7 +219,8 @@ fn writeback(
   formulas : Array[ReadFormula],
 ) -> Unit raise @xlsx.XlsxError {
   for item in formulas {
-    if item.key == CSE_KEY || item.key == DYN_KEY || item.key == SEQ_KEY {
+    if item.key == CSE_KEY || item.key == DYN_KEY || item.key == SEQ_KEY ||
+      item.key == FILTER_KEY || item.key == SORT_KEY {
       continue
     }
     let sheet = match wb.sheet(item.sheet) {
@@ -257,6 +270,18 @@ fn writeback(
     let key = "REPORT!" + addr
     dyn_sheet.set_cell_value(addr, literal_of(out.values[key]))
   }
+  dyn_sheet.set_cell_formula("L4", FILTER_FORMULA, value=value_text(out.values[FILTER_KEY]))
+  for dr in 1..<2 {
+    let addr = @mbtexcel.coordinates_to_cell_name(12, 4 + dr)
+    let key = "REPORT!" + addr
+    dyn_sheet.set_cell_value(addr, literal_of(out.values[key]))
+  }
+  dyn_sheet.set_cell_formula("N4", SORT_FORMULA, value=value_text(out.values[SORT_KEY]))
+  for dr in 1..<3 {
+    let addr = @mbtexcel.coordinates_to_cell_name(14, 4 + dr)
+    let key = "REPORT!" + addr
+    dyn_sheet.set_cell_value(addr, literal_of(out.values[key]))
+  }
 }
 
 fn run_demo() -> Unit raise @xlsx.XlsxError {
@@ -269,6 +294,8 @@ fn run_demo() -> Unit raise @xlsx.XlsxError {
   layout.set_cse(CSE_KEY, CSE_FORMULA, 2, 2)
   layout.set_dynamic(DYN_KEY, DYN_FORMULA)
   layout.set_dynamic(SEQ_KEY, SEQ_FORMULA)
+  layout.set_dynamic(FILTER_KEY, FILTER_FORMULA)
+  layout.set_dynamic(SORT_KEY, SORT_FORMULA)
   let out = @engine.recalc_arrays(grid, layout, { now: None })
   writeback(wb, out, formulas)
   let out_bytes = try @mbtexcel.write(wb) catch { _ => die("mbtexcel write failed") }
@@ -326,6 +353,8 @@ fn run_demo() -> Unit raise @xlsx.XlsxError {
     ("A7", "Data!A1:C3", "#VALUE!"),
     ("E1", "SUM(G4#)", "52"),
     ("E2", "SUM(J4#)", "6"),
+    ("E6", "SUM(L4#)", "11"),
+    ("E7", "SUM(N4#)", "12"),
   ]
   for (addr, formula, want) in expected_scalar {
     let got_formula = match report.get_cell_formula(addr) {
@@ -403,6 +432,21 @@ fn run_demo() -> Unit raise @xlsx.XlsxError {
   for (addr, want) in seq_expected {
     check_value("sequence " + addr, want, report, addr)
   }
+  let filter_formula_got = match report.get_cell_formula("L4") {
+    Some(f) => f
+    None => "<missing>"
+  }
+  check_text("filter anchor formula", FILTER_FORMULA, filter_formula_got)
+  check_cached("filter anchor cached", "4", report, "L4")
+  check_value("filter L5", @value.Value::Num(7.0), report, "L5")
+  let sort_formula_got = match report.get_cell_formula("N4") {
+    Some(f) => f
+    None => "<missing>"
+  }
+  check_text("sort anchor formula", SORT_FORMULA, sort_formula_got)
+  check_cached("sort anchor cached", "7", report, "N4")
+  check_value("sort N5", @value.Value::Num(4.0), report, "N5")
+  check_value("sort N6", @value.Value::Num(1.0), report, "N6")
   // 输入表字面量未被改动（抽查 9 格）。
   for r in 1..=3 {
     for c in 1..=3 {

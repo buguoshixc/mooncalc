@@ -353,9 +353,12 @@ fn parse_prefix(p : Parser) -> Expr raise ParseError {
         let saved_union = p.allow_union
         p.allow_union = false
         let args : Array[Expr] = []
-        // 目前只为 SEQUENCE 接受省略实参；其他函数的空实参仍是 M11 缺口，
-        // 保持解析错误，避免把未验证的 Blank 默认值扩散到所有函数。
-        let allow_omitted = @value.ascii_upper(name) == "SEQUENCE"
+        // M12 的动态数组函数与 SEQUENCE 接受省略/尾随实参；其余函数仍按
+        // 各自的默认语义在 M11/M10 探针后逐族开放。
+        let upper_name = @value.ascii_upper(name)
+        let allow_omitted = upper_name == "SEQUENCE" || upper_name == "FILTER" ||
+          upper_name == "SORT" || upper_name == "SORTBY" ||
+          upper_name == "UNIQUE" || upper_name == "RANDARRAY"
         if peek(p) != Some(RParen) {
           while true {
             // 省略实参（含中置/尾随空位）以 Lit(Blank) 表示：Excel 的

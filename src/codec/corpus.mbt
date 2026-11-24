@@ -20,6 +20,18 @@ pub(all) struct CaseSetupArray {
   cols : Int
 } derive(Show, Debug)
 
+/// 随机函数性质断言；不参与精确值比较。
+pub(all) struct CaseProperty {
+  kind : String
+  min : Double
+  max : Double
+  max_inclusive : Bool
+  integer : Bool
+  mean_min : Double?
+  mean_max : Double?
+  min_unique : Int
+} derive(Show, Debug)
+
 /// 语料用例（mooncalc-corpus/1 schema，见 corpus/schema.md）。
 pub(all) struct CaseRecord {
   /// 用例唯一标识（如 `math-round-0001`）。
@@ -48,6 +60,8 @@ pub(all) struct CaseRecord {
   setup_arrays : Array[CaseSetupArray]
   /// 宿主格（可选；缺省 `ZZ1`，隐式交集/@ 依赖它）。
   anchor : String?
+  /// 随机函数性质断言（可选；与 exact expected 互斥）。
+  property : CaseProperty?
 } derive(Show, Debug)
 
 fn decode_setup_arrays(j : Json) -> Array[CaseSetupArray] raise CodecError {
@@ -74,6 +88,47 @@ fn decode_setup_arrays(j : Json) -> Array[CaseSetupArray] raise CodecError {
     out.push({ kind, anchor, formula, rows, cols })
   }
   out
+}
+
+fn decode_optional_double(j : Json, field : String) -> Double? raise CodecError {
+  match j.value(field) {
+    Some(v) =>
+      match v {
+        Json::Null => None
+        _ => Some(jnum(v))
+      }
+    None => None
+  }
+}
+
+fn decode_property(j : Json) -> CaseProperty raise CodecError {
+  let kind = jstr(jfield(j, "kind"))
+  if kind != "random-range" {
+    raise CodecError("unsupported property kind: " + kind)
+  }
+  let min_unique = match j.value("min_unique") {
+    Some(v) => jnum(v).to_int()
+    None => 0
+  }
+  if min_unique < 0 {
+    raise CodecError("property.min_unique must be non-negative")
+  }
+  {
+    kind,
+    min: jnum(jfield(j, "min")),
+    max: jnum(jfield(j, "max")),
+    max_inclusive: match jfield(j, "max_inclusive").as_bool() {
+      Some(b) => b
+      None => raise CodecError("property.max_inclusive must be bool")
+    },
+    integer: match jfield(j, "integer").as_bool() {
+      Some(b) => b
+      None => raise CodecError("property.integer must be bool")
+    },
+    mean_min: decode_optional_double(j, "mean_min"),
+    mean_max: decode_optional_double(j, "mean_max"),
+    min_unique,
+  }
 }
 
 fn decode_record(j : Json) -> CaseRecord raise CodecError {
@@ -150,6 +205,10 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
     Some(sj) => decode_setup_arrays(sj)
     None => []
   }
+  let property = match j.value("property") {
+    Some(pj) => Some(decode_property(pj))
+    None => None
+  }
   {
     id,
     formula,
@@ -164,6 +223,7 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
     array,
     setup_arrays,
     anchor,
+    property,
   }
 }
 

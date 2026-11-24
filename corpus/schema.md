@@ -107,6 +107,7 @@ number→JSON 数字；text→字符串；bool→true/false；error→错误名�
 | `array.anchor` | 地址 | 数组锚点（CSE 左上角；动态公式格） |
 | `array.rows` / `array.cols` | 正整数 | CSE 选区；动态结果形状 |
 | `setupArrays` | 对象数组（M9.1） | 在求主公式前构造多个数组锚点；每项 `{kind, anchor, formula, rows, cols}`，`kind` 为 `"cse"`（`rows`×`cols` 选区，必须 >0）或 `"dynamic"`（`rows`/`cols` 为 0，形状由求值决定） |
+| `property` | 对象（M12） | 随机函数性质断言；存在时精确 `expected` 只作占位，判定以性质为准。当前 `kind="random-range"`，字段 `min`、`max`、`max_inclusive`、`integer`、可空 `mean_min`/`mean_max`、`min_unique`；见 ADR 0011 |
 
 普通网格公式仍用 `formula` + `grid`；`array` 记录由 bench 的 `actual_for_array`
 构造 `ArrayLayout` 后调用 `recalc_arrays`，与普通记录走同一套桶规则；带
@@ -126,6 +127,8 @@ number→JSON 数字；text→字符串；bool→true/false；error→错误名�
   （`Data!$A$1`、`Data!$A$1:$A$2`、另一个名称，或自身/成环）。这些名称在计算前加入
   工作簿、读取答案后删除，用例之间互不影响。
 - `tags`：族名 + 边界类别；`clock` 标签的记录允许配置容差（报告披露）。
+- `property`：随机函数性质断言（可选）。记录仍计入总分母；通过桶为
+  `random-property`，失败桶为 `random-property-mismatch`，不混入 `match`。
 - `source`：`excel-desktop`（权威）或 `manual`（过渡，非权威）。
   **bench 报告按 source 分栏；manual 通过率不得作为对外指标。**
 
@@ -187,7 +190,10 @@ v3 生成器另写 `<OutPath>.meta.json` 版本指纹。来源、版本、SHA-25
 R1C1 引用、3D 引用（`Sheet1:Sheet3!A1`）、外部工作簿链接（`[x.xlsx]`）、工作表级
 定义名称、其他函数调用空实参仍是待补里程碑（ADR 0009），不是“语料不承诺语义”。数组字面量、
 交集/并集、`@`、CSE、动态 spill、`SEQUENCE` 已由 M9/M12.1 批覆盖，不再排除；
-`FILTER`/`SORT`/`SORTBY`/`UNIQUE`/`RANDARRAY` 仍是公开缺口。
+数组/交集/并集/CSE/动态 spill/`SEQUENCE` 已由 M9/M12.1 覆盖；M12 的
+FILTER/SORT/SORTBY/UNIQUE/RANDARRAY/ROWS/COLUMNS 已由 `dynamic.json` 覆盖。
+R1C1 引用、3D 引用、外部工作簿链接、工作表级定义名称、其余函数的省略实参
+仍是待补里程碑（ADR 0009），不是“语料不承诺语义”。
 
 ## 比较策略（bench）
 

@@ -92,11 +92,15 @@ pub(all) struct RangeValue {
   origin_col : Int
   /// 并集分量；普通引用/数组为空数组。
   areas : Array[RangeArea]
+  /// 整列/整行引用保留完整网格维度，供 ROWS/COLUMNS 使用。
+  full_height : Bool
+  /// 整列/整行引用保留完整网格维度，供 ROWS/COLUMNS 使用。
+  full_width : Bool
 } derive(Show, Debug, Eq)
 
 /// 构造数组值（`is_ref=false`，无位置）。
 pub fn RangeValue::array(rows : Int, cols : Int, cells : Array[Value]) -> RangeValue {
-  { rows, cols, cells, is_ref: false, sheet: "", origin_row: 0, origin_col: 0, areas: [] }
+  { rows, cols, cells, is_ref: false, sheet: "", origin_row: 0, origin_col: 0, areas: [], full_height: false, full_width: false }
 }
 
 /// 构造普通引用（`is_ref=true`，带工作表与左上角位置）。
@@ -108,7 +112,7 @@ pub fn RangeValue::reference(
   cols : Int,
   cells : Array[Value],
 ) -> RangeValue {
-  { rows, cols, cells, is_ref: true, sheet, origin_row: row, origin_col: col, areas: [] }
+  { rows, cols, cells, is_ref: true, sheet, origin_row: row, origin_col: col, areas: [], full_height: false, full_width: false }
 }
 
 /// 构造并集引用：各区域格数按顺序展平，重复格保留。
@@ -130,6 +134,8 @@ pub fn RangeValue::union(areas : Array[RangeArea]) -> RangeValue {
     origin_row: 0,
     origin_col: 0,
     areas,
+    full_height: false,
+    full_width: false,
   }
 }
 

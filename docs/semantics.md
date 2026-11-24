@@ -9,7 +9,7 @@
 - **公式结果永不为真空白**：输出边界把 Blank 归一为 `Num(0)`（Excel 中 `=A1` 引用空白格得 0，公式格的 ISBLANK 恒为 FALSE）；`""` 是空文本不是空白。Blank 只作为网格输入状态存在。
 - `Range` 行主序保留形状（rows×cols），并区分**引用通道**与**数组通道**：引用结果（`is_ref=true`）携带表名与左上角坐标，可参与交集/并集/隐式交集；数组结果（数组字面量、逐元素运算、CSE/动态数组）`is_ref=false`，没有可寻址的宿主矩形。并集用 `RangeValue.areas` 保留多区域与重复格。
 - **标量上下文**（公式输出、二元/一元运算的操作数）按以下规则取值：引用 → 隐式交集；数组 → 左上角；并集 → `#VALUE!`；空白 → 0（仅输出边界）。隐式交集规则见「数组与交集/并集语义」。
-- **8 种错误值**：`#DIV/0! #N/A #NAME? #NULL! #NUM! #REF! #VALUE! #SPILL!`；`#NULL!` 由空交集产生，`#SPILL!` 由动态 spill 阻塞产生。
+- **9 种错误值**：`#DIV/0! #N/A #NAME? #NULL! #NUM! #REF! #VALUE! #SPILL! #CALC!`；`#NULL!` 由空交集产生，`#SPILL!` 由动态 spill 阻塞产生，`#CALC!` 由动态数组空结果等计算错误产生。
 - 地址上限 XFD（16384 列）/ 1048576 行；`$` 绝对标记解析保真（v1 无复制填充场景）。
 - **解析失败走独立通道**：`eval_formula` 返回 `Result[_, ParseError]`；网格重算把失败格记入 `parse_errors` 并使该格值为 `#VALUE!`，不混入正常结果。
 
@@ -36,8 +36,8 @@ Excel 优先级（高→低）：
 - 形如引用但后随 `(` 的记号按函数名处理（如 `LOG10(` 不是单元格）。
 - 前导 `=` 可有可无。
 - **M8 起支持**：跨表引用 `Sheet1!A1`、带引号表名 `'My Sheet'!A1`（`''` 转义单引号）、工作簿级定义名称（`=Rate*2`）、整列/整行 `A:A`、`2:2` 及其组合 `Sheet1!A:B`。
-- **M9 起支持**：数组字面量 `{1,2;3,4}`、空格交集、括号内逗号并集、`@` 显式交集、`#` 溢出运算符。
-- **当前缺口（解析错误/未实现，里程碑 M10–M13）**：3D 引用 `Sheet1:Sheet3!A1`、外部工作簿链接 `[Book.xlsx]Sheet!A1`、R1C1、工作表级名称、其他函数调用空实参（`SEQUENCE` 除外）、未加引号的数字开头表名（如 `2024Data!A1` 必须写 `'2024Data'!A1`）。这些是待补里程碑，不是“验收范围外”。
+- **M12 起支持**：数组字面量 `{1,2;3,4}`、空格交集、括号内逗号并集、`@` 显式交集、`#` 溢出运算符；`FILTER`/`SORT`/`SORTBY`/`UNIQUE`/`RANDARRAY` 与 `SEQUENCE` 支持省略/尾随实参。
+- **当前缺口（解析错误/未实现，里程碑 M10–M13）**：3D 引用 `Sheet1:Sheet3!A1`、外部工作簿链接 `[Book.xlsx]Sheet!A1`、R1C1、工作表级名称、其余函数的省略实参、未加引号的数字开头表名（如 `2024Data!A1` 必须写 `'2024Data'!A1`）。这些是待补里程碑，不是“验收范围外”。
 
 ### 公式限制（复刻 Excel，超限返回 ParseError）
 
@@ -63,7 +63,7 @@ Excel 优先级（高→低）：
 
 **工作簿级定义名称**：`Grid.names : Map[String,String]`（名称→引用文本，ASCII 大写键）。名称体用**空宿主表**解析（与 Excel 名称相对工作簿一致）；名称可指向单元格或区域文本（`Input!$A$1:$A$2`）。递归上限 32；环用 `"NAME:"+名称` 栈守卫，**环上 → `#NAME?`**（真实 Excel 答案键 `refs-names-011/012` 裁定：成环/自环名称均得 `#NAME?`，不返回 0、不标 `circular`）；未知名称 → `#NAME?`；名称体解析失败 → `#VALUE!`（不记为公式解析错误）。
 
-**整列/整行**：`A:A` / `2:2` 按**该表 used-range**（`grid.cells` 中该表键的 min/max）展开，不静默截断；默认空表按 1 行×1 列；整列可与其他区域组合（`SUM(A:B)`）。非默认表不存在（网格无任何该表键）→ `#REF!`（真实 Excel 空表引用返回 0，属书面披露偏差，见 ADR 0008）。
+**整列/整行**：`A:A` / `2:2` 按**该表 used-range**（`grid.cells` 中该表键的 min/max）展开，不静默截断；默认空表按 1 行×1 列；整列可与其他区域组合（`SUM(A:B)`）。M12 起区域值额外保留完整维度标记，`ROWS(A:A)`/`COLUMNS(2:2)` 返回 Excel 的 1,048,576/16,384，而聚合仍只遍历 used-range。非默认表不存在（网格无任何该表键）→ `#REF!`（真实 Excel 空表引用返回 0，属书面披露偏差，见 ADR 0008）。
 
 **增量/解释联动**：`expr_refs` 解析限定引用与名称（名称递归独立 visited＋深度帽）；整列/整行、名称环等不可枚举情形返回 `false` —— 增量重算退化为全量（`RecalcReport.full_fallback=true`），`explain` 退化为纯错误前驱链并标 `oversized`，均不静默丢前驱。`RecalcState` 持名称快照，名称变化触发全量。
 
@@ -134,9 +134,9 @@ Excel 优先级（高→低）：
 - `eval_formula`（单公式）/ `eval_at`（单格）/ `recalc`（全网格）共享同一 DFS：引用递归 + cache 记忆化 + on_stack 环检测。
 - **循环引用复刻 Excel 默认（迭代计算关闭）：环上每个单元格 = 0**，结果元数据 `circular: true`。
 - 只标记 DFS 路径中的**环后缀**：`=D1+1` 自环的 D1 标 circular；依赖环的 `D2==D1+5` 得 5 且 circular=false（与 Excel 一致：依赖格拿到 0 继续算）。
-- 无系统时钟、无随机：同一输入必然同一输出（时钟经注入，见下）。
+- 无系统时钟：时钟经注入；随机函数使用核心随机源，同一输入不保证同一随机输出（Excel 易变函数语义），范围/形状按 ADR 0011 验收。
 
-## 函数边界语义（当前 62 函数）
+## 函数边界语义（当前 69 函数）
 
 ### 逻辑（7）
 IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（数字/布尔参与、文本空白忽略，无逻辑值 → `#VALUE!`）；NOT 走 to_bool。
@@ -152,6 +152,30 @@ IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（
 - SUM/SUMIF/SUMPRODUCT：SUMIF criteria 支持比较符前缀（`">2"`、`"<>x"`）与通配符 `* ? ~`；空条件 `""`/`"="` 匹配空白格与空文本格，`"<>"` 匹配一切非空白格（含公式产生的空文本，语料 `math-sumif-0116/0117/0118`）；条件为错误值时与同值错误格匹配（无匹配则 0，匹配到和区域中的错误则传播，语料 `math-sumif-0125`–`0128`、`gen-sumif-0002`）；SUMPRODUCT 形状不齐 → `#VALUE!`，区域内非数值按 0。
 - 溢出/非有限结果 → `#NUM!`。
 - **SEQUENCE（M12.1 新增）**：`SEQUENCE(rows,[columns],[start],[step])` 生成 `rows×columns` 数组，行主序 `start+(r*columns+c)*step`；默认 `columns=1`、`start=1`、`step=1`。维度参数先做数值强制（文本型数字/布尔可转，非数字→`#VALUE!`，错误传播），非负值截断（2.9→2），截断后为 0→`#CALC!`，原始负值→`#VALUE!`；`rows>1,048,576`→`#VALUE!`，`columns` 不按 16,384 预拒绝（`SUM(SEQUENCE(1,16385))` 可算，dynamic 越界由 spill 判 `#SPILL!`）。`start`/`step` 非有限→`#NUM!`。省略实参（`,,` 或尾随逗号）表示默认值，与空白单元格引用（→0）区分。普通公式按数组左上角标量化（`SEQUENCE(3)`→1，`SUM(SEQUENCE(3))`→6）；dynamic 锚点按 spill 展开，1×1 结果（如 `SEQUENCE(TRUE)`）不产生 spill。引擎另有 16,777,216 单元资源护栏（超出→`#VALUE!`），属本引擎限制、非 Excel 语义。语料 `sequence.json`（75 条，sq001–sq064 + p071–p079/q003/q004）。
+
+### 动态数组函数（M12，真实 Excel 2611）
+
+- **FILTER**：`include` 为行向量时按行筛选，为列向量时按列筛选；标量逻辑值广播到行。
+  形状不匹配或二维 include→`#VALUE!`；无命中且未提供 `if_empty`→`#CALC!`，提供则返回该值
+  （可为数组）。普通公式仍取结果左上角，但参数在数组上下文求值。空白结果归一为 0。
+- **SORT**：默认按第 1 行/列升序稳定排序；`sort_index` 截断，`sort_order` 仅接受 ±1，
+  `by_col=TRUE` 时按列排序。类型序为数字 < 文本 < 布尔 < 空白 < 错误；文本大小写不敏感，
+  错误按错误值种类排在末尾。动态结果中的空白归一为 0。
+- **SORTBY**：按一个或多个等长键向量排序，顺序稳定；键错误不传播，按错误种类排在末尾，
+  空白键排在普通值之后。水平数组不能作为被排序矩阵；键长度不匹配→`#VALUE!`。
+- **UNIQUE**：默认按行去重，`by_col=TRUE` 按列去重；文本大小写不敏感，数字/文本/布尔/
+  空白/错误保持类型区别（空白与 0、空文本均不同），保留首次出现顺序。`exactly_once=TRUE`
+  只保留恰好出现一次的行/列；无结果→`#CALC!`。
+- **RANDARRAY**：维度截断，0→`#CALC!`、负值→`#VALUE!`；默认 `[0,1)` 连续值，
+  `whole=TRUE` 时在截断后的整数端点间均匀取值（含两端）；`min>max`→`#VALUE!`。
+  精确随机值不作答案键，改用 `random-property` 桶检查形状、区间、整数性、均值与
+  最少不同值数量（ADR 0011）。spill 阻塞仍为 `#SPILL!`。
+- **ROWS/COLUMNS**：标量/错误外均返回 1；区域返回行/列数，整列/整行保留 Excel 完整
+  维度（1,048,576 行 / 16,384 列），并集→`#REF!`，spill 引用按实际溢出形状。
+- 语料 `corpus/cases/dynamic.json`：128 条（FILTER 24、SORT 18、SORTBY 17、UNIQUE 17、
+  RANDARRAY 22、ROWS 15、COLUMNS 15），其中 14 条随机性质记录。5 条 Excel 拒录、
+  5 条 Formula2 内联数组常量非稳态探针、2 条 TRANSPOSE 普通模式交互（留 M10 W5）
+  记入 `dynamic.skipped.txt`，不静默丢弃。
 
 ### 统计（7）
 AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双通道；COUNTIF 同 SUMIF criteria（含空条件/错误条件规则，语料 `stat-countif-0118/0119/0121/0125`）；MEDIAN 偶数个取中点均值。
@@ -262,7 +286,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 `SEQUENCE` 是动态数组函数族中第一个注册的函数（第 62 个函数），其契约由 `sequence.json` 75 条真实 Excel 答案键裁定：
 
 - 形状：`SEQUENCE(rows,[columns],[start],[step])`，rows×columns，行主序 `start+(r*columns+c)*step`；`SEQUENCE(2,3)`=`[[1,2,3],[4,5,6]]`，`SEQUENCE(3,2,1,0.5)`=`[[1,1.5],[2,2.5],[3,3.5]]`。
-- 默认：`columns=1`、`start=1`、`step=1`；空实参 `SEQUENCE(3,,5)`→`[5;6;7]`、`SEQUENCE(,2)`→`[1,2]`、尾随逗号同样按省略处理。解析器为 `SEQUENCE` 用 `Lit(Blank)` 表示省略，与空白单元格引用（`to_number`→0）区分；其他函数的空实参仍按解析错误处理。
+- 默认：`columns=1`、`start=1`、`step=1`；空实参 `SEQUENCE(3,,5)`→`[5;6;7]`、`SEQUENCE(,2)`→`[1,2]`、尾随逗号同样按省略处理。解析器用 `Lit(Blank)` 表示省略，与空白单元格引用（`to_number`→0）区分；M12 起同一语法也开放给 FILTER/SORT/SORTBY/UNIQUE/RANDARRAY，其余函数仍按解析错误处理。
 - 强制与错误：文本型数字 `"3"`→3、`"10"`/`"2"` 可作 start/step，`TRUE`→1；非数字文本→`#VALUE!`，错误值传播；非负参数截断，0→`#CALC!`，原始负值→`#VALUE!`；`rows>1,048,576`→`#VALUE!`；`columns=16,385` 可生成（普通公式仍取左上角），dynamic 锚点越界→`#SPILL!`；`start`/`step` 非有限→`#NUM!`。
 - 模式：普通公式顶层取左上角（不 spill）；dynamic 锚点按 `recalc_arrays` spill，目标格占用/越界→`#SPILL!`；CSE 选区按既有 CSE 填充规则（截断/广播/`#N/A`）。spill 格与 `D4#` 引用走 M9/M9.1 契约。
 - 资源护栏：`sequence_max_cells=16,777,216`，超过时返回 `#VALUE!`；这是引擎为避免失控分配的限制，不是 Excel 行为，已在此披露。
@@ -287,7 +311,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 ## 数值对照策略（bench）
 
 - **match**：数值精确相等（Double 位相等），文本/布尔/错误按值相等。
-- **excel-precision**（通过，单列披露）：数值相对差 ≤ 1e-14。来源是 Excel/VBA 只能以 **15 位有效数字**序列化答案（`CStr`），因此 15 位表征差不算行为差异（当前 1,603 条中 16 条，历史 M5 首条为 `SQRT`）。
+- **excel-precision**（通过，单列披露）：数值相对差 ≤ 1e-14。来源是 Excel/VBA 只能以 **15 位有效数字**序列化答案（`CStr`），因此 15 位表征差不算行为差异（当前 1,731 条中 16 条，历史 M5 首条为 `SQRT`）。
 - **clock-tolerance**（通过，单列披露）：用例带 `clock` 标签且数值**绝对差 ≤ `--clock-tol`（默认 1e-6 天 ≈0.086 s）**。`now` 由生成器在同一重算中经 `=NOW()` 辅助格捕获（见 `corpus/cases/PROVENANCE.md`），派生运算的尾差在此容差内（当前 3 条）。
 - **numeric-tolerance**（失败）：相对差介于 1e-14 与 `--tol`（默认 1e-9）之间，单独归因。
 - **value-mismatch / type-mismatch / parse-error**：失败并逐条列出 expected/actual。

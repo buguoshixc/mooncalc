@@ -110,6 +110,7 @@ struct Ctx {
   spill : Map[String, Value]
   /// 动态数组锚点 → (rows, cols)，供 `D4#` 解析溢出区域。
   spill_ranges : Map[String, (Int, Int)]
+  random : @random.Rand
 }
 
 fn new_ctx(
@@ -134,6 +135,7 @@ fn new_ctx(
     host_col: 0,
     spill: Map::new(),
     spill_ranges: Map::new(),
+    random: @random.Rand::Rand(),
   }
 }
 
@@ -881,7 +883,10 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
         abs_row: false,
         abs_col: false,
       }
-      materialize_range(ctx, ctx.current_sheet, lo, hi)
+      match materialize_range(ctx, ctx.current_sheet, lo, hi) {
+        Range(r) => Value::Range({ ..r, full_height: true })
+        v => v
+      }
     }
     WholeRows(r1, r2) => {
       // 整行按该表 used-range 展开（空表 1 列）。
@@ -893,7 +898,10 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
         abs_row: false,
         abs_col: false,
       }
-      materialize_range(ctx, ctx.current_sheet, lo, hi)
+      match materialize_range(ctx, ctx.current_sheet, lo, hi) {
+        Range(r) => Value::Range({ ..r, full_width: true })
+        v => v
+      }
     }
     Name(n) => eval_name(ctx, n)
     ArrayLit(rows) => eval_array_lit(ctx, rows)

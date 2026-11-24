@@ -254,3 +254,37 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - `OFFSET`/`INDIRECT` 仍未注册，相关探针继续书面排除；其余动态数组函数（FILTER/SORT/SORTBY/UNIQUE/RANDARRAY）仍是公开缺口（ADR 0009 M12）。
 - 本批不包含手写期望值；`sequence_to_corpus.py` 只做结构与类型转换。
 - 验证：`moon test` **182/182**（native + wasm-gc）；`examples/array-demo` **45/45**（formulas=13）；全量 **1,603/1,603**。
+
+## M12 动态数组批（`dynamic.json`，2026-11-24）
+
+| 项 | 值 |
+| --- | --- |
+| 生成日期 | 2026-11-24；`generated_at_utc` `2026-11-24T10:21:12Z` |
+| Excel 版本 | 版本 2611；Build 20625；文件/产品版本 16.0.20625.20108（64 位；Home2024Retail；zh-CN） |
+| 生成器 | `corpus/probes/run_probes2.ps1` **v4**（SHA-256 `8507d8085e3cddd01aecea3c026b100ce9ea2cea6aafb62ed59a90ba0e8170fa`）：每条探针新建工作簿，显式转换 COM 标量类型，文本用前导单引号写入以保留文本型数字；成功/失败均关闭工作簿，最终写完整版本指纹 |
+| 规格输入 | `corpus/probes/dynamic.tsv` **140 条**；SHA-256 `2f7dbfc58e140796a1832134be02653f242978927bad0a917f15c6659f58ec49` |
+| 原始答案键 | `corpus/probes/dynamic.results.json`（140 条，135 条有值、5 条 Excel 拒录）；SHA-256 `995aef51399445acbdad5cf76fdb24aad5811a86b6de6fcd52aeba18a5a0387f` |
+| 版本指纹 | `dynamic.results.json.meta.json`；SHA-256 `ef26c985fa8dfe7e9efa62c480c96e680ba5477a9f72048fe24e7a1077b109c0` |
+| 转换器 | `corpus/probes/dynamic_to_corpus.py`（只复制 Excel 结果；随机函数使用显式性质断言）；SHA-256 `811bef40b583a6c99c671277d5ce748a585bd8b457c62b555965e6aa893a49b8` |
+| 输出 | `corpus/cases/dynamic.json` **128 条**；SHA-256 `12f507308cbbcf6542892c0e23d9f45f40724ac772ea4277d30aaab8b8e31a54` |
+| 排除记录 | `corpus/cases/dynamic.skipped.txt` **12 条**；SHA-256 `744290db17a34cd435f6b00428b73c4cc24759d44d1056b36c02cce67435dcfc` |
+| 基准结果 | 全量 **1,731/1,731**：match 1,697 + random-property 14 + clock-tolerance 3 + excel-precision 16 + surrogate-representation 1；无失败 |
+
+### 语义裁定与排除
+
+- FILTER 24、SORT 18、SORTBY 17、UNIQUE 17、RANDARRAY 22、ROWS 15、COLUMNS 15，共 128 条；每函数至少 15 条。
+- RANDARRAY 的 14 条成功性质记录检查实际形状、区间开闭、整数性；100 格样本另检查均值 `[0.4,0.6]` 与至少 90 个不同值。错误/阻塞/COUNT 聚合仍为精确答案键。见 ADR 0011。
+- `s12`/`s21` 的 `ROWS(D4#)` 语义已由本批 `ro002`/`ro014` 收回，CSE 与动态 spill 均为 3 行。
+- Excel 拒录 5 条：`so013`/`un018` 使用空数组常量 `{}`，`sb003` 为水平 SORTBY，
+  `ro004`/`co004` 缺少必填参数；均保留原始错误记录。
+- Formula2 内联数组常量 5 条（`so009`、`un007`、`un008`、`un011`、`un013`）返回输入原样，
+  属于非稳态 COM 探针产物；同类语义由网格范围探针覆盖，故本批不转答案键。
+- `ro015`/`co014` 涉及 TRANSPOSE 在普通公式中的隐式交集，留到 M10 W5 与 TRANSPOSE 同批实现；
+  本批 ROWS/COLUMNS 各用 15 条其他实机案例满足函数级覆盖。
+- 旧 `corpus/cases/*.json` 字节未改；本批全部期望值来自 Excel 2611，不含手写精确随机值。
+
+### 验证
+
+- `moon test` **191/191**（native + wasm-gc）。
+- `examples/array-demo` **56/56**（formulas=17）：新增 FILTER/SORT 动态锚点及 `#` 聚合。
+- 全量 bench **1,731/1,731**；`bash scripts/check.sh` 与两个 demo 在检查点提交前复跑。

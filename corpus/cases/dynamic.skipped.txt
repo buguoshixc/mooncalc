@@ -1,0 +1,12 @@
+so009	Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact
+so013	excel-rejected: 异常来自 HRESULT:0x800A03EC
+sb003	excel-rejected: 异常来自 HRESULT:0x800A03EC
+un007	Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact
+un008	Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact
+un011	Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact
+un013	Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact
+un018	excel-rejected: 异常来自 HRESULT:0x800A03EC
+ro004	excel-rejected: 异常来自 HRESULT:0x800A03EC
+ro015	TRANSPOSE normal-mode implicit intersection is deferred to M10 W5
+co004	excel-rejected: 异常来自 HRESULT:0x800A03EC
+co014	TRANSPOSE normal-mode implicit intersection is deferred to M10 W5

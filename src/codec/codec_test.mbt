@@ -105,6 +105,28 @@ test "bench buckets classify diffs" {
   assert_eq(report.value("failures").unwrap().as_array().unwrap().length(), 2)
 }
 
+test "bench random property bucket checks actual spill shape" {
+  let records = corpus(
+    "{\"id\":\"r1\",\"formula\":\"=RANDARRAY(4)\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"randarray\"]," +
+    "\"source\":\"manual\",\"anchor\":\"D4\"," +
+    "\"array\":{\"kind\":\"dynamic\",\"anchor\":\"D4\",\"rows\":4,\"cols\":1}," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":1," +
+    "\"max_inclusive\":false,\"integer\":false,\"min_unique\":4}}" + "," +
+    "{\"id\":\"r2\",\"formula\":\"=RANDARRAY(2)\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"randarray\"]," +
+    "\"source\":\"manual\",\"anchor\":\"H4\"," +
+    "\"array\":{\"kind\":\"dynamic\",\"anchor\":\"H4\",\"rows\":2,\"cols\":1}," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":2,\"max\":3," +
+    "\"max_inclusive\":true,\"integer\":true,\"min_unique\":0}}",
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 2)
+  assert_eq(rep.passed, 1)
+  assert_eq(rep.buckets.get("random-property"), Some(1))
+  assert_eq(rep.buckets.get("random-property-mismatch"), Some(1))
+}
+
 test "bench clock tolerance and filter" {
   let records = corpus(
     "{\"id\":\"c1\",\"formula\":\"=NOW()\",\"grid\":{},\"now\":46340.5," +

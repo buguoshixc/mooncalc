@@ -106,3 +106,28 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - 2026-11-24 用户选择 **A：重钉到 2611 / 16.0.20625.20108**。
 - 阶段 0 检查点已本地提交：`d26138f`（`chore(corpus): add parameterized Excel batch infrastructure`）。未 push、未发布、未改 CI。
 - 依据与后续版本纪律见 [ADR 0010](adr/0010-excel-2611-version-repin.md)。下文新批次均以 2611 / Build 20625 为实机标准，历史文件不改字节。
+
+## 2026-11-24 M12：动态数组函数族
+
+### 探针与基建
+
+- 新建 v4 运行器 `corpus/probes/run_probes2.ps1`：每条探针新建工作簿，消除 spill/CSE 元数据残留；显式转换 COM 数值/布尔标量；文本用前导单引号写入，避免文本型数字被 Excel 转成数值；记录失败阶段与完整文件版本；逐例及最终 finally 关闭 Excel。
+- 编写 `corpus/probes/dynamic.tsv` 140 条，覆盖 FILTER/SORT/SORTBY/UNIQUE/RANDARRAY/ROWS/COLUMNS 的正常、边界、省略、错误、spill、`#` 与 CSE 交互。
+- 实机结果：135 条有值，5 条 Excel 拒录；128 条转 `corpus/cases/dynamic.json`。7 条非稳态/后续里程碑探针和 5 条拒录项逐条记入 `dynamic.skipped.txt`。
+- s12/s21 的 `ROWS(D4#)` 已由 ro002/ro014 收回；数组 demo 新增 FILTER/SORT 锚点与聚合后 56/56。
+
+### 实现与归因
+
+- 注册 7 个函数；SORT/SORTBY 使用稳定归并排序；UNIQUE 保留类型区别与大小写不敏感文本规则；FILTER 在普通公式中也对参数启用数组上下文。
+- ROWS/COLUMNS 识别整列/整行完整维度；并集返回 `#REF!`。
+- RANDARRAY 使用核心随机源；按 [ADR 0011](adr/0011-random-property-assertions.md) 新增 `property` 字段与 `random-property` 桶，14 条性质记录单列，不混入 match。
+- 首轮 1,714/1,728：13 条 SORTBY 最小参数/键顺序解析问题、1 条 FILTER 普通公式上下文、2 条 TRANSPOSE 超出本里程碑；修正后 1,725/1,728，剩余 3 条 SORTBY 显式 order 校验问题。随后补强 RANDARRAY 文本/布尔/小数整数端点与负区间探针，最终 1,731/1,731。
+- 最终桶：match 1,697、random-property 14、clock-tolerance 3、excel-precision 16、surrogate-representation 1；无失败。
+
+### 验证与证据
+
+- `moon test` 191/191（native + wasm-gc）；新增 8 个引擎回归测试与 1 个性质桶 codec 测试。
+- `examples/array-demo` formulas=17、checks=56、failures=0；`examples/xlsx-demo` 65/65。
+- playground 已成功构建 wasm；headless smoke 因现有 Chromium 缺少 `libnspr4/libnss3/libasound` 运行库未能启动（`node` 也不在默认 PATH，已用现有 v24 可执行文件绕过）。M12 不依赖浏览器行为，M14 前需补齐该环境或改用可用浏览器。
+- 探针/结果/转换器/运行器/答案键 SHA-256 与版本指纹见 `corpus/cases/PROVENANCE.md` 的 M12 节。
+- 历史 `corpus/cases/*.json` 字节未改；未 push、未发布、未改 CI。

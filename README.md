@@ -2,13 +2,13 @@
 
 **Excel 兼容的电子表格公式引擎，用 MoonBit 编写。**
 
-> 状态（2026-11-21，M12.1 SEQUENCE 完成）：**目标标准＝桌面 Excel 2024 / 2610（Build 16.0.20527.20196，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)）；当前已实现 62 函数、交集/并集/`@`、隐式交集、数组字面量、CSE 与动态 spill（含 `SEQUENCE`），native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 1,603/1,603（100%）**（旧 1,267 条 + M9 数组批 238 条 + spill 引用批 23 条 + SEQUENCE 批 75 条；桌面 Excel 2024 · 2610 · zh-CN 生成），无未归因失败：1,583 精确命中 + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation。另有 239 条 M9 语义探针（M9 时点 236 通过，2 条有意分歧 + 1 条不稳定覆盖探针）、25 条 spill 引用探针（23 条转答案键并全过；s12/s21 依赖未注册的 `ROWS`，公开函数缺口）与 75 条 SEQUENCE 探针（全部转答案键），见 `corpus/cases/PROVENANCE.md`，与 mbtexcel 0.3.2 的差分对照（旧 1,267 条，[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
+> 状态（2026-11-24，M12 动态数组函数族完成）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20108，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)）；当前已实现 69 函数、交集/并集/`@`、隐式交集、数组字面量、CSE 与动态 spill（含 SEQUENCE、FILTER、SORT、SORTBY、UNIQUE、RANDARRAY），native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 1,731/1,731（100%）**（历史 1,603 条 + M12 动态数组批 128 条；历史批为 2610，M12 为 2611），无未归因失败：1,697 match + 14 random-property + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation。M12 的 140 条探针中 128 条转答案键并收回 s12/s21，排除项见 `corpus/cases/dynamic.skipped.txt`；与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
 
 ## 这是什么
 
 MoonCalc 接收一组单元格——每个单元格承载字面值或公式——按 Excel 语义求值并返回结果或错误值。它不读写 `.xlsx` 文件，文件读写交给 mbtexcel 这类工具，MoonCalc 只负责计算。
 
-项目以 **Excel 2024 / 2610 的公式语言与计算语义为最终验收终点**，承诺完整符合性；当前实现 62 个函数（六族 + PRODUCT + SEQUENCE）与 M9 数组/交集/并集/隐式交集/CSE/动态 spill 语义。函数数量是当前覆盖，不是终点：未实现的标准语义作为公开缺口进入里程碑（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)），不再声明为“验收范围外”。正确性用真实 Excel 生成的答案键语料逐条验证，对外公开用例数和通过率，未通过的用例逐条归因；不把失败用例移出分母。
+项目以 **Excel 2024 / 2611 的公式语言与计算语义为最终验收终点**，承诺完整符合性；当前实现 69 个函数与 M9/M12 数组/交集/并集/隐式交集/CSE/动态 spill 语义。函数数量是当前覆盖，不是终点：未实现的标准语义作为公开缺口进入里程碑（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)），不再声明为“验收范围外”。正确性用真实 Excel 生成的答案键语料逐条验证，对外公开用例数和通过率，未通过的用例逐条归因；不把失败用例移出分母。
 
 ## 浏览器演示
 
@@ -27,7 +27,7 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
 
-# 全量验证：双目标构建 + 182 项单测 + 零 IO 守卫
+# 全量验证：双目标构建 + 191 项单测 + 零 IO 守卫
 bash scripts/check.sh
 
 # CLI：求值一个含引用链/错误传播/循环引用的网格
@@ -62,12 +62,12 @@ moon run examples/xlsx-demo --target native -- run   # 3 表读→算→写 outp
 # xlsx-demo verification PASS: 65/65 (formula + cached value + literal + expected-result checks)
 ```
 
-M9 + M12.1 数组版（交集、隐式交集、CSE 2×2 回写 `t="array"`/`ref` 并读回校验 `formula_type`/`range_ref`；两个动态 spill 锚点 `G4=Data!A1:B2+10`（2×2）与 `J4=SEQUENCE(3)`，spill 引用聚合 `E1=SUM(G4#)`、`E2=SUM(J4#)`；followers 按数值/布尔/文本类型回写。诚实限制：mbtexcel 0.3.2 无动态 spill 元数据，只能写单元格值，不声称写入 Excel 动态数组元数据）：
+M9 + M12 数组版（交集、隐式交集、CSE 2×2 回写 `t="array"`/`ref` 并读回校验 `formula_type`/`range_ref`；动态 spill 锚点 `G4=Data!A1:B2+10`、`J4=SEQUENCE(3)`、`L4=FILTER(...)`、`N4=SORT(...)`，spill 引用聚合 `E1/E2/E6/E7`；followers 按数值/布尔/文本类型回写。诚实限制：mbtexcel 0.3.2 无动态 spill 元数据，只能写单元格值，不声称写入 Excel 动态数组元数据）：
 
 ```bash
 moon run examples/array-demo --target native -- gen
 moon run examples/array-demo --target native -- run
-# array-demo: formulas=13 checks=45 failures=0
+# array-demo: formulas=17 checks=56 failures=0
 ```
 
 完整演示脚本见 [docs/demo.md](docs/demo.md)。
@@ -120,27 +120,27 @@ fn main {
 
 | 层 | 数字 | 性质 |
 |---|---|---|
-| 单元/快照测试 | 182/182（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/SEQUENCE） |
+| 单元/快照测试 | 191/191（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数） |
 | 过渡语料 bench | 34/34（100%） | source: manual，**非权威**，仅证明流程 |
-| 用例规格 | 1,277 条旧规格（corpus/spec/）+ M9 数组/交集 238 条（`corpus/probes/arrays.tsv`）+ spill 引用 25 条（`corpus/probes/spill_ref.tsv`）+ SEQUENCE 75 条（`corpus/probes/sequence.tsv`） | 旧批 1,272 条生成权威答案键（2 条奇数参数 IFS + 3 条非法/重复定义名称被 Excel 拒录）；其中 5 条非稳态另存 `corpus/excluded/`，旧分母 1,267；数组批 238/238、spill 批 25/25、SEQUENCE 批 75/75 录入成功（数组 238 + spill 23 + SEQUENCE 75 条转答案键；spill 2 条 `ROWS` 未注册不收录） |
-| **真实 Excel 语料** | **1,603/1,603（100%）** | 桌面 Excel 为唯一裁判；旧 1,267（1,247 match + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation）+ M9 数组批 238（全 match）+ spill 引用批 23（全 match）+ SEQUENCE 批 75（全 match），0 条未归因失败，见 `corpus/reports/real.json`；M8 refs 批（98 条）含跨表/名称/整列整行 |
+| 用例规格 | 1,277 条旧规格 + M9 数组/交集 238 条 + spill 引用 25 条 + SEQUENCE 75 条 + M12 动态数组 140 条 | 历史 1,603 条答案键 + M12 128 条；M12 的 5 条 Excel 拒录、5 条非稳态内联数组探针、2 条 TRANSPOSE 交互见 `dynamic.skipped.txt` |
+| **真实 Excel 语料** | **1,731/1,731（100%）** | 历史 1,603 + M12 128；1,697 match + 14 random-property + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation，0 条未归因失败，见 `corpus/reports/real.json` |
 
-比较策略：默认精确相等；**15 位有效数字表征差**（相对差 ≤1e-14）单列 `excel-precision` 桶并通过（源头是 Excel/VBA 只能以 15 位十进制序列化答案）；`clock` 用例按**绝对天数**容差（`--clock-tol`，默认 1e-6 天）单列 `clock-tolerance` 桶并通过（`now` 由生成器在同一重算里经 `=NOW()` 辅助格捕获）；**孤代理对表征差**（VBA 将 REPLACE 半代理对切割产生的孤代理对序列化为 U+FFFD）单列 `surrogate-representation` 桶并通过；相对差 <1e-9 仍单列 `numeric-tolerance` 桶计失败并归因。权威报告：`corpus/reports/real.json`。
+比较策略：默认精确相等；**15 位有效数字表征差**（相对差 ≤1e-14）单列 `excel-precision` 桶并通过（源头是 Excel/VBA 只能以 15 位十进制序列化答案）；`clock` 用例按**绝对天数**容差（`--clock-tol`，默认 1e-6 天）单列 `clock-tolerance` 桶并通过（`now` 由生成器在同一重算里经 `=NOW()` 辅助格捕获）；**孤代理对表征差**（VBA 将 REPLACE 半代理对切割产生的孤代理对序列化为 U+FFFD）单列 `surrogate-representation` 桶并通过；**随机函数性质**单列 `random-property` 桶（形状/范围/整数性/分布，ADR 0011）；相对差 <1e-9 仍单列 `numeric-tolerance` 桶计失败并归因。权威报告：`corpus/reports/real.json`。
 
-这把尺子不只量 MoonCalc：schema、1,603 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，M9 数组批尚未纳入该适配器（不把旧分母数字冒充新分母）。
+这把尺子不只量 MoonCalc：schema、1,731 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，M9/M12 数组批尚未纳入该适配器（不把旧分母数字冒充新分母）。
 
 ## 设计要点
 
 - **纯计算核心，不做任何 IO**：同一份核心同时编译到 native 和 wasm-gc；`scripts/check.sh` 机械守卫（双目标构建 + grep 禁 `@fs`/`@sys`/`println`）。native 侧跑答案键语料对照，wasm-gc 侧做浏览器 playground。
 - **输入是内存网格契约**：单元格网格是唯一数据契约，JSON 序列化跨进程传递；CLI 与 wasm 导出共用同一 codec。
 - **完整符合性是终点，当前覆盖是里程碑**：未知函数 `#NAME?`、未覆盖格式 `#VALUE!` 只是当前行为，不是“验收范围外”；缺口与里程碑见 [ADR 0009](docs/adr/0009-full-conformance-endpoint.md) 与 [docs/semantics.md](docs/semantics.md)。
-- **核心不读系统时钟**：`TODAY`/`NOW` 由调用方注入 `now`（未注入 → `#NUM!`），同一份语料任何时候跑出同样结果。
+- **核心不读系统时钟**：`TODAY`/`NOW` 由调用方注入 `now`（未注入 → `#NUM!`）；随机函数使用核心随机源，性质按 ADR 0011 验收。
 - **循环引用复刻 Excel 默认**（迭代关闭）：环上单元格 = 0，元数据标 `circular:true`；循环定义名称按真实 Excel 答案键返回 `#NAME?`（不返回 0）。
 - **M8 核心引用语义**：跨表引用/区域 `Sheet!A1`、带引号表名、工作簿级定义名称、整列整行按 used-range 展开（不静默截断；缺表 `#REF!`）；增量/解释对不可枚举依赖显式回退并披露（ADR 0008）。
-- **离线、确定性**：不调用模型 API 或网络服务，适合放进 CI 做回归对照。
+- **离线、可复跑**：不调用模型 API 或网络服务；确定性函数同一输入同一输出，随机函数按性质断言复跑。
 - **不崩溃保证**：复刻 Excel 公式限制（≤8192 字符、≤64 层嵌套），超限返回 `ParseError`；长二元链迭代求值，任何输入在 native 与 wasm-gc 上都不会栈溢出（边界回归 + 确定性 fuzz 守卫）。
 
-## 当前函数覆盖（62，里程碑 M12.1 快照；终点是全部内置函数）
+## 当前函数覆盖（69，里程碑 M12 快照；终点是全部内置函数）
 
 | 族 | 函数 |
 | --- | --- |
@@ -150,6 +150,7 @@ fn main {
 | 统计 | AVERAGE、COUNT、COUNTA、COUNTIF、MIN、MAX、MEDIAN、STDEV、VAR、PERCENTILE |
 | 查找 | VLOOKUP、XLOOKUP、HLOOKUP、INDEX、MATCH、CHOOSE |
 | 日期 | DATE、EOMONTH、YEAR、MONTH、DAY、TODAY、NOW |
+| 动态数组 | FILTER、SORT、SORTBY、UNIQUE、RANDARRAY、ROWS、COLUMNS |
 
 逐函数状态与用例数：[docs/support-matrix.md](docs/support-matrix.md)。已实现的语义细节（强制转换三表、比较排序、错误传播顺序、Lotus 日期 bug、TEXT 子集、语料裁定项）：[docs/semantics.md](docs/semantics.md)。
 
@@ -189,10 +190,11 @@ fn main {
 - [x] M9（2026-11-21 时点）：目标标准与完整符合性终点（ADR 0009，0003/0006/0007 Superseded）；交集/并集/`@`/隐式交集/数组字面量/CSE/动态 spill；数组批 238 条真实 Excel 答案键（时点 1,505/1,505）；`examples/array-demo` 35/35；PRODUCT
 - [x] M9.1（2026-11-21）：`D4#` 改为引用通道（隐式交集/区域展开/锚点错误传播），CSE 公式引用动态 spill 的依赖预求值；spill 引用探针 25 条（23 条进答案键）、全量 1,528/1,528（时点）、数组 demo 39/39（含 CSE `formula_type`/`range_ref` 读回断言与数值 follower）
 - [x] M12.1（2026-11-21）：`SEQUENCE` 注册（第 62 个函数）+ 其空实参/尾随逗号解析；75 条真实 Excel 答案键（`sequence.json`，含复跑 p071–p079/q003/q004）、全量 1,603/1,603、`moon test` 182/182、数组 demo 45/45（第二个动态锚点 J4:J6 与 `=SUM(J4#)`）
+- [x] M12（2026-11-24）：FILTER/SORT/SORTBY/UNIQUE/RANDARRAY/ROWS/COLUMNS（第 63–69 个函数）；140 条 Excel 2611 探针转 128 条答案键、收回 s12/s21；全量 1,731/1,731、`moon test` 191/191、数组 demo 56/56；随机性质桶 ADR 0011
 
 ## 语料生成（用户侧动作）
 
-权威语料已由桌面 Excel 生成并放入 `corpus/cases/`（**1,603 条**；旧 8 文件 1,169 条 + M8 refs 批 98 条 + M9 数组批 238 条 + spill 引用批 23 条（`arrays.json` 共 261 条）+ SEQUENCE 批 75 条（`sequence.json`）。2 条奇数参数 IFS 与 3 条非法/重复定义名称被 Excel 拒绝录入，见 `corpus/cases/logic.skipped.txt`、`refs.skipped.txt`；5 条非稳态旧探针另存 `corpus/excluded/`；数组批 exclusions p014/p015/p126 见 `corpus/cases/PROVENANCE.md`；来源、版本与 SHA-256 见 [corpus/cases/PROVENANCE.md](corpus/cases/PROVENANCE.md)）。重新生成时在桌面 Excel 运行 [corpus/excel/generate_corpus.bas](corpus/excel/generate_corpus.bas)：全量用 `GenerateCorpus`，单批（如 `corpus/spec/refs.tsv`）用 `GenerateCorpusOne`（说明见 [corpus/excel/README.md](corpus/excel/README.md)），把导出的 JSON 放入 `corpus/cases/`，然后：
+权威语料已由桌面 Excel 生成并放入 `corpus/cases/`（**1,731 条**；历史 1,603 条 + M12 动态数组批 128 条）。历史规格批用 [corpus/excel/generate_corpus.bas](corpus/excel/generate_corpus.bas)，新批可用参数化入口 `GenerateCorpusBatch` 与 [corpus/excel/run_batch.ps1](corpus/excel/run_batch.ps1)；M12 探针用 [corpus/probes/run_probes2.ps1](corpus/probes/run_probes2.ps1) v4。拒录/排除项分别见 `logic.skipped.txt`、`refs.skipped.txt`、`dynamic.skipped.txt` 与 `corpus/excluded/`；来源、版本与 SHA-256 见 [corpus/cases/PROVENANCE.md](corpus/cases/PROVENANCE.md)。重新生成后：
 
 ```bash
 _build/native/debug/build/buguoshixc/mooncalc/cmd/main/main.exe bench --corpus corpus/cases --report corpus/reports/real.json
@@ -208,7 +210,9 @@ _build/native/debug/build/buguoshixc/mooncalc/cmd/main/main.exe bench --corpus c
 - [ADR 0006：函数子集取通用表格自动化口径，约 50 个](docs/adr/0006-general-purpose-function-subset.md)
 - [ADR 0007：函数 50→60（统计/文本/数学/查找族扩列）](docs/adr/0007-sixty-function-subset.md)
 - [ADR 0008：M8 核心引用语义（跨表 / 定义名称 / 整列整行）](docs/adr/0008-m8-reference-semantics.md)
-- [ADR 0009：完整符合性终点——Excel 2024 / 2610 公式语言](docs/adr/0009-full-conformance-endpoint.md)
+- [ADR 0009：完整符合性终点——Excel 2024 公式语言](docs/adr/0009-full-conformance-endpoint.md)
+- [ADR 0010：答案键目标版本重钉到 Excel 2611](docs/adr/0010-excel-2611-version-repin.md)
+- [ADR 0011：随机函数性质断言桶](docs/adr/0011-random-property-assertions.md)
 - [工具链实测记录](docs/toolchain.md)
 - [重算性能基准](docs/performance.md)
 - [一致性验收套件（conformance kit）](docs/conformance-kit.md)

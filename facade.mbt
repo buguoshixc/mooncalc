@@ -1,5 +1,6 @@
 // Root package: public facade of the engine (eval/recalc API).
-// The core is pure: no IO, no system clock, fully deterministic.
+// The core performs no IO and never reads the system clock; volatile random
+// functions use the core random source.
 
 /// 单元格的值：`Num(数字)`、`Text(文本)`、`Bool(布尔)`、`Err(错误值)`、`Blank(空白)` 或 `Range(区域值)`。
 ///
