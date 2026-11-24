@@ -1,0 +1,6854 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0001",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ABS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0002",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ACCRINT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0003",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ACCRINTM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0004",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ACOS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0005",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ACOSH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0006",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ACOT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0007",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ACOTH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0008",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ADDRESS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0009",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AGGREGATE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0010",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AMORDEGRC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0011",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AMORLINC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0012",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0013",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ARABIC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0014",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AREAS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0015",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ARRAYTOTEXT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0016",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ASC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0017",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ASIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0018",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ASINH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0019",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ATAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0020",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ATAN2()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0021",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ATANH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0022",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AVEDEV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0023",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AVERAGE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0024",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AVERAGEA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0025",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AVERAGEIF()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0026",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=AVERAGEIFS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0027",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BAHTTEXT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0028",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BASE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0029",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BESSELI()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0030",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BESSELJ()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0031",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BESSELK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0032",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BESSELY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0033",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BETA.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0034",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BETA.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0035",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BETADIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0036",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BETAINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0037",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BIN2DEC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0038",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BIN2HEX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0039",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BIN2OCT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0040",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BINOM.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0041",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BINOM.DIST.RANGE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0042",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BINOM.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0043",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BINOMDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0044",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BITAND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0045",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BITLSHIFT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0046",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BITOR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0047",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BITRSHIFT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0048",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BITXOR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0049",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BYCOL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0050",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BYROW()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0051",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CALL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0052",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CEILING()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0053",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CEILING.MATH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0054",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CEILING.PRECISE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0055",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CELL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0056",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0057",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHIDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0058",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHIINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0059",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHISQ.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0060",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHISQ.DIST.RT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0061",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHISQ.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0062",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHISQ.INV.RT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0063",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHISQ.TEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0064",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHITEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0065",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHOOSE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0066",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHOOSECOLS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0067",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CHOOSEROWS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0068",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CLEAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0069",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CODE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0070",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMN()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COLUMN()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0071",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COLUMNS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0072",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COMBIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0073",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COMBINA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0074",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COMPLEX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0075",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CONCAT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0076",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CONCATENATE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0077",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CONFIDENCE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0078",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CONFIDENCE.NORM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0079",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CONFIDENCE.T()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0080",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CONVERT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0081",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CORREL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0082",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0083",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COSH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0084",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0085",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COTH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0086",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUNT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0087",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUNTA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0088",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUNTBLANK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0089",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUNTIF()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0090",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUNTIFS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0091",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPDAYBS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0092",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPDAYS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0093",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPDAYSNC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0094",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPNCD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0095",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPNUM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0096",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPPCD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0097",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COVAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0098",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COVARIANCE.P()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0099",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COVARIANCE.S()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0100",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CRITBINOM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0101",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CSC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0102",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CSCH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0103",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBEKPIMEMBER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0104",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBEMEMBER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0105",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBEMEMBERPROPERTY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0106",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBERANKEDMEMBER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0107",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBESET()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0108",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBESETCOUNT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0109",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBEVALUE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0110",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUMIPMT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0111",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUMPRINC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0112",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DATE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0113",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DATEDIF()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0114",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DATEVALUE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0115",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DAVERAGE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0116",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DAY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0117",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DAYS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0118",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DAYS360()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0119",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0120",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DBCS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0121",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DCOUNT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0122",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DCOUNTA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0123",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DDB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0124",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DEC2BIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0125",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DEC2HEX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0126",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DEC2OCT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0127",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DECIMAL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0128",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DEGREES()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0129",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DELTA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0130",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=DETECTLANGUAGE()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=DETECTLANGUAGE()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0131",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DEVSQ()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0132",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DGET()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0133",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DISC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0134",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DMAX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0135",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DMIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0136",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DOLLAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0137",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DOLLARDE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0138",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DOLLARFR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0139",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DPRODUCT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0140",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DROP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0141",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DSTDEV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0142",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DSTDEVP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0143",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DSUM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0144",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DURATION()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0145",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DVAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0146",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=DVARP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0147",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EDATE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0148",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EFFECT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0149",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ENCODEURL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0150",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EOMONTH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0151",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ERF()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0152",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ERF.PRECISE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0153",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ERFC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0154",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ERFC.PRECISE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0155",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ERROR.TYPE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0156",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=EUROCONVERT()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=EUROCONVERT()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0157",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EVEN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0158",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EXACT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0159",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EXP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0160",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EXPAND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0161",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EXPON.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0162",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=EXPONDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0163",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=F.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0164",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=F.DIST.RT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0165",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=F.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0166",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=F.INV.RT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0167",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=F.TEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0168",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FACT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0169",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FACTDOUBLE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0170",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=FALSE()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=FALSE()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0171",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0172",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FILTER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0173",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FILTERXML()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0174",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FIND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0175",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0176",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FISHER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0177",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FISHERINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0178",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FIXED()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0179",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FLOOR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0180",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FLOOR.MATH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0181",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FLOOR.PRECISE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0182",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FORECAST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0183",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FORECAST.ETS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0184",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FORECAST.ETS.CONFINT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0185",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FORECAST.ETS.SEASONALITY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0186",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FORECAST.ETS.STAT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0187",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FORECAST.LINEAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0188",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FORMULATEXT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0189",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FREQUENCY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0190",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FTEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0191",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0192",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=FVSCHEDULE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0193",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAMMA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0194",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAMMA.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0195",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAMMA.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0196",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAMMADIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0197",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAMMAINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0198",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAMMALN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0199",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAMMALN.PRECISE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0200",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GAUSS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0201",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GCD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0202",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GEOMEAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0203",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GESTEP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0204",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GETPIVOTDATA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0205",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=GROUPBY()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=GROUPBY()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0206",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=GROWTH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0207",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HARMEAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0208",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HEX2BIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0209",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HEX2DEC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0210",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HEX2OCT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0211",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HLOOKUP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0212",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HOUR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0213",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HSTACK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0214",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HYPERLINK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0215",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HYPGEOM.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0216",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=HYPGEOMDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0217",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IF()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0218",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IFERROR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0219",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IFNA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0220",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IFS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0221",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMABS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0222",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMAGE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0223",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMAGINARY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0224",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMARGUMENT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0225",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMCONJUGATE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0226",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMCOS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0227",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMCOSH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0228",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMCOT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0229",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMCSC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0230",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMCSCH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0231",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMDIV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0232",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMEXP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0233",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMLN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0234",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMLOG10()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0235",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMLOG2()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0236",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMPOWER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0237",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMPRODUCT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0238",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMREAL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0239",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMSEC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0240",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMSECH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0241",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMSIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0242",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMSINH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0243",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMSQRT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0244",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMSUB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0245",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMSUM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0246",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IMTAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0247",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=INDEX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0248",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=INDIRECT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0249",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=INFO()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0250",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=INT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0251",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=INTERCEPT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0252",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=INTRATE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0253",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IPMT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0254",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IRR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0255",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISBLANK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0256",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISERR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0257",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISERROR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0258",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISEVEN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0259",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISFORMULA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0260",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISLOGICAL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0261",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISNA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0262",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISNONTEXT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0263",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISNUMBER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0264",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISO.CEILING()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0265",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISODD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0266",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISOMITTED()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0267",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISOWEEKNUM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0268",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISPMT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0269",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISREF()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0270",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISTEXT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0271",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=JIS()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=JIS()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0272",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=KURT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0273",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0274",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LARGE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0275",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LCM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0276",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LEFT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0277",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LEFTB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0278",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LEN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0279",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LENB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0280",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0281",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LINEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0282",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0283",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOG()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0284",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOG10()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0285",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOGEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0286",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOGINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0287",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOGNORM.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0288",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOGNORM.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0289",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOGNORMDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0290",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOOKUP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0291",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOWER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0292",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAKEARRAY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0293",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0294",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MATCH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0295",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0296",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAXA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0297",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAXIFS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0298",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MDETERM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0299",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MDURATION()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0300",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MEDIAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0301",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MID()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0302",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MIDB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0303",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0304",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MINA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0305",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MINIFS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0306",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MINUTE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0307",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MINVERSE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0308",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MIRR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0309",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MMULT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0310",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MOD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0311",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MODE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0312",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MODE.MULT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0313",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MODE.SNGL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0314",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MONTH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0315",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MROUND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0316",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MULTINOMIAL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0317",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MUNIT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0318",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=N()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0319",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=NA()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=NA()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0320",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NEGBINOM.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0321",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NEGBINOMDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0322",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NETWORKDAYS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0323",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NETWORKDAYS.INTL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0324",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NOMINAL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0325",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORM.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0326",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORM.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0327",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORM.S.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0328",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORM.S.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0329",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0330",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0331",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMSDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0332",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMSINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0333",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NOT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0334",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  46350.799379745367,
+                      "t":  "number"
+                  },
+        "formula":  "=NOW()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=NOW()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0335",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NPER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0336",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NPV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0337",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NUMBERVALUE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0338",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=OCT2BIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0339",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=OCT2DEC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0340",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=OCT2HEX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0341",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ODD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0342",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ODDFPRICE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0343",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ODDFYIELD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0344",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ODDLPRICE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0345",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ODDLYIELD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0346",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=OFFSET()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0347",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=OR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0348",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PDURATION()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0349",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PEARSON()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0350",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERCENTILE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0351",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERCENTILE.EXC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0352",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERCENTILE.INC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0353",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=PERCENTOF()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=PERCENTOF()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0354",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERCENTRANK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0355",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERCENTRANK.EXC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0356",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERCENTRANK.INC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0357",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERMUT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0358",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PERMUTATIONA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0359",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PHI()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0360",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PHONETIC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0361",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3.1415926535897931,
+                      "t":  "number"
+                  },
+        "formula":  "=PI()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=PI()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0362",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=PIVOTBY()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=PIVOTBY()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0363",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PMT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0364",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=POISSON()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0365",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=POISSON.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0366",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=POWER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0367",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PPMT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0368",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PRICE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0369",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PRICEDISC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0370",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PRICEMAT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0371",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PROB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0372",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PRODUCT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0373",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PROPER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0374",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0375",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=QUARTILE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0376",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=QUARTILE.EXC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0377",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=QUARTILE.INC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0378",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=QUOTIENT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0379",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RADIANS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0380",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.50840617027667567,
+                      "t":  "number"
+                  },
+        "formula":  "=RAND()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RAND()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0381",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.072895749424281009,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDARRAY()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RANDARRAY()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0382",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RANDBETWEEN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0383",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RANK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0384",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RANK.AVG()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0385",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RANK.EQ()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0386",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RATE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0387",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RECEIVED()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0388",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REDUCE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0389",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=REGEXEXTRACT()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=REGEXEXTRACT()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0390",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=REGEXREPLACE()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=REGEXREPLACE()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0391",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=REGEXTEST()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=REGEXTEST()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0392",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REGISTER.ID()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0393",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REPLACE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0394",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REPLACEB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0395",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REPT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0396",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RIGHT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0397",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RIGHTB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0398",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ROMAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0399",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ROUND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0400",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ROUNDDOWN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0401",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ROUNDUP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0402",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROW()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROW()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0403",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ROWS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0404",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RRI()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0405",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RSQ()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0406",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=RTD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0407",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SCAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0408",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SEARCH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0409",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SEARCHB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0410",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SEC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0411",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SECH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0412",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SECOND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0413",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SEQUENCE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0414",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SERIESSUM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0415",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SHEET()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SHEET()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0416",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SHEETS()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SHEETS()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0417",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SIGN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0418",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0419",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SINH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0420",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SKEW()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0421",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SKEW.P()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0422",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SLN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0423",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SLOPE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0424",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SMALL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0425",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SORT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0426",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SORTBY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0427",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SQRT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0428",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SQRTPI()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0429",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STANDARDIZE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0430",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STDEV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0431",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STDEV.P()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0432",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STDEV.S()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0433",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STDEVA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0434",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STDEVP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0435",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STDEVPA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0436",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STEYX()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0437",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=STOCKHISTORY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0438",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUBSTITUTE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0439",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUBTOTAL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0440",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0441",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUMIF()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0442",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUMIFS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0443",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUMPRODUCT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0444",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUMSQ()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0445",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUMX2MY2()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0446",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUMX2PY2()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0447",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUMXMY2()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0448",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SWITCH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0449",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SYD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0450",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=T()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0451",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=T.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0452",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=T.DIST.2T()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0453",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=T.DIST.RT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0454",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=T.INV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0455",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=T.INV.2T()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0456",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=T.TEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0457",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TAKE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0458",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0459",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TANH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0460",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TBILLEQ()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0461",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TBILLPRICE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0462",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TBILLYIELD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0463",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TDIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0464",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0465",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXTAFTER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0466",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXTBEFORE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0467",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXTJOIN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0468",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXTSPLIT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0469",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TIME()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0470",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TIMEVALUE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0471",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TINV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0472",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TOCOL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0473",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  46350,
+                      "t":  "number"
+                  },
+        "formula":  "=TODAY()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TODAY()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0474",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TOROW()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0475",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=TRANSLATE()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TRANSLATE()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0476",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TRANSPOSE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0477",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TREND()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0478",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TRIM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0479",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TRIMMEAN()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0480",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=TRIMRANGE()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TRIMRANGE()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0481",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=TRUE()",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TRUE()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0482",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TRUNC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0483",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TTEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0484",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TYPE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0485",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=UNICHAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0486",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=UNICODE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0487",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=UNIQUE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0488",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=UPPER()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0489",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VALUE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0490",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VALUETOTEXT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0491",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0492",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VAR.P()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0493",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VAR.S()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0494",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VARA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0495",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VARP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0496",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VARPA()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0497",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VDB()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0498",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VLOOKUP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0499",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VSTACK()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0500",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WEBSERVICE()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0501",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WEEKDAY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0502",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WEEKNUM()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0503",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WEIBULL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0504",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WEIBULL.DIST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0505",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WORKDAY()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0506",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WORKDAY.INTL()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0507",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WRAPCOLS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0508",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WRAPROWS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0509",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XIRR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0510",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XLOOKUP()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0511",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XMATCH()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0512",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XNPV()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0513",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XOR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0514",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=YEAR()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0515",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=YEARFRAC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0516",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=YIELD()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0517",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=YIELDDISC()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0518",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=YIELDMAT()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0519",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=Z.TEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "cat0520",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ZTEST()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    }
+]

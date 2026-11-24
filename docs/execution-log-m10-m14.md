@@ -158,3 +158,12 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - 探针/结果/转换器/运行器/答案键 SHA-256 与版本指纹见 `corpus/cases/PROVENANCE.md` 的 M11 节。
 - 历史答案键字节未改；未 push、未发布、未改 CI。
 - M11 检查点本地提交：`a3fa8c9`（`feat(engine): complete M11 reference semantics`）。
+
+## 2026-11-24 M10 W0：函数目录钉死
+
+- 从 Microsoft Support 官方字母目录提取 520 个函数名，校正页面拼写 `BETA.INVN` → `BETA.INV`。
+- 用 v5 运行器在 Excel 2611 逐条执行 `=NAME()`：509 个已注册，11 个返回 `#NAME?`；已知函数缺参拒录作为已注册证据。
+- 减去当前 69 个实现，M10 分母 = **440**：W1 113、W2 48、W3 119、W4 73、W5 23、W6 64。
+- 初始三分：421 纯计算、2 随机性质、17 降级候选；目录与波次见 `corpus/spec/catalog.tsv` 与 `docs/function-catalog.md`。
+- 官方来源：<https://support.microsoft.com/en-us/excel/excel-functions-alphabetical>。
+- 探针 520 条，版本指纹 2611 / Build 20625 / 16.0.20625.20108；SHA-256 见目录文档。
