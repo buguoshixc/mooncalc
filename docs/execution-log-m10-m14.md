@@ -131,3 +131,4 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - playground 已成功构建 wasm；headless smoke 因现有 Chromium 缺少 `libnspr4/libnss3/libasound` 运行库未能启动（`node` 也不在默认 PATH，已用现有 v24 可执行文件绕过）。M12 不依赖浏览器行为，M14 前需补齐该环境或改用可用浏览器。
 - 探针/结果/转换器/运行器/答案键 SHA-256 与版本指纹见 `corpus/cases/PROVENANCE.md` 的 M12 节。
 - 历史 `corpus/cases/*.json` 字节未改；未 push、未发布、未改 CI。
+- M12 检查点本地提交：`4aa6e9f`（`feat(engine): complete M12 dynamic array functions`）。
