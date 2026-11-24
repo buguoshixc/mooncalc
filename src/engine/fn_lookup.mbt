@@ -114,6 +114,9 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if first_error(vals) is Some(e) {
     return Value::Err(e)
   }
+  if vals.length() == 3 && vals[2] == Blank {
+    return Value::Err(XlError::Value)
+  }
   let mut range = as_range(vals[0])
   if range.is_union() {
     let area_no = if vals.length() == 4 {

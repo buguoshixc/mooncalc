@@ -1,0 +1,84 @@
+# M11 reference probes against desktop Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+td001	F1	normal	1	1	=SUM(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td002	F1	normal	1	1	=SUM(Alpha:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td003	F1	normal	1	1	=AVERAGE(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td004	F1	normal	1	1	=COUNT(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td005	F1	normal	1	1	=MAX(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td006	F1	normal	1	1	=MIN(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td007	F1	normal	1	1	=PRODUCT(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td008	F1	normal	1	1	=COUNTA(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td009	F1	normal	1	1	=SUM(Zeta:Mid!A1:A2)	Zeta!A1=n:1;Zeta!A2=n:10;Alpha!A1=n:2;Alpha!A2=n:20;Mid!A1=n:3;Mid!A2=n:30	{"sheets":["Zeta","Alpha","Mid"]}
+td010	F1	normal	1	1	=SUM(Mid:Zeta!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td011	F1	normal	1	1	=SUM(Zeta:Mid!B:B)	Zeta!B1=n:4;Alpha!B1=n:5;Mid!B1=n:6	{"sheets":["Zeta","Alpha","Mid"]}
+td012	F1	normal	1	1	=Zeta:Mid!A1	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td013	F1	normal	1	1	=SUM(Zeta:Mid!A1,Alpha!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td014	F1	normal	1	1	=SUM(Zeta:Nope!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+td015	F1	normal	1	1	=SUM('Zeta One:Mid One'!A1)	'Zeta One'!A1=n:1;Alpha One!A1=n:2;'Mid One'!A1=n:3	{"sheets":["Zeta One","Alpha One","Mid One"]}
+td016	F1	normal	1	1	=STDEV(Zeta:Mid!A1)	Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3	{"sheets":["Zeta","Alpha","Mid"]}
+sn001	S1!F1	normal	1	1	=Local	S1!A1=n:1;S2!A1=n:2	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Local","ref":"$A$1"},{"scope":"S2","name":"Local","ref":"$A$1"}]}
+sn002	S2!F1	normal	1	1	=Local	S1!A1=n:1;S2!A1=n:2	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Local","ref":"$A$1"},{"scope":"S2","name":"Local","ref":"$A$1"}]}
+sn003	S1!F1	normal	1	1	=S2!Local	S1!A1=n:1;S2!A1=n:2	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Local","ref":"$A$1"},{"scope":"S2","name":"Local","ref":"$A$1"}]}
+sn004	S2!F1	normal	1	1	=S1!Local	S1!A1=n:1;S2!A1=n:2	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Local","ref":"$A$1"},{"scope":"S2","name":"Local","ref":"$A$1"}]}
+sn005	S1!F1	normal	1	1	=Shadow	S1!A1=n:7;S2!A1=n:70	{"sheets":["S1","S2"],"names":[{"scope":"*","name":"Shadow","ref":"S2!$A$1"},{"scope":"S1","name":"Shadow","ref":"$A$1"}]}
+sn006	S2!F1	normal	1	1	=Shadow	S1!A1=n:7;S2!A1=n:70	{"sheets":["S1","S2"],"names":[{"scope":"*","name":"Shadow","ref":"S2!$A$1"},{"scope":"S1","name":"Shadow","ref":"$A$1"}]}
+sn007	S1!F1	normal	1	1	=Rate	S1!A1=n:1	{"sheets":["S1","S2"],"names":[{"scope":"*","name":"Rate","ref":"S1!$A$1"}]}
+sn008	S1!F1	normal	1	1	=SUM(Vals)	S1!A1=n:1;S1!A2=n:2;S1!A3=n:3	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Vals","ref":"$A$1:$A$3"}]}
+sn009	S1!F1	normal	1	1	=First	S1!A1=f:=Second;S1!B1=n:5	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"First","ref":"$A$1"},{"scope":"S1","name":"Second","ref":"$B$1"}]}
+sn010	S1!F1	normal	1	1	=Self	S1!A1=n:1	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Self","ref":"Self"}]}
+sn011	S1!F1	normal	1	1	=LoopA	S1!A1=n:1	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"LoopA","ref":"LoopB"},{"scope":"S1","name":"LoopB","ref":"LoopA"}]}
+sn012	S2!F1	normal	1	1	=Global	S1!A1=n:3;S2!A1=n:4	{"sheets":["S1","S2"],"names":[{"scope":"*","name":"Global","ref":"S1!$A$1"}]}
+sn013	S1!F1	normal	1	1	=SUM	S1!A1=n:1	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"SUM","ref":"$A$1"}]}
+sn014	S1!F1	normal	1	1	=s1!local	S1!A1=n:9	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Local","ref":"$A$1"}]}
+sn015	S1!F1	normal	1	1	=Constant	S1!A1=n:1	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Constant","ref":"=5"}]}
+sn016	S2!F1	normal	1	1	=S1!Vals	S1!A1=n:1;S1!A2=n:2;S1!A3=n:3	{"sheets":["S1","S2"],"names":[{"scope":"S1","name":"Vals","ref":"$A$1:$A$3"}]}
+oa001	F1	normal	1	1	=SUM(1,,2)		{}
+oa002	F1	normal	1	1	=IF(TRUE,,2)		{}
+oa003	F1	normal	1	1	=IF(FALSE,1,)		{}
+oa004	F1	normal	1	1	=ROUND(1.5,)		{}
+oa005	F1	normal	1	1	=LEFT("abc",)		{}
+oa006	F1	normal	1	1	=VLOOKUP(2,A1:B3,2,)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30	{}
+oa007	F1	normal	1	1	=XLOOKUP(2,A1:A3,B1:B3,,,-1)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30	{}
+oa008	F1	normal	1	1	=INDEX(A1:B2,1,)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+oa009	F1	normal	1	1	=MATCH(2,A1:A3,)	A1=n:1;A2=n:2;A3=n:3	{}
+oa010	F1	normal	1	1	=DATE(2024,,2)		{}
+oa011	F1	normal	1	1	=POWER(2,)		{}
+oa012	F1	normal	1	1	=TEXT(1.5,)		{}
+oa013	F1	normal	1	1	=COUNTIF(A1:A3,)	A1=n:1;A2=n:2;A3=n:3	{}
+oa014	F1	normal	1	1	=SUMIF(A1:A3,,B1:B3)	A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30	{}
+oa015	F1	normal	1	1	=IFERROR(1/0,)		{}
+oa016	F1	normal	1	1	=IFS(TRUE,)		{}
+oa017	F1	normal	1	1	=SWITCH(1,1,)		{}
+oa018	F1	normal	1	1	=SUM(A1:A3,)	A1=n:1;A2=n:2;A3=n:3	{}
+r1001	F1	normal	1	1	=R1C1	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1002	F1	normal	1	1	=R2C2	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1003	B2	normal	1	1	=R[1]C[2]	D3=n:9	{"r1c1":true}
+r1004	A2	normal	1	1	=R[-1]C	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1005	A1	normal	1	1	=R1C[2]	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1006	A1	normal	1	1	=R[1]C1	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1007	F1	normal	1	1	=SUM(R1C1:R3C3)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1008	F5	normal	1	1	=SUM(R[-4]C[-5]:R[-2]C[-3])	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1009	S2!F1	normal	1	1	=S2!R1C1	S2!A1=n:11	{"sheets":["S1","S2"],"r1c1":true}
+r1010	F5	normal	1	1	=SUM(R1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1011	F1	normal	1	1	=SUM(C1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1012	B2	normal	1	1	=R1C1+A1	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1013	B2	normal	1	1	=R[0]C[0]	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1014	A1	normal	1	1	=R[1]C[1]	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+r1015	XFE1	normal	1	1	=R[1]C[1]	A1=n:1	{"r1c1":true}
+r1016	F1	normal	1	1	=SUM(R1C1,R2C2)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{"r1c1":true}
+ex001	F1	normal	1	1	=[Book.xlsx]Data!A1		{"external":[{"file":"Book.xlsx","setup":"A1=n:7","open":true}]}
+ex002	F1	normal	1	1	=[Book.xlsx]Data!A1		{"external":[{"file":"Book.xlsx","setup":"A1=n:7","open":false}]}
+ex003	F1	normal	1	1	=[Book.xlsx]Data!A1		{}
+ex004	F1	normal	1	1	=SUM([Book.xlsx]Data!A1:A3)		{"external":[{"file":"Book.xlsx","setup":"A1=n:7;A2=n:8;A3=n:9","open":false}]}
+ex005	F1	normal	1	1	=[Book.xlsx]Data!A3		{"external":[{"file":"Book.xlsx","setup":"A1=n:7;A2=n:8;A3=f:=A1+A2","open":true}]}
+ex006	F1	normal	1	1	=[Book.xlsx]Data!A3		{"external":[{"file":"Book.xlsx","setup":"A1=n:7;A2=n:8;A3=f:=A1+A2","open":false}]}
+ex007	F1	normal	1	1	=SUM([Book.xlsx]Data!A1:A2)		{"external":[{"file":"Book.xlsx","setup":"A1=n:7;A2=e:#N/A","open":false}]}
+ex008	F1	normal	1	1	=[Book.xlsx]Data!A1		{"external":[{"file":"Book.xlsx","setup":"A1=blank","open":false}]}
+ex009	F1	normal	1	1	=[Book.xlsx]Data!A1		{"external":[{"file":"Book.xlsx","setup":"A1=t:abc","open":false}]}
+ex010	F1	normal	1	1	=[One.xlsx]Data!A1+[Two.xlsx]Data!A1		{"external":[{"file":"One.xlsx","setup":"A1=n:7","open":true},{"file":"Two.xlsx","setup":"A1=n:42","open":false}]}
+ex011	F1	normal	1	1	=A1+[Book.xlsx]Data!A1	A1=n:1	{"external":[{"file":"Book.xlsx","setup":"A1=n:7","open":false}]}
+ex012	F1	normal	1	1	=[Book.xlsx]Nope!A1		{"external":[{"file":"Book.xlsx","setup":"A1=n:7","open":false}]}
+ex013	F1	normal	1	1	=[My Book.xlsx]Data!A1		{"external":[{"file":"My Book.xlsx","setup":"A1=n:8","open":false}]}
+ex014	F1	normal	1	1	=COLUMNS([Book.xlsx]Data!A1:A3)		{"external":[{"file":"Book.xlsx","setup":"A1=n:7;A2=n:8;A3=n:9","open":false}]}
+ex015	F1	normal	1	1	=ROWS([Book.xlsx]Data!A1:A3)		{"external":[{"file":"Book.xlsx","setup":"A1=n:7;A2=n:8;A3=n:9","open":false}]}
+ex016	F1	normal	1	1	=COUNT([Book.xlsx]Data!A1:A3)		{"external":[{"file":"Book.xlsx","setup":"A1=n:7;A2=t:8;A3=n:9","open":false}]}

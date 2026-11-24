@@ -168,9 +168,8 @@ test "m8: explain across sheets" {
   assert_true(out.sources.contains(qk("Data", "A1")))
 }
 
-test "m8: unsupported reference forms are parse errors" {
+test "m8: invalid reference forms are parse errors" {
   let g = @engine.new_grid()
-  assert_true(is_parse_error(@engine.eval_formula("=Sheet1:Sheet3!A1", g, { now: None })))
   assert_true(is_parse_error(@engine.eval_formula("=Data!SUM(A1)", g, { now: None })))
   assert_true(is_parse_error(@engine.eval_formula("=[1]Data!A1", g, { now: None })))
 }

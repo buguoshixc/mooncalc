@@ -16,6 +16,9 @@ pub struct RecalcState {
   priv mut range_fallback : Bool
   /// 上次重算时的工作簿名称表快照；名称变化无法增量传播，直接全量回退。
   priv mut names : Map[String, String]
+  priv mut sheet_order : Array[String]
+  priv mut date1904 : Bool
+  priv mut reference_style : String
 }
 
 /// 全量重算并建立增量状态；输出与 `recalc` 完全一致。
@@ -32,6 +35,9 @@ pub fn recalc_init(
     has_cycle: false,
     range_fallback: false,
     names: Map::new(),
+    sheet_order: [],
+    date1904: false,
+    reference_style: "a1",
   }
   let out = full_rebuild(state, grid, options)
   (state, out)
@@ -65,7 +71,10 @@ pub fn recalc_update_report(
   changed : Array[String],
   options : EvalOptions
 ) -> (RecalcOutput, RecalcReport) {
-  if !same_names(state.names, grid.names) {
+  if !same_names(state.names, grid.names) ||
+    !same_sheet_order(state.sheet_order, grid.sheet_order) ||
+    state.date1904 != grid.date1904 ||
+    state.reference_style != grid.reference_style {
     return full_with_report(state, grid, options)
   }
   if state.has_cycle || state.range_fallback {
@@ -181,6 +190,9 @@ fn full_rebuild(
   let (out, raw) = recalc_impl(grid, options, Some(state.cache.entries))
   state.raw = raw
   state.names = grid.names.copy()
+  state.sheet_order = grid.sheet_order.copy()
+  state.date1904 = grid.date1904
+  state.reference_style = grid.reference_style
   state.circular.clear()
   state.has_cycle = false
   for key, o in out.cells {
@@ -214,6 +226,18 @@ fn same_names(a : Map[String, String], b : Map[String, String]) -> Bool {
   true
 }
 
+fn same_sheet_order(a : Array[String], b : Array[String]) -> Bool {
+  if a.length() != b.length() {
+    return false
+  }
+  for i in 0..<a.length() {
+    if a[i] != b[i] {
+      return false
+    }
+  }
+  true
+}
+
 fn add_edges(
   state : RecalcState,
   grid : Grid,
@@ -223,6 +247,10 @@ fn add_edges(
   match cell {
     Literal(_) => ()
     Formula(src) => {
+      if grid.reference_style == "r1c1" {
+        state.range_fallback = true
+        return
+      }
       let refs : Array[String] = []
       let ok = match state.cache.parse(src) {
         Some(e) => expr_refs(grid, @value.split_key(key).0, e, refs, 65536)
@@ -310,30 +338,66 @@ fn expr_refs_at(
       }
       true
     }
-    Sheet(sheet, inner) =>
-      if sheet != "" && !grid_sheet_exists(grid, sheet) {
-        // 缺表求值为 #REF!，没有前驱（也不产生依赖边）。
-        true
+    Sheet(sheet, inner) => {
+      let target = if sheet != "" && !grid_sheet_exists(grid, sheet) {
+        match external_sheet_fallback(grid, sheet) {
+          Some(fallback) => fallback
+          None => return true
+        }
       } else {
-        expr_refs_at(grid, sheet, inner, out, cap, names_on_path, name_depth)
+        sheet
       }
+      expr_refs_at(grid, target, inner, out, cap, names_on_path, name_depth)
+    }
+    Sheet3D(start, finish, inner) => {
+      let mut first = -1
+      let mut last = -1
+      for i in 0..<grid.sheet_order.length() {
+        if grid.sheet_order[i] == start && first < 0 {
+          first = i
+        }
+        if grid.sheet_order[i] == finish {
+          last = i
+        }
+      }
+      if first < 0 || last < 0 {
+        return true
+      }
+      if first > last {
+        let tmp = first
+        first = last
+        last = tmp
+      }
+      for i in first..=last {
+        if !expr_refs_at(grid, grid.sheet_order[i], inner, out, cap, names_on_path, name_depth) {
+          return false
+        }
+      }
+      true
+    }
     WholeCols(_, _) => false
     WholeRows(_, _) => false
     Name(n) => {
-      let text = match grid.names.get(n) {
-        Some(t) => t
-        None => return true
+      let local_key = if host_sheet == "" { n } else { host_sheet + "!" + n }
+      let resolved = match grid.names.get(local_key) {
+        Some(text) => (text, host_sheet, local_key)
+        None =>
+          match grid.names.get(n) {
+            Some(text) => (text, "", n)
+            None => return true
+          }
       }
-      if names_on_path.contains(n) || name_depth >= max_name_depth {
+      let (text, defining_sheet, resolved_key) = resolved
+      if names_on_path.contains(resolved_key) || name_depth >= max_name_depth {
         return false
       }
       let body = match parse_name_body(text) {
         Some(b) => b
         None => return true
       }
-      names_on_path[n] = true
-      let ok = expr_refs_at(grid, "", body, out, cap, names_on_path, name_depth + 1)
-      let _ = names_on_path.remove(n)
+      names_on_path[resolved_key] = true
+      let ok = expr_refs_at(grid, defining_sheet, body, out, cap, names_on_path, name_depth + 1)
+      let _ = names_on_path.remove(resolved_key)
       ok
     }
     Unary(_, sub) => expr_refs_at(grid, host_sheet, sub, out, cap, names_on_path, name_depth)
@@ -380,6 +444,9 @@ pub(all) struct DepGraph {
 
 /// 提取整网格依赖图；任一区域超过 65536 格时返回 `None`（调用方降级）。
 pub fn dependency_graph(grid : Grid) -> DepGraph? {
+  if grid.reference_style == "r1c1" {
+    return None
+  }
   let cache = new_parse_cache()
   let g : DepGraph = { precedents: Map::new(), dependents: Map::new() }
   for key, cell in grid.cells {

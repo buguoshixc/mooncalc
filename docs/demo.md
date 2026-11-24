@@ -10,7 +10,7 @@ bash scripts/run-bench.sh    # 权威语料跑分（默认 corpus/cases）
 node scripts/smoke.mjs       # headless Chromium 冒烟（39 断言）
 ```
 
-预期：`ALL CHECKS PASS`（191 项单测，native + wasm-gc）；`1731/1731 passed (100%)`（真实 Excel 语料：历史 1,603 + M12 动态数组批 128）；`SMOKE PASS`。
+预期：`ALL CHECKS PASS`（202 项单测，native + wasm-gc）；`1812/1812 passed (100%)`（真实 Excel 语料：历史 1,603 + M12 动态数组批 128 + M11 引用批 81）；`SMOKE PASS`。
 
 ## 1. CLI：互引 + 错误 + 循环的网格
 
@@ -42,7 +42,7 @@ fixture 看点（对应输出）：
 ... bench --corpus tests/fixtures/badcorpus --fail-under 0.95; echo "exit=$?"   # 1（有差异）
 ```
 
-看点：按 source 分栏、buckets（match / random-property / excel-precision / clock-tolerance / numeric-tolerance / value-mismatch / …）、逐条 FAIL 的 expected/actual。权威语料为桌面 Excel 生成的 **1,731 条**（历史 1,603：旧批 1,267 + M9 数组批 238 + spill 引用批 23 + SEQUENCE 批 75；M12 动态数组批 128），当前 100% 通过（1,697 match + 14 random-property + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation）。历史批为 2610，M12 起为 2611（ADR 0010）；拒录/排除理由见各 `*.skipped.txt` 与 PROVENANCE。
+看点：按 source 分栏、buckets（match / random-property / excel-precision / clock-tolerance / numeric-tolerance / value-mismatch / …）、逐条 FAIL 的 expected/actual。权威语料为桌面 Excel 生成的 **1,812 条**（历史 1,603：旧批 1,267 + M9 数组批 238 + spill 引用批 23 + SEQUENCE 批 75；M12 动态数组批 128；M11 引用批 81），当前 100% 通过（1,778 match + 14 random-property + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation）。历史批为 2610，M12 起为 2611（ADR 0010）；拒录/排除理由见各 `*.skipped.txt` 与 PROVENANCE。
 
 M8 引用语义的差分探针（12 条，含定义名称、跨表环、200 格链）：
 

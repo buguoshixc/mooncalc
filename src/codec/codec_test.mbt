@@ -79,6 +79,27 @@ fn rec(id : String, formula : String, expected : String, tags : String) -> Strin
   expected + ",\"tags\":[" + tags + "],\"source\":\"manual\"}"
 }
 
+test "grid codec preserves M11 reference contracts" {
+  let input = "{\"A1\":1,\"S1!A1\":2,\"[Book.xlsx]Data!A1\":7," +
+    "\"sheetOrder\":[\"S1\",\"S2\"],\"date1904\":true,\"referenceStyle\":\"r1c1\"," +
+    "\"names\":{\"Rate\":\"S1!$A$1\",\"S1!Local\":\"$A$1\"}}"
+  match grid_from_json(jparse(input)) {
+    Ok(g) => {
+      assert_eq(g.sheet_order, ["S1", "S2"])
+      assert_true(g.date1904)
+      assert_eq(g.reference_style, "r1c1")
+      assert_eq(g.names["S1!LOCAL"], "$A$1")
+      assert_true(g.cells.contains("[BOOK.XLSX]DATA!A1"))
+    }
+    Err(_) => panic()
+  }
+  let response = evaluate_json(
+    "{\"grid\":{\"A1\":7,\"referenceStyle\":\"r1c1\"},\"formula\":\"=R1C1\"}",
+  )
+  assert_true(ok(response))
+  assert_eq(first_value(response).value("value").unwrap().as_number().unwrap(), 7.0)
+}
+
 test "bench buckets classify diffs" {
   let records = corpus(
     rec("t1", "=1+1", "{\"type\":\"number\",\"value\":2}", "\"math\"") + "," +

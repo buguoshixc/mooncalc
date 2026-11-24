@@ -288,3 +288,33 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - `moon test` **191/191**（native + wasm-gc）。
 - `examples/array-demo` **56/56**（formulas=17）：新增 FILTER/SORT 动态锚点及 `#` 聚合。
 - 全量 bench **1,731/1,731**；`bash scripts/check.sh` 与两个 demo 在检查点提交前复跑。
+
+## M11 引用完整性批（`m11.json`，2026-11-24）
+
+| 项 | 值 |
+| --- | --- |
+| 生成日期 | 2026-11-24；`generated_at_utc` `2026-11-24T10:49:38Z` |
+| Excel 版本 | 版本 2611；Build 20625；文件/产品版本 16.0.20625.20108（64 位；zh-CN） |
+| 生成器 | `corpus/probes/run_probes3.ps1` **v5**（SHA-256 `68ba5d48e940858ac7774e42073590f7428e1bd651e7ce34d99824f0d3003dd7`）：每条新建工作簿；支持表序、宿主表、工作簿/表级名称、Date1904、FormulaR1C1 与外部工作簿开/关状态；外部源与主表保存在同一临时目录 |
+| 规格输入 | `corpus/probes/m11.tsv` **82 条**；SHA-256 `f801586d232b2f6c35366bfcec2fc3686363b96d7ac93349fe54b1bb75e9c5fb` |
+| 原始答案键 | `corpus/probes/m11.results.json`（82 条，81 条有值、1 条 Excel 拒录）；SHA-256 `423a0f77373336f783bdcb07126a68bc6a2d38f00dc4a223c67ffe97f5cb3aee` |
+| 版本指纹 | `m11.results.json.meta.json`；SHA-256 `73a2bb63707a2dd34e0c0939678dff722ce8c58125081601f841dba04c15bec7` |
+| 转换器 | `corpus/probes/m11_to_corpus.py`（只复制 Excel 结果，生成网格/名称/表序/引用风格契约）；SHA-256 `8d838ea8fa463e332ee4553d2122b373da06c0a8a66ace09b11b59ca4e976ecd` |
+| 输出 | `corpus/cases/m11.json` **81 条**；SHA-256 `589c85833350248dd7b3627d0957e1b836fdca4120d16aed8267b1bd4c454f99` |
+| 排除记录 | `corpus/cases/m11.skipped.txt` **1 条**；SHA-256 `205ddec9f82918c0b3968953e53510ecc96142c949b0b7188b5a3ac409d24bbe` |
+| 基准结果 | 全量 **1,812/1,812**：match 1,778 + random-property 14 + clock-tolerance 3 + excel-precision 16 + surrogate-representation 1；无失败 |
+
+### 语义裁定
+
+- 3D 16 条：按标签顺序展开、反向等价、区域/整列聚合、标量 `#REF!`、缺起止表 `#NAME?`。
+- 作用域名称 16 条：局部优先、工作簿回退、显式跨表名称、遮蔽、链、自环/成环 `#NAME?`、常量名称。
+- 省略实参 18 条：通用解析语法；逐函数默认值/错误（含 `LEFT(...,)=""`、`INDEX(...,1,)=#VALUE!`）。
+- R1C1 15 条：绝对/相对/当前格、行列、范围、跨表、A1 混用 `#NAME?`；1 条越界引用被 Excel 拒录。
+- 外部链接 16 条：开/关源工作簿、缺工作簿 `#REF!`、公式缓存、错误/空白/文本、双工作簿、源表缺失回退。
+- 增量依赖图覆盖 3D、作用域名称与外部键；R1C1 因宿主相关 AST 显式全量回退，explain 标记 `oversized`。
+- 历史 `corpus/cases/*.json` 字节未改；本批不含手写期望值。
+
+### 验证
+
+- `moon test` **202/202**（native + wasm-gc）；新增 M11 引擎/codec/增量/explain 回归。
+- 全量 bench **1,812/1,812**；`bash scripts/check.sh` 在检查点提交前复跑。

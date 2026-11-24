@@ -111,14 +111,26 @@ pub fn eval_formula_iterative(
   options : EvalOptions,
   iter : IterOptions
 ) -> Result[EvalOutput, @syntax.ParseError] {
-  let _ = try @syntax.parse(formula) catch { e => return Err(e) }
   let mut key = "ZZ1"
   let mut n = 1
   while grid.cells.contains(key) {
     n += 1
     key = "ZZ" + n.to_string()
   }
-  let g2 : Grid = { cells: grid.cells.copy(), names: grid.names.copy() }
+  let host = @value.parse_addr(key).unwrap()
+  let _ = try @syntax.parse_with_mode(
+    formula,
+    grid.reference_style,
+    host.row,
+    host.col,
+  ) catch { e => return Err(e) }
+  let g2 : Grid = {
+    cells: grid.cells.copy(),
+    names: grid.names.copy(),
+    sheet_order: grid.sheet_order.copy(),
+    date1904: grid.date1904,
+    reference_style: grid.reference_style,
+  }
   g2.cells[key] = Formula(formula)
   let out = recalc_iterative(g2, options, iter)
   let any_cycle = {

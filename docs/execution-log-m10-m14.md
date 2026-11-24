@@ -132,3 +132,28 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - 探针/结果/转换器/运行器/答案键 SHA-256 与版本指纹见 `corpus/cases/PROVENANCE.md` 的 M12 节。
 - 历史 `corpus/cases/*.json` 字节未改；未 push、未发布、未改 CI。
 - M12 检查点本地提交：`4aa6e9f`（`feat(engine): complete M12 dynamic array functions`）。
+
+## 2026-11-24 M11：引用完整性
+
+### 探针与契约
+
+- 新建 v5 运行器 `corpus/probes/run_probes3.ps1`，保留 v4 字节不变；新增可选第八列 JSON，支持表序、宿主表、工作簿/表级名称、Date1904、R1C1 与外部工作簿开/关状态。
+- `corpus/probes/m11.tsv` 82 条：3D 16、作用域名称 16、省略实参 18、R1C1 15、外部链接 16。81 条有效转 `m11.json`；1 条越界 R1C1 被 Excel 拒录。
+- Grid 向后兼容增加 `sheetOrder`、`referenceStyle`、`date1904`；名称键扩展为 `SHEET!NAME`；外部缓存使用 `[Book.xlsx]SHEET!A1` 键，核心零 IO。
+
+### 实现与归因
+
+- 新增 `Sheet3D` AST，按表序展开为多区域并集；标量输出 `#REF!`、缺起止表 `#NAME?`。
+- 名称解析改为局部优先、工作簿回退，名称体继承定义表，环守卫包含作用域。
+- 外部引用归一为 `[BOOK]SHEET` 命名空间；缺工作簿 `#REF!`，源表缺失按 Excel 回退首个可用表。
+- R1C1 在解析期按宿主格转换为 A1；仅 `referenceStyle="r1c1"` 启用，A1 混用返回 `#NAME?`。
+- 省略实参解析通用化；已探针函数按 Excel 默认处理，`INDEX(...,1,)` 等显式错误单独修正。
+- 首轮 1,803/1,812：8 条 R1C1 被 bench 的 A1 预解析拦截、1 条全空白外部源被转换器省略；修正后 1,812/1,812。
+- 增量依赖图覆盖 3D/作用域名称/外部键；R1C1 增量全量回退、explain `oversized`，并在 JSON 响应公开该标记。
+
+### 验证与证据
+
+- `moon test` **202/202**（native + wasm-gc）；新增 10 个引擎回归与 1 个 codec 契约测试。
+- 全量 **1,812/1,812**：match 1,778 + random-property 14 + clock-tolerance 3 + excel-precision 16 + surrogate-representation 1。
+- 探针/结果/转换器/运行器/答案键 SHA-256 与版本指纹见 `corpus/cases/PROVENANCE.md` 的 M11 节。
+- 历史答案键字节未改；未 push、未发布、未改 CI。

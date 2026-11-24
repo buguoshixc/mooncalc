@@ -40,6 +40,8 @@ pub fn valid_name_token(String) -> Bool
 
 pub fn valid_sheet_name(String) -> Bool
 
+pub fn valid_sheet_ref(String) -> Bool
+
 // Errors
 
 // Types and methods
@@ -75,6 +77,7 @@ pub(all) struct RangeValue {
   areas : Array[RangeArea]
   full_height : Bool
   full_width : Bool
+  three_d : Bool
 }
 pub fn RangeValue::array(Int32, Int32, Array[Value]) -> Self
 pub fn RangeValue::as_single_area(Self) -> RangeArea?

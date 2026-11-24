@@ -34,7 +34,9 @@ fn scalar_output(v : Value) -> Value {
     // INDEX(range,0,n)) yield their first row; row/2-D ranges are #VALUE!
     // because implicit intersection at the formula's column is out of range.
     Range(r) =>
-      if r.cols == 1 {
+      if r.is_union() {
+        if r.three_d { Value::Err(XlError::Ref) } else { Value::Err(XlError::Value) }
+      } else if r.cols == 1 {
         r.cells[0]
       } else {
         Value::Err(XlError::Value)

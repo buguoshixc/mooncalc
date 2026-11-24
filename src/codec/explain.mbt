@@ -59,6 +59,7 @@ pub fn explain_json(input : String) -> String {
     ("target", Json::string(out.target)),
     ("value", value_to_json(out.value)),
     ("circular", Json::boolean(out.circular)),
+    ("oversized", Json::boolean(out.oversized)),
     ("steps", Json::array(steps)),
     ("sources", Json::array(out.sources.map(Json::string))),
   ]

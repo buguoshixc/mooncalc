@@ -30,6 +30,8 @@ pub(all) struct ExplainOutput {
   sources : Array[String]
   /// 目标解析失败时的消息。
   parse_error : String?
+  /// 依赖集合是否超出可枚举范围；此时 steps 为过近似。
+  oversized : Bool
 } derive(Show, Debug)
 
 /// 前驱提取结果；`ok=false` 表示依赖集合无法枚举（超大区域、整列/整行、
@@ -39,6 +41,23 @@ struct PrecResult {
   ok : Bool
 }
 
+fn r1c1_parse_error(src : String, key : String) -> String? {
+  let (_, text) = @value.split_key(key)
+  let host = match @value.parse_addr(text) {
+    Some(a) => (a.row, a.col)
+    None => (0, 0)
+  }
+  let parsed : Result[@syntax.Expr, String] = try {
+    Ok(@syntax.parse_with_mode(src, "r1c1", host.0, host.1))
+  } catch {
+    @syntax.ParseError(msg) => Err(msg)
+  }
+  match parsed {
+    Ok(_) => None
+    Err(msg) => Some(msg)
+  }
+}
+
 fn cell_precedents(
   grid : Grid,
   key : String,
@@ -46,6 +65,9 @@ fn cell_precedents(
 ) -> PrecResult {
   match grid.cells.get(key) {
     Some(Formula(src)) => {
+      if grid.reference_style == "r1c1" {
+        return { refs: [], ok: false }
+      }
       let refs : Array[String] = []
       let ok = match cache.parse(src) {
         Some(e) => expr_refs(grid, @value.split_key(key).0, e, refs, 65536)
@@ -132,9 +154,13 @@ pub fn explain_at_key(
   }
   let parse_error = match grid.cells.get(key) {
     Some(Formula(src)) =>
-      match cache.entries.get(src) {
-        Some(Bad(msg)) => Some(msg)
-        _ => None
+      if grid.reference_style == "r1c1" {
+        r1c1_parse_error(src, key)
+      } else {
+        match cache.entries.get(src) {
+          Some(Bad(msg)) => Some(msg)
+          _ => None
+        }
       }
     _ => None
   }
@@ -145,6 +171,7 @@ pub fn explain_at_key(
     steps: [],
     sources: [],
     parse_error,
+    oversized: false,
   }
   if target_out.circular {
     return base
@@ -274,5 +301,6 @@ pub fn explain_at_key(
     }
   }
   sources.sort()
-  { ..base, steps, sources }
+  { ..base, steps, sources, oversized }
+
 }

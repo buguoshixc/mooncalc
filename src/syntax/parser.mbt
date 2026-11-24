@@ -58,7 +58,7 @@ fn bin_op(s : String) -> BinOp {
 /// 交集运算符两侧必须是引用类表达式（Excel 拒绝 `=1 2`、`={1,2} {3,4}`）。
 fn is_ref_expr(e : Expr) -> Bool {
   match e {
-    Ref(_) | Range(_, _) | Sheet(_, _) | WholeCols(_, _) | WholeRows(_, _) | Name(_) |
+    Ref(_) | Range(_, _) | Sheet(_, _) | Sheet3D(_, _, _) | WholeCols(_, _) | WholeRows(_, _) | Name(_) |
     Call(_, _) | Intersect(_, _) | Union(_, _) => true
     _ => false
   }
@@ -104,7 +104,7 @@ fn is_name_token(s : String) -> Bool {
 /// 工作表名归一化（ASCII 大写）并校验合法性；非法表名在解析期即拒绝。
 fn sheet_token(name : String) -> String raise ParseError {
   let up = @value.ascii_upper(name)
-  if !@value.valid_sheet_name(up) {
+  if !@value.valid_sheet_ref(up) {
     raise ParseError("invalid sheet name: " + name)
   }
   up
@@ -137,11 +137,10 @@ fn parse_sheet_primary(p : Parser) -> Expr raise ParseError {
           Some(a) => Ref(a)
           None => raise ParseError("invalid cell reference: " + name)
         }
+      } else if is_name_token(name) {
+        Name(@value.ascii_upper(name))
       } else {
-        match @value.parse_column(name) {
-          Some(_) => Name(@value.ascii_upper(name))
-          None => raise ParseError("invalid sheet reference: " + name)
-        }
+        raise ParseError("invalid sheet reference: " + name)
       }
     Number(d) => match row_index(d) {
       Some(r) => Lit(@value.Num(r.to_double()))
@@ -155,7 +154,7 @@ fn parse_sheet_primary(p : Parser) -> Expr raise ParseError {
 fn parse_sheet_qualified(p : Parser, sheet : String) -> Expr raise ParseError {
   let inner = parse_sheet_primary(p)
   match inner {
-    Ref(_) => Sheet(sheet, inner)
+    Ref(_) | Name(_) => Sheet(sheet, inner)
     _ => {
       if peek(p) != Some(Colon) {
         raise ParseError("expected ':' after sheet-qualified reference")
@@ -163,6 +162,11 @@ fn parse_sheet_qualified(p : Parser, sheet : String) -> Expr raise ParseError {
       Sheet(sheet, inner)
     }
   }
+}
+
+fn parse_sheet3d_qualified(p : Parser, start : String, finish : String) -> Expr raise ParseError {
+  let inner = parse_sheet_primary(p)
+  Sheet3D(start, finish, inner)
 }
 
 /// 区域端点规范化：行、列各自升序，并清除绝对引用标记（区域在值层面无绝对性）。
@@ -229,36 +233,60 @@ fn sheet_end(e : Expr) -> (String, RngEnd)? {
   }
 }
 
-/// `:` 组合：单元格区域、整列区域（`A:B` / `Sheet!A:B`）、整行区域（`2:3` / `Sheet!2:3`）。
-/// 3D 表名区域、跨表区域与其它组合一律解析期拒绝。
+fn sheet3d_end(e : Expr) -> (String, String, RngEnd)? {
+  match e {
+    Sheet3D(start, finish, inner) => match rng_end(inner) {
+      Some(re) => Some((start, finish, re))
+      None => None
+    }
+    _ => None
+  }
+}
+
+/// `:` 组合：单元格区域、整列区域、整行区域、3D 表区域；跨表二维区域仍拒绝。
 fn combine_range(lhs : Expr, rhs : Expr) -> Expr raise ParseError {
+  match (sheet3d_end(lhs), rng_end(rhs)) {
+    (Some((start, finish, RngRef(a))), Some(RngRef(b))) => {
+      let (lo, hi) = normalize_pair(a, b)
+      return Sheet3D(start, finish, Range(lo, hi))
+    }
+    (Some((start, finish, RngCol(c1))), Some(RngCol(c2))) =>
+      return Sheet3D(start, finish, whole_cols(c1, c2))
+    (Some((start, finish, RngRow(r1))), Some(RngRow(r2))) =>
+      return Sheet3D(start, finish, whole_rows(r1, r2))
+    _ => ()
+  }
   match (rng_end(lhs), rng_end(rhs)) {
     (Some(RngRef(a)), Some(RngRef(b))) => {
       let (lo, hi) = normalize_pair(a, b)
-      Range(lo, hi)
+      return Range(lo, hi)
     }
-    (Some(RngCol(c1)), Some(RngCol(c2))) => whole_cols(c1, c2)
-    (Some(RngRow(r1)), Some(RngRow(r2))) => whole_rows(r1, r2)
-    _ =>
-      match (sheet_end(lhs), rng_end(rhs)) {
-        (Some((s, RngRef(a))), Some(RngRef(b))) => {
-          let (lo, hi) = normalize_pair(a, b)
-          Sheet(s, Range(lo, hi))
-        }
-        (Some((s, RngCol(c1))), Some(RngCol(c2))) => Sheet(s, whole_cols(c1, c2))
-        (Some((s, RngRow(r1))), Some(RngRow(r2))) => Sheet(s, whole_rows(r1, r2))
-        _ =>
-          match (sheet_end(lhs), sheet_end(rhs)) {
-            (Some((s1, RngRef(a))), Some((s2, RngRef(b)))) => {
-              if s1 != s2 {
-                raise ParseError("3D references are not supported: " + s1 + ":" + s2)
-              }
-              let (lo, hi) = normalize_pair(a, b)
-              Sheet(s1, Range(lo, hi))
-            }
-            _ => raise ParseError("range endpoints must be cell references")
-          }
+    (Some(RngCol(c1)), Some(RngCol(c2))) => return whole_cols(c1, c2)
+    (Some(RngRow(r1)), Some(RngRow(r2))) => return whole_rows(r1, r2)
+    _ => ()
+  }
+  match (sheet_end(lhs), rng_end(rhs)) {
+    (Some((s, RngRef(a))), Some(RngRef(b))) => {
+      let (lo, hi) = normalize_pair(a, b)
+      return Sheet(s, Range(lo, hi))
+    }
+    (Some((s, RngCol(c1))), Some(RngCol(c2))) => return Sheet(s, whole_cols(c1, c2))
+    (Some((s, RngRow(r1))), Some(RngRow(r2))) => return Sheet(s, whole_rows(r1, r2))
+    _ => ()
+  }
+  match (sheet_end(lhs), sheet_end(rhs)) {
+    (Some((s1, RngRef(a))), Some((s2, RngRef(b)))) => {
+      if s1 != s2 {
+        raise ParseError("cross-sheet ranges are not supported: " + s1 + ":" + s2)
       }
+      let (lo, hi) = normalize_pair(a, b)
+      return Sheet(s1, Range(lo, hi))
+    }
+    _ => ()
+  }
+  match (lhs, rhs) {
+    (Name(start), Sheet(finish, inner)) => Sheet3D(sheet_token(start), finish, inner)
+    _ => raise ParseError("range endpoints must be cell references")
   }
 }
 
@@ -353,18 +381,10 @@ fn parse_prefix(p : Parser) -> Expr raise ParseError {
         let saved_union = p.allow_union
         p.allow_union = false
         let args : Array[Expr] = []
-        // M12 的动态数组函数与 SEQUENCE 接受省略/尾随实参；其余函数仍按
-        // 各自的默认语义在 M11/M10 探针后逐族开放。
-        let upper_name = @value.ascii_upper(name)
-        let allow_omitted = upper_name == "SEQUENCE" || upper_name == "FILTER" ||
-          upper_name == "SORT" || upper_name == "SORTBY" ||
-          upper_name == "UNIQUE" || upper_name == "RANDARRAY"
         if peek(p) != Some(RParen) {
           while true {
-            // 省略实参（含中置/尾随空位）以 Lit(Blank) 表示：Excel 的
-            // =SEQUENCE(3,,5) 与 =SEQUENCE(,2) 均为合法写法。空白单元格
-            // 引用仍生成 Range(Blank)，两者在函数层可区分。
-            if allow_omitted && (peek(p) == Some(Comma) || peek(p) == Some(RParen)) {
+            // 省略实参以 Lit(Blank) 表示；各函数按实机探针裁定默认语义。
+            if peek(p) == Some(Comma) || peek(p) == Some(RParen) {
               args.push(Lit(@value.Value::Blank))
             } else {
               args.push(parse_expr(p, 0))
@@ -392,12 +412,18 @@ fn parse_prefix(p : Parser) -> Expr raise ParseError {
       }
     }
     SheetName(raw) => {
-      let sheet = sheet_token(raw)
       if peek(p) != Some(Bang) {
         raise ParseError("expected '!' after sheet name")
       }
       p.pos += 1
-      parse_sheet_qualified(p, sheet)
+      match raw.find(":") {
+        Some(at) => {
+          let start = sheet_token(raw.substring(start=0, end=at))
+          let finish = sheet_token(raw.substring(start=at + 1, end=raw.length()))
+          parse_sheet3d_qualified(p, start, finish)
+        }
+        None => parse_sheet_qualified(p, sheet_token(raw))
+      }
     }
     _ => raise ParseError("unexpected token in formula")
   }
@@ -480,10 +506,28 @@ fn parse_expr(p : Parser, min_bp : Int) -> Expr raise ParseError {
 /// 解析公式源码为 AST（前导 `=` 可有可无）。Pratt 解析，Excel 优先级，全部二元运算符左结合。
 /// 超过 8192 字符或 64 层嵌套、语法错误、不支持的引用形式均抛 ParseError。
 pub fn parse(input : String) -> Expr raise ParseError {
+  parse_with_mode(input, "a1", 0, 0)
+}
+
+/// 按显式引用风格解析；R1C1 相对引用在解析期按宿主格解析为 A1。
+pub fn parse_with_mode(
+  input : String,
+  reference_style : String,
+  host_row : Int,
+  host_col : Int
+) -> Expr raise ParseError {
   if input.length() > max_formula_length {
     raise ParseError("formula exceeds 8192 characters")
   }
-  let toks = lex(input)
+  let external = preprocess_external(input)
+  let source = if reference_style == "r1c1" {
+    r1c1_to_a1(external, host_row, host_col)
+  } else if reference_style == "a1" {
+    external
+  } else {
+    raise ParseError("unsupported reference style: " + reference_style)
+  }
+  let toks = lex(source)
   if toks.length() == 0 {
     raise ParseError("empty formula")
   }

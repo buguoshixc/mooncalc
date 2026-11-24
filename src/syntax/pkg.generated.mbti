@@ -15,6 +15,8 @@ pub let max_nesting_depth : Int32
 
 pub fn parse(String) -> Expr raise ParseError
 
+pub fn parse_with_mode(String, String, Int32, Int32) -> Expr raise ParseError
+
 // Errors
 pub suberror ParseError {
   ParseError(String)
@@ -43,6 +45,7 @@ pub(all) enum Expr {
   Ref(@value.CellAddr)
   Range(@value.CellAddr, @value.CellAddr)
   Sheet(String, Expr)
+  Sheet3D(String, String, Expr)
   WholeCols(Int32, Int32)
   WholeRows(Int32, Int32)
   Name(String)
@@ -57,6 +60,8 @@ pub(all) enum Expr {
 }
 
 type Parser
+
+type R1Component
 
 type RngEnd
 

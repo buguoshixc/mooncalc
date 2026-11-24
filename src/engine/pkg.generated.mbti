@@ -141,6 +141,7 @@ pub(all) struct ExplainOutput {
   steps : Array[ExplainStep]
   sources : Array[String]
   parse_error : String?
+  oversized : Bool
 }
 
 #derive(Show, @debug.Debug)
@@ -164,6 +165,9 @@ type FnSpec
 pub(all) struct Grid {
   cells : Map[String, Cell]
   names : Map[String, String]
+  sheet_order : Array[String]
+  mut date1904 : Bool
+  mut reference_style : String
 }
 
 #derive(Show, @debug.Debug)

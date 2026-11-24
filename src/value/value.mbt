@@ -96,11 +96,13 @@ pub(all) struct RangeValue {
   full_height : Bool
   /// 整列/整行引用保留完整网格维度，供 ROWS/COLUMNS 使用。
   full_width : Bool
+  /// 3D 引用并集；标量上下文按 Excel 返回 #REF!。
+  three_d : Bool
 } derive(Show, Debug, Eq)
 
 /// 构造数组值（`is_ref=false`，无位置）。
 pub fn RangeValue::array(rows : Int, cols : Int, cells : Array[Value]) -> RangeValue {
-  { rows, cols, cells, is_ref: false, sheet: "", origin_row: 0, origin_col: 0, areas: [], full_height: false, full_width: false }
+  { rows, cols, cells, is_ref: false, sheet: "", origin_row: 0, origin_col: 0, areas: [], full_height: false, full_width: false, three_d: false }
 }
 
 /// 构造普通引用（`is_ref=true`，带工作表与左上角位置）。
@@ -112,7 +114,7 @@ pub fn RangeValue::reference(
   cols : Int,
   cells : Array[Value],
 ) -> RangeValue {
-  { rows, cols, cells, is_ref: true, sheet, origin_row: row, origin_col: col, areas: [], full_height: false, full_width: false }
+  { rows, cols, cells, is_ref: true, sheet, origin_row: row, origin_col: col, areas: [], full_height: false, full_width: false, three_d: false }
 }
 
 /// 构造并集引用：各区域格数按顺序展平，重复格保留。
@@ -136,6 +138,7 @@ pub fn RangeValue::union(areas : Array[RangeArea]) -> RangeValue {
     areas,
     full_height: false,
     full_width: false,
+    three_d: false,
   }
 }
 
@@ -1133,6 +1136,32 @@ pub fn valid_sheet_name(name : String) -> Bool {
   true
 }
 
+/// 工作表引用合法性；允许 `[Book.xlsx]Sheet` 外部工作簿命名空间。
+pub fn valid_sheet_ref(name : String) -> Bool {
+  if valid_sheet_name(name) {
+    return true
+  }
+  let chars : Array[Char] = Array::from_iter(name.iter())
+  if chars.length() < 4 || chars[0] != '[' {
+    return false
+  }
+  let mut close = -1
+  for i in 1..<chars.length() {
+    if chars[i] == ']' {
+      close = i
+      break
+    }
+  }
+  if close < 2 || close + 1 >= chars.length() {
+    return false
+  }
+  let book = String::from_array(chars[1:close])
+  if !book.contains(".") {
+    return false
+  }
+  valid_sheet_name(String::from_array(chars[close + 1:]))
+}
+
 /// 定义名称字符集：`[A-Za-z_][A-Za-z0-9_]*`（Excel 工作簿级名称规则）。
 pub fn valid_name_token(name : String) -> Bool {
   let chars : Array[Char] = Array::from_iter(name.iter())
@@ -1213,7 +1242,7 @@ pub fn sheet_key(sheet : String, addr : CellAddr) -> String {
 /// 表名非法（见 `valid_sheet_name`）或地址非法返回 `None`。默认工作表名为空串。
 pub fn parse_qualified_addr(key : String) -> (String, CellAddr)? {
   let (sheet, addr_text) = split_key(key)
-  if sheet != "" && !valid_sheet_name(sheet) {
+  if sheet != "" && !valid_sheet_ref(sheet) {
     return None
   }
   match parse_addr(addr_text) {

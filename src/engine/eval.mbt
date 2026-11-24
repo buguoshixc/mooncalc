@@ -17,11 +17,17 @@ pub(all) struct Grid {
   /// 工作簿级定义名称：ASCII 大写名称 → 引用文本（如 `Data!A1:B2`）。
   /// 名称体在求值时重新解析，因此必须自包含工作表限定（默认表可裸写）。
   names : Map[String, String]
+  /// 工作表标签顺序；3D 引用严格按此顺序展开。
+  mut sheet_order : Array[String]
+  /// 1904 日期系统开关（默认 false = 1900）。
+  mut date1904 : Bool
+  /// 公式引用风格：`a1`（默认）或 `r1c1`。
+  mut reference_style : String
 } derive(Show, Debug)
 
 /// 创建一个空的单元格网格。
 pub fn new_grid() -> Grid {
-  { cells: Map::new(), names: Map::new() }
+  { cells: Map::new(), names: Map::new(), sheet_order: [], date1904: false, reference_style: "a1" }
 }
 
 /// 求值选项。
@@ -186,6 +192,26 @@ fn grid_sheet_exists(grid : Grid, sheet : String) -> Bool {
   false
 }
 
+fn external_sheet_fallback(grid : Grid, sheet : String) -> String? {
+  if !sheet.starts_with("[") {
+    return None
+  }
+  let close = match sheet.find("]") {
+    Some(i) => i
+    None => return None
+  }
+  let prefix = sheet.substring(start=0, end=close + 1)
+  let mut fallback = ""
+  for key, _ in grid.cells {
+    let (candidate, _) = @value.split_key(key)
+    if candidate != sheet && candidate.starts_with(prefix) &&
+      (fallback == "" || candidate < fallback) {
+      fallback = candidate
+    }
+  }
+  if fallback == "" { None } else { Some(fallback) }
+}
+
 /// 物化 [lo, hi] 区域（含端点）。同一 (表, 区域) 在一次求值上下文内共享结果。
 fn materialize_range(
   ctx : Ctx,
@@ -222,11 +248,21 @@ fn parse_name_body(text : String) -> @syntax.Expr? {
 /// 只以 `NAME:` 前缀的栈标记做环守卫：环上按真实 Excel 答案键返回 `#NAME?`
 /// （见 corpus/cases/refs.json refs-names-011/012）。
 fn eval_name(ctx : Ctx, name : String) -> Value {
-  let text = match ctx.grid.names.get(name) {
-    Some(t) => t
-    None => return Value::Err(XlError::Name)
+  let local_key = if ctx.current_sheet == "" {
+    name
+  } else {
+    ctx.current_sheet + "!" + name
   }
-  let guard_key = "NAME:" + name
+  let resolved = match ctx.grid.names.get(local_key) {
+    Some(text) => (text, ctx.current_sheet, local_key)
+    None =>
+      match ctx.grid.names.get(name) {
+        Some(text) => (text, "", name)
+        None => return Value::Err(XlError::Name)
+      }
+  }
+  let (text, defining_sheet, resolved_key) = resolved
+  let guard_key = "NAME:" + resolved_key
   if ctx.on_stack.contains(guard_key) {
     // 真实 Excel 答案键（corpus/cases/refs.json refs-names-011/012，2026-11-17 桌面
     // Excel 2610）：循环定义名称求值为 #NAME?——Excel 把无法收敛的名称视为不可解析，
@@ -243,15 +279,18 @@ fn eval_name(ctx : Ctx, name : String) -> Value {
     return Value::Err(XlError::Name)
   }
   let saved_sheet = ctx.current_sheet
-  ctx.current_sheet = ""
+  ctx.current_sheet = defining_sheet
   let expr = parse_name_body(text)
-  ctx.current_sheet = saved_sheet
   match expr {
-    None => Value::Err(XlError::Value)
+    None => {
+      ctx.current_sheet = saved_sheet
+      Value::Err(XlError::Value)
+    }
     Some(e) => {
       ctx.stack.push(guard_key)
       ctx.on_stack[guard_key] = true
       let v = eval_expr(ctx, e)
+      ctx.current_sheet = saved_sheet
       let _ = ctx.stack.pop()
       let _ = ctx.on_stack.remove(guard_key)
       v
@@ -263,6 +302,19 @@ fn eval_name(ctx : Ctx, name : String) -> Value {
 // cache hashing overhead. Some = content-addressed cache shared across cells
 // and/or recalcs (recalc_cached).
 fn parse_formula(ctx : Ctx, key : String, src : String) -> @syntax.Expr? {
+  if ctx.grid.reference_style == "r1c1" {
+    let (_, text) = @value.split_key(key)
+    let host = match @value.parse_addr(text) {
+      Some(a) => (a.row, a.col)
+      None => (0, 0)
+    }
+    return try @syntax.parse_with_mode(src, "r1c1", host.0, host.1) catch {
+      @syntax.ParseError(msg) => {
+        ctx.parse_errors.push((key, msg))
+        None
+      }
+    } noraise { e => Some(e) }
+  }
   match ctx.ast_cache {
     None =>
       try @syntax.parse(src) catch {
@@ -441,7 +493,7 @@ fn scalar_output_at(ctx : Ctx, v : Value) -> Value {
   let out = match v {
     Range(r) =>
       if r.is_union() {
-        Value::Err(XlError::Value)
+        if r.three_d { Value::Err(XlError::Ref) } else { Value::Err(XlError::Value) }
       } else if r.is_ref {
         implicit_intersect(ctx, r)
       } else {
@@ -862,15 +914,71 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
     // materialized range can be shared by every formula referencing it.
     Range(lo, hi) => materialize_range(ctx, ctx.current_sheet, lo, hi)
     Sheet(sheet, inner) => {
-      // 缺表：Excel 对不存在工作表的引用报 `#REF!`；引用文本里的表名不区分大小写。
-      if sheet != "" && used_bounds(ctx, sheet) == (0, 0) {
-        Value::Err(XlError::Ref)
+      let target_sheet = if sheet != "" && used_bounds(ctx, sheet) == (0, 0) {
+        match external_sheet_fallback(ctx.grid, sheet) {
+          Some(fallback) => fallback
+          None => return Value::Err(XlError::Ref)
+        }
       } else {
-        let saved_sheet = ctx.current_sheet
+        sheet
+      }
+      let saved_sheet = ctx.current_sheet
+      ctx.current_sheet = target_sheet
+      let v = eval_expr(ctx, inner)
+      ctx.current_sheet = saved_sheet
+      v
+    }
+    Sheet3D(start, finish, inner) => {
+      let mut first = -1
+      let mut last = -1
+      for i in 0..<ctx.grid.sheet_order.length() {
+        let sheet = ctx.grid.sheet_order[i]
+        if sheet == start && first < 0 {
+          first = i
+        }
+        if sheet == finish {
+          last = i
+        }
+      }
+      if first < 0 || last < 0 {
+        return Value::Err(XlError::Name)
+      }
+      if first > last {
+        let tmp = first
+        first = last
+        last = tmp
+      }
+      let areas : Array[RangeArea] = []
+      for i in first..=last {
+        let sheet = ctx.grid.sheet_order[i]
+        let saved = ctx.current_sheet
         ctx.current_sheet = sheet
-        let v = eval_expr(ctx, inner)
-        ctx.current_sheet = saved_sheet
-        v
+        let value = eval_expr(ctx, inner)
+        ctx.current_sheet = saved
+        match value {
+          Range(r) =>
+            if r.is_union() {
+              for area in r.areas {
+                areas.push(area)
+              }
+            } else {
+              areas.push({
+                sheet: r.sheet,
+                row: r.origin_row,
+                col: r.origin_col,
+                rows: r.rows,
+                cols: r.cols,
+                cells: r.cells,
+              })
+            }
+          Err(e) => return Value::Err(e)
+          _ => ()
+        }
+      }
+      if areas.length() == 0 {
+        Value::Err(XlError::Name)
+      } else {
+        Value::Range({ ..RangeValue::union(areas), three_d: true })
       }
     }
     WholeCols(c1, c2) => {
@@ -1118,7 +1226,6 @@ pub fn eval_formula_at(
   grid : Grid,
   options : EvalOptions
 ) -> Result[EvalOutput, @syntax.ParseError] {
-  let expr = try @syntax.parse(formula) catch { e => return Err(e) }
   let ctx = new_ctx(grid, options, None)
   let (sheet, text) = @value.split_key(host_key)
   ctx.current_sheet = sheet
@@ -1132,6 +1239,12 @@ pub fn eval_formula_at(
       ctx.host_col = 0
     }
   }
+  let expr = try @syntax.parse_with_mode(
+    formula,
+    grid.reference_style,
+    ctx.host_row,
+    ctx.host_col,
+  ) catch { e => return Err(e) }
   let v = eval_expr(ctx, expr)
   Ok({ value: scalar_output_at(ctx, v), circular: ctx.circular.length() > 0 })
 }
@@ -1190,14 +1303,7 @@ pub fn ArrayLayout::set_dynamic(
 }
 
 fn parse_layout_formula(ctx : Ctx, key : String, formula : String) -> @syntax.Expr? {
-  try {
-    Some(@syntax.parse(formula))
-  } catch {
-    @syntax.ParseError(msg) => {
-      ctx.parse_errors.push((key, msg))
-      None
-    }
-  }
+  parse_formula(ctx, key, formula)
 }
 
 /// 以 Array 模式求值布局公式，返回原始（未标量化）结果。
@@ -1354,6 +1460,7 @@ fn collect_formula_refs(
       let host = if sheet == "" { host_sheet } else { sheet }
       collect_formula_refs(host, inner, out)
     }
+    Sheet3D(_, _, inner) => collect_formula_refs(host_sheet, inner, out)
     Name(_) => ()
     Unary(_, sub) => collect_formula_refs(host_sheet, sub, out)
     Binary(_, l, r) => {
@@ -1507,11 +1614,7 @@ pub fn recalc_arrays(
   let needed : Map[String, Bool] = Map::new()
   for key in cse_keys {
     let spec = layout.cse[key]
-    let parsed : @syntax.Expr? = try {
-      Some(@syntax.parse(spec.formula))
-    } catch {
-      @syntax.ParseError(_) => None
-    }
+    let parsed = parse_layout_formula(ctx, key, spec.formula)
     match parsed {
       Some(expr) => {
         let refs : Array[String] = []

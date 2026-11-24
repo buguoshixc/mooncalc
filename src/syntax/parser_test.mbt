@@ -120,15 +120,18 @@ test "whole column and whole row ranges" {
   ))
   inspect(@syntax.parse("Data!3:2"), content=(#|Sheet(DATA, WholeRows(2, 3))
   ))
-  inspect(err_of("Data!SUM(A1)"), content=(#|expected ':' after sheet-qualified reference
+  inspect(err_of("Data!SUM(A1)"), content=(#|unexpected trailing tokens in formula
   ))
   inspect(err_of("Data!1"), content=(#|expected ':' after sheet-qualified reference
   ))
 }
 
-test "3D and cross-sheet ranges are rejected" {
-  inspect(err_of("Sheet1:Sheet3!A1"), content=(#|range endpoints must be cell references
-  ))
-  inspect(err_of("Data!A1:Other!B2"), content=(#|3D references are not supported: DATA:OTHER
+test "3D references preserve sheet endpoints" {
+  let addr : @value.CellAddr = { row: 1, col: 1, abs_row: false, abs_col: false }
+  assert_eq(
+    @syntax.parse("Sheet1:Sheet3!A1"),
+    @syntax.Expr::Sheet3D("SHEET1", "SHEET3", @syntax.Expr::Ref(addr)),
+  )
+  inspect(err_of("Data!A1:Other!B2"), content=(#|cross-sheet ranges are not supported: DATA:OTHER
   ))
 }

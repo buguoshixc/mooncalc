@@ -146,10 +146,12 @@ fn decode_names(j : Json) -> Map[String, String] raise CodecError {
   }
   let out : Map[String, String] = Map::new()
   for name, nj in m {
-    let key = @value.ascii_upper(name)
-    if !@value.valid_name_token(key) {
+    let (scope, raw_name) = @value.split_key(name)
+    let key_name = @value.ascii_upper(raw_name)
+    if (scope != "" && !@value.valid_sheet_ref(scope)) || !@value.valid_name_token(key_name) {
       raise CodecError("invalid defined name: " + name)
     }
+    let key = if scope == "" { key_name } else { scope + "!" + key_name }
     out[key] = jstr(nj)
   }
   out
@@ -162,7 +164,37 @@ fn decode_grid(j : Json) -> Grid raise CodecError {
   }
   let g = @facade.new_grid()
   for addr, cj in m {
-    // 保留键 `names`（不是合法地址）：工作簿级定义名称表，与 worksheet 键同层。
+    if addr == "referenceStyle" {
+      g.reference_style = jstr(cj)
+      if g.reference_style != "a1" && g.reference_style != "r1c1" {
+        raise CodecError("referenceStyle must be a1 or r1c1")
+      }
+      continue
+    }
+    if addr == "date1904" {
+      g.date1904 = match cj.as_bool() {
+        Some(b) => b
+        None => raise CodecError("date1904 must be a bool")
+      }
+      continue
+    }
+    if addr == "sheetOrder" {
+      let arr = match cj.as_array() {
+        Some(a) => a
+        None => raise CodecError("sheetOrder must be an array")
+      }
+      let seen : Map[String, Bool] = Map::new()
+      for item in arr {
+        let sheet = @value.ascii_upper(jstr(item))
+        if !@value.valid_sheet_ref(sheet) || seen.contains(sheet) {
+          raise CodecError("invalid or duplicate sheetOrder entry")
+        }
+        seen[sheet] = true
+        g.sheet_order.push(sheet)
+      }
+      continue
+    }
+    // 保留键 `names`（不是合法地址）：工作簿级或工作表级定义名称表。
     if addr == "names" {
       for name, ref in decode_names(cj) {
         g.names[name] = ref

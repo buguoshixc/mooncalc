@@ -121,7 +121,14 @@ fn compare_case(rec : CaseRecord, tol : Double, clock_tol : Double) -> CaseResul
       match rec.anchor {
         Some(a) => {
           // 复刻 Excel 探针：公式写在宿主格（可能因此与引用区域成环）。
-          let _ = try @syntax.parse(rec.formula) catch {
+          let _ = try {
+            let (_, text) = @value.split_key(a)
+            let host = match @value.parse_addr(text) {
+              Some(addr) => (addr.row, addr.col)
+              None => (0, 0)
+            }
+            @syntax.parse_with_mode(rec.formula, rec.grid.reference_style, host.0, host.1)
+          } catch {
             @syntax.ParseError(msg) =>
               return {
                 ..base,

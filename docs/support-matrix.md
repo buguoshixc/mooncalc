@@ -1,11 +1,11 @@
-# 函数/语义支持矩阵（69 函数 + M8 引用语义 + M9/M12 数组语义）
+# 函数/语义支持矩阵（69 函数 + M8/M11 引用语义 + M9/M12 数组语义）
 
-状态截至 2026-11-24（M12 动态数组函数族完成）。**目标标准**：桌面 Excel 2024 / 2611（16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）；本矩阵是当前覆盖快照，不是终点。
+状态截至 2026-11-24（M11 引用完整性完成）。**目标标准**：桌面 Excel 2024 / 2611（16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）；本矩阵是当前覆盖快照，不是终点。
 
-**权威语料（真实 Excel 导出）**：`corpus/cases/` **1,731 条**——历史 1,603 条 + M12 动态数组批 128 条。历史批保留 2610 指纹；M12 批由桌面 Excel 2611 生成（`corpus/probes/dynamic.tsv`/`dynamic.results.json`，SHA-256 见 `corpus/cases/PROVENANCE.md`）。M12 的 140 条探针中 128 条转答案键；5 条 Excel 拒录、5 条 Formula2 内联数组常量非稳态探针、2 条 TRANSPOSE 普通模式交互（留 M10 W5）记入 `dynamic.skipped.txt`。权威跑分 **1,731/1,731（100%）**（报告 `corpus/reports/real.json`）：1,697 match + 14 random-property + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation，无未归因失败。
+**权威语料（真实 Excel 导出）**：`corpus/cases/` **1,812 条**——历史 1,603 条 + M12 动态数组批 128 条 + M11 引用批 81 条。历史批保留 2610 指纹；M12/M11 批由桌面 Excel 2611 生成。M11 的 82 条探针中 81 条转答案键，1 条越界 R1C1 被 Excel 拒录（`m11.skipped.txt`）。权威跑分 **1,812/1,812（100%）**（报告 `corpus/reports/real.json`）：1,778 match + 14 random-property + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation，无未归因失败。
 
 - 规格用例：`corpus/spec/*.tsv` 共 **1,171 条**（另 8 行表头）；逐函数计数按「公式中出现该函数调用」统计（含嵌套，一条用例可计入多个函数）。M8 另新增 `corpus/spec/refs.tsv` **106 条**（跨表 / 定义名称 / 整列整行 / mbtexcel 偏差探针），答案键由桌面 Excel 单批生成后并入分母；回收前标 provisional，不伪造。
-- 下表「权威语料」列是**旧 1,169 条已生成语料**中的函数通过数，用于逐函数历史覆盖；M9/M12 新批不按旧函数计数，统一计入全量 1,731。SEQUENCE 行 75/75 来自 `sequence.json`，动态数组函数行来自 `dynamic.json`。
+- 下表「权威语料」列是**旧 1,169 条已生成语料**中的函数通过数，用于逐函数历史覆盖；M9/M12 新批不按旧函数计数，统一计入全量 1,812。SEQUENCE 行 75/75 来自 `sequence.json`，动态数组函数行来自 `dynamic.json`。
 - 跑分口径：精确相等为主；15 位有效数字表征差（相对差 ≤1e-14）单列 `excel-precision` 桶并通过，`clock` 用例用绝对天数容差单列 `clock-tolerance` 桶并通过，孤代理对表征差单列 `surrogate-representation` 桶并通过；随机函数性质单列 `random-property` 桶（ADR 0011）。所有通过桶都在报告中披露。
 - 过渡跑分（source: manual）：`corpus/provisional/` 34/34；语义细节见 [semantics.md](semantics.md)。
 
@@ -126,7 +126,11 @@ M8 不新增函数，补齐的是“引用如何落到单元格”。契约与�
 | 整列 `A:A` / 整行 `2:2` | 已实现 | m8_test | 按该表 used-range 展开；空表 1×1；缺表 `#REF!` |
 | 增量重算 × 引用语义 | 已实现 | m8_test | 名称/限定引用进依赖图；不可枚举（整列/名称环）→ 全量回退并上报 |
 | 错误解释 × 引用语义 | 已实现 | m8_test | 跨表前驱；不可枚举依赖降级为纯错误前驱链（`oversized`），不静默丢前驱 |
-| 3D `Sheet1:Sheet3!A1` / 外部链接 / R1C1 / 工作表级名称 | **当前缺口（M11）** | parser_test | 解析错误或未实现；是里程碑，不是验收范围外。`SEQUENCE` 与 M12 动态数组函数已支持省略实参，其余函数的空实参仍解析错误 |
+| 3D `Sheet1:Sheet3!A1` | **已实现（M11）** | m11_test + m11.json | 按 `Grid.sheetOrder` 展开；聚合支持，标量 `#REF!`，缺起止表 `#NAME?` |
+| 工作表级定义名称 | **已实现（M11）** | m11_test + m11.json | `SHEET!NAME` 键；局部遮蔽工作簿级，名称体继承定义表，作用域环守卫 |
+| 外部工作簿链接 | **已实现（M11）** | m11_test + m11.json | `[Book.xlsx]Sheet!A1` 宿主注入；核心零 IO；缺工作簿 `#REF!` |
+| R1C1 | **已实现（M11，opt-in）** | m11_test + m11.json | `Grid.referenceStyle="r1c1"`；相对引用按宿主解析；增量/explain 显式回退 |
+| 函数调用省略实参 | **语法已通用化（M11）** | m11.json | 以 `Lit(Blank)` 区分空白引用；各函数默认语义随 M10 逐族探针 |
 
 ## 数组/交集/并集语义（M9，非函数）
 
@@ -145,13 +149,14 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **69/69 已注册**；`moon test` **191 项**全绿（native + wasm-gc；含 M12 动态数组与随机性质回归）。
+- **69/69 已注册**；`moon test` **202 项**全绿（native + wasm-gc；含 M11 引用、增量与 explain 回归）。
 - 运算符/语法另有 28 条规格用例（优先级、`-2^2`、`2^3^2`、`%`、`&`、一元 `+`、比较排序、错误字面量、空白引用），不调用任何函数。
-- 权威语料 **1,731/1,731（100%）**：历史 1,603（1,583 match + 3 clock-tolerance + 16 excel-precision + 1 surrogate-representation）+ M12 动态数组批 128（114 match + 14 random-property）。无未归因失败。
+- 权威语料 **1,812/1,812（100%）**：历史 1,603 + M12 动态数组批 128（114 match + 14 random-property）+ M11 引用批 81（全 match）。无未归因失败。
 - M6 规格用例新增 251 条（总 1,003）：5 个新函数 112 条、criteria 边界 53 条、MATCH 边界 12 条、TEXT 新格式 61 条、XLOOKUP 二分/空查找 13 条；除 2 条 Excel 拒绝录入的 IFS 奇数参数外全部生成答案键并通过。
 - M7（ADR 0007）新增 10 函数 150 条 + 迭代 18 条（总 1,171 规格 / 1,169 生成）：全部裁定通过（10 函数各 15/15，FLOOR 含嵌套 17/17）；迭代语义裁定为「初始 1 轮 + 至多 N 轮、每轮后查收敛、非数值变化不阻止收敛」。
 - M8（ADR 0008）新增核心引用语义（跨表 / 工作簿级名称 / 整列整行）+ `corpus/spec/refs.tsv` 106 条规格；答案键已由桌面 Excel 回收（106 行导出 103 条，3 条非法/重复名称被 Excel 拒录；5 条非稳态旧探针另存 `corpus/excluded/`），98 条计入分母并全部通过；旧 1,169 条在 M8 后分桶不变。
 - M9（ADR 0009，历史时点）新增数组语义 + `corpus/probes/arrays.tsv` 238 条真实 Excel 探针答案键；函数总数至 61（新增 PRODUCT）；`corpus/cases/arrays.json` 238/238 通过（M9 时点）；时点全量 1,505/1,505；数组 demo 35/35；探针 239 条中 236 通过（2 条 `SUM (` 有意分歧 + 1 条不稳定覆盖探针，书面记录）。
 - M9.1（2026-11-21，历史时点）把 `D4#` 修为引用通道并补依赖预求值：spill 引用 25 条探针、23 条进答案键且全过（s12/s21 依赖未注册 `ROWS`，公开函数缺口）；`corpus/cases/arrays.json` 261/261；全量 1,528/1,528（M9.1 时点）；数组 demo 39/39（M9.1 时点）。
 - M12.1（2026-11-21）注册 `SEQUENCE`（第 62 个函数），补 75 条真实 Excel 答案键（sq001–sq064 + 复跑 p071–p079/q003/q004）；全量 1,603/1,603；`moon test` 182/182；数组 demo 45/45。同批为 `SEQUENCE` 纳入省略实参（空实参/尾随逗号）解析支持；其他函数仍保持解析错误。
-- M12（2026-11-24）注册 FILTER/SORT/SORTBY/UNIQUE/RANDARRAY/ROWS/COLUMNS（第 63–69 个函数），140 条真实 Excel 2611 探针转 128 条答案键并收回 s12/s21；全量 1,731/1,731，`moon test` 191/191，数组 demo 56/56。随机性质桶按 ADR 0011 单列。
+- M12（2026-11-24）注册 FILTER/SORT/SORTBY/UNIQUE/RANDARRAY/ROWS/COLUMNS（第 63–69 个函数），140 条真实 Excel 2611 探针转 128 条答案键并收回 s12/s21；全量 1,731/1,731（M12 时点），`moon test` 191/191，数组 demo 56/56。随机性质桶按 ADR 0011 单列。
+- M11（2026-11-24）完成 3D 引用、工作表级名称、外部链接、R1C1 opt-in 与省略实参通用语法；82 条探针转 81 条答案键，增量/explain 同步或显式回退；全量 1,812/1,812，`moon test` 202/202。

@@ -1,0 +1,1755 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td001",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td002",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Alpha:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Mid:Alpha!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td003",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=AVERAGE(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=AVERAGE(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td004",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNT(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUNT(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td005",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=MAX(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=MAX(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td006",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=MIN(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=MIN(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td007",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=PRODUCT(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td008",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTA(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUNTA(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td009",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Zeta!A2=n:10;Alpha!A1=n:2;Alpha!A2=n:20;Mid!A1=n:3;Mid!A2=n:30",
+        "value":  {
+                      "v":  66,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Zeta:Mid!A1:A2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Mid:Zeta!A1:A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td010",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Mid:Zeta!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td011",
+        "hasArray":  false,
+        "setup":  "Zeta!B1=n:4;Alpha!B1=n:5;Mid!B1=n:6",
+        "value":  {
+                      "v":  15,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Zeta:Mid!B:B)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Mid:Zeta!B:B)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td012",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=Zeta:Mid!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=Mid:Zeta!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td013",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Zeta:Mid!A1,Alpha!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Mid:Zeta!A1,Alpha!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td014",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=SUM(Zeta:Nope!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Zeta:Nope!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta One",
+                                       "Alpha One",
+                                       "Mid One"
+                                   ]
+                    },
+        "id":  "td015",
+        "hasArray":  false,
+        "setup":  "\u0027Zeta One\u0027!A1=n:1;Alpha One!A1=n:2;\u0027Mid One\u0027!A1=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(\u0027Zeta One:Mid One\u0027!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(\u0027Mid One:Zeta One\u0027!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Zeta",
+                                       "Alpha",
+                                       "Mid"
+                                   ]
+                    },
+        "id":  "td016",
+        "hasArray":  false,
+        "setup":  "Zeta!A1=n:1;Alpha!A1=n:2;Mid!A1=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=STDEV(Zeta:Mid!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=STDEV(Mid:Zeta!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      },
+                                      {
+                                          "scope":  "S2",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn001",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1;S2!A1=n:2",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=Local",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=Local"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      },
+                                      {
+                                          "scope":  "S2",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn002",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1;S2!A1=n:2",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=Local",
+        "hasSpill":  false,
+        "anchor":  "S2!F1",
+        "entered":  "=Local"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      },
+                                      {
+                                          "scope":  "S2",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn003",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1;S2!A1=n:2",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=S2!Local",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=\u0027S2\u0027!Local"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      },
+                                      {
+                                          "scope":  "S2",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn004",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1;S2!A1=n:2",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=S1!Local",
+        "hasSpill":  false,
+        "anchor":  "S2!F1",
+        "entered":  "=\u0027S1\u0027!Local"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "Shadow",
+                                          "ref":  "S2!$A$1"
+                                      },
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Shadow",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn005",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:7;S2!A1=n:70",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=Shadow",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=Shadow"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "Shadow",
+                                          "ref":  "S2!$A$1"
+                                      },
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Shadow",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn006",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:7;S2!A1=n:70",
+        "value":  {
+                      "v":  70,
+                      "t":  "number"
+                  },
+        "formula":  "=Shadow",
+        "hasSpill":  false,
+        "anchor":  "S2!F1",
+        "entered":  "=Shadow"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "Rate",
+                                          "ref":  "S1!$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn007",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=Rate",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=Rate"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Vals",
+                                          "ref":  "$A$1:$A$3"
+                                      }
+                                  ]
+                    },
+        "id":  "sn008",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1;S1!A2=n:2;S1!A3=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Vals)",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=SUM(Vals)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "First",
+                                          "ref":  "$A$1"
+                                      },
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Second",
+                                          "ref":  "$B$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn009",
+        "hasArray":  false,
+        "setup":  "S1!A1=f:=Second;S1!B1=n:5",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=First",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=First"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Self",
+                                          "ref":  "Self"
+                                      }
+                                  ]
+                    },
+        "id":  "sn010",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=Self",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=Self"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "LoopA",
+                                          "ref":  "LoopB"
+                                      },
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "LoopB",
+                                          "ref":  "LoopA"
+                                      }
+                                  ]
+                    },
+        "id":  "sn011",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LoopA",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=LoopA"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "Global",
+                                          "ref":  "S1!$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn012",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:3;S2!A1=n:4",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=Global",
+        "hasSpill":  false,
+        "anchor":  "S2!F1",
+        "entered":  "=Global"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "SUM",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn013",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=SUM"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Local",
+                                          "ref":  "$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "sn014",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:9",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=s1!local",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=\u0027S1\u0027!Local"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Constant",
+                                          "ref":  "=5"
+                                      }
+                                  ]
+                    },
+        "id":  "sn015",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=Constant",
+        "hasSpill":  false,
+        "anchor":  "S1!F1",
+        "entered":  "=Constant"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "names":  [
+                                      {
+                                          "scope":  "S1",
+                                          "name":  "Vals",
+                                          "ref":  "$A$1:$A$3"
+                                      }
+                                  ]
+                    },
+        "id":  "sn016",
+        "hasArray":  false,
+        "setup":  "S1!A1=n:1;S1!A2=n:2;S1!A3=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=S1!Vals",
+        "hasSpill":  false,
+        "anchor":  "S2!F1",
+        "entered":  "=\u0027S1\u0027!Vals"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(1,,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(1,,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(TRUE,,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IF(TRUE,,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(FALSE,1,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IF(FALSE,1,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1.5,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROUND(1.5,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=LEFT(\"abc\",)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=LEFT(\"abc\",)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa006",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=VLOOKUP(2,A1:B3,2,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(2,A1:B3,2,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa007",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=XLOOKUP(2,A1:A3,B1:B3,,,-1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(2,A1:A3,B1:B3,,,-1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa008",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B2,1,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B2,1,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa009",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MATCH(2,A1:A3,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=MATCH(2,A1:A3,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45262,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2024,,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=DATE(2024,,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=POWER(2,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=POWER(2,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.5,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.5,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa013",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTIF(A1:A3,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUNTIF(A1:A3,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa014",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUMIF(A1:A3,,B1:B3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUMIF(A1:A3,,B1:B3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=IFERROR(1/0,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IFERROR(1/0,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=IFS(TRUE,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IFS(TRUE,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SWITCH(1,1,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SWITCH(1,1,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "oa018",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(A1:A3,)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(A1:A3,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1001",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=R1C1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=R1C1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1002",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=R2C2",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=R2C2"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1003",
+        "hasArray":  false,
+        "setup":  "D3=n:9",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=R[1]C[2]",
+        "hasSpill":  false,
+        "anchor":  "B2",
+        "entered":  "=R[1]C[2]"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1004",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=R[-1]C",
+        "hasSpill":  false,
+        "anchor":  "A2",
+        "entered":  "=R[-1]C"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1005",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=R1C[2]",
+        "hasSpill":  false,
+        "anchor":  "A1",
+        "entered":  "=R1C[2]"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1006",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=R[1]C1",
+        "hasSpill":  false,
+        "anchor":  "A1",
+        "entered":  "=R[1]C1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1007",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  45,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(R1C1:R3C3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(R1C1:R3C3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1008",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  45,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(R[-4]C[-5]:R[-2]C[-3])",
+        "hasSpill":  false,
+        "anchor":  "F5",
+        "entered":  "=SUM(R[-4]C[-5]:R[-2]C[-3])"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "S1",
+                                       "S2"
+                                   ],
+                        "r1c1":  true
+                    },
+        "id":  "r1009",
+        "hasArray":  false,
+        "setup":  "S2!A1=n:11",
+        "value":  {
+                      "v":  11,
+                      "t":  "number"
+                  },
+        "formula":  "=S2!R1C1",
+        "hasSpill":  false,
+        "anchor":  "S2!F1",
+        "entered":  "=S2!R1C1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1010",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(R1)",
+        "hasSpill":  false,
+        "anchor":  "F5",
+        "entered":  "=SUM(R1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1011",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  12,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(C1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(C1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1012",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=R1C1+A1",
+        "hasSpill":  false,
+        "anchor":  "B2",
+        "entered":  "=R1C1+A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1013",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=R[0]C[0]",
+        "hasSpill":  false,
+        "anchor":  "B2",
+        "entered":  "=RC"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1014",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=R[1]C[1]",
+        "hasSpill":  false,
+        "anchor":  "A1",
+        "entered":  "=R[1]C[1]"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1015",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "=R[1]C[1]",
+        "anchor":  "XFE1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "r1c1":  true
+                    },
+        "id":  "r1016",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(R1C1,R2C2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(R1C1,R2C2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7",
+                                             "open":  true
+                                         }
+                                     ]
+                    },
+        "id":  "ex001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=[Book.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=[Book.xlsx]Data!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=[Book.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=\u0027C:\\mooncalc_work5\\probe_ex002\\[Book.xlsx]Data\u0027!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ex003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=[Book.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=[Book.xlsx]Data!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7;A2=n:8;A3=n:9",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  24,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM([Book.xlsx]Data!A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(\u0027C:\\mooncalc_work5\\probe_ex004\\[Book.xlsx]Data\u0027!A1:A3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7;A2=n:8;A3=f:=A1+A2",
+                                             "open":  true
+                                         }
+                                     ]
+                    },
+        "id":  "ex005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  15,
+                      "t":  "number"
+                  },
+        "formula":  "=[Book.xlsx]Data!A3",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=[Book.xlsx]Data!A3"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7;A2=n:8;A3=f:=A1+A2",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  15,
+                      "t":  "number"
+                  },
+        "formula":  "=[Book.xlsx]Data!A3",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=\u0027C:\\mooncalc_work5\\probe_ex006\\[Book.xlsx]Data\u0027!A3"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7;A2=e:#N/A",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=SUM([Book.xlsx]Data!A1:A2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(\u0027C:\\mooncalc_work5\\probe_ex007\\[Book.xlsx]Data\u0027!A1:A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=blank",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=[Book.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=\u0027C:\\mooncalc_work5\\probe_ex008\\[Book.xlsx]Data\u0027!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=t:abc",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "abc",
+                      "t":  "text"
+                  },
+        "formula":  "=[Book.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=\u0027C:\\mooncalc_work5\\probe_ex009\\[Book.xlsx]Data\u0027!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "One.xlsx",
+                                             "setup":  "A1=n:7",
+                                             "open":  true
+                                         },
+                                         {
+                                             "file":  "Two.xlsx",
+                                             "setup":  "A1=n:42",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  49,
+                      "t":  "number"
+                  },
+        "formula":  "=[One.xlsx]Data!A1+[Two.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=[One.xlsx]Data!A1+\u0027C:\\mooncalc_work5\\probe_ex010\\[Two.xlsx]Data\u0027!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex011",
+        "hasArray":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=A1+[Book.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=A1+\u0027C:\\mooncalc_work5\\probe_ex011\\[Book.xlsx]Data\u0027!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=[Book.xlsx]Nope!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=\u0027C:\\mooncalc_work5\\probe_ex012\\[Book.xlsx]Data\u0027!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "My Book.xlsx",
+                                             "setup":  "A1=n:8",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=[My Book.xlsx]Data!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=\u0027C:\\mooncalc_work5\\probe_ex013\\[My Book.xlsx]Data\u0027!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7;A2=n:8;A3=n:9",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS([Book.xlsx]Data!A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(\u0027C:\\mooncalc_work5\\probe_ex014\\[Book.xlsx]Data\u0027!A1:A3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7;A2=n:8;A3=n:9",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS([Book.xlsx]Data!A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROWS(\u0027C:\\mooncalc_work5\\probe_ex015\\[Book.xlsx]Data\u0027!A1:A3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "external":  [
+                                         {
+                                             "file":  "Book.xlsx",
+                                             "setup":  "A1=n:7;A2=t:8;A3=n:9",
+                                             "open":  false
+                                         }
+                                     ]
+                    },
+        "id":  "ex016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNT([Book.xlsx]Data!A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUNT(\u0027C:\\mooncalc_work5\\probe_ex016\\[Book.xlsx]Data\u0027!A1:A3)"
+    }
+]

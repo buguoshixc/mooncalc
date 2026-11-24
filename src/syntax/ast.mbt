@@ -45,8 +45,10 @@ pub(all) enum Expr {
   /// 区域引用（已归一化为左上/右下角）。
   Range(@value.CellAddr, @value.CellAddr)
   /// 限定工作表引用（表名已 ASCII 大写归一）：`Sheet("DATA", Ref(addr))`。
-  /// 内层只能是 `Ref`/`Range`/`WholeCols`/`WholeRows`；裸表名必须紧跟 `!`。
+  /// 内层只能是 `Ref`/`Range`/`WholeCols`/`WholeRows`/`Name`；裸表名必须紧跟 `!`。
   Sheet(String, Expr)
+  /// 3D 工作表区域：按 Grid.sheet_order 在起止表之间展开。
+  Sheet3D(String, String, Expr)
   /// 整列引用（首末列号均含，1 基）：`A:C` → `WholeCols(1, 3)`。
   WholeCols(Int, Int)
   /// 整行引用（首末行号均含，1 基）：`2:3` → `WholeRows(2, 3)`。
