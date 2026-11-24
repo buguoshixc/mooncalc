@@ -27,7 +27,19 @@ Sub GenerateCorpusOne()
     RunCorpus "refs"
 End Sub
 
-Private Sub RunCorpus(onlyName As String)
+' Parameterized batch entry point (M10-M14 phase 0). Reads
+' corpus/spec/<batchName>.tsv only and writes corpus/cases/<batchName>.json
+' (+ .skipped.txt) only; other case files are left untouched byte for byte.
+' Runs quiet: no completion dialog, so headless COM drivers do not block; a
+' VBA-level failure is re-raised to the caller instead.
+Public Sub GenerateCorpusBatch(ByVal batchName As String)
+    If Len(Trim(batchName)) = 0 Then
+        Err.Raise vbObjectError + 1, "GenerateCorpusBatch", "batch name is empty"
+    End If
+    RunCorpus batchName, True
+End Sub
+
+Private Sub RunCorpus(onlyName As String, Optional quiet As Boolean = False)
     Dim fso As Object, base As String, specDir As String, outDir As String
     Set fso = CreateObject("Scripting.FileSystemObject")
     base = ThisWorkbook.Path
@@ -70,13 +82,24 @@ Private Sub RunCorpus(onlyName As String)
     Err.Clear
 
 Cleanup:
+    ' Capture the failure before any cleanup helper runs: DeleteSheet and
+    ' DeleteWorkbookName clear Err on their success paths.
+    Dim runErrNum As Long, runErrDesc As String
+    runErrNum = Err.Number
+    runErrDesc = Err.Description
     Application.Calculation = oldCalc
     Application.ScreenUpdating = True
     If Not ws Is Nothing Then
         DeleteSheet ws
     End If
-    If Err.Number <> 0 Then
-        MsgBox "Stopped by error " & Err.Number & ": " & Err.Description & vbCrLf & _
+    If quiet Then
+        ' Headless driver path: no dialog (it would block COM); surface the
+        ' failure to Application.Run instead. Success is silent.
+        If runErrNum <> 0 Then
+            Err.Raise runErrNum, "RunCorpus", runErrDesc
+        End If
+    ElseIf runErrNum <> 0 Then
+        MsgBox "Stopped by error " & runErrNum & ": " & runErrDesc & vbCrLf & _
                "Partial output (if any) is in corpus/cases. Report this to the AI."
     Else
         MsgBox "Corpus generation complete: " & count & " spec file(s)." & vbCrLf & _
