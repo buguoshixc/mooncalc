@@ -157,3 +157,4 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - 全量 **1,812/1,812**：match 1,778 + random-property 14 + clock-tolerance 3 + excel-precision 16 + surrogate-representation 1。
 - 探针/结果/转换器/运行器/答案键 SHA-256 与版本指纹见 `corpus/cases/PROVENANCE.md` 的 M11 节。
 - 历史答案键字节未改；未 push、未发布、未改 CI。
+- M11 检查点本地提交：`a3fa8c9`（`feat(engine): complete M11 reference semantics`）。
