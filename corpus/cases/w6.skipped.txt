@@ -1,0 +1,31 @@
+w6-call-001	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-call-002	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-call-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-cubememberproperty-001	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-cubememberproperty-002	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-cubememberproperty-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-rank-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-rank-004	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-rank-005	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-register.id-001	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-register.id-002	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-register.id-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-001	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-002	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-003	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-004	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-005	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-006	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-007	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-008	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-009	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-010	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-011	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-012	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-013	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-014	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-015	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-016	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-017	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-tinv-018	valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611
+w6-filterxml-006	excel-rejected: 异常来自 HRESULT:0x800A03EC

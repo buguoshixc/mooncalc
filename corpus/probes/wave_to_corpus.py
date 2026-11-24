@@ -58,15 +58,37 @@ def split_setup(setup):
         yield "".join(buf)
 
 
-def add_setup(grid, setup):
+def parse_setup_item(addr, spec):
+    if spec.startswith("cse:"):
+        m = re.fullmatch(r"([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?", addr)
+        if not m:
+            raise ValueError("bad cse address: " + addr)
+        def col(s):
+            n = 0
+            for ch in s:
+                n = n * 26 + ord(ch) - 64
+            return n
+        r1, c1 = int(m.group(2)), col(m.group(1))
+        r2, c2 = (int(m.group(4)), col(m.group(3))) if m.group(3) else (r1, c1)
+        return None, {"kind": "cse", "anchor": norm_addr(m.group(1) + m.group(2)),
+                      "formula": spec[4:], "rows": r2 - r1 + 1, "cols": c2 - c1 + 1}
+    if spec.startswith("f2:"):
+        return None, {"kind": "dynamic", "anchor": norm_addr(addr), "formula": spec[3:],
+                      "rows": 0, "cols": 0}
+    return parse_cell(spec), None
+
+
+def add_setup(grid, setup, setup_arrays):
     for part in split_setup(setup):
         if not part:
             continue
         if "=" not in part:
             raise ValueError("bad setup item: " + part)
         addr, spec = part.split("=", 1)
-        value = parse_cell(spec)
-        if value is not None:
+        value, sarr = parse_setup_item(addr, spec)
+        if sarr is not None:
+            setup_arrays.append(sarr)
+        elif value is not None:
             grid[norm_addr(addr)] = value
 
 
@@ -79,6 +101,7 @@ def conv_val(v):
     if t == "bool":
         return {"type": "bool", "value": bool(x)}
     if t == "error":
+        x = {"#ERRCODE-2146826237!": "#BLOCKED!", "#ERRCODE-2146826241!": "#GETTING_DATA"}.get(x, x)
         return {"type": "error", "value": x}
     if t == "blank":
         return {"type": "blank", "value": None}
@@ -102,12 +125,16 @@ def main():
     records, skipped = [], []
     for r in data:
         pid = r["id"]
+        if function_name(pid) == "TINV":
+            skipped.append((pid, "valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611"))
+            continue
         if "value" not in r or r.get("entered") is None:
             skipped.append((pid, "excel-rejected: " + r.get("error", "no value")))
             continue
         opts = r.get("options") or {}
         grid = {}
-        add_setup(grid, r.get("setup", ""))
+        setup_arrays = []
+        add_setup(grid, r.get("setup", ""), setup_arrays)
         names = {}
         for entry in opts.get("names", []):
             scope = entry["scope"]
@@ -118,7 +145,8 @@ def main():
         for ext in opts.get("external", []):
             prefix = "[" + ascii_upper(ext["file"]) + "]"
             ext_grid = {}
-            add_setup(ext_grid, ext.get("setup", ""))
+            ext_arrays = []
+            add_setup(ext_grid, ext.get("setup", ""), ext_arrays)
             for addr, value in ext_grid.items():
                 grid[prefix + "DATA!" + addr] = value
         if names:
@@ -134,12 +162,14 @@ def main():
             "id": wave + "-" + pid,
             "formula": r["formula"],
             "grid": grid,
-            "expected": conv_val(r["value"]),
+            "expected": {"type": "blank", "value": None},
             "tags": ["probe", r["mode"], wave.lower(), name.lower()],
             "source": "excel-desktop",
             "notes": "real Excel 2611 probe %s; anchor %s" % (pid, r["anchor"]),
             "anchor": norm_addr(r["anchor"]),
         }
+        if setup_arrays:
+            rec["setupArrays"] = setup_arrays
         val = r["value"]
         if val.get("t") == "array":
             rows, cols = val["rows"], val["cols"]
@@ -152,8 +182,10 @@ def main():
                 "anchor": norm_addr(r["anchor"]), "rows": rows, "cols": cols,
             }
             rec["tags"].append("array")
-        elif r["mode"] != "normal":
-            rec["array"] = {"kind": r["mode"], "anchor": norm_addr(r["anchor"]), "rows": 1, "cols": 1}
+        else:
+            rec["expected"] = conv_val(val)
+            if r["mode"] != "normal":
+                rec["array"] = {"kind": r["mode"], "anchor": norm_addr(r["anchor"]), "rows": 1, "cols": 1}
         records.append(rec)
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"schema": "mooncalc-corpus/1", "records": records}, f,

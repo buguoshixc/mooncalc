@@ -36,6 +36,8 @@ function Err-Name([int]$code) {
     -2146826182 { return "#CONNECT!" }
     -2146826238 { return "#CALC!" }
     -2146826243 { return "#SPILL!" }
+    -2146826237 { return "#BLOCKED!" }
+    -2146826241 { return "#GETTING_DATA" }
     default { return ("#ERRCODE" + $code + "!") }
   }
 }

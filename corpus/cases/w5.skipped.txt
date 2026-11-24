@@ -1,0 +1,2 @@
+w5-let-015	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w5-let-019	excel-rejected: setup item failed [A1=e:#SPILL!; range=System.__ComObject $A$1]: 异常来自 HRESULT:0x800A03EC

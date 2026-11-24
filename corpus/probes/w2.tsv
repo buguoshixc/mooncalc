@@ -1,0 +1,738 @@
+# W2 probes: registered catalog functions, implemented=no, Excel 2024 desktop v5.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+w2-asc-001	D1	normal	1	1	=ASC("ＡＢＣ１２３")		{}
+w2-asc-002	D1	normal	1	1	=ASC("ｶﾀｶﾅ")		{}
+w2-asc-003	D1	normal	1	1	=ASC("Hello, world!")		{}
+w2-asc-004	D1	normal	1	1	=ASC("")		{}
+w2-asc-005	D1	normal	1	1	=ASC(A1)	A1=t:Ｆｏｏ１２	{}
+w2-asc-006	D1	normal	1	1	=ASC(123)		{}
+w2-asc-007	D1	normal	1	1	=ASC(TRUE)		{}
+w2-asc-008	D1	normal	1	1	=ASC(A1)	A1=blank	{}
+w2-asc-009	D1	normal	1	1	=ASC(A1)	A1=e:#N/A	{}
+w2-asc-010	D1	normal	1	1	=ASC("漢字Ａβ１２")		{}
+w2-asc-011	D1	normal	1	1	=ASC("（Ａ）［Ｂ］")		{}
+w2-asc-012	D1	normal	1	1	=ASC("｡｢｣､･")		{}
+w2-asc-013	D1	normal	1	1	=ASC("Ａ")&ASC("ｱ")		{}
+w2-asc-014	D1	normal	1	1	=ASC(CHOOSE(1,"Ａ","ｱ"))		{}
+w2-asc-015	D1	normal	1	1	=EXACT(ASC("ＡＢＣ１２"),"ABC12")		{}
+w2-bahttext-001	D1	normal	1	1	=BAHTTEXT(1234)		{}
+w2-bahttext-002	D1	normal	1	1	=BAHTTEXT(0)		{}
+w2-bahttext-003	D1	normal	1	1	=BAHTTEXT(-1234.56)		{}
+w2-bahttext-004	D1	normal	1	1	=BAHTTEXT(0.5)		{}
+w2-bahttext-005	D1	normal	1	1	=BAHTTEXT(1)		{}
+w2-bahttext-006	D1	normal	1	1	=BAHTTEXT(1234.567)		{}
+w2-bahttext-007	D1	normal	1	1	=BAHTTEXT(A1)	A1=t:1,234.50	{}
+w2-bahttext-008	D1	normal	1	1	=BAHTTEXT(A1)	A1=blank	{}
+w2-bahttext-009	D1	normal	1	1	=BAHTTEXT(A1)	A1=e:#VALUE!	{}
+w2-bahttext-010	D1	normal	1	1	=BAHTTEXT("12.5")		{}
+w2-bahttext-011	D1	normal	1	1	=BAHTTEXT(TRUE)		{}
+w2-bahttext-012	D1	normal	1	1	=BAHTTEXT(1E+15)		{}
+w2-bahttext-013	D1	normal	1	1	=BAHTTEXT(-0.01)		{}
+w2-bahttext-014	D1	normal	1	1	=BAHTTEXT(999999999.99)		{}
+w2-bahttext-015	D1	normal	1	1	=TYPE(BAHTTEXT(1234))		{}
+w2-cell-001	D1	normal	1	1	=CELL("address",A1)		{}
+w2-cell-002	D1	normal	1	1	=CELL("col",C3)		{}
+w2-cell-003	D1	normal	1	1	=CELL("contents",A1)	A1=n:42	{}
+w2-cell-004	D1	normal	1	1	=CELL("contents",A1)	A1=t:hello	{}
+w2-cell-005	D1	normal	1	1	=CELL("contents",A1)	A1=blank	{}
+w2-cell-006	D1	normal	1	1	=CELL("contents",A1)	A1=e:#DIV/0!	{}
+w2-cell-007	D1	normal	1	1	=CELL("type",A1)	A1=n:42	{}
+w2-cell-008	D1	normal	1	1	=CELL("type",A1)	A1=t:hello	{}
+w2-cell-009	D1	normal	1	1	=CELL("type",A1)	A1=blank	{}
+w2-cell-010	D1	normal	1	1	=CELL("format",A1)		{}
+w2-cell-011	D1	normal	1	1	=CELL("color",A1)		{}
+w2-cell-012	D1	normal	1	1	=CELL("filename",A1)		{}
+w2-cell-013	D1	normal	1	1	=CELL("protect",A1)		{}
+w2-cell-014	D1	normal	1	1	=CELL("prefix",A1)		{}
+w2-cell-015	D1	normal	1	1	=CELL("not-an-info-type",A1)		{}
+w2-char-001	D1	normal	1	1	=CHAR(65)		{}
+w2-char-002	D1	normal	1	1	=CHAR(0)		{}
+w2-char-003	D1	normal	1	1	=CHAR(255)		{}
+w2-char-004	D1	normal	1	1	=CHAR(9)		{}
+w2-char-005	D1	normal	1	1	=CHAR(10)		{}
+w2-char-006	D1	normal	1	1	=CHAR(13)		{}
+w2-char-007	D1	normal	1	1	=CHAR(34)		{}
+w2-char-008	D1	normal	1	1	=CHAR(65+1)		{}
+w2-char-009	D1	normal	1	1	=CHAR("66")		{}
+w2-char-010	D1	normal	1	1	=CHAR(A1)	A1=n:233	{}
+w2-char-011	D1	normal	1	1	=CHAR(A1)	A1=blank	{}
+w2-char-012	D1	normal	1	1	=CHAR(A1)	A1=e:#N/A	{}
+w2-char-013	D1	normal	1	1	=CHAR(256)		{}
+w2-char-014	D1	normal	1	1	=CHAR(-1)		{}
+w2-char-015	D1	normal	1	1	=CHAR(1.9)		{}
+w2-clean-001	D1	normal	1	1	=CLEAN("a"&CHAR(9)&"b")		{}
+w2-clean-002	D1	normal	1	1	=CLEAN("a"&CHAR(10)&"b")		{}
+w2-clean-003	D1	normal	1	1	=CLEAN(CHAR(1)&"x"&CHAR(31))		{}
+w2-clean-004	D1	normal	1	1	=CLEAN("a b")		{}
+w2-clean-005	D1	normal	1	1	=CLEAN("  a  ")		{}
+w2-clean-006	D1	normal	1	1	=CLEAN(A1)	A1=t: café 漢字 	{}
+w2-clean-007	D1	normal	1	1	=CLEAN("")		{}
+w2-clean-008	D1	normal	1	1	=CLEAN(123)		{}
+w2-clean-009	D1	normal	1	1	=CLEAN(TRUE)		{}
+w2-clean-010	D1	normal	1	1	=CLEAN(A1)	A1=blank	{}
+w2-clean-011	D1	normal	1	1	=CLEAN(A1)	A1=e:#N/A	{}
+w2-clean-012	D1	normal	1	1	=CLEAN("é")&CLEAN(UNICHAR(160))		{}
+w2-clean-013	D1	normal	1	1	=CLEAN(CHAR(127)&"x")		{}
+w2-clean-014	D1	normal	1	1	=CLEAN(CHAR(13)&CHAR(10))		{}
+w2-clean-015	D1	normal	1	1	=LEN(CLEAN(CHAR(1)&"abc"&CHAR(31)))		{}
+w2-code-001	D1	normal	1	1	=CODE("A")		{}
+w2-code-002	D1	normal	1	1	=CODE("apple")		{}
+w2-code-003	D1	normal	1	1	=CODE("")		{}
+w2-code-004	D1	normal	1	1	=CODE(A1)	A1=blank	{}
+w2-code-005	D1	normal	1	1	=CODE(65)		{}
+w2-code-006	D1	normal	1	1	=CODE(TRUE)		{}
+w2-code-007	D1	normal	1	1	=CODE("é")		{}
+w2-code-008	D1	normal	1	1	=CODE(A1)	A1=t:  x	{}
+w2-code-009	D1	normal	1	1	=CODE(A1)	A1=e:#N/A	{}
+w2-code-010	D1	normal	1	1	=CODE("漢")		{}
+w2-code-011	D1	normal	1	1	=CODE(CHAR(255))		{}
+w2-code-012	D1	normal	1	1	=CODE(UNICHAR(65))		{}
+w2-code-013	D1	normal	1	1	=CODE(LEFT("ABC",2))		{}
+w2-code-014	D1	normal	1	1	=CODE("ß")		{}
+w2-code-015	D1	normal	1	1	=CODE("1")		{}
+w2-concatenate-001	D1	normal	1	1	=CONCATENATE("a","b","c")		{}
+w2-concatenate-002	D1	normal	1	1	=CONCATENATE(A1,B1)	A1=n:1;B1=n:2	{}
+w2-concatenate-003	D1	normal	1	1	=CONCATENATE("x",A1,"y")	A1=n:7	{}
+w2-concatenate-004	D1	normal	1	1	=CONCATENATE(A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+w2-concatenate-005	D1	normal	1	1	=CONCATENATE(A1:B2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w2-concatenate-006	D1	normal	1	1	=CONCATENATE("","","")		{}
+w2-concatenate-007	D1	normal	1	1	=CONCATENATE(A1)	A1=blank	{}
+w2-concatenate-008	D1	normal	1	1	=CONCATENATE("v=",TRUE)		{}
+w2-concatenate-009	D1	normal	1	1	=CONCATENATE(1.5,2)		{}
+w2-concatenate-010	D1	normal	1	1	=CONCATENATE("a"&CHAR(10),"b")		{}
+w2-concatenate-011	D1	normal	1	1	=CONCATENATE("漢","é","🙂")		{}
+w2-concatenate-012	D1	normal	1	1	=CONCATENATE(A1)	A1=e:#N/A	{}
+w2-concatenate-013	D1	normal	1	1	=CONCATENATE(A1,A2)	A1=t:001;A2=t:2	{}
+w2-concatenate-014	D1	normal	1	1	=CONCATENATE(A1:B1,B2:C2)	A1=n:1;B1=n:2;B2=n:3;C1=n:4;C2=n:5	{}
+w2-concatenate-015	D1	normal	1	1	=CONCATENATE("a",,"b")		{}
+w2-dbcs-001	D1	normal	1	1	=DBCS("ABC123")		{}
+w2-dbcs-002	D1	normal	1	1	=DBCS("abc xyz")		{}
+w2-dbcs-003	D1	normal	1	1	=DBCS("ｶﾀｶﾅ")		{}
+w2-dbcs-004	D1	normal	1	1	=DBCS("ＡＢＣ")		{}
+w2-dbcs-005	D1	normal	1	1	=DBCS("")		{}
+w2-dbcs-006	D1	normal	1	1	=DBCS(A1)	A1=t:Hello１２	{}
+w2-dbcs-007	D1	normal	1	1	=DBCS(123)		{}
+w2-dbcs-008	D1	normal	1	1	=DBCS(TRUE)		{}
+w2-dbcs-009	D1	normal	1	1	=DBCS(A1)	A1=blank	{}
+w2-dbcs-010	D1	normal	1	1	=DBCS(A1)	A1=e:#N/A	{}
+w2-dbcs-011	D1	normal	1	1	=DBCS("漢字Ａβ１２")		{}
+w2-dbcs-012	D1	normal	1	1	=DBCS("(A)[B]")		{}
+w2-dbcs-013	D1	normal	1	1	=DBCS("a")&DBCS("ｱ")		{}
+w2-dbcs-014	D1	normal	1	1	=DBCS(CHOOSE(1,"ABC","ｱ"))		{}
+w2-dbcs-015	D1	normal	1	1	=EXACT(DBCS("ABC123"),"ＡＢＣ123")		{}
+w2-dollar-001	D1	normal	1	1	=DOLLAR(1234.567)		{}
+w2-dollar-002	D1	normal	1	1	=DOLLAR(1234.567,0)		{}
+w2-dollar-003	D1	normal	1	1	=DOLLAR(-1234.5,-1)		{}
+w2-dollar-004	D1	normal	1	1	=DOLLAR(0,2)		{}
+w2-dollar-005	D1	normal	1	1	=DOLLAR(0.005,2)		{}
+w2-dollar-006	D1	normal	1	1	=DOLLAR(1.005,2)		{}
+w2-dollar-007	D1	normal	1	1	=DOLLAR(A1)	A1=t:1234.5	{}
+w2-dollar-008	D1	normal	1	1	=DOLLAR(A1)	A1=blank	{}
+w2-dollar-009	D1	normal	1	1	=DOLLAR(TRUE)		{}
+w2-dollar-010	D1	normal	1	1	=DOLLAR(A1)	A1=e:#VALUE!	{}
+w2-dollar-011	D1	normal	1	1	=DOLLAR("abc")		{}
+w2-dollar-012	D1	normal	1	1	=DOLLAR(999999999.99)		{}
+w2-dollar-013	D1	normal	1	1	=DOLLAR(-0.004,2)		{}
+w2-dollar-014	D1	normal	1	1	=DOLLAR(1234,-2)		{}
+w2-dollar-015	D1	normal	1	1	=TYPE(DOLLAR(1))		{}
+w2-error.type-001	D1	normal	1	1	=ERROR.TYPE(#NULL!)		{}
+w2-error.type-002	D1	normal	1	1	=ERROR.TYPE(#DIV/0!)		{}
+w2-error.type-003	D1	normal	1	1	=ERROR.TYPE(#VALUE!)		{}
+w2-error.type-004	D1	normal	1	1	=ERROR.TYPE(#REF!)		{}
+w2-error.type-005	D1	normal	1	1	=ERROR.TYPE(#NAME?)		{}
+w2-error.type-006	D1	normal	1	1	=ERROR.TYPE(#NUM!)		{}
+w2-error.type-007	D1	normal	1	1	=ERROR.TYPE(#N/A)		{}
+w2-error.type-008	D1	normal	1	1	=ERROR.TYPE(IF(TRUE,NA(),0))		{}
+w2-error.type-009	D1	normal	1	1	=ERROR.TYPE(1/0)		{}
+w2-error.type-010	D1	normal	1	1	=ERROR.TYPE(A1)	A1=f:=unknown_name	{}
+w2-error.type-011	D1	normal	1	1	=ERROR.TYPE(A1)	A1=e:#REF!	{}
+w2-error.type-012	D1	normal	1	1	=ERROR.TYPE(1)		{}
+w2-error.type-013	D1	normal	1	1	=ERROR.TYPE("")		{}
+w2-error.type-014	D1	normal	1	1	=ERROR.TYPE(A1)	A1=blank	{}
+w2-error.type-015	D1	normal	1	1	=ERROR.TYPE(FALSE)		{}
+w2-exact-001	D1	normal	1	1	=EXACT("abc","abc")		{}
+w2-exact-002	D1	normal	1	1	=EXACT("abc","ABC")		{}
+w2-exact-003	D1	normal	1	1	=EXACT("","")		{}
+w2-exact-004	D1	normal	1	1	=EXACT("",A1)	A1=blank	{}
+w2-exact-005	D1	normal	1	1	=EXACT(A1,B1)	A1=n:1;B1=t:1	{}
+w2-exact-006	D1	normal	1	1	=EXACT(1,1)		{}
+w2-exact-007	D1	normal	1	1	=EXACT(TRUE,"TRUE")		{}
+w2-exact-008	D1	normal	1	1	=EXACT("é","é")		{}
+w2-exact-009	D1	normal	1	1	=EXACT("漢字","漢字")		{}
+w2-exact-010	D1	normal	1	1	=EXACT("a ","a")		{}
+w2-exact-011	D1	normal	1	1	=EXACT(A1,A1)	A1=e:#N/A	{}
+w2-exact-012	D1	normal	1	1	=EXACT(A1,"Error")	A1=e:#N/A	{}
+w2-exact-013	D1	normal	1	1	=EXACT("ß","SS")		{}
+w2-exact-014	D1	normal	1	1	=EXACT("🙂","🙂")		{}
+w2-exact-015	D1	normal	1	1	=EXACT(A1,A1)	A1=blank	{}
+w2-false-001	D1	normal	1	1	=FALSE()		{}
+w2-false-002	D1	normal	1	1	=NOT(FALSE())		{}
+w2-false-003	D1	normal	1	1	=IF(FALSE(),"yes","no")		{}
+w2-false-004	D1	normal	1	1	=FALSE()=0		{}
+w2-false-005	D1	normal	1	1	=TYPE(FALSE())		{}
+w2-false-006	D1	normal	1	1	=ISLOGICAL(FALSE())		{}
+w2-false-007	D1	normal	1	1	=SUM(FALSE(),2)		{}
+w2-false-008	D1	normal	1	1	=IF(FALSE(),NA(),7)		{}
+w2-false-009	D1	normal	1	1	=FALSE()&"!"		{}
+w2-false-010	D1	normal	1	1	=COUNT(FALSE(),A1)	A1=n:1	{}
+w2-false-011	D1	normal	1	1	=AND(FALSE(),TRUE)		{}
+w2-false-012	D1	normal	1	1	=OR(FALSE(),TRUE)		{}
+w2-false-013	D1	normal	1	1	=IF(FALSE(),A1,A2)	A1=n:1;A2=n:9	{}
+w2-false-014	D1	normal	1	1	=FALSE()<>TRUE()		{}
+w2-false-015	D1	normal	1	1	=NOT(IF(FALSE(),TRUE(),FALSE()))		{}
+w2-fixed-001	D1	normal	1	1	=FIXED(1234.567)		{}
+w2-fixed-002	D1	normal	1	1	=FIXED(1234.567,0)		{}
+w2-fixed-003	D1	normal	1	1	=FIXED(1234.567,2,FALSE)		{}
+w2-fixed-004	D1	normal	1	1	=FIXED(-1234.5,0)		{}
+w2-fixed-005	D1	normal	1	1	=FIXED(0,3)		{}
+w2-fixed-006	D1	normal	1	1	=FIXED(0.005,2)		{}
+w2-fixed-007	D1	normal	1	1	=FIXED(A1)	A1=t:12.3	{}
+w2-fixed-008	D1	normal	1	1	=FIXED(A1)	A1=blank	{}
+w2-fixed-009	D1	normal	1	1	=FIXED(TRUE)		{}
+w2-fixed-010	D1	normal	1	1	=FIXED(A1)	A1=e:#VALUE!	{}
+w2-fixed-011	D1	normal	1	1	=FIXED(1E+15,-2)		{}
+w2-fixed-012	D1	normal	1	1	=FIXED(1234.5,-1)		{}
+w2-fixed-013	D1	normal	1	1	=FIXED("abc")		{}
+w2-fixed-014	D1	normal	1	1	=TYPE(FIXED(1))		{}
+w2-fixed-015	D1	normal	1	1	=FIXED(1.25,1,TRUE)		{}
+w2-ifna-001	D1	normal	1	1	=IFNA(1,2)		{}
+w2-ifna-002	D1	normal	1	1	=IFNA(#N/A,2)		{}
+w2-ifna-003	D1	normal	1	1	=IFNA(NA(),"missing")		{}
+w2-ifna-004	D1	normal	1	1	=IFNA(#VALUE!,2)		{}
+w2-ifna-005	D1	normal	1	1	=IFNA(#REF!,2)		{}
+w2-ifna-006	D1	normal	1	1	=IFNA("",5)		{}
+w2-ifna-007	D1	normal	1	1	=IFNA(A1,"fallback")	A1=blank	{}
+w2-ifna-008	D1	normal	1	1	=IFNA(A1,"fallback")	A1=e:#N/A	{}
+w2-ifna-009	D1	normal	1	1	=IFNA(A1,A2)	A1=e:#N/A;A2=n:9	{}
+w2-ifna-010	D1	normal	1	1	=IFNA(A1,B1)	A1=e:#N/A;B1=e:#VALUE!	{}
+w2-ifna-011	D1	normal	1	1	=IFNA(A1,A2)	A1=e:#DIV/0!;A2=n:0	{}
+w2-ifna-012	D1	normal	1	1	=IFNA(1/0,NA())		{}
+w2-ifna-013	D1	normal	1	1	=IFNA(TRUE,0)		{}
+w2-ifna-014	D1	normal	1	1	=IFNA(NA(),IFNA(NA(),"nested"))		{}
+w2-ifna-015	F1	dynamic	1	1	=IFNA({1,#N/A;3,4},{0,0;0,0})		{}
+w2-info-001	D1	normal	1	1	=INFO("directory")		{}
+w2-info-002	D1	normal	1	1	=INFO("numfile")		{}
+w2-info-003	D1	normal	1	1	=INFO("origin")		{}
+w2-info-004	D1	normal	1	1	=INFO("osversion")		{}
+w2-info-005	D1	normal	1	1	=INFO("recalc")		{}
+w2-info-006	D1	normal	1	1	=INFO("release")		{}
+w2-info-007	D1	normal	1	1	=INFO("system")		{}
+w2-info-008	D1	normal	1	1	=INFO("memavail")		{}
+w2-info-009	D1	normal	1	1	=INFO("memused")		{}
+w2-info-010	D1	normal	1	1	=INFO("totmem")		{}
+w2-info-011	D1	normal	1	1	=INFO(A1)	A1=t:system	{}
+w2-info-012	D1	normal	1	1	=INFO("not-an-info-type")		{}
+w2-info-013	D1	normal	1	1	=INFO("SYSTEM")		{}
+w2-info-014	D1	normal	1	1	=INFO(1)		{}
+w2-info-015	D1	normal	1	1	=INFO(A1)	A1=blank	{}
+w2-isblank-001	D1	normal	1	1	=ISBLANK(A1)	A1=blank	{}
+w2-isblank-002	D1	normal	1	1	=ISBLANK(A1)	A1=f:=""	{}
+w2-isblank-003	D1	normal	1	1	=ISBLANK(A1)	A1=n:0	{}
+w2-isblank-004	D1	normal	1	1	=ISBLANK(A1)	A1=b:0	{}
+w2-isblank-005	D1	normal	1	1	=ISBLANK(A1)	A1=e:#N/A	{}
+w2-isblank-006	D1	normal	1	1	=ISBLANK(A1)	A1=f:=""	{}
+w2-isblank-007	D1	normal	1	1	=SUM(--ISBLANK(A1:A3))	A1=blank;A2=f:="";A3=n:0	{}
+w2-isblank-008	D1	normal	1	1	=ISBLANK(A1)	A1=f:=NA()	{}
+w2-isblank-009	D1	normal	1	1	=ISBLANK(ROW())		{}
+w2-isblank-010	D1	normal	1	1	=ISBLANK(COLUMN())		{}
+w2-isblank-011	D1	normal	1	1	=ISBLANK(A1)	A1=f:=IF(TRUE,"","x")	{}
+w2-isblank-012	D1	normal	1	1	=ISBLANK(A1)	A1=f:=1+1	{}
+w2-isblank-013	D1	normal	1	1	=NOT(ISBLANK(A1))	A1=blank	{}
+w2-isblank-014	D1	normal	1	1	=ISBLANK(A1)*1	A1=blank	{}
+w2-isblank-015	D1	normal	1	1	=ISBLANK(A1:A1)	A1=blank	{}
+w2-iserr-001	D1	normal	1	1	=ISERR(#N/A)		{}
+w2-iserr-002	D1	normal	1	1	=ISERR(#VALUE!)		{}
+w2-iserr-003	D1	normal	1	1	=ISERR(#REF!)		{}
+w2-iserr-004	D1	normal	1	1	=ISERR(#DIV/0!)		{}
+w2-iserr-005	D1	normal	1	1	=ISERR(#NAME?)		{}
+w2-iserr-006	D1	normal	1	1	=ISERR(#NUM!)		{}
+w2-iserr-007	D1	normal	1	1	=ISERR(#NULL!)		{}
+w2-iserr-008	D1	normal	1	1	=ISERR(A1)	A1=e:#N/A	{}
+w2-iserr-009	D1	normal	1	1	=ISERR(1)		{}
+w2-iserr-010	D1	normal	1	1	=ISERR("x")		{}
+w2-iserr-011	D1	normal	1	1	=ISERR(A1)	A1=blank	{}
+w2-iserr-012	D1	normal	1	1	=ISERR(TRUE)		{}
+w2-iserr-013	D1	normal	1	1	=ISERR(A1)	A1=f:=1/0	{}
+w2-iserr-014	D1	normal	1	1	=ISERR(A1)	A1=f:=NA()	{}
+w2-iserr-015	D1	normal	1	1	=ISERR(IFERROR(#N/A,1))		{}
+w2-iserror-001	D1	normal	1	1	=ISERROR(#NULL!)		{}
+w2-iserror-002	D1	normal	1	1	=ISERROR(#DIV/0!)		{}
+w2-iserror-003	D1	normal	1	1	=ISERROR(#VALUE!)		{}
+w2-iserror-004	D1	normal	1	1	=ISERROR(#REF!)		{}
+w2-iserror-005	D1	normal	1	1	=ISERROR(#NAME?)		{}
+w2-iserror-006	D1	normal	1	1	=ISERROR(#NUM!)		{}
+w2-iserror-007	D1	normal	1	1	=ISERROR(#N/A)		{}
+w2-iserror-008	D1	normal	1	1	=ISERROR(INDEX(A1:A2,3))	A1=n:1;A2=n:2	{}
+w2-iserror-009	D1	normal	1	1	=ISERROR(A1)	A1=e:#N/A	{}
+w2-iserror-010	D1	normal	1	1	=ISERROR(1/0)		{}
+w2-iserror-011	D1	normal	1	1	=ISERROR(A1)	A1=n:1	{}
+w2-iserror-012	D1	normal	1	1	=ISERROR("x")		{}
+w2-iserror-013	D1	normal	1	1	=ISERROR(A1)	A1=blank	{}
+w2-iserror-014	D1	normal	1	1	=ISERROR(TRUE)		{}
+w2-iserror-015	D1	normal	1	1	=ISERROR("")		{}
+w2-iserror-016	D1	normal	1	1	=ISERROR(IFNA(#N/A,0))		{}
+w2-iseven-001	D1	normal	1	1	=ISEVEN(2)		{}
+w2-iseven-002	D1	normal	1	1	=ISEVEN(-2)		{}
+w2-iseven-003	D1	normal	1	1	=ISEVEN(3)		{}
+w2-iseven-004	D1	normal	1	1	=ISEVEN(2.5)		{}
+w2-iseven-005	D1	normal	1	1	=ISEVEN(2.9)		{}
+w2-iseven-006	D1	normal	1	1	=ISEVEN(0)		{}
+w2-iseven-007	D1	normal	1	1	=ISEVEN(A1)	A1=t:4	{}
+w2-iseven-008	D1	normal	1	1	=ISEVEN(A1)	A1=t:4.9	{}
+w2-iseven-009	D1	normal	1	1	=ISEVEN(A1)	A1=t:abc	{}
+w2-iseven-010	D1	normal	1	1	=ISEVEN(A1)	A1=blank	{}
+w2-iseven-011	D1	normal	1	1	=ISEVEN(TRUE)		{}
+w2-iseven-012	D1	normal	1	1	=ISEVEN(FALSE)		{}
+w2-iseven-013	D1	normal	1	1	=ISEVEN(A1)	A1=e:#N/A	{}
+w2-iseven-014	D1	normal	1	1	=ISEVEN("")		{}
+w2-iseven-015	D1	normal	1	1	=SUM(--ISEVEN({1,2,3,4}))		{}
+w2-isformula-001	D1	normal	1	1	=ISFORMULA(A1)	A1=f:=1+1	{}
+w2-isformula-002	D1	normal	1	1	=ISFORMULA(A1)	A1=n:2	{}
+w2-isformula-003	D1	normal	1	1	=ISFORMULA(A1)	A1=t:=1+1	{}
+w2-isformula-004	D1	normal	1	1	=ISFORMULA(A1)	A1=e:#N/A	{}
+w2-isformula-005	D1	normal	1	1	=ISFORMULA(A1)	A1=blank	{}
+w2-isformula-006	D1	normal	1	1	=ISFORMULA(A1)	A1=b:1	{}
+w2-isformula-007	D1	normal	1	1	=ISFORMULA(A1)	A1=f:=""	{}
+w2-isformula-008	D1	normal	1	1	=ISFORMULA(A1)	A1=f:=NA()	{}
+w2-isformula-009	D1	normal	1	1	=ISFORMULA(A1)	A1=f2:=1+1	{}
+w2-isformula-010	D1	normal	1	1	=ISFORMULA(ROW())		{}
+w2-isformula-011	D1	normal	1	1	=SUM(--ISFORMULA(A1:B2))	A1=f:=1;B1=n:2;A2=blank;B2=f2:=3	{}
+w2-isformula-012	D1	normal	1	1	=ISFORMULA(INDEX(A1:A2,1))	A1=f:=1+1;A2=n:2	{}
+w2-isformula-013	D1	normal	1	1	=ISFORMULA(OFFSET(A1,0,0))	A1=f:=1+1	{}
+w2-isformula-014	D1	normal	1	1	=ISFORMULA(A1#)	A1=f2:=SEQUENCE(2)	{}
+w2-isformula-015	D1	normal	1	1	=ISFORMULA(INDIRECT("A1"))	A1=f:=1+1	{}
+w2-islogical-001	D1	normal	1	1	=ISLOGICAL(TRUE)		{}
+w2-islogical-002	D1	normal	1	1	=ISLOGICAL(FALSE)		{}
+w2-islogical-003	D1	normal	1	1	=ISLOGICAL(1)		{}
+w2-islogical-004	D1	normal	1	1	=ISLOGICAL(0)		{}
+w2-islogical-005	D1	normal	1	1	=ISLOGICAL("TRUE")		{}
+w2-islogical-006	D1	normal	1	1	=ISLOGICAL(A1)	A1=b:1	{}
+w2-islogical-007	D1	normal	1	1	=ISLOGICAL(A1)	A1=blank	{}
+w2-islogical-008	D1	normal	1	1	=ISLOGICAL(A1)	A1=t:x	{}
+w2-islogical-009	D1	normal	1	1	=ISLOGICAL(A1)	A1=e:#N/A	{}
+w2-islogical-010	D1	normal	1	1	=ISLOGICAL(1=1)		{}
+w2-islogical-011	D1	normal	1	1	=ISLOGICAL(IF(TRUE,TRUE,FALSE))		{}
+w2-islogical-012	D1	normal	1	1	=ISLOGICAL(A1)	A1=f:=TRUE()	{}
+w2-islogical-013	D1	normal	1	1	=ISLOGICAL(A1)	A1=f:=IF(1=1,TRUE(),FALSE())	{}
+w2-islogical-014	D1	normal	1	1	=ISLOGICAL(OR(FALSE,TRUE))		{}
+w2-islogical-015	D1	normal	1	1	=ISLOGICAL(AND(TRUE,FALSE))		{}
+w2-isna-001	D1	normal	1	1	=ISNA(#N/A)		{}
+w2-isna-002	D1	normal	1	1	=ISNA(NA())		{}
+w2-isna-003	D1	normal	1	1	=ISNA(#VALUE!)		{}
+w2-isna-004	D1	normal	1	1	=ISNA(#REF!)		{}
+w2-isna-005	D1	normal	1	1	=ISNA(1)		{}
+w2-isna-006	D1	normal	1	1	=ISNA("x")		{}
+w2-isna-007	D1	normal	1	1	=ISNA(A1)	A1=blank	{}
+w2-isna-008	D1	normal	1	1	=ISNA(TRUE)		{}
+w2-isna-009	D1	normal	1	1	=ISNA(A1)	A1=e:#N/A	{}
+w2-isna-010	D1	normal	1	1	=ISNA(A1)	A1=e:#DIV/0!	{}
+w2-isna-011	D1	normal	1	1	=ISNA(A1)	A1=f:=NA()	{}
+w2-isna-012	D1	normal	1	1	=ISNA(IFNA(#N/A,0))		{}
+w2-isna-013	D1	normal	1	1	=ISNA(IFERROR(#N/A,0))		{}
+w2-isna-014	D1	normal	1	1	=ISNA(INDEX(A1:A3,4))	A1=n:1;A2=n:2;A3=n:3	{}
+w2-isna-015	D1	normal	1	1	=ISNA(MATCH(9,A1:A3,0))	A1=n:1;A2=n:2;A3=n:3	{}
+w2-isnontext-001	D1	normal	1	1	=ISNONTEXT(1)		{}
+w2-isnontext-002	D1	normal	1	1	=ISNONTEXT(TRUE)		{}
+w2-isnontext-003	D1	normal	1	1	=ISNONTEXT(A1)	A1=blank	{}
+w2-isnontext-004	D1	normal	1	1	=ISNONTEXT("")		{}
+w2-isnontext-005	D1	normal	1	1	=ISNONTEXT("1")		{}
+w2-isnontext-006	D1	normal	1	1	=ISNONTEXT(" ")		{}
+w2-isnontext-007	D1	normal	1	1	=ISNONTEXT(A1)	A1=t:abc	{}
+w2-isnontext-008	D1	normal	1	1	=ISNONTEXT(#N/A)		{}
+w2-isnontext-009	D1	normal	1	1	=ISNONTEXT(1/0)		{}
+w2-isnontext-010	D1	normal	1	1	=ISNONTEXT(A1)	A1=e:#VALUE!	{}
+w2-isnontext-011	D1	normal	1	1	=ISNONTEXT(A1)	A1=f:=""	{}
+w2-isnontext-012	D1	normal	1	1	=ISNONTEXT(A1)	A1=f:=1+1	{}
+w2-isnontext-013	D1	normal	1	1	=ISNONTEXT(A1)	A1=n:0	{}
+w2-isnontext-014	D1	normal	1	1	=ISNONTEXT(NOT(TRUE))		{}
+w2-isnontext-015	D1	normal	1	1	=ISNONTEXT(T("x"))		{}
+w2-isnumber-001	D1	normal	1	1	=ISNUMBER(1)		{}
+w2-isnumber-002	D1	normal	1	1	=ISNUMBER(1.5)		{}
+w2-isnumber-003	D1	normal	1	1	=ISNUMBER(-2)		{}
+w2-isnumber-004	D1	normal	1	1	=ISNUMBER(0)		{}
+w2-isnumber-005	D1	normal	1	1	=ISNUMBER("1")		{}
+w2-isnumber-006	D1	normal	1	1	=ISNUMBER("")		{}
+w2-isnumber-007	D1	normal	1	1	=ISNUMBER(TRUE)		{}
+w2-isnumber-008	D1	normal	1	1	=ISNUMBER(FALSE)		{}
+w2-isnumber-009	D1	normal	1	1	=ISNUMBER(A1)	A1=n:42	{}
+w2-isnumber-010	D1	normal	1	1	=ISNUMBER(A1)	A1=t:42	{}
+w2-isnumber-011	D1	normal	1	1	=ISNUMBER(A1)	A1=blank	{}
+w2-isnumber-012	D1	normal	1	1	=ISNUMBER(A1)	A1=b:1	{}
+w2-isnumber-013	D1	normal	1	1	=ISNUMBER(A1)	A1=e:#VALUE!	{}
+w2-isnumber-014	D1	normal	1	1	=ISNUMBER(1/0)		{}
+w2-isnumber-015	D1	normal	1	1	=ISNUMBER(A1)	A1=f:=1+1	{}
+w2-isodd-001	D1	normal	1	1	=ISODD(3)		{}
+w2-isodd-002	D1	normal	1	1	=ISODD(-3)		{}
+w2-isodd-003	D1	normal	1	1	=ISODD(2)		{}
+w2-isodd-004	D1	normal	1	1	=ISODD(0)		{}
+w2-isodd-005	D1	normal	1	1	=ISODD(3.9)		{}
+w2-isodd-006	D1	normal	1	1	=ISODD(2.9)		{}
+w2-isodd-007	D1	normal	1	1	=ISODD(A1)	A1=t:5	{}
+w2-isodd-008	D1	normal	1	1	=ISODD(A1)	A1=t:abc	{}
+w2-isodd-009	D1	normal	1	1	=ISODD(A1)	A1=blank	{}
+w2-isodd-010	D1	normal	1	1	=ISODD(TRUE)		{}
+w2-isodd-011	D1	normal	1	1	=ISODD(FALSE)		{}
+w2-isodd-012	D1	normal	1	1	=ISODD(A1)	A1=e:#N/A	{}
+w2-isodd-013	D1	normal	1	1	=ISODD("")		{}
+w2-isodd-014	D1	normal	1	1	=SUM(--ISODD({1,2,3,4}))		{}
+w2-isodd-015	D1	normal	1	1	=NOT(ISODD(2))		{}
+w2-isref-001	D1	normal	1	1	=ISREF(A1)		{}
+w2-isref-002	D1	normal	1	1	=ISREF(A1:B2)		{}
+w2-isref-003	D1	normal	1	1	=ISREF(1)		{}
+w2-isref-004	D1	normal	1	1	=ISREF("A1")		{}
+w2-isref-005	D1	normal	1	1	=ISREF(TRUE)		{}
+w2-isref-006	D1	normal	1	1	=ISREF(INDIRECT("A1"))		{}
+w2-isref-007	D1	normal	1	1	=ISREF(OFFSET(A1,1,1))		{}
+w2-isref-008	D1	normal	1	1	=ISREF(INDEX(A1:B2,1,1))		{}
+w2-isref-009	D1	normal	1	1	=ISREF(CHOOSE(1,A1,B1))		{}
+w2-isref-010	D1	normal	1	1	=ISREF(ROW())		{}
+w2-isref-011	D1	normal	1	1	=ISREF(COLUMN())		{}
+w2-isref-012	D1	normal	1	1	=ISREF(A1)	A1=e:#N/A	{}
+w2-isref-013	D1	normal	1	1	=ISREF(A1)	A1=blank	{}
+w2-isref-014	D1	normal	1	1	=ISREF(#REF!)		{}
+w2-isref-015	D1	normal	1	1	=ISREF(A1#)	A1=f2:=SEQUENCE(2)	{}
+w2-istext-001	D1	normal	1	1	=ISTEXT("")		{}
+w2-istext-002	D1	normal	1	1	=ISTEXT("abc")		{}
+w2-istext-003	D1	normal	1	1	=ISTEXT("1")		{}
+w2-istext-004	D1	normal	1	1	=ISTEXT(1)		{}
+w2-istext-005	D1	normal	1	1	=ISTEXT(TRUE)		{}
+w2-istext-006	D1	normal	1	1	=ISTEXT(A1)	A1=f:=""	{}
+w2-istext-007	D1	normal	1	1	=ISTEXT(A1)	A1=blank	{}
+w2-istext-008	D1	normal	1	1	=ISTEXT(A1)	A1=n:0	{}
+w2-istext-009	D1	normal	1	1	=ISTEXT(A1)	A1=b:1	{}
+w2-istext-010	D1	normal	1	1	=ISTEXT(A1)	A1=e:#N/A	{}
+w2-istext-011	D1	normal	1	1	=ISTEXT(T(1))		{}
+w2-istext-012	D1	normal	1	1	=ISTEXT(A1)	A1=f:=""	{}
+w2-istext-013	D1	normal	1	1	=ISTEXT(A1)	A1=f:=1&""	{}
+w2-istext-014	D1	normal	1	1	=ISTEXT(CHAR(65))		{}
+w2-istext-015	D1	normal	1	1	=ISTEXT("🙂")		{}
+w2-leftb-001	D1	normal	1	1	=LEFTB("abc",2)		{}
+w2-leftb-002	D1	normal	1	1	=LEFTB("abc")		{}
+w2-leftb-003	D1	normal	1	1	=LEFTB("abc",0)		{}
+w2-leftb-004	D1	normal	1	1	=LEFTB("abc",-1)		{}
+w2-leftb-005	D1	normal	1	1	=LEFTB("abc",99)		{}
+w2-leftb-006	D1	normal	1	1	=LEFTB("漢字ab",2)		{}
+w2-leftb-007	D1	normal	1	1	=LEFTB("漢字ab",4)		{}
+w2-leftb-008	D1	normal	1	1	=LEFTB("ｶﾀｶﾅ",4)		{}
+w2-leftb-009	D1	normal	1	1	=LEFTB(A1)	A1=t:é漢abc	{}
+w2-leftb-010	D1	normal	1	1	=LEFTB(12345,3)		{}
+w2-leftb-011	D1	normal	1	1	=LEFTB(TRUE,2)		{}
+w2-leftb-012	D1	normal	1	1	=LEFTB(A1)	A1=blank	{}
+w2-leftb-013	D1	normal	1	1	=LEFTB(A1)	A1=e:#N/A	{}
+w2-leftb-014	D1	normal	1	1	=LEFTB("🙂ab",2)		{}
+w2-leftb-015	D1	normal	1	1	=LEFTB(A1,"2")	A1=t:abcd	{}
+w2-lenb-001	D1	normal	1	1	=LENB("abc")		{}
+w2-lenb-002	D1	normal	1	1	=LENB("")		{}
+w2-lenb-003	D1	normal	1	1	=LENB(A1)	A1=blank	{}
+w2-lenb-004	D1	normal	1	1	=LENB(123)		{}
+w2-lenb-005	D1	normal	1	1	=LENB(TRUE)		{}
+w2-lenb-006	D1	normal	1	1	=LENB("漢字")		{}
+w2-lenb-007	D1	normal	1	1	=LENB("ｶﾀｶﾅ")		{}
+w2-lenb-008	D1	normal	1	1	=LENB("é")		{}
+w2-lenb-009	D1	normal	1	1	=LENB("🙂")		{}
+w2-lenb-010	D1	normal	1	1	=LENB(A1)	A1=t:漢abc	{}
+w2-lenb-011	D1	normal	1	1	=LENB(A1)	A1=e:#N/A	{}
+w2-lenb-012	D1	normal	1	1	=LENB(CHAR(10))		{}
+w2-lenb-013	D1	normal	1	1	=LENB("a b")		{}
+w2-lenb-014	D1	normal	1	1	=LENB("é")		{}
+w2-lenb-015	D1	normal	1	1	=LENB(LEFTB("漢字ab",4))		{}
+w2-midb-001	D1	normal	1	1	=MIDB("abcdef",2,3)		{}
+w2-midb-002	D1	normal	1	1	=MIDB("abcdef",2)		{}
+w2-midb-003	D1	normal	1	1	=MIDB("abcdef",1,0)		{}
+w2-midb-004	D1	normal	1	1	=MIDB("abcdef",0,2)		{}
+w2-midb-005	D1	normal	1	1	=MIDB("abcdef",-1,2)		{}
+w2-midb-006	D1	normal	1	1	=MIDB("abcdef",99,2)		{}
+w2-midb-007	D1	normal	1	1	=MIDB("abcdef",2,99)		{}
+w2-midb-008	D1	normal	1	1	=MIDB("漢字ab",1,4)		{}
+w2-midb-009	D1	normal	1	1	=MIDB("漢字ab",3,2)		{}
+w2-midb-010	D1	normal	1	1	=MIDB("ｶﾀｶﾅ",1,2)		{}
+w2-midb-011	D1	normal	1	1	=MIDB(A1,3,2)	A1=t:xx漢字yy	{}
+w2-midb-012	D1	normal	1	1	=MIDB(123456,"2","3")		{}
+w2-midb-013	D1	normal	1	1	=MIDB(TRUE,2,2)		{}
+w2-midb-014	D1	normal	1	1	=MIDB(A1)	A1=blank	{}
+w2-midb-015	D1	normal	1	1	=MIDB(A1)	A1=e:#N/A	{}
+w2-n-001	D1	normal	1	1	=N(1)		{}
+w2-n-002	D1	normal	1	1	=N(-2.5)		{}
+w2-n-003	D1	normal	1	1	=N(TRUE)		{}
+w2-n-004	D1	normal	1	1	=N(FALSE)		{}
+w2-n-005	D1	normal	1	1	=N("1")		{}
+w2-n-006	D1	normal	1	1	=N("")		{}
+w2-n-007	D1	normal	1	1	=N(A1)	A1=blank	{}
+w2-n-008	D1	normal	1	1	=N(A1)	A1=n:12	{}
+w2-n-009	D1	normal	1	1	=N(A1)	A1=t:abc	{}
+w2-n-010	D1	normal	1	1	=N(A1)	A1=e:#N/A	{}
+w2-n-011	D1	normal	1	1	=N(DATE(2020,1,1))		{}
+w2-n-012	D1	normal	1	1	=N(TIME(12,0,0))		{}
+w2-n-013	D1	normal	1	1	=N(DATE(1900,1,1))		{}
+w2-n-014	D1	normal	1	1	=N(IF(TRUE,5,"x"))		{}
+w2-n-015	D1	normal	1	1	=N(A1)	A1=b:0	{}
+w2-na-001	D1	normal	1	1	=NA()		{}
+w2-na-002	D1	normal	1	1	=ISNA(NA())		{}
+w2-na-003	D1	normal	1	1	=IFNA(NA(),0)		{}
+w2-na-004	D1	normal	1	1	=IFERROR(NA(),"x")		{}
+w2-na-005	D1	normal	1	1	=TYPE(NA())		{}
+w2-na-006	D1	normal	1	1	=IF(ISNA(NA()),"missing","ok")		{}
+w2-na-007	D1	normal	1	1	=ERROR.TYPE(NA())		{}
+w2-na-008	D1	normal	1	1	=ISERROR(NA())		{}
+w2-na-009	D1	normal	1	1	=NA()+ISNA(A1)	A1=f:=NA()	{}
+w2-na-010	D1	normal	1	1	=IF(NA(),1,2)		{}
+w2-na-011	D1	normal	1	1	=SUM(NA(),1)		{}
+w2-na-012	D1	normal	1	1	=IFNA(NA(),NA())		{}
+w2-na-013	D1	normal	1	1	=NA()+0		{}
+w2-na-014	D1	normal	1	1	=IF(ISERROR(NA()),"error","ok")		{}
+w2-na-015	D1	normal	1	1	=COUNT(NA())		{}
+w2-numbervalue-001	D1	normal	1	1	=NUMBERVALUE("2.500,27",",",".")		{}
+w2-numbervalue-002	D1	normal	1	1	=NUMBERVALUE("1,234.50",".",",")		{}
+w2-numbervalue-003	D1	normal	1	1	=NUMBERVALUE(" 3 000 ")		{}
+w2-numbervalue-004	D1	normal	1	1	=NUMBERVALUE("")		{}
+w2-numbervalue-005	D1	normal	1	1	=NUMBERVALUE("3.5%",".",",")		{}
+w2-numbervalue-006	D1	normal	1	1	=NUMBERVALUE("9%%",".",",")		{}
+w2-numbervalue-007	D1	normal	1	1	=NUMBERVALUE("-1.234,56",",",".")		{}
+w2-numbervalue-008	D1	normal	1	1	=NUMBERVALUE("1.234,5.6",",",".")		{}
+w2-numbervalue-009	D1	normal	1	1	=NUMBERVALUE("1,2,3",",",".")		{}
+w2-numbervalue-010	D1	normal	1	1	=NUMBERVALUE(A1)	A1=n:12.5	{}
+w2-numbervalue-011	D1	normal	1	1	=NUMBERVALUE(A1)	A1=blank	{}
+w2-numbervalue-012	D1	normal	1	1	=NUMBERVALUE("١٢٫٥","٫","٬")		{}
+w2-numbervalue-013	D1	normal	1	1	=NUMBERVALUE(A1)	A1=e:#N/A	{}
+w2-numbervalue-014	D1	normal	1	1	=NUMBERVALUE("abc")		{}
+w2-numbervalue-015	D1	normal	1	1	=NUMBERVALUE("1,25",",x","y")		{}
+w2-phonetic-001	D1	normal	1	1	=PHONETIC(A1)	A1=t:漢字	{}
+w2-phonetic-002	D1	normal	1	1	=PHONETIC(A1)	A1=t:日本語	{}
+w2-phonetic-003	D1	normal	1	1	=PHONETIC(A1)	A1=t:ひらがな	{}
+w2-phonetic-004	D1	normal	1	1	=PHONETIC(A1)	A1=t:カタカナ	{}
+w2-phonetic-005	D1	normal	1	1	=PHONETIC(A1)	A1=t:ABC123	{}
+w2-phonetic-006	D1	normal	1	1	=PHONETIC(A1)	A1=f:=""	{}
+w2-phonetic-007	D1	normal	1	1	=PHONETIC(A1)	A1=blank	{}
+w2-phonetic-008	D1	normal	1	1	=PHONETIC(A1)	A1=n:123	{}
+w2-phonetic-009	D1	normal	1	1	=PHONETIC(A1)	A1=b:1	{}
+w2-phonetic-010	D1	normal	1	1	=PHONETIC(A1)	A1=e:#N/A	{}
+w2-phonetic-011	D1	normal	1	1	=PHONETIC(A1)	A1=f:=A2;A2=t:漢字	{}
+w2-phonetic-012	D1	normal	1	1	=PHONETIC(A1&" "&B1)	A1=t:東京;B1=t:大阪	{}
+w2-phonetic-013	D1	normal	1	1	=PHONETIC("東京"&CHAR(10)&"大阪")		{}
+w2-phonetic-014	D1	normal	1	1	=PHONETIC("髙橋")		{}
+w2-phonetic-015	D1	normal	1	1	=TYPE(PHONETIC(A1))	A1=t:漢字	{}
+w2-replaceb-001	D1	normal	1	1	=REPLACEB("abcdef",2,3,"XY")		{}
+w2-replaceb-002	D1	normal	1	1	=REPLACEB("abcdef",1,0,"X")		{}
+w2-replaceb-003	D1	normal	1	1	=REPLACEB("abcdef",1,6,"")		{}
+w2-replaceb-004	D1	normal	1	1	=REPLACEB("abcdef",7,2,"X")		{}
+w2-replaceb-005	D1	normal	1	1	=REPLACEB("abcdef",0,2,"X")		{}
+w2-replaceb-006	D1	normal	1	1	=REPLACEB("abcdef",2,-1,"X")		{}
+w2-replaceb-007	D1	normal	1	1	=REPLACEB("abcdef",2,99,"X")		{}
+w2-replaceb-008	D1	normal	1	1	=REPLACEB("漢字ab",1,4,"XY")		{}
+w2-replaceb-009	D1	normal	1	1	=REPLACEB("漢字ab",3,2,"Z")		{}
+w2-replaceb-010	D1	normal	1	1	=REPLACEB("ｶﾀｶﾅ",1,2,"A")		{}
+w2-replaceb-011	D1	normal	1	1	=REPLACEB(A1,2,2,"!")	A1=t:abcd	{}
+w2-replaceb-012	D1	normal	1	1	=REPLACEB(123456,"2",2,"")		{}
+w2-replaceb-013	D1	normal	1	1	=REPLACEB(TRUE,2,2,"X")		{}
+w2-replaceb-014	D1	normal	1	1	=REPLACEB(A1,1,1,B1)	A1=blank;B1=blank	{}
+w2-replaceb-015	D1	normal	1	1	=REPLACEB(A1,1,1,"X")	A1=e:#N/A	{}
+w2-rept-001	D1	normal	1	1	=REPT("ab",3)		{}
+w2-rept-002	D1	normal	1	1	=REPT("x",0)		{}
+w2-rept-003	D1	normal	1	1	=REPT("x",-1)		{}
+w2-rept-004	D1	normal	1	1	=REPT("",5)		{}
+w2-rept-005	D1	normal	1	1	=REPT("漢",3)		{}
+w2-rept-006	D1	normal	1	1	=REPT("🙂",2)		{}
+w2-rept-007	D1	normal	1	1	=REPT(A1,3)	A1=t:ha	{}
+w2-rept-008	D1	normal	1	1	=REPT(12,2)		{}
+w2-rept-009	D1	normal	1	1	=REPT(TRUE,2)		{}
+w2-rept-010	D1	normal	1	1	=REPT(A1,2)	A1=blank	{}
+w2-rept-011	D1	normal	1	1	=REPT(A1,2)	A1=e:#N/A	{}
+w2-rept-012	D1	normal	1	1	=REPT("x",2.9)		{}
+w2-rept-013	D1	normal	1	1	=REPT("x","3")		{}
+w2-rept-014	D1	normal	1	1	=REPT("x",32767)		{}
+w2-rept-015	D1	normal	1	1	=REPT(CHAR(10),2)		{}
+w2-rightb-001	D1	normal	1	1	=RIGHTB("abc",2)		{}
+w2-rightb-002	D1	normal	1	1	=RIGHTB("abc")		{}
+w2-rightb-003	D1	normal	1	1	=RIGHTB("abc",0)		{}
+w2-rightb-004	D1	normal	1	1	=RIGHTB("abc",-1)		{}
+w2-rightb-005	D1	normal	1	1	=RIGHTB("abc",99)		{}
+w2-rightb-006	D1	normal	1	1	=RIGHTB("漢字ab",4)		{}
+w2-rightb-007	D1	normal	1	1	=RIGHTB("漢字ab",2)		{}
+w2-rightb-008	D1	normal	1	1	=RIGHTB("ｶﾀｶﾅ",4)		{}
+w2-rightb-009	D1	normal	1	1	=RIGHTB(A1)	A1=t:ab漢字	{}
+w2-rightb-010	D1	normal	1	1	=RIGHTB(12345,3)		{}
+w2-rightb-011	D1	normal	1	1	=RIGHTB(TRUE,2)		{}
+w2-rightb-012	D1	normal	1	1	=RIGHTB(A1)	A1=blank	{}
+w2-rightb-013	D1	normal	1	1	=RIGHTB(A1)	A1=e:#N/A	{}
+w2-rightb-014	D1	normal	1	1	=RIGHTB("🙂ab",2)		{}
+w2-rightb-015	D1	normal	1	1	=RIGHTB(A1,"2")	A1=t:abcd	{}
+w2-searchb-001	D1	normal	1	1	=SEARCHB("b","abc")		{}
+w2-searchb-002	D1	normal	1	1	=SEARCHB("B","abc")		{}
+w2-searchb-003	D1	normal	1	1	=SEARCHB("bc","abcbc")		{}
+w2-searchb-004	D1	normal	1	1	=SEARCHB("bc","abcbc",3)		{}
+w2-searchb-005	D1	normal	1	1	=SEARCHB("z","abc")		{}
+w2-searchb-006	D1	normal	1	1	=SEARCHB("","abc")		{}
+w2-searchb-007	D1	normal	1	1	=SEARCHB("a","abc",0)		{}
+w2-searchb-008	D1	normal	1	1	=SEARCHB("a","abc",99)		{}
+w2-searchb-009	D1	normal	1	1	=SEARCHB("?","abc")		{}
+w2-searchb-010	D1	normal	1	1	=SEARCHB("*","abc")		{}
+w2-searchb-011	D1	normal	1	1	=SEARCHB("漢","a漢b")		{}
+w2-searchb-012	D1	normal	1	1	=SEARCHB("漢","a漢b",3)		{}
+w2-searchb-013	D1	normal	1	1	=SEARCHB("ab","漢ab")		{}
+w2-searchb-014	D1	normal	1	1	=SEARCHB(A1,B1)	A1=t:B;B1=t:abc	{}
+w2-searchb-015	D1	normal	1	1	=SEARCHB(A1,B1)	A1=blank;B1=t:abc	{}
+w2-searchb-016	D1	normal	1	1	=SEARCHB(A1,B1)	A1=t:a;B1=e:#N/A	{}
+w2-searchb-017	D1	normal	1	1	=SEARCHB("b","abc","2")		{}
+w2-sheet-001	D1	normal	1	1	=SHEET()		{}
+w2-sheet-002	D1	normal	1	1	=SHEET(A1)		{}
+w2-sheet-003	D1	normal	1	1	=SHEET(A1:B2)		{}
+w2-sheet-004	D1	normal	1	1	=SHEET(Data!A1)		{"sheets":["Probe","Data"]}
+w2-sheet-005	D1	normal	1	1	=SHEET(Data!A1:B2)		{"sheets":["Probe","Data"]}
+w2-sheet-006	D1	normal	1	1	=SHEET(Data!H20)		{"sheets":["Probe","Data"]}
+w2-sheet-007	D1	normal	1	1	=SHEET(ScopedName)		{"sheets":["Probe","Data"],"hostSheet":"Data","names":[{"scope":"Data","name":"ScopedName","ref":"$A$1"}]}
+w2-sheet-008	D1	normal	1	1	=SHEET(BookName)		{"sheets":["Probe","Data"],"names":[{"scope":"*","name":"BookName","ref":"Data!$A$1"}]}
+w2-sheet-009	D1	normal	1	1	=SHEET(INDIRECT("Data!A1"))		{"sheets":["Probe","Data"]}
+w2-sheet-010	D1	normal	1	1	=SHEET(INDIRECT("'Data One'!A1"))		{"sheets":["Probe","Data One"]}
+w2-sheet-011	D1	normal	1	1	=SHEET(Data!A1)		{"sheets":["Data","Probe"],"hostSheet":"Probe"}
+w2-sheet-012	D1	normal	1	1	=SHEET(INDIRECT("Probe!A1"))		{}
+w2-sheet-013	D1	normal	1	1	=SHEET(A1#)	A1=f2:=SEQUENCE(2)	{}
+w2-sheet-014	D1	normal	1	1	=SHEET(#REF!)		{}
+w2-sheet-015	D1	normal	1	1	=SHEET("Data!A1")		{"sheets":["Probe","Data"]}
+w2-sheets-001	D1	normal	1	1	=SHEETS()		{}
+w2-sheets-002	D1	normal	1	1	=SHEETS(Probe!A1)		{}
+w2-sheets-003	D1	normal	1	1	=SHEETS(Probe!A1:B2)		{}
+w2-sheets-004	D1	normal	1	1	=SHEETS(Probe!A1:H20)		{}
+w2-sheets-005	D1	normal	1	1	=SHEETS(Data!A1)		{"sheets":["Probe","Data"]}
+w2-sheets-006	D1	normal	1	1	=SHEETS(Probe:Data!A1)		{"sheets":["Probe","Data"]}
+w2-sheets-007	D1	normal	1	1	=SHEETS(Data:Probe!A1)		{"sheets":["Probe","Data"]}
+w2-sheets-008	D1	normal	1	1	=SHEETS(BookRange)		{"sheets":["Probe","Data"],"names":[{"scope":"*","name":"BookRange","ref":"Data!$A$1:$B$2"}]}
+w2-sheets-009	D1	normal	1	1	=SHEETS(ScopedRange)		{"sheets":["Probe","Data"],"hostSheet":"Data","names":[{"scope":"Data","name":"ScopedRange","ref":"$A$1:$B$2"}]}
+w2-sheets-010	D1	normal	1	1	=SHEETS(INDIRECT("Data!A1"))		{"sheets":["Probe","Data"]}
+w2-sheets-011	D1	normal	1	1	=SHEETS(A1#)	A1=f2:=SEQUENCE(2)	{}
+w2-sheets-012	D1	normal	1	1	=SHEETS("Data!A1")		{"sheets":["Probe","Data"]}
+w2-sheets-013	D1	normal	1	1	=SHEETS(#REF!)		{}
+w2-sheets-014	D1	normal	1	1	=SUM(SHEETS(Data:Probe!A1),1)		{"sheets":["Probe","Data"]}
+w2-sheets-015	D1	normal	1	1	=SHEETS(CHOOSE(1,Data!A1))		{"sheets":["Probe","Data"]}
+w2-t-001	D1	normal	1	1	=T("abc")		{}
+w2-t-002	D1	normal	1	1	=T("")		{}
+w2-t-003	D1	normal	1	1	=T(123)		{}
+w2-t-004	D1	normal	1	1	=T(TRUE)		{}
+w2-t-005	D1	normal	1	1	=T(A1)	A1=t:001	{}
+w2-t-006	D1	normal	1	1	=T(A1)	A1=n:1	{}
+w2-t-007	D1	normal	1	1	=T(A1)	A1=blank	{}
+w2-t-008	D1	normal	1	1	=T(A1)	A1=b:1	{}
+w2-t-009	D1	normal	1	1	=T(A1)	A1=e:#N/A	{}
+w2-t-010	D1	normal	1	1	=T(A1)	A1=f:=""	{}
+w2-t-011	D1	normal	1	1	=T(A1)	A1=f:="x"	{}
+w2-t-012	D1	normal	1	1	=T(DATE(2020,1,1))		{}
+w2-t-013	D1	normal	1	1	=T(IF(TRUE,"x",1))		{}
+w2-t-014	D1	normal	1	1	=T(CHAR(65))		{}
+w2-t-015	D1	normal	1	1	=T(UNICHAR(27721))		{}
+w2-textafter-001	D1	normal	1	1	=TEXTAFTER("Red riding hood's, red hood","hood")		{}
+w2-textafter-002	D1	normal	1	1	=TEXTAFTER("a:b:c",":")		{}
+w2-textafter-003	D1	normal	1	1	=TEXTAFTER("a:b:c",":",2)		{}
+w2-textafter-004	D1	normal	1	1	=TEXTAFTER("a:b:c",":",-1)		{}
+w2-textafter-005	D1	normal	1	1	=TEXTAFTER("abABcd","ab",1,0)		{}
+w2-textafter-006	D1	normal	1	1	=TEXTAFTER("abABcd","ab",1,1)		{}
+w2-textafter-007	D1	normal	1	1	=TEXTAFTER(12345,"3")		{}
+w2-textafter-008	D1	normal	1	1	=TEXTAFTER("abc","abc",1,0,1)		{}
+w2-textafter-009	D1	normal	1	1	=TEXTAFTER("",":")		{}
+w2-textafter-010	D1	normal	1	1	=TEXTAFTER("abc","x",1,0,0,"none")		{}
+w2-textafter-011	D1	normal	1	1	=TEXTAFTER("abc","",1)		{}
+w2-textafter-012	D1	normal	1	1	=TEXTAFTER("abc","",-1)		{}
+w2-textafter-013	D1	normal	1	1	=TEXTAFTER("a:b",":",0)		{}
+w2-textafter-014	D1	normal	1	1	=TEXTAFTER(A1,":")	A1=e:#N/A	{}
+w2-textafter-015	D1	normal	1	1	=TEXTAFTER("東京:大阪:京都",":",-1)		{}
+w2-textbefore-001	D1	normal	1	1	=TEXTBEFORE("Red riding hood's, red hood","hood")		{}
+w2-textbefore-002	D1	normal	1	1	=TEXTBEFORE("a:b:c",":")		{}
+w2-textbefore-003	D1	normal	1	1	=TEXTBEFORE("a:b:c",":",2)		{}
+w2-textbefore-004	D1	normal	1	1	=TEXTBEFORE("a:b:c",":",-1)		{}
+w2-textbefore-005	D1	normal	1	1	=TEXTBEFORE("ABab","ab",1,0)		{}
+w2-textbefore-006	D1	normal	1	1	=TEXTBEFORE("ABab","ab",1,1)		{}
+w2-textbefore-007	D1	normal	1	1	=TEXTBEFORE(12345,"3")		{}
+w2-textbefore-008	D1	normal	1	1	=TEXTBEFORE("abc","abc",1,0,1)		{}
+w2-textbefore-009	D1	normal	1	1	=TEXTBEFORE("","x")		{}
+w2-textbefore-010	D1	normal	1	1	=TEXTBEFORE("abc","x",1,0,0,"none")		{}
+w2-textbefore-011	D1	normal	1	1	=TEXTBEFORE("abc","",1)		{}
+w2-textbefore-012	D1	normal	1	1	=TEXTBEFORE("abc","",-1)		{}
+w2-textbefore-013	D1	normal	1	1	=TEXTBEFORE("a:b",":",0)		{}
+w2-textbefore-014	D1	normal	1	1	=TEXTBEFORE(A1,":")	A1=e:#N/A	{}
+w2-textbefore-015	D1	normal	1	1	=TEXTBEFORE("東京:大阪:京都",":",-1)		{}
+w2-textsplit-001	F1	dynamic	1	1	=TEXTSPLIT("a,b,c",",")		{}
+w2-textsplit-002	F1	dynamic	1	1	=TEXTSPLIT("1,2;3,4",",",";")		{}
+w2-textsplit-003	F1	dynamic	1	1	=TEXTSPLIT("a,,b",",")		{}
+w2-textsplit-004	F1	dynamic	1	1	=TEXTSPLIT("a,,b",",",,TRUE)		{}
+w2-textsplit-005	F1	dynamic	1	1	=TEXTSPLIT("a;b;c",,";")		{}
+w2-textsplit-006	F1	dynamic	1	1	=TEXTSPLIT("a.b-c",{".","-"})		{}
+w2-textsplit-007	F1	dynamic	1	1	=TEXTSPLIT("a.b-c",,{".","-"})		{}
+w2-textsplit-008	F1	dynamic	1	1	=TEXTSPLIT("aXbXc","x",,FALSE,1)		{}
+w2-textsplit-009	F1	dynamic	1	1	=TEXTSPLIT("a,b;c",",",";",FALSE,0,0)		{}
+w2-textsplit-010	F1	dynamic	1	1	=TEXTSPLIT("a,b;c",",",";")		{}
+w2-textsplit-011	F1	dynamic	1	1	=TEXTSPLIT("東京,大阪,京都","、")		{}
+w2-textsplit-012	F1	dynamic	1	1	=TEXTSPLIT(",a,",",")		{}
+w2-textsplit-013	F1	dynamic	1	1	=TEXTSPLIT(A1,",")	A1=e:#N/A	{}
+w2-textsplit-014	F1	dynamic	1	1	=TEXTSPLIT(12345,"3")		{}
+w2-textsplit-015	E1	dynamic	1	1	=TEXTSPLIT("A,a;B,b",{",",";"},,TRUE,1)		{}
+w2-true-001	D1	normal	1	1	=TRUE()		{}
+w2-true-002	D1	normal	1	1	=NOT(TRUE())		{}
+w2-true-003	D1	normal	1	1	=IF(TRUE(),"yes","no")		{}
+w2-true-004	D1	normal	1	1	=TRUE()=1		{}
+w2-true-005	D1	normal	1	1	=TYPE(TRUE())		{}
+w2-true-006	D1	normal	1	1	=ISLOGICAL(TRUE())		{}
+w2-true-007	D1	normal	1	1	=SUM(TRUE(),2)		{}
+w2-true-008	D1	normal	1	1	=IF(TRUE(),NA(),7)		{}
+w2-true-009	D1	normal	1	1	=TRUE()&"!"		{}
+w2-true-010	D1	normal	1	1	=COUNT(TRUE(),A1)	A1=f:=TRUE()	{}
+w2-true-011	D1	normal	1	1	=AND(TRUE(),TRUE)		{}
+w2-true-012	D1	normal	1	1	=OR(TRUE(),FALSE)		{}
+w2-true-013	D1	normal	1	1	=IF(TRUE(),A1,A2)	A1=n:8;A2=n:9	{}
+w2-true-014	D1	normal	1	1	=TRUE()<>FALSE()		{}
+w2-true-015	D1	normal	1	1	=IF(TRUE(),TRUE(),FALSE())		{}
+w2-type-001	D1	normal	1	1	=TYPE(1)		{}
+w2-type-002	D1	normal	1	1	=TYPE("x")		{}
+w2-type-003	D1	normal	1	1	=TYPE(TRUE)		{}
+w2-type-004	D1	normal	1	1	=TYPE(FALSE)		{}
+w2-type-005	D1	normal	1	1	=TYPE(#N/A)		{}
+w2-type-006	D1	normal	1	1	=TYPE(A1)	A1=n:1	{}
+w2-type-007	D1	normal	1	1	=TYPE(A1)	A1=t:1	{}
+w2-type-008	D1	normal	1	1	=TYPE(A1)	A1=b:0	{}
+w2-type-009	D1	normal	1	1	=TYPE(A1)	A1=blank	{}
+w2-type-010	D1	normal	1	1	=TYPE(A1)	A1=e:#DIV/0!	{}
+w2-type-011	D1	normal	1	1	=TYPE(A1)	A1=f:=1+1	{}
+w2-type-012	D1	normal	1	1	=TYPE(A1)	A1=f:=""	{}
+w2-type-013	D1	normal	1	1	=TYPE(A1:B2)	A1=t:x;B1=n:1;A2=b:0;B2=e:#N/A	{}
+w2-type-014	D1	normal	1	1	=TYPE(ROW())		{}
+w2-type-015	D1	normal	1	1	=TYPE(CHAR(65))		{}
+w2-type-016	F1	dynamic	1	1	=TYPE({1,"x";TRUE,FALSE})		{}
+w2-unichar-001	D1	normal	1	1	=UNICHAR(65)		{}
+w2-unichar-002	D1	normal	1	1	=UNICHAR(0)		{}
+w2-unichar-003	D1	normal	1	1	=UNICHAR(32)		{}
+w2-unichar-004	D1	normal	1	1	=UNICHAR(255)		{}
+w2-unichar-005	D1	normal	1	1	=UNICHAR(256)		{}
+w2-unichar-006	D1	normal	1	1	=UNICHAR(27721)		{}
+w2-unichar-007	D1	normal	1	1	=UNICHAR(128512)		{}
+w2-unichar-008	D1	normal	1	1	=UNICHAR(1114111)		{}
+w2-unichar-009	D1	normal	1	1	=UNICHAR(1114112)		{}
+w2-unichar-010	D1	normal	1	1	=UNICHAR(-1)		{}
+w2-unichar-011	D1	normal	1	1	=UNICHAR(65.9)		{}
+w2-unichar-012	D1	normal	1	1	=UNICHAR("66")		{}
+w2-unichar-013	D1	normal	1	1	=UNICHAR(A1)	A1=n:9731	{}
+w2-unichar-014	D1	normal	1	1	=UNICHAR(A1)	A1=blank	{}
+w2-unichar-015	D1	normal	1	1	=UNICHAR(A1)	A1=e:#N/A	{}
+w2-unichar-016	D1	normal	1	1	=UNICHAR(55296)		{}
+w2-unicode-001	D1	normal	1	1	=UNICODE("A")		{}
+w2-unicode-002	D1	normal	1	1	=UNICODE("漢")		{}
+w2-unicode-003	D1	normal	1	1	=UNICODE("🙂")		{}
+w2-unicode-004	D1	normal	1	1	=UNICODE("é")		{}
+w2-unicode-005	D1	normal	1	1	=UNICODE("")		{}
+w2-unicode-006	D1	normal	1	1	=UNICODE(A1)	A1=blank	{}
+w2-unicode-007	D1	normal	1	1	=UNICODE(65)		{}
+w2-unicode-008	D1	normal	1	1	=UNICODE(TRUE)		{}
+w2-unicode-009	D1	normal	1	1	=UNICODE(A1)	A1=t:  A	{}
+w2-unicode-010	D1	normal	1	1	=UNICODE(A1)	A1=e:#N/A	{}
+w2-unicode-011	D1	normal	1	1	=UNICODE(UNICHAR(9731))		{}
+w2-unicode-012	D1	normal	1	1	=UNICODE(LEFT("漢字",1))		{}
+w2-unicode-013	D1	normal	1	1	=UNICODE("é")		{}
+w2-unicode-014	D1	normal	1	1	=UNICODE(A1)	A1=t:１	{}
+w2-unicode-015	D1	normal	1	1	=UNICODE(UNICHAR(0))		{}
+w2-isformula-016	F1	normal	1	1	=ISFORMULA(A1)	A1=f:=1+1	{}
+w2-isformula-017	F1	normal	1	1	=ISFORMULA(A1)	A1=t:abc	{}
+w2-isformula-018	F1	normal	1	1	=ISFORMULA(A1)	A1=n:1	{}
+w2-midb-016	F1	normal	1	1	=MIDB("abcdef",2,3)		{}
+w2-midb-017	F1	normal	1	1	=MIDB(A1,1,2)	A1=t:abcdef	{}
+w2-midb-018	F1	normal	1	1	=MIDB("abcdef",2,0)		{}
+w2-phonetic-015	F1	normal	1	1	=PHONETIC("hello")		{}
+w2-phonetic-016	F1	normal	1	1	=PHONETIC(A1)	A1=t:hello	{}
+w2-phonetic-017	F1	normal	1	1	=PHONETIC(A1:A2)	A1=t:hello;A2=t:world	{}
+w2-phonetic-018	F1	normal	1	1	=PHONETIC(A1)	A1=t:東京	{}
+w2-phonetic-019	F1	normal	1	1	=PHONETIC(A1)	A1=blank	{}

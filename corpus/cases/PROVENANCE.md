@@ -318,3 +318,26 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 
 - `moon test` **202/202**（native + wasm-gc）；新增 M11 引擎/codec/增量/explain 回归。
 - 全量 bench **1,812/1,812**；`bash scripts/check.sh` 在检查点提交前复跑。
+
+## M10 W1–W6 探针与答案键（2026-11-24）
+
+全部批次由 `run_probes3.ps1` v5 在 Excel 2611 / Build 20625 / 16.0.20625.20108 生成。
+期望值只从 results JSON 复制；W3 随机采样按 ADR 0011 转为性质断言。每个已注册且未实现的
+函数至少有 15 条有效答案键；降级候选按 ADR 0012 保留 3 条缺失资源证据。
+
+| 波次 | 函数 | 探针 | 答案键 | 主要 SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| W1 统计/查找 | 113 | 1,705 | 1,681 | spec `5508f06d…`；results `0dca5f7b…`；cases `0789c690…` |
+| W2 文本/逻辑/信息 | 48 | 736 | 728 | spec `73b8b935…`；results `1e689e77…`；cases `4801448d…` |
+| W3 数学/工程 | 119 | 2,628 | 2,614 | spec `9e4a183a…`；results `74c82726…`；cases `c0dae33a…` |
+| W4 日期/财务 | 73 | 1,261 | 1,261 | spec `62369c0a…`；results `cedf787f…`；cases `ee2bd17c…` |
+| W5 数组/Lambda | 23 | 440 | 438 | spec `8190c7a6…`；results `0a05e353…`；cases `fa4c3746…` |
+| W6 数据库/兼容 | 63 | 800 | 769 | spec `5ec3d94e…`；results `385bc81c…`；cases `a56c3da7…` |
+
+- W1 规格修正了生成器多余的 CSV 引号；最终 1,705 条含 10 条补足探针，24 条拒录。
+- W2 最终 736 条含 PHONETIC/MIDB/ISFORMULA 补足探针，8 条拒录。
+- W3 分 `w3a`/`w3b` 两批串行运行后合并，另有 1 条 ERF.PRECISE 补足；12 条拒录，2 条随机非稳态案例转入 skipped。
+- W4 1,261 条全部有效；W5 438 条有效、2 条拒录。
+- W6 含 RANK/ENCODEURL/FILTERXML/HYPERLINK 补足；31 条拒录/排除，其中 TINV 的有效形式 `=TINV` 返回 `#NAME?`，已从目录分母移除。
+- `wave_to_corpus.py` SHA-256 `be11b445…`；`randomize_w3.py` SHA-256 `1be70520…`。
+- 各 results sidecar 保留 Excel 完整文件版本；W3 sidecar 另列分批 SHA-256。

@@ -1,0 +1,172 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-areas-020",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B2=n:4",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=AREAS(A1:B2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=AREAS(A1:B2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-column-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMN(C3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COLUMN(C3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-column-021",
+        "hasArray":  false,
+        "setup":  "A1=n:1;C3=n:9",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMN(A1:C3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COLUMN(A1:C3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-forecast.ets.seasonality-020",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;A6=n:6;A7=n:7;A8=n:8;B1=n:1;B2=n:2;B3=n:3;B4=n:4;B5=n:5;B6=n:6;B7=n:7;B8=n:8",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=FORECAST.ETS.SEASONALITY(A1:A8,B1:B8,1,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=FORECAST.ETS.SEASONALITY(A1:A8,B1:B8,1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-formulatext-020",
+        "hasArray":  false,
+        "setup":  "A1=f:=SUM(1,2)",
+        "value":  {
+                      "v":  "=SUM(1,2)",
+                      "t":  "text"
+                  },
+        "formula":  "=FORMULATEXT(A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=FORMULATEXT(A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-formulatext-021",
+        "hasArray":  false,
+        "setup":  "A1=f:=A2*2;A2=n:3",
+        "value":  {
+                      "v":  "=A2*2",
+                      "t":  "text"
+                  },
+        "formula":  "=FORMULATEXT(A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=FORMULATEXT(A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-rank.avg-020",
+        "hasArray":  false,
+        "setup":  "A1=n:10;A2=n:20;A3=n:20;A4=n:30",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=RANK.AVG(25,A1:A4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RANK.AVG(25,A1:A4,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-rank.eq-020",
+        "hasArray":  false,
+        "setup":  "A1=n:10;A2=n:20;A3=n:20;A4=n:30",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=RANK.EQ(25,A1:A4,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RANK.EQ(25,A1:A4,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-row-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROW(C3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROW(C3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-row-021",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROW(A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROW(A1:A3)"
+    }
+]

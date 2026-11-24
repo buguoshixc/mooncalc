@@ -1,0 +1,20 @@
+# W6 degradation-candidate evidence plan.
+# Columns: function<TAB>reason
+function	reason
+CALL	Calls an add-in or XLM procedure by module and procedure name; unavailable modules/procedures exercise host registration and #NAME?/#VALUE! failures.
+CUBEKPIMEMBER	Reads a KPI property from a workbook Data Model connection; no SalesModel connection exists, so offline/host lookup failures are expected.
+CUBEMEMBER	Resolves an OLAP member through a workbook Data Model connection; missing connection and member lookups expose host/model dependency.
+CUBEMEMBERPROPERTY	Requests a property of a CUBEMEMBER resolved from a Data Model; dependency is compounded by missing connection or property names.
+CUBERANKEDMEMBER	Ranks members of a Data Model set; missing connection, out-of-range rank, and optional-caption paths exercise host/model errors.
+CUBESET	Builds an OLAP set from a Data Model connection; plain/captioned/sorted probes all lack the required host model connection.
+CUBESETCOUNT	Counts a CUBESET result; nested model lookup and a non-set string exercise missing-connection and #VALUE! paths.
+CUBEVALUE	Reads a measure from a workbook Data Model connection; plain/sliced/blank-connection probes expose offline model dependency.
+ENCODEURL	Catalog marks this a degradation candidate, but encoding itself is local; probes cover Unicode/escaping and error propagation. Any degradation would be host/locale parity, not network access.
+FILTERXML	Uses the host XML parser and XPath implementation rather than a workbook value; valid Unicode and malformed XML distinguish parser availability and errors.
+GETPIVOTDATA	Requires a real PivotTable host object at the data_field/pivot_table location; the A1:H20 grid contains only plain values, so lookup failures are expected.
+HYPERLINK	Creates a host hyperlink object; reserved example.invalid and an internal bookmark avoid network use, while a broken target checks error propagation.
+IMAGE	Requires host in-cell-image support and normally retrieves an external image; reserved example.invalid and empty-source probes focus on unavailable host/network resources.
+REGISTER.ID	Queries the host add-in/COM registration table by ProgID; nonexistent and blank ProgIDs exercise registry dependency and errors.
+RTD	Requires a registered RealTimeData COM server and server/topics; missing ProgIDs and multiple topics exercise host-server dependency and failures.
+STOCKHISTORY	Retrieves market data from an online service; normal/header-property/invalid-interval probes require network availability and deterministic timeout handling when collected.
+WEBSERVICE	Performs an HTTP request for XML/text; reserved example.invalid and malformed/empty URLs exercise offline connection and validation errors.

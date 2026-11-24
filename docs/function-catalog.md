@@ -12,14 +12,16 @@
 | 项 | 数量 |
 | --- | ---: |
 | 官方目录候选 | 520 |
-| 钉死版本已注册 | 509 |
-| 官方目录但钉死版本未注册 | 11 |
+| 钉死版本已注册 | 508 |
+| 官方目录但钉死版本未注册 | 12 |
 | 当前已实现 | 69 |
-| **M10 剩余分母** | **440** |
+| **M10 剩余分母** | **439** |
 
-未注册 11 项：`DETECTLANGUAGE`、`EUROCONVERT`、`GROUPBY`、`JIS`、`PERCENTOF`、`PIVOTBY`、
-`REGEXEXTRACT`、`REGEXREPLACE`、`REGEXTEST`、`TRANSLATE`、`TRIMRANGE`。它们不进入 M10 分母，
-原始 `#NAME?` 结果保留在 `corpus/probes/catalog.results.json`。
+未注册 12 项：`DETECTLANGUAGE`、`EUROCONVERT`、`GROUPBY`、`JIS`、`PERCENTOF`、`PIVOTBY`、
+`REGEXEXTRACT`、`REGEXREPLACE`、`REGEXTEST`、`TRANSLATE`、`TRIMRANGE`、`TINV`。前 11 项由
+`=NAME()` 直接得到 `#NAME?`；`TINV` 的空括号调用被 Excel 拒录，但有效形式 `=TINV` 返回
+`#NAME?`，补充探针据此判定为未注册。它们不进入 M10 分母，原始结果保留在
+`corpus/probes/catalog.results.json` 与 `corpus/probes/w6.results.json`。
 
 ## 波次与三分
 
@@ -33,7 +35,7 @@ implemented/classification/wave`。
 | W3 | 119 | 数学、三角、工程 |
 | W4 | 73 | 日期、财务 |
 | W5 | 23 | 数组形态、LAMBDA 族 |
-| W6 | 64 | 数据库、兼容、Web/Cube/加载项余项 |
+| W6 | 63 | 数据库、兼容、Web/Cube/加载项余项 |
 
 初始三分：421 个纯计算、2 个随机性质（`RAND`/`RANDBETWEEN`）、17 个降级候选
 （CUBE*、RTD、WEBSERVICE、STOCKHISTORY、IMAGE、FILTERXML、ENCODEURL、HYPERLINK、

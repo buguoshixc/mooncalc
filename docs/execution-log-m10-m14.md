@@ -162,9 +162,18 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 ## 2026-11-24 M10 W0：函数目录钉死
 
 - 从 Microsoft Support 官方字母目录提取 520 个函数名，校正页面拼写 `BETA.INVN` → `BETA.INV`。
-- 用 v5 运行器在 Excel 2611 逐条执行 `=NAME()`：509 个已注册，11 个返回 `#NAME?`；已知函数缺参拒录作为已注册证据。
-- 减去当前 69 个实现，M10 分母 = **440**：W1 113、W2 48、W3 119、W4 73、W5 23、W6 64。
+- 用 v5 运行器在 Excel 2611 逐条执行 `=NAME()`：508 个已注册，12 个未注册；已知函数缺参拒录作为已注册证据。W6 补充探针判定 `TINV` 的有效形式 `=TINV` 返回 `#NAME?`，从分母移除。
+- 减去当前 69 个实现，M10 分母 = **439**：W1 113、W2 48、W3 119、W4 73、W5 23、W6 63。
 - 初始三分：421 纯计算、2 随机性质、17 降级候选；目录与波次见 `corpus/spec/catalog.tsv` 与 `docs/function-catalog.md`。
 - 官方来源：<https://support.microsoft.com/en-us/excel/excel-functions-alphabetical>。
 - 探针 520 条，版本指纹 2611 / Build 20625 / 16.0.20625.20108；SHA-256 见目录文档。
 - W0 检查点本地提交：`2628a38`（`docs(corpus): pin Excel 2611 function catalog`）。
+
+### W1–W6 实机采集
+
+- 六波共 7,570 条探针（W1 1,705、W2 736、W3 2,628、W4 1,261、W5 440、W6 800），串行在 Excel 2611 上运行，未并发启动 Excel。
+- 转答案键 7,491 条（W1 1,681、W2 728、W3 2,614、W4 1,261、W5 438、W6 769）；拒录/排除 79 条，逐条保留在 `wN.skipped.txt`。
+- W1 修正 160 条 CSV 引号包裹的公式；W3 因体量分两批运行并合并指纹；W1/W2/W3/W6 的不足 15 条函数已补足。
+- W3 的 19 条随机记录改用 ADR 0011 性质断言，2 条非稳态随机分支/空白端点案例转入 skipped。
+- TINV 补充探针显示有效形式 `=TINV` 返回 `#NAME?`，目录修正为未注册，M10 分母由 440 调整为 **439**。
+- 14 个离线宿主依赖函数按 [ADR 0012](adr/0012-offline-host-function-degradation.md) 书面降级；ENCODEURL/FILTERXML/HYPERLINK 保持本地实现。

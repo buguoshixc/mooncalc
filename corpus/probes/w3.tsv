@@ -1,0 +1,2631 @@
+# W3 real-Excel semantic probes; catalog: registered, implemented=no, wave=W3.
+# v5 columns: id, anchor, mode(normal|dynamic|cse), rows, cols, formula, setup, options-json.
+# Setup uses only A1:H20 with n:/t:/b:/e:/f:/f2:/blank; anchor F1 is never setup.
+w3-acos-001	F1	normal	1	1	=ACOS(0)		{}
+w3-acos-002	F1	normal	1	1	=ACOS(1)		{}
+w3-acos-003	F1	normal	1	1	=ACOS(-1)		{}
+w3-acos-004	F1	normal	1	1	=ACOS(0.5)		{}
+w3-acos-005	F1	normal	1	1	=ACOS(-0.5)		{}
+w3-acos-006	F1	normal	1	1	=ACOS(0.0001)		{}
+w3-acos-007	F1	normal	1	1	=ACOS(-0.0001)		{}
+w3-acos-008	F1	normal	1	1	=ACOS(1e-12)		{}
+w3-acos-009	F1	normal	1	1	=ACOS("0.75")		{}
+w3-acos-010	F1	normal	1	1	=ACOS(1.0000001)		{}
+w3-acos-011	F1	normal	1	1	=ACOS(-1.0000001)		{}
+w3-acos-012	F1	normal	1	1	=ACOS(SQRT(2)/2)		{}
+w3-acos-013	F1	normal	1	1	=ACOS(A1)	A1=n:0.5	{}
+w3-acos-014	F1	normal	1	1	=ACOS(A1)	A1=t:0.5	{}
+w3-acos-015	F1	normal	1	1	=ACOS(A1)	A1=b:1	{}
+w3-acos-016	F1	normal	1	1	=ACOS(A1)	A1=blank	{}
+w3-acos-017	F1	normal	1	1	=ACOS(A1)	A1=e:#N/A	{}
+w3-acos-018	F1	normal	1	1	=ACOS(A1)	A1=f:=1/4	{}
+w3-acos-019	F1	normal	1	1	=ACOS(A1)	A1=f2:=1/8	{}
+w3-acos-020	F1	normal	1	1	=ACOS(A1)	A1=t:not-a-number	{}
+w3-acosh-001	F1	normal	1	1	=ACOSH(1)		{}
+w3-acosh-002	F1	normal	1	1	=ACOSH(2)		{}
+w3-acosh-003	F1	normal	1	1	=ACOSH(0.5)		{}
+w3-acosh-004	F1	normal	1	1	=ACOSH(0)		{}
+w3-acosh-005	F1	normal	1	1	=ACOSH(-1)		{}
+w3-acosh-006	F1	normal	1	1	=ACOSH(1.0001)		{}
+w3-acosh-007	F1	normal	1	1	=ACOSH(10)		{}
+w3-acosh-008	F1	normal	1	1	=ACOSH(1000000)		{}
+w3-acosh-009	F1	normal	1	1	=ACOSH("2.5")		{}
+w3-acosh-010	F1	normal	1	1	=ACOSH(0.9999999)		{}
+w3-acosh-011	F1	normal	1	1	=ACOSH(EXP(1))		{}
+w3-acosh-012	F1	normal	1	1	=ACOSH(A1)	A1=n:0.5	{}
+w3-acosh-013	F1	normal	1	1	=ACOSH(A1)	A1=t:0.5	{}
+w3-acosh-014	F1	normal	1	1	=ACOSH(A1)	A1=b:1	{}
+w3-acosh-015	F1	normal	1	1	=ACOSH(A1)	A1=blank	{}
+w3-acosh-016	F1	normal	1	1	=ACOSH(A1)	A1=e:#N/A	{}
+w3-acosh-017	F1	normal	1	1	=ACOSH(A1)	A1=f:=1/4	{}
+w3-acosh-018	F1	normal	1	1	=ACOSH(A1)	A1=f2:=1/8	{}
+w3-acosh-019	F1	normal	1	1	=ACOSH(A1)	A1=t:not-a-number	{}
+w3-acot-001	F1	normal	1	1	=ACOT(0)		{}
+w3-acot-002	F1	normal	1	1	=ACOT(1)		{}
+w3-acot-003	F1	normal	1	1	=ACOT(-1)		{}
+w3-acot-004	F1	normal	1	1	=ACOT(0.5)		{}
+w3-acot-005	F1	normal	1	1	=ACOT(-0.5)		{}
+w3-acot-006	F1	normal	1	1	=ACOT(0.0001)		{}
+w3-acot-007	F1	normal	1	1	=ACOT(-0.0001)		{}
+w3-acot-008	F1	normal	1	1	=ACOT(1e10)		{}
+w3-acot-009	F1	normal	1	1	=ACOT(-1e10)		{}
+w3-acot-010	F1	normal	1	1	=ACOT("2")		{}
+w3-acot-011	F1	normal	1	1	=ACOT(TAN(0.75))		{}
+w3-acot-012	F1	normal	1	1	=1/ACOT(2)		{}
+w3-acot-013	F1	normal	1	1	=ACOT(A1)	A1=n:0.5	{}
+w3-acot-014	F1	normal	1	1	=ACOT(A1)	A1=t:0.5	{}
+w3-acot-015	F1	normal	1	1	=ACOT(A1)	A1=b:1	{}
+w3-acot-016	F1	normal	1	1	=ACOT(A1)	A1=blank	{}
+w3-acot-017	F1	normal	1	1	=ACOT(A1)	A1=e:#N/A	{}
+w3-acot-018	F1	normal	1	1	=ACOT(A1)	A1=f:=1/4	{}
+w3-acot-019	F1	normal	1	1	=ACOT(A1)	A1=f2:=1/8	{}
+w3-acot-020	F1	normal	1	1	=ACOT(A1)	A1=t:not-a-number	{}
+w3-acoth-001	F1	normal	1	1	=ACOTH(2)		{}
+w3-acoth-002	F1	normal	1	1	=ACOTH(-2)		{}
+w3-acoth-003	F1	normal	1	1	=ACOTH(1)		{}
+w3-acoth-004	F1	normal	1	1	=ACOTH(-1)		{}
+w3-acoth-005	F1	normal	1	1	=ACOTH(0)		{}
+w3-acoth-006	F1	normal	1	1	=ACOTH(1.0001)		{}
+w3-acoth-007	F1	normal	1	1	=ACOTH(-1.0001)		{}
+w3-acoth-008	F1	normal	1	1	=ACOTH(10)		{}
+w3-acoth-009	F1	normal	1	1	=ACOTH(-10)		{}
+w3-acoth-010	F1	normal	1	1	=ACOTH("2.5")		{}
+w3-acoth-011	F1	normal	1	1	=ACOTH(0.9999999)		{}
+w3-acoth-012	F1	normal	1	1	=ACOTH(TANH(0.75))		{}
+w3-acoth-013	F1	normal	1	1	=ACOTH(A1)	A1=n:0.5	{}
+w3-acoth-014	F1	normal	1	1	=ACOTH(A1)	A1=t:0.5	{}
+w3-acoth-015	F1	normal	1	1	=ACOTH(A1)	A1=b:1	{}
+w3-acoth-016	F1	normal	1	1	=ACOTH(A1)	A1=blank	{}
+w3-acoth-017	F1	normal	1	1	=ACOTH(A1)	A1=e:#N/A	{}
+w3-acoth-018	F1	normal	1	1	=ACOTH(A1)	A1=f:=1/4	{}
+w3-acoth-019	F1	normal	1	1	=ACOTH(A1)	A1=f2:=1/8	{}
+w3-acoth-020	F1	normal	1	1	=ACOTH(A1)	A1=t:not-a-number	{}
+w3-aggregate-001	F1	normal	1	1	=AGGREGATE(1,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-002	F1	normal	1	1	=AGGREGATE(2,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-003	F1	normal	1	1	=AGGREGATE(3,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-004	F1	normal	1	1	=AGGREGATE(4,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-005	F1	normal	1	1	=AGGREGATE(5,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-006	F1	normal	1	1	=AGGREGATE(6,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-007	F1	normal	1	1	=AGGREGATE(7,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-008	F1	normal	1	1	=AGGREGATE(8,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-009	F1	normal	1	1	=AGGREGATE(9,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-010	F1	normal	1	1	=AGGREGATE(10,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-011	F1	normal	1	1	=AGGREGATE(11,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-012	F1	normal	1	1	=AGGREGATE(12,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-013	F1	normal	1	1	=AGGREGATE(13,6,A1:A8)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-014	F1	normal	1	1	=AGGREGATE(14,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-015	F1	normal	1	1	=AGGREGATE(15,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-016	F1	normal	1	1	=AGGREGATE(16,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-017	F1	normal	1	1	=AGGREGATE(17,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-018	F1	normal	1	1	=AGGREGATE(18,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-019	F1	normal	1	1	=AGGREGATE(19,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+w3-aggregate-020	F1	normal	1	1	=AGGREGATE(9,6,A1:A5)	A1=n:1;A2=e:#DIV/0!;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-021	F1	normal	1	1	=AGGREGATE(9,4,A1:A5)	A1=n:1;A2=e:#DIV/0!;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-022	F1	normal	1	1	=AGGREGATE(1,6,A1:A5)	A1=n:1;A2=e:#DIV/0!;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-023	F1	normal	1	1	=AGGREGATE(2,6,A1:A5)	A1=n:1;A2=e:#DIV/0!;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-024	F1	normal	1	1	=AGGREGATE(3,6,A1:A5)	A1=n:1;A2=blank;A3=t:3;A4=b:1;A5=n:5	{}
+w3-aggregate-025	F1	normal	1	1	=AGGREGATE(14,6,A1:A5,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-026	F1	normal	1	1	=AGGREGATE(15,6,A1:A5,5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-027	F1	normal	1	1	=AGGREGATE(16,6,A1:A5,0.5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-028	F1	normal	1	1	=AGGREGATE(17,6,A1:A5,3)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-029	F1	normal	1	1	=AGGREGATE(18,6,A1:A5,0.5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-030	F1	normal	1	1	=AGGREGATE(19,6,A1:A5,3)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-031	F1	normal	1	1	=AGGREGATE(14,6,(A1:A5)/(A1:A5>2),1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-032	F1	normal	1	1	=AGGREGATE(15,6,(A1:A5)/(A1:A5>2),1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-033	F1	normal	1	1	=AGGREGATE(16,6,(A1:A5)/(A1:A5>0),0.5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w3-aggregate-034	F1	normal	1	1	=AGGREGATE(9,6,A1:A2,A3:A4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4	{}
+w3-aggregate-035	F1	normal	1	1	=AGGREGATE(9,0,A1:A4)	A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4	{}
+w3-aggregate-036	F1	normal	1	1	=AGGREGATE(9,5,A1:A4)	A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4	{}
+w3-aggregate-037	F1	normal	1	1	=AGGREGATE(9,6,A1:A3)	A1=f:=1+1;A2=f2:=2+2;A3=n:5	{}
+w3-aggregate-038	F1	normal	1	1	=AGGREGATE(9,6,A1:A3)	A1=t:1;A2=t:2;A3=n:5	{}
+w3-aggregate-039	F1	normal	1	1	=AGGREGATE(9,6,A1:A3)	A1=b:1;A2=b:0;A3=n:5	{}
+w3-aggregate-040	F1	normal	1	1	=AGGREGATE(9,6,A1:A3)	A1=blank;A2=blank;A3=n:5	{}
+w3-aggregate-041	F1	normal	1	1	=AGGREGATE(14,6,A1:A3,0)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-aggregate-042	F1	normal	1	1	=AGGREGATE(14,6,A1:A3,4)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-aggregate-043	F1	normal	1	1	=AGGREGATE(9,8,A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-aggregate-044	F1	normal	1	1	=AGGREGATE(0,6,A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-aggregate-045	F1	normal	1	1	=AGGREGATE(20,6,A1:A3,1)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-aggregate-046	F1	normal	1	1	=AGGREGATE(9,6,{1,2,3})		{}
+w3-aggregate-047	F1	normal	1	1	=SUM(AGGREGATE(9,6,A1:A3))	A1=n:1;A2=n:2;A3=n:3	{}
+w3-arabic-001	F1	normal	1	1	=ARABIC("I")		{}
+w3-arabic-002	F1	normal	1	1	=ARABIC("IV")		{}
+w3-arabic-003	F1	normal	1	1	=ARABIC("IX")		{}
+w3-arabic-004	F1	normal	1	1	=ARABIC("XLII")		{}
+w3-arabic-005	F1	normal	1	1	=ARABIC("MCMXCIX")		{}
+w3-arabic-006	F1	normal	1	1	=ARABIC("MMXXVI")		{}
+w3-arabic-007	F1	normal	1	1	=ARABIC("mcmxcix")		{}
+w3-arabic-008	F1	normal	1	1	=ARABIC("DCCCLXXXVIII")		{}
+w3-arabic-009	F1	normal	1	1	=ARABIC("")		{}
+w3-arabic-010	F1	normal	1	1	=ARABIC("0")		{}
+w3-arabic-011	F1	normal	1	1	=ARABIC("IIII")		{}
+w3-arabic-012	F1	normal	1	1	=ARABIC("VX")		{}
+w3-arabic-013	F1	normal	1	1	=ARABIC("ABC")		{}
+w3-arabic-014	F1	normal	1	1	=ARABIC(1)		{}
+w3-arabic-015	F1	normal	1	1	=ARABIC(TRUE)		{}
+w3-arabic-016	F1	normal	1	1	=ARABIC(A1)	A1=t:XIV	{}
+w3-arabic-017	F1	normal	1	1	=ARABIC(A1)	A1=t: mmxxiv 	{}
+w3-arabic-018	F1	normal	1	1	=ARABIC(A1)	A1=n:14	{}
+w3-arabic-019	F1	normal	1	1	=ARABIC(A1)	A1=blank	{}
+w3-arabic-020	F1	normal	1	1	=ARABIC(A1)	A1=e:#N/A	{}
+w3-arabic-021	F1	normal	1	1	=ARABIC(A1)	A1=f:="X"&"IV"	{}
+w3-arabic-022	F1	normal	1	1	=ARABIC(A1)	A1=f2:="M"&"M"	{}
+w3-arabic-023	F1	normal	1	1	=ARABIC("IIIIIIII")		{}
+w3-arabic-024	F1	normal	1	1	=ARABIC("MMMM")		{}
+w3-arabic-025	F1	normal	1	1	=ARABIC("IC")		{}
+w3-arabic-026	F1	normal	1	1	=ARABIC("I I")		{}
+w3-asin-001	F1	normal	1	1	=ASIN(0)		{}
+w3-asin-002	F1	normal	1	1	=ASIN(1)		{}
+w3-asin-003	F1	normal	1	1	=ASIN(-1)		{}
+w3-asin-004	F1	normal	1	1	=ASIN(0.5)		{}
+w3-asin-005	F1	normal	1	1	=ASIN(-0.5)		{}
+w3-asin-006	F1	normal	1	1	=ASIN(0.0001)		{}
+w3-asin-007	F1	normal	1	1	=ASIN(-0.0001)		{}
+w3-asin-008	F1	normal	1	1	=ASIN(1e-12)		{}
+w3-asin-009	F1	normal	1	1	=ASIN("0.25")		{}
+w3-asin-010	F1	normal	1	1	=ASIN(1.0000001)		{}
+w3-asin-011	F1	normal	1	1	=ASIN(-1.0000001)		{}
+w3-asin-012	F1	normal	1	1	=ASIN(SIN(PI()/6))		{}
+w3-asin-013	F1	normal	1	1	=ASIN(A1)	A1=n:0.5	{}
+w3-asin-014	F1	normal	1	1	=ASIN(A1)	A1=t:0.5	{}
+w3-asin-015	F1	normal	1	1	=ASIN(A1)	A1=b:1	{}
+w3-asin-016	F1	normal	1	1	=ASIN(A1)	A1=blank	{}
+w3-asin-017	F1	normal	1	1	=ASIN(A1)	A1=e:#N/A	{}
+w3-asin-018	F1	normal	1	1	=ASIN(A1)	A1=f:=1/4	{}
+w3-asin-019	F1	normal	1	1	=ASIN(A1)	A1=f2:=1/8	{}
+w3-asin-020	F1	normal	1	1	=ASIN(A1)	A1=t:not-a-number	{}
+w3-asinh-001	F1	normal	1	1	=ASINH(0)		{}
+w3-asinh-002	F1	normal	1	1	=ASINH(1)		{}
+w3-asinh-003	F1	normal	1	1	=ASINH(-1)		{}
+w3-asinh-004	F1	normal	1	1	=ASINH(0.5)		{}
+w3-asinh-005	F1	normal	1	1	=ASINH(-0.5)		{}
+w3-asinh-006	F1	normal	1	1	=ASINH(0.0001)		{}
+w3-asinh-007	F1	normal	1	1	=ASINH(-0.0001)		{}
+w3-asinh-008	F1	normal	1	1	=ASINH(1e10)		{}
+w3-asinh-009	F1	normal	1	1	=ASINH(-1e10)		{}
+w3-asinh-010	F1	normal	1	1	=ASINH("2.5")		{}
+w3-asinh-011	F1	normal	1	1	=ASINH(EXP(1))-1		{}
+w3-asinh-012	F1	normal	1	1	=ASINH(-EXP(1))+1		{}
+w3-asinh-013	F1	normal	1	1	=ASINH(A1)	A1=n:0.5	{}
+w3-asinh-014	F1	normal	1	1	=ASINH(A1)	A1=t:0.5	{}
+w3-asinh-015	F1	normal	1	1	=ASINH(A1)	A1=b:1	{}
+w3-asinh-016	F1	normal	1	1	=ASINH(A1)	A1=blank	{}
+w3-asinh-017	F1	normal	1	1	=ASINH(A1)	A1=e:#N/A	{}
+w3-asinh-018	F1	normal	1	1	=ASINH(A1)	A1=f:=1/4	{}
+w3-asinh-019	F1	normal	1	1	=ASINH(A1)	A1=f2:=1/8	{}
+w3-asinh-020	F1	normal	1	1	=ASINH(A1)	A1=t:not-a-number	{}
+w3-atan-001	F1	normal	1	1	=ATAN(0)		{}
+w3-atan-002	F1	normal	1	1	=ATAN(1)		{}
+w3-atan-003	F1	normal	1	1	=ATAN(-1)		{}
+w3-atan-004	F1	normal	1	1	=ATAN(0.5)		{}
+w3-atan-005	F1	normal	1	1	=ATAN(-0.5)		{}
+w3-atan-006	F1	normal	1	1	=ATAN(0.0001)		{}
+w3-atan-007	F1	normal	1	1	=ATAN(-0.0001)		{}
+w3-atan-008	F1	normal	1	1	=ATAN(1e10)		{}
+w3-atan-009	F1	normal	1	1	=ATAN(-1e10)		{}
+w3-atan-010	F1	normal	1	1	=ATAN("2.5")		{}
+w3-atan-011	F1	normal	1	1	=ATAN(TAN(0.75))		{}
+w3-atan-012	F1	normal	1	1	=ATAN(1)*4-PI()		{}
+w3-atan-013	F1	normal	1	1	=ATAN(A1)	A1=n:0.5	{}
+w3-atan-014	F1	normal	1	1	=ATAN(A1)	A1=t:0.5	{}
+w3-atan-015	F1	normal	1	1	=ATAN(A1)	A1=b:1	{}
+w3-atan-016	F1	normal	1	1	=ATAN(A1)	A1=blank	{}
+w3-atan-017	F1	normal	1	1	=ATAN(A1)	A1=e:#N/A	{}
+w3-atan-018	F1	normal	1	1	=ATAN(A1)	A1=f:=1/4	{}
+w3-atan-019	F1	normal	1	1	=ATAN(A1)	A1=f2:=1/8	{}
+w3-atan-020	F1	normal	1	1	=ATAN(A1)	A1=t:not-a-number	{}
+w3-atan2-001	F1	normal	1	1	=ATAN2(1,1)		{}
+w3-atan2-002	F1	normal	1	1	=ATAN2(-1,1)		{}
+w3-atan2-003	F1	normal	1	1	=ATAN2(-1,-1)		{}
+w3-atan2-004	F1	normal	1	1	=ATAN2(1,-1)		{}
+w3-atan2-005	F1	normal	1	1	=ATAN2(0,1)		{}
+w3-atan2-006	F1	normal	1	1	=ATAN2(1,0)		{}
+w3-atan2-007	F1	normal	1	1	=ATAN2(0,-1)		{}
+w3-atan2-008	F1	normal	1	1	=ATAN2(-1,0)		{}
+w3-atan2-009	F1	normal	1	1	=ATAN2(0.5,-0.5)		{}
+w3-atan2-010	F1	normal	1	1	=ATAN2(A1,A2)	A1=n:3;A2=n:4	{}
+w3-atan2-011	F1	normal	1	1	=ATAN2(A1,A2)	A1=t:3;A2=t:4	{}
+w3-atan2-012	F1	normal	1	1	=ATAN2(A1,A2)	A1=b:1;A2=b:0	{}
+w3-atan2-013	F1	normal	1	1	=ATAN2(A1,A2)	A1=blank;A2=n:1	{}
+w3-atan2-014	F1	normal	1	1	=ATAN2(A1,A2)	A1=n:1;A2=e:#N/A	{}
+w3-atan2-015	F1	normal	1	1	=ATAN2(A1,A2)	A1=f:=1+2;A2=f2:=3+4	{}
+w3-atan2-016	F1	normal	1	1	=ATAN2("x",1)		{}
+w3-atan2-017	F1	normal	1	1	=ATAN2(0,0)		{}
+w3-atan2-018	F1	normal	1	1	=DEGREES(ATAN2(1,1))		{}
+w3-atan2-019	F1	normal	1	1	=ATAN2(-1,-1)+PI()		{}
+w3-atanh-001	F1	normal	1	1	=ATANH(0)		{}
+w3-atanh-002	F1	normal	1	1	=ATANH(0.5)		{}
+w3-atanh-003	F1	normal	1	1	=ATANH(-0.5)		{}
+w3-atanh-004	F1	normal	1	1	=ATANH(0.0001)		{}
+w3-atanh-005	F1	normal	1	1	=ATANH(-0.0001)		{}
+w3-atanh-006	F1	normal	1	1	=ATANH(0.9999)		{}
+w3-atanh-007	F1	normal	1	1	=ATANH(-0.9999)		{}
+w3-atanh-008	F1	normal	1	1	=ATANH(1)		{}
+w3-atanh-009	F1	normal	1	1	=ATANH(-1)		{}
+w3-atanh-010	F1	normal	1	1	=ATANH("0.25")		{}
+w3-atanh-011	F1	normal	1	1	=ATANH(1.0000001)		{}
+w3-atanh-012	F1	normal	1	1	=ATANH(TANH(0.75))		{}
+w3-atanh-013	F1	normal	1	1	=ATANH(A1)	A1=n:0.5	{}
+w3-atanh-014	F1	normal	1	1	=ATANH(A1)	A1=t:0.5	{}
+w3-atanh-015	F1	normal	1	1	=ATANH(A1)	A1=b:1	{}
+w3-atanh-016	F1	normal	1	1	=ATANH(A1)	A1=blank	{}
+w3-atanh-017	F1	normal	1	1	=ATANH(A1)	A1=e:#N/A	{}
+w3-atanh-018	F1	normal	1	1	=ATANH(A1)	A1=f:=1/4	{}
+w3-atanh-019	F1	normal	1	1	=ATANH(A1)	A1=f2:=1/8	{}
+w3-atanh-020	F1	normal	1	1	=ATANH(A1)	A1=t:not-a-number	{}
+w3-base-001	F1	normal	1	1	=BASE(0,2)		{}
+w3-base-002	F1	normal	1	1	=BASE(1,2)		{}
+w3-base-003	F1	normal	1	1	=BASE(10,2)		{}
+w3-base-004	F1	normal	1	1	=BASE(255,16)		{}
+w3-base-005	F1	normal	1	1	=BASE(35,36)		{}
+w3-base-006	F1	normal	1	1	=BASE(36,36)		{}
+w3-base-007	F1	normal	1	1	=BASE(100,10)		{}
+w3-base-008	F1	normal	1	1	=BASE(-255,16)		{}
+w3-base-009	F1	normal	1	1	=BASE(255.9,16)		{}
+w3-base-010	F1	normal	1	1	=BASE(0,2,8)		{}
+w3-base-011	F1	normal	1	1	=BASE(10,2,8)		{}
+w3-base-012	F1	normal	1	1	=BASE(-10,16,4)		{}
+w3-base-013	F1	normal	1	1	=BASE("10",2)		{}
+w3-base-014	F1	normal	1	1	=BASE(TRUE,2)		{}
+w3-base-015	F1	normal	1	1	=BASE(2,1)		{}
+w3-base-016	F1	normal	1	1	=BASE(2,37)		{}
+w3-base-017	F1	normal	1	1	=BASE(A1,16,4)	A1=n:255	{}
+w3-base-018	F1	normal	1	1	=BASE(A1,16,4)	A1=t:255	{}
+w3-base-019	F1	normal	1	1	=BASE(A1,16,4)	A1=b:1	{}
+w3-base-020	F1	normal	1	1	=BASE(A1,16,4)	A1=blank	{}
+w3-base-021	F1	normal	1	1	=BASE(A1,16,4)	A1=e:#N/A	{}
+w3-base-022	F1	normal	1	1	=BASE(A1,16,4)	A1=f:=255+0	{}
+w3-base-023	F1	normal	1	1	=BASE(A1,16,4)	A1=f2:=250+5	{}
+w3-base-024	F1	normal	1	1	=BASE(A1,2,256)	A1=n:1	{}
+w3-base-025	F1	normal	1	1	=BASE(255,16,256)		{}
+w3-base-026	F1	normal	1	1	=BASE(-255,16,1)		{}
+w3-base-027	F1	normal	1	1	=BASE(255,16,-1)		{}
+w3-besseli-001	F1	normal	1	1	=BESSELI(0,0)		{}
+w3-besseli-002	F1	normal	1	1	=BESSELI(1.9,2)		{}
+w3-besseli-003	F1	normal	1	1	=BESSELI(0.5,0)		{}
+w3-besseli-004	F1	normal	1	1	=BESSELI(-1,2)		{}
+w3-besseli-005	F1	normal	1	1	=BESSELI(5,3)		{}
+w3-besseli-006	F1	normal	1	1	=BESSELI(0,2)		{}
+w3-besseli-007	F1	normal	1	1	=BESSELI(1,0)		{}
+w3-besseli-008	F1	normal	1	1	=BESSELI(2.5,1.9)		{}
+w3-besseli-009	F1	normal	1	1	=BESSELI("1.5",2)		{}
+w3-besseli-010	F1	normal	1	1	=BESSELI(10,0)		{}
+w3-besseli-011	F1	normal	1	1	=BESSELI(-2.5,3)		{}
+w3-besseli-012	F1	normal	1	1	=BESSELI(1,1.9)		{}
+w3-besseli-013	F1	normal	1	1	=BESSELI(A1,A2)	A1=n:1.5;A2=n:2	{}
+w3-besseli-014	F1	normal	1	1	=BESSELI(A1,A2)	A1=t:1.5;A2=t:2	{}
+w3-besseli-015	F1	normal	1	1	=BESSELI(A1,A2)	A1=n:1.5;A2=t:2	{}
+w3-besseli-016	F1	normal	1	1	=BESSELI(A1,A2)	A1=blank;A2=n:0	{}
+w3-besseli-017	F1	normal	1	1	=BESSELI(A1,A2)	A1=n:1.5;A2=e:#N/A	{}
+w3-besseli-018	F1	normal	1	1	=BESSELI(A1,A2)	A1=f:=3/2;A2=f2:=1+1	{}
+w3-besseli-019	F1	normal	1	1	=BESSELI(A1,A2)	A1=t:abc;A2=n:1	{}
+w3-besseli-020	F1	normal	1	1	=BESSELI(1.5,-1)		{}
+w3-besseli-021	F1	normal	1	1	=BESSELI(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-besselj-001	F1	normal	1	1	=BESSELJ(0,0)		{}
+w3-besselj-002	F1	normal	1	1	=BESSELJ(1.9,2)		{}
+w3-besselj-003	F1	normal	1	1	=BESSELJ(0.5,0)		{}
+w3-besselj-004	F1	normal	1	1	=BESSELJ(5,3)		{}
+w3-besselj-005	F1	normal	1	1	=BESSELJ(0,2)		{}
+w3-besselj-006	F1	normal	1	1	=BESSELJ(1,0)		{}
+w3-besselj-007	F1	normal	1	1	=BESSELJ(2.5,1.9)		{}
+w3-besselj-008	F1	normal	1	1	=BESSELJ("1.5",2)		{}
+w3-besselj-009	F1	normal	1	1	=BESSELJ(-1,2)		{}
+w3-besselj-010	F1	normal	1	1	=BESSELJ(10,0)		{}
+w3-besselj-011	F1	normal	1	1	=BESSELJ(1,1.9)		{}
+w3-besselj-012	F1	normal	1	1	=BESSELJ(A1,A2)	A1=n:1.5;A2=n:2	{}
+w3-besselj-013	F1	normal	1	1	=BESSELJ(A1,A2)	A1=t:1.5;A2=t:2	{}
+w3-besselj-014	F1	normal	1	1	=BESSELJ(A1,A2)	A1=n:1.5;A2=t:2	{}
+w3-besselj-015	F1	normal	1	1	=BESSELJ(A1,A2)	A1=blank;A2=n:0	{}
+w3-besselj-016	F1	normal	1	1	=BESSELJ(A1,A2)	A1=n:1.5;A2=e:#N/A	{}
+w3-besselj-017	F1	normal	1	1	=BESSELJ(A1,A2)	A1=f:=3/2;A2=f2:=1+1	{}
+w3-besselj-018	F1	normal	1	1	=BESSELJ(A1,A2)	A1=t:abc;A2=n:1	{}
+w3-besselj-019	F1	normal	1	1	=BESSELJ(1.5,-1)		{}
+w3-besselj-020	F1	normal	1	1	=BESSELJ(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-besselk-001	F1	normal	1	1	=BESSELK(1.5,1)		{}
+w3-besselk-002	F1	normal	1	1	=BESSELK(0.5,0)		{}
+w3-besselk-003	F1	normal	1	1	=BESSELK(5,3)		{}
+w3-besselk-004	F1	normal	1	1	=BESSELK(1,2)		{}
+w3-besselk-005	F1	normal	1	1	=BESSELK(2.5,1.9)		{}
+w3-besselk-006	F1	normal	1	1	=BESSELK("1.5",2)		{}
+w3-besselk-007	F1	normal	1	1	=BESSELK(0,1)		{}
+w3-besselk-008	F1	normal	1	1	=BESSELK(-1,1)		{}
+w3-besselk-009	F1	normal	1	1	=BESSELK(10,0)		{}
+w3-besselk-010	F1	normal	1	1	=BESSELK(1,1.9)		{}
+w3-besselk-011	F1	normal	1	1	=BESSELK(A1,A2)	A1=n:1.5;A2=n:2	{}
+w3-besselk-012	F1	normal	1	1	=BESSELK(A1,A2)	A1=t:1.5;A2=t:2	{}
+w3-besselk-013	F1	normal	1	1	=BESSELK(A1,A2)	A1=n:1.5;A2=t:2	{}
+w3-besselk-014	F1	normal	1	1	=BESSELK(A1,A2)	A1=blank;A2=n:0	{}
+w3-besselk-015	F1	normal	1	1	=BESSELK(A1,A2)	A1=n:1.5;A2=e:#N/A	{}
+w3-besselk-016	F1	normal	1	1	=BESSELK(A1,A2)	A1=f:=3/2;A2=f2:=1+1	{}
+w3-besselk-017	F1	normal	1	1	=BESSELK(A1,A2)	A1=t:abc;A2=n:1	{}
+w3-besselk-018	F1	normal	1	1	=BESSELK(1.5,-1)		{}
+w3-besselk-019	F1	normal	1	1	=BESSELK(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-bessely-001	F1	normal	1	1	=BESSELY(1.5,1)		{}
+w3-bessely-002	F1	normal	1	1	=BESSELY(0.5,0)		{}
+w3-bessely-003	F1	normal	1	1	=BESSELY(5,3)		{}
+w3-bessely-004	F1	normal	1	1	=BESSELY(1,2)		{}
+w3-bessely-005	F1	normal	1	1	=BESSELY(2.5,1.9)		{}
+w3-bessely-006	F1	normal	1	1	=BESSELY("1.5",2)		{}
+w3-bessely-007	F1	normal	1	1	=BESSELY(0,1)		{}
+w3-bessely-008	F1	normal	1	1	=BESSELY(-1,1)		{}
+w3-bessely-009	F1	normal	1	1	=BESSELY(10,0)		{}
+w3-bessely-010	F1	normal	1	1	=BESSELY(1,1.9)		{}
+w3-bessely-011	F1	normal	1	1	=BESSELY(A1,A2)	A1=n:1.5;A2=n:2	{}
+w3-bessely-012	F1	normal	1	1	=BESSELY(A1,A2)	A1=t:1.5;A2=t:2	{}
+w3-bessely-013	F1	normal	1	1	=BESSELY(A1,A2)	A1=n:1.5;A2=t:2	{}
+w3-bessely-014	F1	normal	1	1	=BESSELY(A1,A2)	A1=blank;A2=n:0	{}
+w3-bessely-015	F1	normal	1	1	=BESSELY(A1,A2)	A1=n:1.5;A2=e:#N/A	{}
+w3-bessely-016	F1	normal	1	1	=BESSELY(A1,A2)	A1=f:=3/2;A2=f2:=1+1	{}
+w3-bessely-017	F1	normal	1	1	=BESSELY(A1,A2)	A1=t:abc;A2=n:1	{}
+w3-bessely-018	F1	normal	1	1	=BESSELY(1.5,-1)		{}
+w3-bessely-019	F1	normal	1	1	=BESSELY(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-bin2dec-001	F1	normal	1	1	=BIN2DEC(0)		{}
+w3-bin2dec-002	F1	normal	1	1	=BIN2DEC(1)		{}
+w3-bin2dec-003	F1	normal	1	1	=BIN2DEC(10)		{}
+w3-bin2dec-004	F1	normal	1	1	=BIN2DEC(1100100)		{}
+w3-bin2dec-005	F1	normal	1	1	=BIN2DEC(1111111111)		{}
+w3-bin2dec-006	F1	normal	1	1	=BIN2DEC(1000000000)		{}
+w3-bin2dec-007	F1	normal	1	1	=BIN2DEC("101")		{}
+w3-bin2dec-008	F1	normal	1	1	=BIN2DEC("0000000001")		{}
+w3-bin2dec-009	F1	normal	1	1	=BIN2DEC(1012)		{}
+w3-bin2dec-010	F1	normal	1	1	=BIN2DEC(10000000000)		{}
+w3-bin2dec-011	F1	normal	1	1	=BIN2DEC("")		{}
+w3-bin2dec-012	F1	normal	1	1	=BIN2DEC("abc")		{}
+w3-bin2dec-013	F1	normal	1	1	=BIN2DEC(TRUE)		{}
+w3-bin2dec-014	F1	normal	1	1	=BIN2DEC(-1)		{}
+w3-bin2dec-015	F1	normal	1	1	=BIN2DEC(A1)	A1=t:101	{}
+w3-bin2dec-016	F1	normal	1	1	=BIN2DEC(A1)	A1=n:10	{}
+w3-bin2dec-017	F1	normal	1	1	=BIN2DEC(A1)	A1=blank	{}
+w3-bin2dec-018	F1	normal	1	1	=BIN2DEC(A1)	A1=e:#N/A	{}
+w3-bin2dec-019	F1	normal	1	1	=BIN2DEC(A1)	A1=f:="10"	{}
+w3-bin2dec-020	F1	normal	1	1	=BIN2DEC(A1)	A1=f2:="10"	{}
+w3-bin2hex-001	F1	normal	1	1	=BIN2HEX(0)		{}
+w3-bin2hex-002	F1	normal	1	1	=BIN2HEX(1)		{}
+w3-bin2hex-003	F1	normal	1	1	=BIN2HEX(1110)		{}
+w3-bin2hex-004	F1	normal	1	1	=BIN2HEX(11111011,4)		{}
+w3-bin2hex-005	F1	normal	1	1	=BIN2HEX(1111111111)		{}
+w3-bin2hex-006	F1	normal	1	1	=BIN2HEX("101",4)		{}
+w3-bin2hex-007	F1	normal	1	1	=BIN2HEX(1012)		{}
+w3-bin2hex-008	F1	normal	1	1	=BIN2HEX(10000000000)		{}
+w3-bin2hex-009	F1	normal	1	1	=BIN2HEX(1,0)		{}
+w3-bin2hex-010	F1	normal	1	1	=BIN2HEX(1,11)		{}
+w3-bin2hex-011	F1	normal	1	1	=BIN2HEX("")		{}
+w3-bin2hex-012	F1	normal	1	1	=BIN2HEX("abc")		{}
+w3-bin2hex-013	F1	normal	1	1	=BIN2HEX(TRUE,4)		{}
+w3-bin2hex-014	F1	normal	1	1	=BIN2HEX(-1,4)		{}
+w3-bin2hex-015	F1	normal	1	1	=BIN2HEX(A1,4)	A1=t:101	{}
+w3-bin2hex-016	F1	normal	1	1	=BIN2HEX(A1,4)	A1=n:10	{}
+w3-bin2hex-017	F1	normal	1	1	=BIN2HEX(A1,4)	A1=blank	{}
+w3-bin2hex-018	F1	normal	1	1	=BIN2HEX(A1,4)	A1=e:#N/A	{}
+w3-bin2hex-019	F1	normal	1	1	=BIN2HEX(A1,4)	A1=f:="10"	{}
+w3-bin2hex-020	F1	normal	1	1	=BIN2HEX(A1,4)	A1=f2:="10"	{}
+w3-bin2oct-001	F1	normal	1	1	=BIN2OCT(0)		{}
+w3-bin2oct-002	F1	normal	1	1	=BIN2OCT(1)		{}
+w3-bin2oct-003	F1	normal	1	1	=BIN2OCT(1100100)		{}
+w3-bin2oct-004	F1	normal	1	1	=BIN2OCT(1001,3)		{}
+w3-bin2oct-005	F1	normal	1	1	=BIN2OCT(1111111111)		{}
+w3-bin2oct-006	F1	normal	1	1	=BIN2OCT("101",4)		{}
+w3-bin2oct-007	F1	normal	1	1	=BIN2OCT(1012)		{}
+w3-bin2oct-008	F1	normal	1	1	=BIN2OCT(10000000000)		{}
+w3-bin2oct-009	F1	normal	1	1	=BIN2OCT(1,0)		{}
+w3-bin2oct-010	F1	normal	1	1	=BIN2OCT(1,11)		{}
+w3-bin2oct-011	F1	normal	1	1	=BIN2OCT("")		{}
+w3-bin2oct-012	F1	normal	1	1	=BIN2OCT("abc")		{}
+w3-bin2oct-013	F1	normal	1	1	=BIN2OCT(TRUE,4)		{}
+w3-bin2oct-014	F1	normal	1	1	=BIN2OCT(-1,4)		{}
+w3-bin2oct-015	F1	normal	1	1	=BIN2OCT(A1,4)	A1=t:101	{}
+w3-bin2oct-016	F1	normal	1	1	=BIN2OCT(A1,4)	A1=n:10	{}
+w3-bin2oct-017	F1	normal	1	1	=BIN2OCT(A1,4)	A1=blank	{}
+w3-bin2oct-018	F1	normal	1	1	=BIN2OCT(A1,4)	A1=e:#N/A	{}
+w3-bin2oct-019	F1	normal	1	1	=BIN2OCT(A1,4)	A1=f:="10"	{}
+w3-bin2oct-020	F1	normal	1	1	=BIN2OCT(A1,4)	A1=f2:="10"	{}
+w3-bitand-001	F1	normal	1	1	=BITAND(0,0)		{}
+w3-bitand-002	F1	normal	1	1	=BITAND(5,3)		{}
+w3-bitand-003	F1	normal	1	1	=BITAND(13,25)		{}
+w3-bitand-004	F1	normal	1	1	=BITAND(1,5)		{}
+w3-bitand-005	F1	normal	1	1	=BITAND(1099511627776,1099511627777)		{}
+w3-bitand-006	F1	normal	1	1	=BITAND(281474976710655,281474976710655)		{}
+w3-bitand-007	F1	normal	1	1	=BITAND("5","3")		{}
+w3-bitand-008	F1	normal	1	1	=BITAND(A1,A2)	A1=n:5;A2=n:3	{}
+w3-bitand-009	F1	normal	1	1	=BITAND(A1,A2)	A1=t:5;A2=t:3	{}
+w3-bitand-010	F1	normal	1	1	=BITAND(A1,A2)	A1=b:1;A2=n:3	{}
+w3-bitand-011	F1	normal	1	1	=BITAND(A1,A2)	A1=blank;A2=n:3	{}
+w3-bitand-012	F1	normal	1	1	=BITAND(A1,A2)	A1=e:#N/A;A2=n:3	{}
+w3-bitand-013	F1	normal	1	1	=BITAND(A1,A2)	A1=f:=4+1;A2=f2:=2+1	{}
+w3-bitand-014	F1	normal	1	1	=BITAND("abc",3)		{}
+w3-bitand-015	F1	normal	1	1	=BITAND(-1,5)		{}
+w3-bitand-016	F1	normal	1	1	=BITAND(5.5,3)		{}
+w3-bitand-017	F1	normal	1	1	=BITAND(281474976710656,1)		{}
+w3-bitand-018	F1	normal	1	1	=BITAND(0,281474976710655)		{}
+w3-bitlshift-001	F1	normal	1	1	=BITLSHIFT(1,1)		{}
+w3-bitlshift-002	F1	normal	1	1	=BITLSHIFT(1,-1)		{}
+w3-bitlshift-003	F1	normal	1	1	=BITLSHIFT(5,2)		{}
+w3-bitlshift-004	F1	normal	1	1	=BITLSHIFT(5,-2)		{}
+w3-bitlshift-005	F1	normal	1	1	=BITLSHIFT(0,10)		{}
+w3-bitlshift-006	F1	normal	1	1	=BITLSHIFT(1099511627776,1)		{}
+w3-bitlshift-007	F1	normal	1	1	=BITLSHIFT(281474976710655,0)		{}
+w3-bitlshift-008	F1	normal	1	1	=BITLSHIFT(281474976710655,-1)		{}
+w3-bitlshift-009	F1	normal	1	1	=BITLSHIFT(5,0)		{}
+w3-bitlshift-010	F1	normal	1	1	=BITLSHIFT("5","2")		{}
+w3-bitlshift-011	F1	normal	1	1	=BITLSHIFT(A1,A2)	A1=n:5;A2=n:2	{}
+w3-bitlshift-012	F1	normal	1	1	=BITLSHIFT(A1,A2)	A1=t:5;A2=t:2	{}
+w3-bitlshift-013	F1	normal	1	1	=BITLSHIFT(A1,A2)	A1=b:1;A2=n:1	{}
+w3-bitlshift-014	F1	normal	1	1	=BITLSHIFT(A1,A2)	A1=blank;A2=n:1	{}
+w3-bitlshift-015	F1	normal	1	1	=BITLSHIFT(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-bitlshift-016	F1	normal	1	1	=BITLSHIFT(A1,A2)	A1=f:=4+1;A2=f2:=1+1	{}
+w3-bitlshift-017	F1	normal	1	1	=BITLSHIFT(-1,0)		{}
+w3-bitlshift-018	F1	normal	1	1	=BITLSHIFT(5.5,1)		{}
+w3-bitlshift-019	F1	normal	1	1	=BITLSHIFT(5,53)		{}
+w3-bitlshift-020	F1	normal	1	1	=BITLSHIFT(5,-53)		{}
+w3-bitlshift-021	F1	normal	1	1	=BITLSHIFT(5,1.9)		{}
+w3-bitlshift-022	F1	normal	1	1	=BITLSHIFT("abc",1)		{}
+w3-bitor-001	F1	normal	1	1	=BITOR(0,0)		{}
+w3-bitor-002	F1	normal	1	1	=BITOR(5,3)		{}
+w3-bitor-003	F1	normal	1	1	=BITOR(13,25)		{}
+w3-bitor-004	F1	normal	1	1	=BITOR(1,5)		{}
+w3-bitor-005	F1	normal	1	1	=BITOR(1099511627776,1099511627777)		{}
+w3-bitor-006	F1	normal	1	1	=BITOR(281474976710655,281474976710655)		{}
+w3-bitor-007	F1	normal	1	1	=BITOR("5","3")		{}
+w3-bitor-008	F1	normal	1	1	=BITOR(A1,A2)	A1=n:5;A2=n:3	{}
+w3-bitor-009	F1	normal	1	1	=BITOR(A1,A2)	A1=t:5;A2=t:3	{}
+w3-bitor-010	F1	normal	1	1	=BITOR(A1,A2)	A1=b:1;A2=n:3	{}
+w3-bitor-011	F1	normal	1	1	=BITOR(A1,A2)	A1=blank;A2=n:3	{}
+w3-bitor-012	F1	normal	1	1	=BITOR(A1,A2)	A1=e:#N/A;A2=n:3	{}
+w3-bitor-013	F1	normal	1	1	=BITOR(A1,A2)	A1=f:=4+1;A2=f2:=2+1	{}
+w3-bitor-014	F1	normal	1	1	=BITOR("abc",3)		{}
+w3-bitor-015	F1	normal	1	1	=BITOR(-1,5)		{}
+w3-bitor-016	F1	normal	1	1	=BITOR(5.5,3)		{}
+w3-bitor-017	F1	normal	1	1	=BITOR(281474976710656,1)		{}
+w3-bitor-018	F1	normal	1	1	=BITOR(0,281474976710655)		{}
+w3-bitrshift-001	F1	normal	1	1	=BITRSHIFT(1,1)		{}
+w3-bitrshift-002	F1	normal	1	1	=BITRSHIFT(1,-1)		{}
+w3-bitrshift-003	F1	normal	1	1	=BITRSHIFT(5,2)		{}
+w3-bitrshift-004	F1	normal	1	1	=BITRSHIFT(5,-2)		{}
+w3-bitrshift-005	F1	normal	1	1	=BITRSHIFT(0,10)		{}
+w3-bitrshift-006	F1	normal	1	1	=BITRSHIFT(1099511627776,1)		{}
+w3-bitrshift-007	F1	normal	1	1	=BITRSHIFT(281474976710655,0)		{}
+w3-bitrshift-008	F1	normal	1	1	=BITRSHIFT(281474976710655,-1)		{}
+w3-bitrshift-009	F1	normal	1	1	=BITRSHIFT(5,0)		{}
+w3-bitrshift-010	F1	normal	1	1	=BITRSHIFT("5","2")		{}
+w3-bitrshift-011	F1	normal	1	1	=BITRSHIFT(A1,A2)	A1=n:5;A2=n:2	{}
+w3-bitrshift-012	F1	normal	1	1	=BITRSHIFT(A1,A2)	A1=t:5;A2=t:2	{}
+w3-bitrshift-013	F1	normal	1	1	=BITRSHIFT(A1,A2)	A1=b:1;A2=n:1	{}
+w3-bitrshift-014	F1	normal	1	1	=BITRSHIFT(A1,A2)	A1=blank;A2=n:1	{}
+w3-bitrshift-015	F1	normal	1	1	=BITRSHIFT(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-bitrshift-016	F1	normal	1	1	=BITRSHIFT(A1,A2)	A1=f:=4+1;A2=f2:=1+1	{}
+w3-bitrshift-017	F1	normal	1	1	=BITRSHIFT(-1,0)		{}
+w3-bitrshift-018	F1	normal	1	1	=BITRSHIFT(5.5,1)		{}
+w3-bitrshift-019	F1	normal	1	1	=BITRSHIFT(5,53)		{}
+w3-bitrshift-020	F1	normal	1	1	=BITRSHIFT(5,-53)		{}
+w3-bitrshift-021	F1	normal	1	1	=BITRSHIFT(5,1.9)		{}
+w3-bitrshift-022	F1	normal	1	1	=BITRSHIFT("abc",1)		{}
+w3-bitxor-001	F1	normal	1	1	=BITXOR(0,0)		{}
+w3-bitxor-002	F1	normal	1	1	=BITXOR(5,3)		{}
+w3-bitxor-003	F1	normal	1	1	=BITXOR(13,25)		{}
+w3-bitxor-004	F1	normal	1	1	=BITXOR(1,5)		{}
+w3-bitxor-005	F1	normal	1	1	=BITXOR(1099511627776,1099511627777)		{}
+w3-bitxor-006	F1	normal	1	1	=BITXOR(281474976710655,281474976710655)		{}
+w3-bitxor-007	F1	normal	1	1	=BITXOR("5","3")		{}
+w3-bitxor-008	F1	normal	1	1	=BITXOR(A1,A2)	A1=n:5;A2=n:3	{}
+w3-bitxor-009	F1	normal	1	1	=BITXOR(A1,A2)	A1=t:5;A2=t:3	{}
+w3-bitxor-010	F1	normal	1	1	=BITXOR(A1,A2)	A1=b:1;A2=n:3	{}
+w3-bitxor-011	F1	normal	1	1	=BITXOR(A1,A2)	A1=blank;A2=n:3	{}
+w3-bitxor-012	F1	normal	1	1	=BITXOR(A1,A2)	A1=e:#N/A;A2=n:3	{}
+w3-bitxor-013	F1	normal	1	1	=BITXOR(A1,A2)	A1=f:=4+1;A2=f2:=2+1	{}
+w3-bitxor-014	F1	normal	1	1	=BITXOR("abc",3)		{}
+w3-bitxor-015	F1	normal	1	1	=BITXOR(-1,5)		{}
+w3-bitxor-016	F1	normal	1	1	=BITXOR(5.5,3)		{}
+w3-bitxor-017	F1	normal	1	1	=BITXOR(281474976710656,1)		{}
+w3-bitxor-018	F1	normal	1	1	=BITXOR(0,281474976710655)		{}
+w3-ceiling.math-001	F1	normal	1	1	=CEILING.MATH(0)		{}
+w3-ceiling.math-002	F1	normal	1	1	=CEILING.MATH(1)		{}
+w3-ceiling.math-003	F1	normal	1	1	=CEILING.MATH(-1)		{}
+w3-ceiling.math-004	F1	normal	1	1	=CEILING.MATH(4.3)		{}
+w3-ceiling.math-005	F1	normal	1	1	=CEILING.MATH(-4.3)		{}
+w3-ceiling.math-006	F1	normal	1	1	=CEILING.MATH(0.1)		{}
+w3-ceiling.math-007	F1	normal	1	1	=CEILING.MATH(-0.1)		{}
+w3-ceiling.math-008	F1	normal	1	1	=CEILING.MATH(2.5)		{}
+w3-ceiling.math-009	F1	normal	1	1	=CEILING.MATH(-2.5)		{}
+w3-ceiling.math-010	F1	normal	1	1	=CEILING.MATH("4.3")		{}
+w3-ceiling.math-011	F1	normal	1	1	=CEILING.MATH(4.3,1)		{}
+w3-ceiling.math-012	F1	normal	1	1	=CEILING.MATH(-4.3,1)		{}
+w3-ceiling.math-013	F1	normal	1	1	=CEILING.MATH(4.3,2)		{}
+w3-ceiling.math-014	F1	normal	1	1	=CEILING.MATH(-4.3,2)		{}
+w3-ceiling.math-015	F1	normal	1	1	=CEILING.MATH(-4.3,-2)		{}
+w3-ceiling.math-016	F1	normal	1	1	=CEILING.MATH(4.3,0.5)		{}
+w3-ceiling.math-017	F1	normal	1	1	=CEILING.MATH(6,1,1)		{}
+w3-ceiling.math-018	F1	normal	1	1	=CEILING.MATH(-6,1,1)		{}
+w3-ceiling.math-019	F1	normal	1	1	=CEILING.MATH(4.3,2,1)		{}
+w3-ceiling.math-020	F1	normal	1	1	=CEILING.MATH(A1)	A1=n:4.3	{}
+w3-ceiling.math-021	F1	normal	1	1	=CEILING.MATH(A1)	A1=t:4.3	{}
+w3-ceiling.math-022	F1	normal	1	1	=CEILING.MATH(A1)	A1=b:1	{}
+w3-ceiling.math-023	F1	normal	1	1	=CEILING.MATH(A1)	A1=blank	{}
+w3-ceiling.math-024	F1	normal	1	1	=CEILING.MATH(A1)	A1=e:#N/A	{}
+w3-ceiling.math-025	F1	normal	1	1	=CEILING.MATH(A1)	A1=f:=1/4	{}
+w3-ceiling.math-026	F1	normal	1	1	=CEILING.MATH(A1)	A1=f2:=1/8	{}
+w3-ceiling.math-027	F1	normal	1	1	=CEILING.MATH(A1)	A1=t:not-a-number	{}
+w3-ceiling.precise-001	F1	normal	1	1	=CEILING.PRECISE(0)		{}
+w3-ceiling.precise-002	F1	normal	1	1	=CEILING.PRECISE(1)		{}
+w3-ceiling.precise-003	F1	normal	1	1	=CEILING.PRECISE(-1)		{}
+w3-ceiling.precise-004	F1	normal	1	1	=CEILING.PRECISE(4.3)		{}
+w3-ceiling.precise-005	F1	normal	1	1	=CEILING.PRECISE(-4.3)		{}
+w3-ceiling.precise-006	F1	normal	1	1	=CEILING.PRECISE(0.1)		{}
+w3-ceiling.precise-007	F1	normal	1	1	=CEILING.PRECISE(-0.1)		{}
+w3-ceiling.precise-008	F1	normal	1	1	=CEILING.PRECISE(2.5)		{}
+w3-ceiling.precise-009	F1	normal	1	1	=CEILING.PRECISE(-2.5)		{}
+w3-ceiling.precise-010	F1	normal	1	1	=CEILING.PRECISE("4.3")		{}
+w3-ceiling.precise-011	F1	normal	1	1	=CEILING.PRECISE(4.3,1)		{}
+w3-ceiling.precise-012	F1	normal	1	1	=CEILING.PRECISE(-4.3,1)		{}
+w3-ceiling.precise-013	F1	normal	1	1	=CEILING.PRECISE(4.3,2)		{}
+w3-ceiling.precise-014	F1	normal	1	1	=CEILING.PRECISE(-4.3,2)		{}
+w3-ceiling.precise-015	F1	normal	1	1	=CEILING.PRECISE(-4.3,-2)		{}
+w3-ceiling.precise-016	F1	normal	1	1	=CEILING.PRECISE(4.3,0.5)		{}
+w3-ceiling.precise-017	F1	normal	1	1	=CEILING.PRECISE(-4.3,0.5)		{}
+w3-ceiling.precise-018	F1	normal	1	1	=CEILING.PRECISE(6,0)		{}
+w3-ceiling.precise-019	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=n:4.3	{}
+w3-ceiling.precise-020	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=t:4.3	{}
+w3-ceiling.precise-021	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=b:1	{}
+w3-ceiling.precise-022	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=blank	{}
+w3-ceiling.precise-023	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=e:#N/A	{}
+w3-ceiling.precise-024	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=f:=1/4	{}
+w3-ceiling.precise-025	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=f2:=1/8	{}
+w3-ceiling.precise-026	F1	normal	1	1	=CEILING.PRECISE(A1)	A1=t:not-a-number	{}
+w3-combin-001	F1	normal	1	1	=COMBIN(5,0)		{}
+w3-combin-002	F1	normal	1	1	=COMBIN(5,1)		{}
+w3-combin-003	F1	normal	1	1	=COMBIN(5,2)		{}
+w3-combin-004	F1	normal	1	1	=COMBIN(5,5)		{}
+w3-combin-005	F1	normal	1	1	=COMBIN(5,6)		{}
+w3-combin-006	F1	normal	1	1	=COMBIN(5.9,2.9)		{}
+w3-combin-007	F1	normal	1	1	=COMBIN("5",2)		{}
+w3-combin-008	F1	normal	1	1	=COMBIN(TRUE,FALSE)		{}
+w3-combin-009	F1	normal	1	1	=COMBIN(A1,A2)	A1=n:10;A2=n:3	{}
+w3-combin-010	F1	normal	1	1	=COMBIN(A1,A2)	A1=t:10;A2=t:3	{}
+w3-combin-011	F1	normal	1	1	=COMBIN(A1,A2)	A1=blank;A2=n:2	{}
+w3-combin-012	F1	normal	1	1	=COMBIN(A1,A2)	A1=e:#N/A;A2=n:2	{}
+w3-combin-013	F1	normal	1	1	=COMBIN(A1,A2)	A1=f:=6+4;A2=f2:=2+1	{}
+w3-combin-014	F1	normal	1	1	=COMBIN(-1,2)		{}
+w3-combin-015	F1	normal	1	1	=COMBIN(5,-1)		{}
+w3-combin-016	F1	normal	1	1	=COMBIN(0,0)		{}
+w3-combin-017	F1	normal	1	1	=COMBIN("abc",2)		{}
+w3-combin-018	F1	normal	1	1	=COMBIN(52,5)		{}
+w3-combina-001	F1	normal	1	1	=COMBINA(5,0)		{}
+w3-combina-002	F1	normal	1	1	=COMBINA(5,1)		{}
+w3-combina-003	F1	normal	1	1	=COMBINA(5,2)		{}
+w3-combina-004	F1	normal	1	1	=COMBINA(5,5)		{}
+w3-combina-005	F1	normal	1	1	=COMBINA(5,6)		{}
+w3-combina-006	F1	normal	1	1	=COMBINA(5.9,2.9)		{}
+w3-combina-007	F1	normal	1	1	=COMBINA("5",2)		{}
+w3-combina-008	F1	normal	1	1	=COMBINA(TRUE,FALSE)		{}
+w3-combina-009	F1	normal	1	1	=COMBINA(A1:A4,2)	A1=n:1;A2=n:2;A3=t:3;A4=b:1	{}
+w3-combina-010	F1	normal	1	1	=COMBINA(A1:A4,2)	A1=n:1;A2=blank;A3=t:x;A4=b:0	{}
+w3-combina-011	F1	normal	1	1	=COMBINA(A1:A4,2)	A1=n:1;A2=e:#N/A;A3=n:3;A4=n:4	{}
+w3-combina-012	F1	normal	1	1	=COMBINA(A1:A2,A3)	A1=n:1;A2=n:2;A3=f:=1+2	{}
+w3-combina-013	F1	normal	1	1	=COMBINA(A1:A2,A3)	A1=n:1;A2=n:2;A3=f2:=2+2	{}
+w3-combina-014	F1	normal	1	1	=COMBINA(A1:A2,0)	A1=n:1;A2=n:2	{}
+w3-combina-015	F1	normal	1	1	=COMBINA(A1:A2,3)	A1=n:1;A2=n:2	{}
+w3-combina-016	F1	normal	1	1	=COMBINA(A1:A2,-1)	A1=n:1;A2=n:2	{}
+w3-combina-017	F1	normal	1	1	=COMBINA(A1:A2,1.9)	A1=n:1;A2=n:2	{}
+w3-combina-018	F1	normal	1	1	=COMBINA(A1:A2,2.9)	A1=n:1;A2=n:2	{}
+w3-combina-019	F1	normal	1	1	=COMBINA("abc",2)		{}
+w3-complex-001	F1	normal	1	1	=COMPLEX(3,4)		{}
+w3-complex-002	F1	normal	1	1	=COMPLEX(3,4,"j")		{}
+w3-complex-003	F1	normal	1	1	=COMPLEX(0,1)		{}
+w3-complex-004	F1	normal	1	1	=COMPLEX(1,0)		{}
+w3-complex-005	F1	normal	1	1	=COMPLEX(0,0)		{}
+w3-complex-006	F1	normal	1	1	=COMPLEX(-3,-4)		{}
+w3-complex-007	F1	normal	1	1	=COMPLEX(3,-4,"j")		{}
+w3-complex-008	F1	normal	1	1	=COMPLEX(1.5,-2.75)		{}
+w3-complex-009	F1	normal	1	1	=COMPLEX("3",4)		{}
+w3-complex-010	F1	normal	1	1	=COMPLEX(3,TRUE)		{}
+w3-complex-011	F1	normal	1	1	=COMPLEX(3,4,"I")		{}
+w3-complex-012	F1	normal	1	1	=COMPLEX(3,4,"J")		{}
+w3-complex-013	F1	normal	1	1	=COMPLEX(3,4,"k")		{}
+w3-complex-014	F1	normal	1	1	=COMPLEX(A1,A2)	A1=n:3;A2=n:4	{}
+w3-complex-015	F1	normal	1	1	=COMPLEX(A1,A2)	A1=t:3;A2=t:4	{}
+w3-complex-016	F1	normal	1	1	=COMPLEX(A1,A2)	A1=b:1;A2=b:0	{}
+w3-complex-017	F1	normal	1	1	=COMPLEX(A1,A2)	A1=blank;A2=n:1	{}
+w3-complex-018	F1	normal	1	1	=COMPLEX(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-complex-019	F1	normal	1	1	=COMPLEX(A1,A2)	A1=f:=1+2;A2=f2:=2+2	{}
+w3-complex-020	F1	normal	1	1	=COMPLEX("abc",1)		{}
+w3-complex-021	F1	normal	1	1	=IMABS(COMPLEX(3,4))		{}
+w3-convert-001	F1	normal	1	1	=CONVERT(1,"lbm","kg")		{}
+w3-convert-002	F1	normal	1	1	=CONVERT(68,"F","C")		{}
+w3-convert-003	F1	normal	1	1	=CONVERT(32,"F","C")		{}
+w3-convert-004	F1	normal	1	1	=CONVERT(0,"C","K")		{}
+w3-convert-005	F1	normal	1	1	=CONVERT(-40,"C","F")		{}
+w3-convert-006	F1	normal	1	1	=CONVERT(-40,"F","C")		{}
+w3-convert-007	F1	normal	1	1	=CONVERT(1,"mi","km")		{}
+w3-convert-008	F1	normal	1	1	=CONVERT(12,"in","ft")		{}
+w3-convert-009	F1	normal	1	1	=CONVERT(1,"Nmi","mi")		{}
+w3-convert-010	F1	normal	1	1	=CONVERT(1,"yr","day")		{}
+w3-convert-011	F1	normal	1	1	=CONVERT(2.5,"hr","mn")		{}
+w3-convert-012	F1	normal	1	1	=CONVERT(90,"sec","mn")		{}
+w3-convert-013	F1	normal	1	1	=CONVERT(1,"atm","Pa")		{}
+w3-convert-014	F1	normal	1	1	=CONVERT(14.6959488,"psi","atm")		{}
+w3-convert-015	F1	normal	1	1	=CONVERT(760,"mmHg","atm")		{}
+w3-convert-016	F1	normal	1	1	=CONVERT(1,"J","cal")		{}
+w3-convert-017	F1	normal	1	1	=CONVERT(1,"kWh","J")		{}
+w3-convert-018	F1	normal	1	1	=CONVERT(1,"HP","W")		{}
+w3-convert-019	F1	normal	1	1	=CONVERT(1,"N","dyn")		{}
+w3-convert-020	F1	normal	1	1	=CONVERT(1,"gal","l")		{}
+w3-convert-021	F1	normal	1	1	=CONVERT(6,"tsp","tbs")		{}
+w3-convert-022	F1	normal	1	1	=CONVERT(1,"acre","m2")		{}
+w3-convert-023	F1	normal	1	1	=CONVERT(1,"m2","ft2")		{}
+w3-convert-024	F1	normal	1	1	=CONVERT(8,"bit","byte")		{}
+w3-convert-025	F1	normal	1	1	=CONVERT(1,"KiB","byte")		{}
+w3-convert-026	F1	normal	1	1	=CONVERT(60,"mph","m/s")		{}
+w3-convert-027	F1	normal	1	1	=CONVERT(1,"kn","mph")		{}
+w3-convert-028	F1	normal	1	1	=CONVERT(1,"T","ga")		{}
+w3-convert-029	F1	normal	1	1	=CONVERT(1,"m","cm")		{}
+w3-convert-030	F1	normal	1	1	=CONVERT(1,"km","m")		{}
+w3-convert-031	F1	normal	1	1	=CONVERT(1,"kg","g")		{}
+w3-convert-032	F1	normal	1	1	=CONVERT(2.5,"ft","sec")		{}
+w3-convert-033	F1	normal	1	1	=CONVERT(1,"furlong","m")		{}
+w3-convert-034	F1	normal	1	1	=CONVERT(1,"M","m")		{}
+w3-convert-035	F1	normal	1	1	=CONVERT(1,"m","M")		{}
+w3-convert-036	F1	normal	1	1	=CONVERT(1,"m","CM")		{}
+w3-convert-037	F1	normal	1	1	=CONVERT("12.5","in","cm")		{}
+w3-convert-038	F1	normal	1	1	=CONVERT(TRUE,"in","cm")		{}
+w3-convert-039	F1	normal	1	1	=CONVERT(0,"K","C")		{}
+w3-convert-040	F1	normal	1	1	=CONVERT(-1,"K","C")		{}
+w3-convert-041	F1	normal	1	1	=CONVERT(A1,"mi","km")	A1=n:6	{}
+w3-convert-042	F1	normal	1	1	=CONVERT(A1,"F","C")	A1=t:68	{}
+w3-convert-043	F1	normal	1	1	=CONVERT(A1,"m","ft")	A1=b:1	{}
+w3-convert-044	F1	normal	1	1	=CONVERT(A1,"m","ft")	A1=blank	{}
+w3-convert-045	F1	normal	1	1	=CONVERT(A1,"m","ft")	A1=e:#N/A	{}
+w3-convert-046	F1	normal	1	1	=CONVERT(A1,"m","ft")	A1=f:=1/2	{}
+w3-convert-047	F1	normal	1	1	=CONVERT(A1,"m","ft")	A1=f2:=3+4	{}
+w3-convert-048	F1	normal	1	1	=CONVERT("abc","m","ft")		{}
+w3-convert-049	F1	normal	1	1	=CONVERT(1,"m",A1)	A1=t:ft	{}
+w3-convert-050	F1	normal	1	1	=CONVERT(1,A1,"ft")	A1=t:m	{}
+w3-convert-051	F1	normal	1	1	=CONVERT(CONVERT(1,"mi","m"),"m","ft")		{}
+w3-cos-001	F1	normal	1	1	=COS(0)		{}
+w3-cos-002	F1	normal	1	1	=COS(1)		{}
+w3-cos-003	F1	normal	1	1	=COS(-1)		{}
+w3-cos-004	F1	normal	1	1	=COS(PI()/6)		{}
+w3-cos-005	F1	normal	1	1	=COS(-PI()/3)		{}
+w3-cos-006	F1	normal	1	1	=COS(0.0001)		{}
+w3-cos-007	F1	normal	1	1	=COS(-0.0001)		{}
+w3-cos-008	F1	normal	1	1	=COS(1e10)		{}
+w3-cos-009	F1	normal	1	1	=COS("0.75")		{}
+w3-cos-010	F1	normal	1	1	=COS(PI())		{}
+w3-cos-011	F1	normal	1	1	=COS(PI()/2)		{}
+w3-cos-012	F1	normal	1	1	=COS(RADIANS(60))		{}
+w3-cos-013	F1	normal	1	1	=COS(A1)	A1=n:0.5	{}
+w3-cos-014	F1	normal	1	1	=COS(A1)	A1=t:0.5	{}
+w3-cos-015	F1	normal	1	1	=COS(A1)	A1=b:1	{}
+w3-cos-016	F1	normal	1	1	=COS(A1)	A1=blank	{}
+w3-cos-017	F1	normal	1	1	=COS(A1)	A1=e:#N/A	{}
+w3-cos-018	F1	normal	1	1	=COS(A1)	A1=f:=1/4	{}
+w3-cos-019	F1	normal	1	1	=COS(A1)	A1=f2:=1/8	{}
+w3-cos-020	F1	normal	1	1	=COS(A1)	A1=t:not-a-number	{}
+w3-cosh-001	F1	normal	1	1	=COSH(0)		{}
+w3-cosh-002	F1	normal	1	1	=COSH(1)		{}
+w3-cosh-003	F1	normal	1	1	=COSH(-1)		{}
+w3-cosh-004	F1	normal	1	1	=COSH(0.5)		{}
+w3-cosh-005	F1	normal	1	1	=COSH(-0.5)		{}
+w3-cosh-006	F1	normal	1	1	=COSH(0.0001)		{}
+w3-cosh-007	F1	normal	1	1	=COSH(-0.0001)		{}
+w3-cosh-008	F1	normal	1	1	=COSH(10)		{}
+w3-cosh-009	F1	normal	1	1	=COSH(-10)		{}
+w3-cosh-010	F1	normal	1	1	=COSH("0.75")		{}
+w3-cosh-011	F1	normal	1	1	=COSH(LN(2))		{}
+w3-cosh-012	F1	normal	1	1	=COSH(-ASINH(1))		{}
+w3-cosh-013	F1	normal	1	1	=COSH(A1)	A1=n:0.5	{}
+w3-cosh-014	F1	normal	1	1	=COSH(A1)	A1=t:0.5	{}
+w3-cosh-015	F1	normal	1	1	=COSH(A1)	A1=b:1	{}
+w3-cosh-016	F1	normal	1	1	=COSH(A1)	A1=blank	{}
+w3-cosh-017	F1	normal	1	1	=COSH(A1)	A1=e:#N/A	{}
+w3-cosh-018	F1	normal	1	1	=COSH(A1)	A1=f:=1/4	{}
+w3-cosh-019	F1	normal	1	1	=COSH(A1)	A1=f2:=1/8	{}
+w3-cosh-020	F1	normal	1	1	=COSH(A1)	A1=t:not-a-number	{}
+w3-cot-001	F1	normal	1	1	=COT(1)		{}
+w3-cot-002	F1	normal	1	1	=COT(-1)		{}
+w3-cot-003	F1	normal	1	1	=COT(PI()/6)		{}
+w3-cot-004	F1	normal	1	1	=COT(-PI()/4)		{}
+w3-cot-005	F1	normal	1	1	=COT(0.5)		{}
+w3-cot-006	F1	normal	1	1	=COT(-0.5)		{}
+w3-cot-007	F1	normal	1	1	=COT(0.0001)		{}
+w3-cot-008	F1	normal	1	1	=COT(-0.0001)		{}
+w3-cot-009	F1	normal	1	1	=COT(1e10)		{}
+w3-cot-010	F1	normal	1	1	=COT("0.75")		{}
+w3-cot-011	F1	normal	1	1	=COT(0)		{}
+w3-cot-012	F1	normal	1	1	=COT(PI()/2)		{}
+w3-cot-013	F1	normal	1	1	=COT(0.75)-1/TAN(0.75)		{}
+w3-cot-014	F1	normal	1	1	=COT(A1)	A1=n:0.5	{}
+w3-cot-015	F1	normal	1	1	=COT(A1)	A1=t:0.5	{}
+w3-cot-016	F1	normal	1	1	=COT(A1)	A1=b:1	{}
+w3-cot-017	F1	normal	1	1	=COT(A1)	A1=blank	{}
+w3-cot-018	F1	normal	1	1	=COT(A1)	A1=e:#N/A	{}
+w3-cot-019	F1	normal	1	1	=COT(A1)	A1=f:=1/4	{}
+w3-cot-020	F1	normal	1	1	=COT(A1)	A1=f2:=1/8	{}
+w3-cot-021	F1	normal	1	1	=COT(A1)	A1=t:not-a-number	{}
+w3-coth-001	F1	normal	1	1	=COTH(1)		{}
+w3-coth-002	F1	normal	1	1	=COTH(-1)		{}
+w3-coth-003	F1	normal	1	1	=COTH(0.5)		{}
+w3-coth-004	F1	normal	1	1	=COTH(-0.5)		{}
+w3-coth-005	F1	normal	1	1	=COTH(0.0001)		{}
+w3-coth-006	F1	normal	1	1	=COTH(-0.0001)		{}
+w3-coth-007	F1	normal	1	1	=COTH(10)		{}
+w3-coth-008	F1	normal	1	1	=COTH(-10)		{}
+w3-coth-009	F1	normal	1	1	=COTH("0.75")		{}
+w3-coth-010	F1	normal	1	1	=COTH(0)		{}
+w3-coth-011	F1	normal	1	1	=COTH(0.75)-1/TANH(0.75)		{}
+w3-coth-012	F1	normal	1	1	=COTH(LN(3))		{}
+w3-coth-013	F1	normal	1	1	=COTH(A1)	A1=n:0.5	{}
+w3-coth-014	F1	normal	1	1	=COTH(A1)	A1=t:0.5	{}
+w3-coth-015	F1	normal	1	1	=COTH(A1)	A1=b:1	{}
+w3-coth-016	F1	normal	1	1	=COTH(A1)	A1=blank	{}
+w3-coth-017	F1	normal	1	1	=COTH(A1)	A1=e:#N/A	{}
+w3-coth-018	F1	normal	1	1	=COTH(A1)	A1=f:=1/4	{}
+w3-coth-019	F1	normal	1	1	=COTH(A1)	A1=f2:=1/8	{}
+w3-coth-020	F1	normal	1	1	=COTH(A1)	A1=t:not-a-number	{}
+w3-csc-001	F1	normal	1	1	=CSC(PI()/2)		{}
+w3-csc-002	F1	normal	1	1	=CSC(-PI()/2)		{}
+w3-csc-003	F1	normal	1	1	=CSC(PI()/6)		{}
+w3-csc-004	F1	normal	1	1	=CSC(-PI()/6)		{}
+w3-csc-005	F1	normal	1	1	=CSC(0.5)		{}
+w3-csc-006	F1	normal	1	1	=CSC(-0.5)		{}
+w3-csc-007	F1	normal	1	1	=CSC(0.0001)		{}
+w3-csc-008	F1	normal	1	1	=CSC(-0.0001)		{}
+w3-csc-009	F1	normal	1	1	=CSC(1e10)		{}
+w3-csc-010	F1	normal	1	1	=CSC("0.75")		{}
+w3-csc-011	F1	normal	1	1	=CSC(0)		{}
+w3-csc-012	F1	normal	1	1	=CSC(0.75)-1/SIN(0.75)		{}
+w3-csc-013	F1	normal	1	1	=CSC(PI())		{}
+w3-csc-014	F1	normal	1	1	=CSC(A1)	A1=n:0.5	{}
+w3-csc-015	F1	normal	1	1	=CSC(A1)	A1=t:0.5	{}
+w3-csc-016	F1	normal	1	1	=CSC(A1)	A1=b:1	{}
+w3-csc-017	F1	normal	1	1	=CSC(A1)	A1=blank	{}
+w3-csc-018	F1	normal	1	1	=CSC(A1)	A1=e:#N/A	{}
+w3-csc-019	F1	normal	1	1	=CSC(A1)	A1=f:=1/4	{}
+w3-csc-020	F1	normal	1	1	=CSC(A1)	A1=f2:=1/8	{}
+w3-csc-021	F1	normal	1	1	=CSC(A1)	A1=t:not-a-number	{}
+w3-csch-001	F1	normal	1	1	=CSCH(1)		{}
+w3-csch-002	F1	normal	1	1	=CSCH(-1)		{}
+w3-csch-003	F1	normal	1	1	=CSCH(0.5)		{}
+w3-csch-004	F1	normal	1	1	=CSCH(-0.5)		{}
+w3-csch-005	F1	normal	1	1	=CSCH(0.0001)		{}
+w3-csch-006	F1	normal	1	1	=CSCH(-0.0001)		{}
+w3-csch-007	F1	normal	1	1	=CSCH(10)		{}
+w3-csch-008	F1	normal	1	1	=CSCH(-10)		{}
+w3-csch-009	F1	normal	1	1	=CSCH("0.75")		{}
+w3-csch-010	F1	normal	1	1	=CSCH(0)		{}
+w3-csch-011	F1	normal	1	1	=CSCH(0.75)-1/SINH(0.75)		{}
+w3-csch-012	F1	normal	1	1	=CSCH(-LN(2))		{}
+w3-csch-013	F1	normal	1	1	=CSCH(A1)	A1=n:0.5	{}
+w3-csch-014	F1	normal	1	1	=CSCH(A1)	A1=t:0.5	{}
+w3-csch-015	F1	normal	1	1	=CSCH(A1)	A1=b:1	{}
+w3-csch-016	F1	normal	1	1	=CSCH(A1)	A1=blank	{}
+w3-csch-017	F1	normal	1	1	=CSCH(A1)	A1=e:#N/A	{}
+w3-csch-018	F1	normal	1	1	=CSCH(A1)	A1=f:=1/4	{}
+w3-csch-019	F1	normal	1	1	=CSCH(A1)	A1=f2:=1/8	{}
+w3-csch-020	F1	normal	1	1	=CSCH(A1)	A1=t:not-a-number	{}
+w3-dec2bin-001	F1	normal	1	1	=DEC2BIN(0)		{}
+w3-dec2bin-002	F1	normal	1	1	=DEC2BIN(9,4)		{}
+w3-dec2bin-003	F1	normal	1	1	=DEC2BIN(10)		{}
+w3-dec2bin-004	F1	normal	1	1	=DEC2BIN(-100)		{}
+w3-dec2bin-005	F1	normal	1	1	=DEC2BIN(511)		{}
+w3-dec2bin-006	F1	normal	1	1	=DEC2BIN(-512)		{}
+w3-dec2bin-007	F1	normal	1	1	=DEC2BIN(512)		{}
+w3-dec2bin-008	F1	normal	1	1	=DEC2BIN(-513)		{}
+w3-dec2bin-009	F1	normal	1	1	=DEC2BIN(9.9,4)		{}
+w3-dec2bin-010	F1	normal	1	1	=DEC2BIN(-9.9,4)		{}
+w3-dec2bin-011	F1	normal	1	1	=DEC2BIN("9",4)		{}
+w3-dec2bin-012	F1	normal	1	1	=DEC2BIN(TRUE,4)		{}
+w3-dec2bin-013	F1	normal	1	1	=DEC2BIN(9,0)		{}
+w3-dec2bin-014	F1	normal	1	1	=DEC2BIN(9,11)		{}
+w3-dec2bin-015	F1	normal	1	1	=DEC2BIN("abc")		{}
+w3-dec2bin-016	F1	normal	1	1	=DEC2BIN(A1)	A1=t:54	{}
+w3-dec2bin-017	F1	normal	1	1	=DEC2BIN(A1)	A1=n:10	{}
+w3-dec2bin-018	F1	normal	1	1	=DEC2BIN(A1)	A1=blank	{}
+w3-dec2bin-019	F1	normal	1	1	=DEC2BIN(A1)	A1=e:#N/A	{}
+w3-dec2bin-020	F1	normal	1	1	=DEC2BIN(A1)	A1=f:="10"	{}
+w3-dec2bin-021	F1	normal	1	1	=DEC2BIN(A1)	A1=f2:="10"	{}
+w3-dec2hex-001	F1	normal	1	1	=DEC2HEX(0)		{}
+w3-dec2hex-002	F1	normal	1	1	=DEC2HEX(100,4)		{}
+w3-dec2hex-003	F1	normal	1	1	=DEC2HEX(-54)		{}
+w3-dec2hex-004	F1	normal	1	1	=DEC2HEX(255)		{}
+w3-dec2hex-005	F1	normal	1	1	=DEC2HEX(-1)		{}
+w3-dec2hex-006	F1	normal	1	1	=DEC2HEX(549755813887)		{}
+w3-dec2hex-007	F1	normal	1	1	=DEC2HEX(549755813888)		{}
+w3-dec2hex-008	F1	normal	1	1	=DEC2HEX(-549755813888)		{}
+w3-dec2hex-009	F1	normal	1	1	=DEC2HEX(-549755813889)		{}
+w3-dec2hex-010	F1	normal	1	1	=DEC2HEX(100.9,4)		{}
+w3-dec2hex-011	F1	normal	1	1	=DEC2HEX("100",4)		{}
+w3-dec2hex-012	F1	normal	1	1	=DEC2HEX(TRUE,4)		{}
+w3-dec2hex-013	F1	normal	1	1	=DEC2HEX(1,0)		{}
+w3-dec2hex-014	F1	normal	1	1	=DEC2HEX(1,11)		{}
+w3-dec2hex-015	F1	normal	1	1	=DEC2HEX(A1)	A1=t:54	{}
+w3-dec2hex-016	F1	normal	1	1	=DEC2HEX(A1)	A1=n:10	{}
+w3-dec2hex-017	F1	normal	1	1	=DEC2HEX(A1)	A1=blank	{}
+w3-dec2hex-018	F1	normal	1	1	=DEC2HEX(A1)	A1=e:#N/A	{}
+w3-dec2hex-019	F1	normal	1	1	=DEC2HEX(A1)	A1=f:="10"	{}
+w3-dec2hex-020	F1	normal	1	1	=DEC2HEX(A1)	A1=f2:="10"	{}
+w3-dec2oct-001	F1	normal	1	1	=DEC2OCT(0)		{}
+w3-dec2oct-002	F1	normal	1	1	=DEC2OCT(58,3)		{}
+w3-dec2oct-003	F1	normal	1	1	=DEC2OCT(-100)		{}
+w3-dec2oct-004	F1	normal	1	1	=DEC2OCT(255)		{}
+w3-dec2oct-005	F1	normal	1	1	=DEC2OCT(-1)		{}
+w3-dec2oct-006	F1	normal	1	1	=DEC2OCT(536870911)		{}
+w3-dec2oct-007	F1	normal	1	1	=DEC2OCT(536870912)		{}
+w3-dec2oct-008	F1	normal	1	1	=DEC2OCT(-536870912)		{}
+w3-dec2oct-009	F1	normal	1	1	=DEC2OCT(-536870913)		{}
+w3-dec2oct-010	F1	normal	1	1	=DEC2OCT(58.9,3)		{}
+w3-dec2oct-011	F1	normal	1	1	=DEC2OCT("58",3)		{}
+w3-dec2oct-012	F1	normal	1	1	=DEC2OCT(TRUE,3)		{}
+w3-dec2oct-013	F1	normal	1	1	=DEC2OCT(1,0)		{}
+w3-dec2oct-014	F1	normal	1	1	=DEC2OCT(1,11)		{}
+w3-dec2oct-015	F1	normal	1	1	=DEC2OCT(A1)	A1=t:54	{}
+w3-dec2oct-016	F1	normal	1	1	=DEC2OCT(A1)	A1=n:10	{}
+w3-dec2oct-017	F1	normal	1	1	=DEC2OCT(A1)	A1=blank	{}
+w3-dec2oct-018	F1	normal	1	1	=DEC2OCT(A1)	A1=e:#N/A	{}
+w3-dec2oct-019	F1	normal	1	1	=DEC2OCT(A1)	A1=f:="10"	{}
+w3-dec2oct-020	F1	normal	1	1	=DEC2OCT(A1)	A1=f2:="10"	{}
+w3-decimal-001	F1	normal	1	1	=DECIMAL("101",2)		{}
+w3-decimal-002	F1	normal	1	1	=DECIMAL("-101",2)		{}
+w3-decimal-003	F1	normal	1	1	=DECIMAL("FF",16)		{}
+w3-decimal-004	F1	normal	1	1	=DECIMAL("Z",36)		{}
+w3-decimal-005	F1	normal	1	1	=DECIMAL("z",36)		{}
+w3-decimal-006	F1	normal	1	1	=DECIMAL("0",2)		{}
+w3-decimal-007	F1	normal	1	1	=DECIMAL("10",2)		{}
+w3-decimal-008	F1	normal	1	1	=DECIMAL("10",16)		{}
+w3-decimal-009	F1	normal	1	1	=DECIMAL("1.9",10)		{}
+w3-decimal-010	F1	normal	1	1	=DECIMAL("",10)		{}
+w3-decimal-011	F1	normal	1	1	=DECIMAL("G",16)		{}
+w3-decimal-012	F1	normal	1	1	=DECIMAL("2",1)		{}
+w3-decimal-013	F1	normal	1	1	=DECIMAL("2",37)		{}
+w3-decimal-014	F1	normal	1	1	=DECIMAL(101,10)		{}
+w3-decimal-015	F1	normal	1	1	=DECIMAL(TRUE,2)		{}
+w3-decimal-016	F1	normal	1	1	=DECIMAL(A1,16)	A1=t:FF	{}
+w3-decimal-017	F1	normal	1	1	=DECIMAL(A1,2)	A1=t:1010	{}
+w3-decimal-018	F1	normal	1	1	=DECIMAL(A1,10)	A1=n:123	{}
+w3-decimal-019	F1	normal	1	1	=DECIMAL(A1,10)	A1=b:1	{}
+w3-decimal-020	F1	normal	1	1	=DECIMAL(A1,10)	A1=blank	{}
+w3-decimal-021	F1	normal	1	1	=DECIMAL(A1,10)	A1=e:#N/A	{}
+w3-decimal-022	F1	normal	1	1	=DECIMAL(A1,16)	A1=f:="F"&"F"	{}
+w3-decimal-023	F1	normal	1	1	=DECIMAL(A1,2)	A1=f2:="10"&"10"	{}
+w3-decimal-024	F1	normal	1	1	=DECIMAL("-"&"FF",16)		{}
+w3-decimal-025	F1	normal	1	1	=DECIMAL("  FF  ",16)		{}
+w3-decimal-026	F1	normal	1	1	=DECIMAL("1E2",16)		{}
+w3-degrees-001	F1	normal	1	1	=DEGREES(0)		{}
+w3-degrees-002	F1	normal	1	1	=DEGREES(PI())		{}
+w3-degrees-003	F1	normal	1	1	=DEGREES(-PI())		{}
+w3-degrees-004	F1	normal	1	1	=DEGREES(PI()/2)		{}
+w3-degrees-005	F1	normal	1	1	=DEGREES(-PI()/6)		{}
+w3-degrees-006	F1	normal	1	1	=DEGREES(0.5)		{}
+w3-degrees-007	F1	normal	1	1	=DEGREES(-0.5)		{}
+w3-degrees-008	F1	normal	1	1	=DEGREES(1e-10)		{}
+w3-degrees-009	F1	normal	1	1	=DEGREES(1e10)		{}
+w3-degrees-010	F1	normal	1	1	=DEGREES("1.5")		{}
+w3-degrees-011	F1	normal	1	1	=DEGREES(RADIANS(180))		{}
+w3-degrees-012	F1	normal	1	1	=DEGREES(2*PI())		{}
+w3-degrees-013	F1	normal	1	1	=DEGREES(A1)	A1=n:0.5	{}
+w3-degrees-014	F1	normal	1	1	=DEGREES(A1)	A1=t:0.5	{}
+w3-degrees-015	F1	normal	1	1	=DEGREES(A1)	A1=b:1	{}
+w3-degrees-016	F1	normal	1	1	=DEGREES(A1)	A1=blank	{}
+w3-degrees-017	F1	normal	1	1	=DEGREES(A1)	A1=e:#N/A	{}
+w3-degrees-018	F1	normal	1	1	=DEGREES(A1)	A1=f:=1/4	{}
+w3-degrees-019	F1	normal	1	1	=DEGREES(A1)	A1=f2:=1/8	{}
+w3-degrees-020	F1	normal	1	1	=DEGREES(A1)	A1=t:not-a-number	{}
+w3-delta-001	F1	normal	1	1	=DELTA(1,1)		{}
+w3-delta-002	F1	normal	1	1	=DELTA(1,2)		{}
+w3-delta-003	F1	normal	1	1	=DELTA(0,0)		{}
+w3-delta-004	F1	normal	1	1	=DELTA(0,1)		{}
+w3-delta-005	F1	normal	1	1	=DELTA(-1,-1)		{}
+w3-delta-006	F1	normal	1	1	=DELTA(0.5,0.5)		{}
+w3-delta-007	F1	normal	1	1	=DELTA(0.5,0.6)		{}
+w3-delta-008	F1	normal	1	1	=DELTA("1",1)		{}
+w3-delta-009	F1	normal	1	1	=DELTA("1","1")		{}
+w3-delta-010	F1	normal	1	1	=DELTA(TRUE,1)		{}
+w3-delta-011	F1	normal	1	1	=DELTA(A1,A2)	A1=n:2;A2=n:2	{}
+w3-delta-012	F1	normal	1	1	=DELTA(A1,A2)	A1=t:2;A2=t:2	{}
+w3-delta-013	F1	normal	1	1	=DELTA(A1,A2)	A1=blank;A2=n:0	{}
+w3-delta-014	F1	normal	1	1	=DELTA(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-delta-015	F1	normal	1	1	=DELTA(A1,A2)	A1=f:=1+1;A2=f2:=2	{}
+w3-delta-016	F1	normal	1	1	=DELTA("abc",1)		{}
+w3-erf-001	F1	normal	1	1	=ERF(0)		{}
+w3-erf-002	F1	normal	1	1	=ERF(1)		{}
+w3-erf-003	F1	normal	1	1	=ERF(-1)		{}
+w3-erf-004	F1	normal	1	1	=ERF(0.745)		{}
+w3-erf-005	F1	normal	1	1	=ERF(-0.745)		{}
+w3-erf-006	F1	normal	1	1	=ERF(0,1)		{}
+w3-erf-007	F1	normal	1	1	=ERF(-1,1)		{}
+w3-erf-008	F1	normal	1	1	=ERF(1,1)		{}
+w3-erf-009	F1	normal	1	1	=ERF(1,0)		{}
+w3-erf-010	F1	normal	1	1	=ERF(0.5,1.5)		{}
+w3-erf-011	F1	normal	1	1	=ERF("0.5")		{}
+w3-erf-012	F1	normal	1	1	=ERF("0.5","1.5")		{}
+w3-erf-013	F1	normal	1	1	=ERF(TRUE,FALSE)		{}
+w3-erf-014	F1	normal	1	1	=ERF(A1)	A1=n:0.5	{}
+w3-erf-015	F1	normal	1	1	=ERF(A1)	A1=t:0.5	{}
+w3-erf-016	F1	normal	1	1	=ERF(A1)	A1=b:1	{}
+w3-erf-017	F1	normal	1	1	=ERF(A1)	A1=blank	{}
+w3-erf-018	F1	normal	1	1	=ERF(A1)	A1=e:#N/A	{}
+w3-erf-019	F1	normal	1	1	=ERF(A1)	A1=f:=1/2	{}
+w3-erf-020	F1	normal	1	1	=ERF(A1)	A1=f2:=3/4	{}
+w3-erf-021	F1	normal	1	1	=ERF(A1,A2)	A1=n:-1;A2=n:1	{}
+w3-erf-022	F1	normal	1	1	=ERF(A1,A2)	A1=n:1;A2=t:2	{}
+w3-erf-023	F1	normal	1	1	=ERF(A1,A2)	A1=n:1;A2=e:#N/A	{}
+w3-erf-024	F1	normal	1	1	=ERF("abc")		{}
+w3-erf.precise-001	F1	normal	1	1	=ERF.PRECISE(0)		{}
+w3-erf.precise-002	F1	normal	1	1	=ERF.PRECISE(1)		{}
+w3-erf.precise-003	F1	normal	1	1	=ERF.PRECISE(-1)		{}
+w3-erf.precise-004	F1	normal	1	1	=ERF.PRECISE(0.745)		{}
+w3-erf.precise-005	F1	normal	1	1	=ERF.PRECISE(-0.745)		{}
+w3-erf.precise-006	F1	normal	1	1	=ERF.PRECISE(0,1)		{}
+w3-erf.precise-007	F1	normal	1	1	=ERF.PRECISE(-1,1)		{}
+w3-erf.precise-008	F1	normal	1	1	=ERF.PRECISE(1,1)		{}
+w3-erf.precise-009	F1	normal	1	1	=ERF.PRECISE(1,0)		{}
+w3-erf.precise-010	F1	normal	1	1	=ERF.PRECISE(0.5,1.5)		{}
+w3-erf.precise-011	F1	normal	1	1	=ERF.PRECISE("0.5")		{}
+w3-erf.precise-012	F1	normal	1	1	=ERF.PRECISE("0.5","1.5")		{}
+w3-erf.precise-013	F1	normal	1	1	=ERF.PRECISE(TRUE,FALSE)		{}
+w3-erf.precise-014	F1	normal	1	1	=ERF.PRECISE(A1)	A1=n:0.5	{}
+w3-erf.precise-015	F1	normal	1	1	=ERF.PRECISE(A1)	A1=t:0.5	{}
+w3-erf.precise-016	F1	normal	1	1	=ERF.PRECISE(A1)	A1=b:1	{}
+w3-erf.precise-017	F1	normal	1	1	=ERF.PRECISE(A1)	A1=blank	{}
+w3-erf.precise-018	F1	normal	1	1	=ERF.PRECISE(A1)	A1=e:#N/A	{}
+w3-erf.precise-019	F1	normal	1	1	=ERF.PRECISE(A1)	A1=f:=1/2	{}
+w3-erf.precise-020	F1	normal	1	1	=ERF.PRECISE(A1)	A1=f2:=3/4	{}
+w3-erf.precise-021	F1	normal	1	1	=ERF.PRECISE(A1,A2)	A1=n:-1;A2=n:1	{}
+w3-erf.precise-022	F1	normal	1	1	=ERF.PRECISE(A1,A2)	A1=n:1;A2=t:2	{}
+w3-erf.precise-023	F1	normal	1	1	=ERF.PRECISE(A1,A2)	A1=n:1;A2=e:#N/A	{}
+w3-erf.precise-024	F1	normal	1	1	=ERF.PRECISE("abc")		{}
+w3-erfc-001	F1	normal	1	1	=ERFC(0)		{}
+w3-erfc-002	F1	normal	1	1	=ERFC(1)		{}
+w3-erfc-003	F1	normal	1	1	=ERFC(-1)		{}
+w3-erfc-004	F1	normal	1	1	=ERFC(0.5)		{}
+w3-erfc-005	F1	normal	1	1	=ERFC(-0.5)		{}
+w3-erfc-006	F1	normal	1	1	=ERFC(0.0001)		{}
+w3-erfc-007	F1	normal	1	1	=ERFC(-0.0001)		{}
+w3-erfc-008	F1	normal	1	1	=ERFC(5)		{}
+w3-erfc-009	F1	normal	1	1	=ERFC(-5)		{}
+w3-erfc-010	F1	normal	1	1	=ERFC("0.5")		{}
+w3-erfc-011	F1	normal	1	1	=ERFC(ERF(0.5))		{}
+w3-erfc-012	F1	normal	1	1	=ERFC(10)		{}
+w3-erfc-013	F1	normal	1	1	=ERFC(-10)		{}
+w3-erfc-014	F1	normal	1	1	=ERFC(A1)	A1=n:0.5	{}
+w3-erfc-015	F1	normal	1	1	=ERFC(A1)	A1=t:0.5	{}
+w3-erfc-016	F1	normal	1	1	=ERFC(A1)	A1=b:1	{}
+w3-erfc-017	F1	normal	1	1	=ERFC(A1)	A1=blank	{}
+w3-erfc-018	F1	normal	1	1	=ERFC(A1)	A1=e:#N/A	{}
+w3-erfc-019	F1	normal	1	1	=ERFC(A1)	A1=f:=1/4	{}
+w3-erfc-020	F1	normal	1	1	=ERFC(A1)	A1=f2:=1/8	{}
+w3-erfc-021	F1	normal	1	1	=ERFC(A1)	A1=t:not-a-number	{}
+w3-erfc.precise-001	F1	normal	1	1	=ERFC.PRECISE(0)		{}
+w3-erfc.precise-002	F1	normal	1	1	=ERFC.PRECISE(1)		{}
+w3-erfc.precise-003	F1	normal	1	1	=ERFC.PRECISE(-1)		{}
+w3-erfc.precise-004	F1	normal	1	1	=ERFC.PRECISE(0.5)		{}
+w3-erfc.precise-005	F1	normal	1	1	=ERFC.PRECISE(-0.5)		{}
+w3-erfc.precise-006	F1	normal	1	1	=ERFC.PRECISE(0.0001)		{}
+w3-erfc.precise-007	F1	normal	1	1	=ERFC.PRECISE(-0.0001)		{}
+w3-erfc.precise-008	F1	normal	1	1	=ERFC.PRECISE(5)		{}
+w3-erfc.precise-009	F1	normal	1	1	=ERFC.PRECISE(-5)		{}
+w3-erfc.precise-010	F1	normal	1	1	=ERFC.PRECISE("0.5")		{}
+w3-erfc.precise-011	F1	normal	1	1	=ERFC.PRECISE(ERF(0.5))		{}
+w3-erfc.precise-012	F1	normal	1	1	=ERFC.PRECISE(10)		{}
+w3-erfc.precise-013	F1	normal	1	1	=ERFC.PRECISE(-10)		{}
+w3-erfc.precise-014	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=n:0.5	{}
+w3-erfc.precise-015	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=t:0.5	{}
+w3-erfc.precise-016	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=b:1	{}
+w3-erfc.precise-017	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=blank	{}
+w3-erfc.precise-018	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=e:#N/A	{}
+w3-erfc.precise-019	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=f:=1/4	{}
+w3-erfc.precise-020	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=f2:=1/8	{}
+w3-erfc.precise-021	F1	normal	1	1	=ERFC.PRECISE(A1)	A1=t:not-a-number	{}
+w3-even-001	F1	normal	1	1	=EVEN(0)		{}
+w3-even-002	F1	normal	1	1	=EVEN(1)		{}
+w3-even-003	F1	normal	1	1	=EVEN(-1)		{}
+w3-even-004	F1	normal	1	1	=EVEN(2)		{}
+w3-even-005	F1	normal	1	1	=EVEN(-2)		{}
+w3-even-006	F1	normal	1	1	=EVEN(1.1)		{}
+w3-even-007	F1	normal	1	1	=EVEN(-1.1)		{}
+w3-even-008	F1	normal	1	1	=EVEN(2.1)		{}
+w3-even-009	F1	normal	1	1	=EVEN(-2.1)		{}
+w3-even-010	F1	normal	1	1	=EVEN("3.1")		{}
+w3-even-011	F1	normal	1	1	=EVEN(0.0001)		{}
+w3-even-012	F1	normal	1	1	=EVEN(-0.0001)		{}
+w3-even-013	F1	normal	1	1	=EVEN(TRUE)		{}
+w3-even-014	F1	normal	1	1	=EVEN(A1-A1)		{}
+w3-even-015	F1	normal	1	1	=EVEN(A1)	A1=n:3.1	{}
+w3-even-016	F1	normal	1	1	=EVEN(A1)	A1=t:3.1	{}
+w3-even-017	F1	normal	1	1	=EVEN(A1)	A1=b:1	{}
+w3-even-018	F1	normal	1	1	=EVEN(A1)	A1=blank	{}
+w3-even-019	F1	normal	1	1	=EVEN(A1)	A1=e:#N/A	{}
+w3-even-020	F1	normal	1	1	=EVEN(A1)	A1=f:=1/4	{}
+w3-even-021	F1	normal	1	1	=EVEN(A1)	A1=f2:=1/8	{}
+w3-even-022	F1	normal	1	1	=EVEN(A1)	A1=t:not-a-number	{}
+w3-exp-001	F1	normal	1	1	=EXP(0)		{}
+w3-exp-002	F1	normal	1	1	=EXP(1)		{}
+w3-exp-003	F1	normal	1	1	=EXP(-1)		{}
+w3-exp-004	F1	normal	1	1	=EXP(0.5)		{}
+w3-exp-005	F1	normal	1	1	=EXP(-0.5)		{}
+w3-exp-006	F1	normal	1	1	=EXP(LN(2))		{}
+w3-exp-007	F1	normal	1	1	=EXP(1e-10)		{}
+w3-exp-008	F1	normal	1	1	=EXP(10)		{}
+w3-exp-009	F1	normal	1	1	=EXP(-10)		{}
+w3-exp-010	F1	normal	1	1	=EXP("0.25")		{}
+w3-exp-011	F1	normal	1	1	=EXP(709)		{}
+w3-exp-012	F1	normal	1	1	=EXP(710)		{}
+w3-exp-013	F1	normal	1	1	=EXP(LN(10))		{}
+w3-exp-014	F1	normal	1	1	=EXP(A1)	A1=n:0.5	{}
+w3-exp-015	F1	normal	1	1	=EXP(A1)	A1=t:0.5	{}
+w3-exp-016	F1	normal	1	1	=EXP(A1)	A1=b:1	{}
+w3-exp-017	F1	normal	1	1	=EXP(A1)	A1=blank	{}
+w3-exp-018	F1	normal	1	1	=EXP(A1)	A1=e:#N/A	{}
+w3-exp-019	F1	normal	1	1	=EXP(A1)	A1=f:=1/4	{}
+w3-exp-020	F1	normal	1	1	=EXP(A1)	A1=f2:=1/8	{}
+w3-exp-021	F1	normal	1	1	=EXP(A1)	A1=t:not-a-number	{}
+w3-fact-001	F1	normal	1	1	=FACT(0)		{}
+w3-fact-002	F1	normal	1	1	=FACT(1)		{}
+w3-fact-003	F1	normal	1	1	=FACT(5)		{}
+w3-fact-004	F1	normal	1	1	=FACT(10)		{}
+w3-fact-005	F1	normal	1	1	=FACT(0.9)		{}
+w3-fact-006	F1	normal	1	1	=FACT(5.9)		{}
+w3-fact-007	F1	normal	1	1	=FACT("5")		{}
+w3-fact-008	F1	normal	1	1	=FACT(TRUE)		{}
+w3-fact-009	F1	normal	1	1	=FACT(A1)	A1=n:6	{}
+w3-fact-010	F1	normal	1	1	=FACT(A1)	A1=t:7	{}
+w3-fact-011	F1	normal	1	1	=FACT(A1)	A1=b:1	{}
+w3-fact-012	F1	normal	1	1	=FACT(A1)	A1=blank	{}
+w3-fact-013	F1	normal	1	1	=FACT(A1)	A1=e:#N/A	{}
+w3-fact-014	F1	normal	1	1	=FACT(A1)	A1=f:=3+4	{}
+w3-fact-015	F1	normal	1	1	=FACT(A1)	A1=f2:=5+1	{}
+w3-fact-016	F1	normal	1	1	=FACT(-1)		{}
+w3-fact-017	F1	normal	1	1	=FACT(-0.5)		{}
+w3-fact-018	F1	normal	1	1	=FACT(171)		{}
+w3-fact-019	F1	normal	1	1	=FACT("abc")		{}
+w3-fact-020	F1	normal	1	1	=FACT(5)/PRODUCT(FACT(3),FACT(2))		{}
+w3-factdouble-001	F1	normal	1	1	=FACTDOUBLE(0)		{}
+w3-factdouble-002	F1	normal	1	1	=FACTDOUBLE(1)		{}
+w3-factdouble-003	F1	normal	1	1	=FACTDOUBLE(2)		{}
+w3-factdouble-004	F1	normal	1	1	=FACTDOUBLE(3)		{}
+w3-factdouble-005	F1	normal	1	1	=FACTDOUBLE(4)		{}
+w3-factdouble-006	F1	normal	1	1	=FACTDOUBLE(5)		{}
+w3-factdouble-007	F1	normal	1	1	=FACTDOUBLE(6)		{}
+w3-factdouble-008	F1	normal	1	1	=FACTDOUBLE(7)		{}
+w3-factdouble-009	F1	normal	1	1	=FACTDOUBLE(8)		{}
+w3-factdouble-010	F1	normal	1	1	=FACTDOUBLE(0.9)		{}
+w3-factdouble-011	F1	normal	1	1	=FACTDOUBLE(7.9)		{}
+w3-factdouble-012	F1	normal	1	1	=FACTDOUBLE("8")		{}
+w3-factdouble-013	F1	normal	1	1	=FACTDOUBLE(TRUE)		{}
+w3-factdouble-014	F1	normal	1	1	=FACTDOUBLE(A1)	A1=n:9	{}
+w3-factdouble-015	F1	normal	1	1	=FACTDOUBLE(A1)	A1=t:10	{}
+w3-factdouble-016	F1	normal	1	1	=FACTDOUBLE(A1)	A1=b:1	{}
+w3-factdouble-017	F1	normal	1	1	=FACTDOUBLE(A1)	A1=blank	{}
+w3-factdouble-018	F1	normal	1	1	=FACTDOUBLE(A1)	A1=e:#N/A	{}
+w3-factdouble-019	F1	normal	1	1	=FACTDOUBLE(A1)	A1=f:=4+5	{}
+w3-factdouble-020	F1	normal	1	1	=FACTDOUBLE(A1)	A1=f2:=5+5	{}
+w3-factdouble-021	F1	normal	1	1	=FACTDOUBLE(-1)		{}
+w3-factdouble-022	F1	normal	1	1	=FACTDOUBLE(-0.5)		{}
+w3-factdouble-023	F1	normal	1	1	=FACTDOUBLE(302)		{}
+w3-factdouble-024	F1	normal	1	1	=FACTDOUBLE("abc")		{}
+w3-factdouble-025	F1	normal	1	1	=FACTDOUBLE(8)/FACT(4)		{}
+w3-floor.math-001	F1	normal	1	1	=FLOOR.MATH(0)		{}
+w3-floor.math-002	F1	normal	1	1	=FLOOR.MATH(1)		{}
+w3-floor.math-003	F1	normal	1	1	=FLOOR.MATH(-1)		{}
+w3-floor.math-004	F1	normal	1	1	=FLOOR.MATH(4.3)		{}
+w3-floor.math-005	F1	normal	1	1	=FLOOR.MATH(-4.3)		{}
+w3-floor.math-006	F1	normal	1	1	=FLOOR.MATH(0.1)		{}
+w3-floor.math-007	F1	normal	1	1	=FLOOR.MATH(-0.1)		{}
+w3-floor.math-008	F1	normal	1	1	=FLOOR.MATH(2.5)		{}
+w3-floor.math-009	F1	normal	1	1	=FLOOR.MATH(-2.5)		{}
+w3-floor.math-010	F1	normal	1	1	=FLOOR.MATH("4.3")		{}
+w3-floor.math-011	F1	normal	1	1	=FLOOR.MATH(4.3,1)		{}
+w3-floor.math-012	F1	normal	1	1	=FLOOR.MATH(-4.3,1)		{}
+w3-floor.math-013	F1	normal	1	1	=FLOOR.MATH(4.3,2)		{}
+w3-floor.math-014	F1	normal	1	1	=FLOOR.MATH(-4.3,2)		{}
+w3-floor.math-015	F1	normal	1	1	=FLOOR.MATH(-4.3,-2)		{}
+w3-floor.math-016	F1	normal	1	1	=FLOOR.MATH(4.3,0.5)		{}
+w3-floor.math-017	F1	normal	1	1	=FLOOR.MATH(6,1,1)		{}
+w3-floor.math-018	F1	normal	1	1	=FLOOR.MATH(-6,1,1)		{}
+w3-floor.math-019	F1	normal	1	1	=FLOOR.MATH(4.3,2,1)		{}
+w3-floor.math-020	F1	normal	1	1	=FLOOR.MATH(A1)	A1=n:4.3	{}
+w3-floor.math-021	F1	normal	1	1	=FLOOR.MATH(A1)	A1=t:4.3	{}
+w3-floor.math-022	F1	normal	1	1	=FLOOR.MATH(A1)	A1=b:1	{}
+w3-floor.math-023	F1	normal	1	1	=FLOOR.MATH(A1)	A1=blank	{}
+w3-floor.math-024	F1	normal	1	1	=FLOOR.MATH(A1)	A1=e:#N/A	{}
+w3-floor.math-025	F1	normal	1	1	=FLOOR.MATH(A1)	A1=f:=1/4	{}
+w3-floor.math-026	F1	normal	1	1	=FLOOR.MATH(A1)	A1=f2:=1/8	{}
+w3-floor.math-027	F1	normal	1	1	=FLOOR.MATH(A1)	A1=t:not-a-number	{}
+w3-floor.precise-001	F1	normal	1	1	=FLOOR.PRECISE(0)		{}
+w3-floor.precise-002	F1	normal	1	1	=FLOOR.PRECISE(1)		{}
+w3-floor.precise-003	F1	normal	1	1	=FLOOR.PRECISE(-1)		{}
+w3-floor.precise-004	F1	normal	1	1	=FLOOR.PRECISE(4.3)		{}
+w3-floor.precise-005	F1	normal	1	1	=FLOOR.PRECISE(-4.3)		{}
+w3-floor.precise-006	F1	normal	1	1	=FLOOR.PRECISE(0.1)		{}
+w3-floor.precise-007	F1	normal	1	1	=FLOOR.PRECISE(-0.1)		{}
+w3-floor.precise-008	F1	normal	1	1	=FLOOR.PRECISE(2.5)		{}
+w3-floor.precise-009	F1	normal	1	1	=FLOOR.PRECISE(-2.5)		{}
+w3-floor.precise-010	F1	normal	1	1	=FLOOR.PRECISE("4.3")		{}
+w3-floor.precise-011	F1	normal	1	1	=FLOOR.PRECISE(4.3,1)		{}
+w3-floor.precise-012	F1	normal	1	1	=FLOOR.PRECISE(-4.3,1)		{}
+w3-floor.precise-013	F1	normal	1	1	=FLOOR.PRECISE(4.3,2)		{}
+w3-floor.precise-014	F1	normal	1	1	=FLOOR.PRECISE(-4.3,2)		{}
+w3-floor.precise-015	F1	normal	1	1	=FLOOR.PRECISE(-4.3,-2)		{}
+w3-floor.precise-016	F1	normal	1	1	=FLOOR.PRECISE(4.3,0.5)		{}
+w3-floor.precise-017	F1	normal	1	1	=FLOOR.PRECISE(-4.3,0.5)		{}
+w3-floor.precise-018	F1	normal	1	1	=FLOOR.PRECISE(6,0)		{}
+w3-floor.precise-019	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=n:4.3	{}
+w3-floor.precise-020	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=t:4.3	{}
+w3-floor.precise-021	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=b:1	{}
+w3-floor.precise-022	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=blank	{}
+w3-floor.precise-023	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=e:#N/A	{}
+w3-floor.precise-024	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=f:=1/4	{}
+w3-floor.precise-025	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=f2:=1/8	{}
+w3-floor.precise-026	F1	normal	1	1	=FLOOR.PRECISE(A1)	A1=t:not-a-number	{}
+w3-gcd-001	F1	normal	1	1	=GCD(0,0)		{}
+w3-gcd-002	F1	normal	1	1	=GCD(0,5)		{}
+w3-gcd-003	F1	normal	1	1	=GCD(5,0)		{}
+w3-gcd-004	F1	normal	1	1	=GCD(12,18)		{}
+w3-gcd-005	F1	normal	1	1	=GCD(-12,18)		{}
+w3-gcd-006	F1	normal	1	1	=GCD(12.9,18.1)		{}
+w3-gcd-007	F1	normal	1	1	=GCD(12,18,24)		{}
+w3-gcd-008	F1	normal	1	1	=GCD(7,13)		{}
+w3-gcd-009	F1	normal	1	1	=GCD("12",18)		{}
+w3-gcd-010	F1	normal	1	1	=GCD(TRUE,6)		{}
+w3-gcd-011	F1	normal	1	1	=GCD(A1:A4)	A1=n:12;A2=n:18;A3=n:24;A4=n:30	{}
+w3-gcd-012	F1	normal	1	1	=GCD(A1:A4)	A1=n:12;A2=blank;A3=t:18;A4=b:1	{}
+w3-gcd-013	F1	normal	1	1	=GCD(A1:A4)	A1=n:12;A2=e:#N/A;A3=n:18;A4=n:24	{}
+w3-gcd-014	F1	normal	1	1	=GCD(A1,A2)	A1=f:=6+6;A2=f2:=9+9	{}
+w3-gcd-015	F1	normal	1	1	=GCD(A1:A2,6)	A1=n:4;A2=n:10	{}
+w3-gcd-016	F1	normal	1	1	=GCD("abc",6)		{}
+w3-gestep-001	F1	normal	1	1	=GESTEP(5,4)		{}
+w3-gestep-002	F1	normal	1	1	=GESTEP(4,4)		{}
+w3-gestep-003	F1	normal	1	1	=GESTEP(3,4)		{}
+w3-gestep-004	F1	normal	1	1	=GESTEP(0,0)		{}
+w3-gestep-005	F1	normal	1	1	=GESTEP(-1,0)		{}
+w3-gestep-006	F1	normal	1	1	=GESTEP(0.5,0.5)		{}
+w3-gestep-007	F1	normal	1	1	=GESTEP(0.5,0.6)		{}
+w3-gestep-008	F1	normal	1	1	=GESTEP("5",4)		{}
+w3-gestep-009	F1	normal	1	1	=GESTEP("5","4")		{}
+w3-gestep-010	F1	normal	1	1	=GESTEP(TRUE,0)		{}
+w3-gestep-011	F1	normal	1	1	=GESTEP(A1,A2)	A1=n:5;A2=n:4	{}
+w3-gestep-012	F1	normal	1	1	=GESTEP(A1,A2)	A1=t:5;A2=t:4	{}
+w3-gestep-013	F1	normal	1	1	=GESTEP(A1,A2)	A1=blank;A2=n:0	{}
+w3-gestep-014	F1	normal	1	1	=GESTEP(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w3-gestep-015	F1	normal	1	1	=GESTEP(A1,A2)	A1=f:=2+3;A2=f2:=4	{}
+w3-gestep-016	F1	normal	1	1	=GESTEP("abc",1)		{}
+w3-hex2bin-001	F1	normal	1	1	=HEX2BIN("F",8)		{}
+w3-hex2bin-002	F1	normal	1	1	=HEX2BIN("B7")		{}
+w3-hex2bin-003	F1	normal	1	1	=HEX2BIN("0",8)		{}
+w3-hex2bin-004	F1	normal	1	1	=HEX2BIN("1",1)		{}
+w3-hex2bin-005	F1	normal	1	1	=HEX2BIN("FF",1)		{}
+w3-hex2bin-006	F1	normal	1	1	=HEX2BIN("FFFFFFFFFF")		{}
+w3-hex2bin-007	F1	normal	1	1	=HEX2BIN("FFFFFFFFF")		{}
+w3-hex2bin-008	F1	normal	1	1	=HEX2BIN("8000000000")		{}
+w3-hex2bin-009	F1	normal	1	1	=HEX2BIN("100")		{}
+w3-hex2bin-010	F1	normal	1	1	=HEX2BIN("f",4)		{}
+w3-hex2bin-011	F1	normal	1	1	=HEX2BIN("G")		{}
+w3-hex2bin-012	F1	normal	1	1	=HEX2BIN("10000000000")		{}
+w3-hex2bin-013	F1	normal	1	1	=HEX2BIN("1",0)		{}
+w3-hex2bin-014	F1	normal	1	1	=HEX2BIN("1",11)		{}
+w3-hex2bin-015	F1	normal	1	1	=HEX2BIN("")		{}
+w3-hex2bin-016	F1	normal	1	1	=HEX2BIN(10)		{}
+w3-hex2bin-017	F1	normal	1	1	=HEX2BIN(A1,4)	A1=t:FF	{}
+w3-hex2bin-018	F1	normal	1	1	=HEX2BIN(A1,4)	A1=n:10	{}
+w3-hex2bin-019	F1	normal	1	1	=HEX2BIN(A1,4)	A1=blank	{}
+w3-hex2bin-020	F1	normal	1	1	=HEX2BIN(A1,4)	A1=e:#N/A	{}
+w3-hex2bin-021	F1	normal	1	1	=HEX2BIN(A1,4)	A1=f:="10"	{}
+w3-hex2bin-022	F1	normal	1	1	=HEX2BIN(A1,4)	A1=f2:="10"	{}
+w3-hex2dec-001	F1	normal	1	1	=HEX2DEC("A5")		{}
+w3-hex2dec-002	F1	normal	1	1	=HEX2DEC("FFFFFFFF5B")		{}
+w3-hex2dec-003	F1	normal	1	1	=HEX2DEC("3DA408B9")		{}
+w3-hex2dec-004	F1	normal	1	1	=HEX2DEC("0")		{}
+w3-hex2dec-005	F1	normal	1	1	=HEX2DEC("7FFFFFFFFF")		{}
+w3-hex2dec-006	F1	normal	1	1	=HEX2DEC("8000000000")		{}
+w3-hex2dec-007	F1	normal	1	1	=HEX2DEC("FFFFFFFFF")		{}
+w3-hex2dec-008	F1	normal	1	1	=HEX2DEC("f")		{}
+w3-hex2dec-009	F1	normal	1	1	=HEX2DEC("0000000001")		{}
+w3-hex2dec-010	F1	normal	1	1	=HEX2DEC("G")		{}
+w3-hex2dec-011	F1	normal	1	1	=HEX2DEC("10000000000")		{}
+w3-hex2dec-012	F1	normal	1	1	=HEX2DEC("")		{}
+w3-hex2dec-013	F1	normal	1	1	=HEX2DEC(10)		{}
+w3-hex2dec-014	F1	normal	1	1	=HEX2DEC(A1)	A1=t:FF	{}
+w3-hex2dec-015	F1	normal	1	1	=HEX2DEC(A1)	A1=n:10	{}
+w3-hex2dec-016	F1	normal	1	1	=HEX2DEC(A1)	A1=blank	{}
+w3-hex2dec-017	F1	normal	1	1	=HEX2DEC(A1)	A1=e:#N/A	{}
+w3-hex2dec-018	F1	normal	1	1	=HEX2DEC(A1)	A1=f:="10"	{}
+w3-hex2dec-019	F1	normal	1	1	=HEX2DEC(A1)	A1=f2:="10"	{}
+w3-hex2oct-001	F1	normal	1	1	=HEX2OCT("F",3)		{}
+w3-hex2oct-002	F1	normal	1	1	=HEX2OCT("3B4E")		{}
+w3-hex2oct-003	F1	normal	1	1	=HEX2OCT("FFFFFFFF00")		{}
+w3-hex2oct-004	F1	normal	1	1	=HEX2OCT("0",4)		{}
+w3-hex2oct-005	F1	normal	1	1	=HEX2OCT("1",1)		{}
+w3-hex2oct-006	F1	normal	1	1	=HEX2OCT("FF",1)		{}
+w3-hex2oct-007	F1	normal	1	1	=HEX2OCT("FFFFFFFFFF")		{}
+w3-hex2oct-008	F1	normal	1	1	=HEX2OCT("FFFFFFFFF")		{}
+w3-hex2oct-009	F1	normal	1	1	=HEX2OCT("100")		{}
+w3-hex2oct-010	F1	normal	1	1	=HEX2OCT("f",4)		{}
+w3-hex2oct-011	F1	normal	1	1	=HEX2OCT("G")		{}
+w3-hex2oct-012	F1	normal	1	1	=HEX2OCT("10000000000")		{}
+w3-hex2oct-013	F1	normal	1	1	=HEX2OCT("1",0)		{}
+w3-hex2oct-014	F1	normal	1	1	=HEX2OCT("1",11)		{}
+w3-hex2oct-015	F1	normal	1	1	=HEX2OCT("")		{}
+w3-hex2oct-016	F1	normal	1	1	=HEX2OCT(A1,4)	A1=t:FF	{}
+w3-hex2oct-017	F1	normal	1	1	=HEX2OCT(A1,4)	A1=n:10	{}
+w3-hex2oct-018	F1	normal	1	1	=HEX2OCT(A1,4)	A1=blank	{}
+w3-hex2oct-019	F1	normal	1	1	=HEX2OCT(A1,4)	A1=e:#N/A	{}
+w3-hex2oct-020	F1	normal	1	1	=HEX2OCT(A1,4)	A1=f:="10"	{}
+w3-hex2oct-021	F1	normal	1	1	=HEX2OCT(A1,4)	A1=f2:="10"	{}
+w3-imabs-001	F1	normal	1	1	=IMABS("3+4i")		{}
+w3-imabs-002	F1	normal	1	1	=IMABS("3-4i")		{}
+w3-imabs-003	F1	normal	1	1	=IMABS("-3-4j")		{}
+w3-imabs-004	F1	normal	1	1	=IMABS("0")		{}
+w3-imabs-005	F1	normal	1	1	=IMABS("1")		{}
+w3-imabs-006	F1	normal	1	1	=IMABS("-1")		{}
+w3-imabs-007	F1	normal	1	1	=IMABS("2+0i")		{}
+w3-imabs-008	F1	normal	1	1	=IMABS("0-2j")		{}
+w3-imabs-009	F1	normal	1	1	=IMABS("1.5+2.75i")		{}
+w3-imabs-010	F1	normal	1	1	=IMABS("1e2+2e2j")		{}
+w3-imabs-011	F1	normal	1	1	=IMABS("3+4I")		{}
+w3-imabs-012	F1	normal	1	1	=IMABS("abc")		{}
+w3-imabs-013	F1	normal	1	1	=IMABS("")		{}
+w3-imabs-014	F1	normal	1	1	=IMABS(3)		{}
+w3-imabs-015	F1	normal	1	1	=IMABS(TRUE)		{}
+w3-imabs-016	F1	normal	1	1	=IMABS(A1)	A1=t:3+4i	{}
+w3-imabs-017	F1	normal	1	1	=IMABS(A1)	A1=t:1-2j	{}
+w3-imabs-018	F1	normal	1	1	=IMABS(A1)	A1=n:3	{}
+w3-imabs-019	F1	normal	1	1	=IMABS(A1)	A1=b:1	{}
+w3-imabs-020	F1	normal	1	1	=IMABS(A1)	A1=blank	{}
+w3-imabs-021	F1	normal	1	1	=IMABS(A1)	A1=e:#N/A	{}
+w3-imabs-022	F1	normal	1	1	=IMABS(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imabs-023	F1	normal	1	1	=IMABS(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imabs-024	F1	normal	1	1	=IMABS(COMPLEX(3,4))		{}
+w3-imaginary-001	F1	normal	1	1	=IMAGINARY("3+4i")		{}
+w3-imaginary-002	F1	normal	1	1	=IMAGINARY("3-4i")		{}
+w3-imaginary-003	F1	normal	1	1	=IMAGINARY("-3-4j")		{}
+w3-imaginary-004	F1	normal	1	1	=IMAGINARY("0")		{}
+w3-imaginary-005	F1	normal	1	1	=IMAGINARY("1")		{}
+w3-imaginary-006	F1	normal	1	1	=IMAGINARY("-1")		{}
+w3-imaginary-007	F1	normal	1	1	=IMAGINARY("2+0i")		{}
+w3-imaginary-008	F1	normal	1	1	=IMAGINARY("0-2j")		{}
+w3-imaginary-009	F1	normal	1	1	=IMAGINARY("1.5+2.75i")		{}
+w3-imaginary-010	F1	normal	1	1	=IMAGINARY("1e2+2e2j")		{}
+w3-imaginary-011	F1	normal	1	1	=IMAGINARY("3+4I")		{}
+w3-imaginary-012	F1	normal	1	1	=IMAGINARY("abc")		{}
+w3-imaginary-013	F1	normal	1	1	=IMAGINARY("")		{}
+w3-imaginary-014	F1	normal	1	1	=IMAGINARY(3)		{}
+w3-imaginary-015	F1	normal	1	1	=IMAGINARY(TRUE)		{}
+w3-imaginary-016	F1	normal	1	1	=IMAGINARY(A1)	A1=t:3+4i	{}
+w3-imaginary-017	F1	normal	1	1	=IMAGINARY(A1)	A1=t:1-2j	{}
+w3-imaginary-018	F1	normal	1	1	=IMAGINARY(A1)	A1=n:3	{}
+w3-imaginary-019	F1	normal	1	1	=IMAGINARY(A1)	A1=b:1	{}
+w3-imaginary-020	F1	normal	1	1	=IMAGINARY(A1)	A1=blank	{}
+w3-imaginary-021	F1	normal	1	1	=IMAGINARY(A1)	A1=e:#N/A	{}
+w3-imaginary-022	F1	normal	1	1	=IMAGINARY(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imaginary-023	F1	normal	1	1	=IMAGINARY(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imaginary-024	F1	normal	1	1	=IMAGINARY(COMPLEX(3,4))		{}
+w3-imargument-001	F1	normal	1	1	=IMARGUMENT("3+4i")		{}
+w3-imargument-002	F1	normal	1	1	=IMARGUMENT("3-4i")		{}
+w3-imargument-003	F1	normal	1	1	=IMARGUMENT("-3-4j")		{}
+w3-imargument-004	F1	normal	1	1	=IMARGUMENT("0")		{}
+w3-imargument-005	F1	normal	1	1	=IMARGUMENT("1")		{}
+w3-imargument-006	F1	normal	1	1	=IMARGUMENT("-1")		{}
+w3-imargument-007	F1	normal	1	1	=IMARGUMENT("2+0i")		{}
+w3-imargument-008	F1	normal	1	1	=IMARGUMENT("0-2j")		{}
+w3-imargument-009	F1	normal	1	1	=IMARGUMENT("1.5+2.75i")		{}
+w3-imargument-010	F1	normal	1	1	=IMARGUMENT("1e2+2e2j")		{}
+w3-imargument-011	F1	normal	1	1	=IMARGUMENT("3+4I")		{}
+w3-imargument-012	F1	normal	1	1	=IMARGUMENT("abc")		{}
+w3-imargument-013	F1	normal	1	1	=IMARGUMENT("")		{}
+w3-imargument-014	F1	normal	1	1	=IMARGUMENT(3)		{}
+w3-imargument-015	F1	normal	1	1	=IMARGUMENT(TRUE)		{}
+w3-imargument-016	F1	normal	1	1	=IMARGUMENT(A1)	A1=t:3+4i	{}
+w3-imargument-017	F1	normal	1	1	=IMARGUMENT(A1)	A1=t:1-2j	{}
+w3-imargument-018	F1	normal	1	1	=IMARGUMENT(A1)	A1=n:3	{}
+w3-imargument-019	F1	normal	1	1	=IMARGUMENT(A1)	A1=b:1	{}
+w3-imargument-020	F1	normal	1	1	=IMARGUMENT(A1)	A1=blank	{}
+w3-imargument-021	F1	normal	1	1	=IMARGUMENT(A1)	A1=e:#N/A	{}
+w3-imargument-022	F1	normal	1	1	=IMARGUMENT(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imargument-023	F1	normal	1	1	=IMARGUMENT(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imargument-024	F1	normal	1	1	=IMARGUMENT(COMPLEX(3,4))		{}
+w3-imargument-025	F1	normal	1	1	=IMARGUMENT(0)		{}
+w3-imconjugate-001	F1	normal	1	1	=IMCONJUGATE("3+4i")		{}
+w3-imconjugate-002	F1	normal	1	1	=IMCONJUGATE("3-4i")		{}
+w3-imconjugate-003	F1	normal	1	1	=IMCONJUGATE("-3-4j")		{}
+w3-imconjugate-004	F1	normal	1	1	=IMCONJUGATE("0")		{}
+w3-imconjugate-005	F1	normal	1	1	=IMCONJUGATE("1")		{}
+w3-imconjugate-006	F1	normal	1	1	=IMCONJUGATE("-1")		{}
+w3-imconjugate-007	F1	normal	1	1	=IMCONJUGATE("2+0i")		{}
+w3-imconjugate-008	F1	normal	1	1	=IMCONJUGATE("0-2j")		{}
+w3-imconjugate-009	F1	normal	1	1	=IMCONJUGATE("1.5+2.75i")		{}
+w3-imconjugate-010	F1	normal	1	1	=IMCONJUGATE("1e2+2e2j")		{}
+w3-imconjugate-011	F1	normal	1	1	=IMCONJUGATE("3+4I")		{}
+w3-imconjugate-012	F1	normal	1	1	=IMCONJUGATE("abc")		{}
+w3-imconjugate-013	F1	normal	1	1	=IMCONJUGATE("")		{}
+w3-imconjugate-014	F1	normal	1	1	=IMCONJUGATE(3)		{}
+w3-imconjugate-015	F1	normal	1	1	=IMCONJUGATE(TRUE)		{}
+w3-imconjugate-016	F1	normal	1	1	=IMCONJUGATE(A1)	A1=t:3+4i	{}
+w3-imconjugate-017	F1	normal	1	1	=IMCONJUGATE(A1)	A1=t:1-2j	{}
+w3-imconjugate-018	F1	normal	1	1	=IMCONJUGATE(A1)	A1=n:3	{}
+w3-imconjugate-019	F1	normal	1	1	=IMCONJUGATE(A1)	A1=b:1	{}
+w3-imconjugate-020	F1	normal	1	1	=IMCONJUGATE(A1)	A1=blank	{}
+w3-imconjugate-021	F1	normal	1	1	=IMCONJUGATE(A1)	A1=e:#N/A	{}
+w3-imconjugate-022	F1	normal	1	1	=IMCONJUGATE(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imconjugate-023	F1	normal	1	1	=IMCONJUGATE(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imconjugate-024	F1	normal	1	1	=IMCONJUGATE(COMPLEX(3,4))		{}
+w3-imcos-001	F1	normal	1	1	=IMCOS("3+4i")		{}
+w3-imcos-002	F1	normal	1	1	=IMCOS("3-4i")		{}
+w3-imcos-003	F1	normal	1	1	=IMCOS("-3-4j")		{}
+w3-imcos-004	F1	normal	1	1	=IMCOS("0")		{}
+w3-imcos-005	F1	normal	1	1	=IMCOS("1")		{}
+w3-imcos-006	F1	normal	1	1	=IMCOS("-1")		{}
+w3-imcos-007	F1	normal	1	1	=IMCOS("2+0i")		{}
+w3-imcos-008	F1	normal	1	1	=IMCOS("0-2j")		{}
+w3-imcos-009	F1	normal	1	1	=IMCOS("1.5+2.75i")		{}
+w3-imcos-010	F1	normal	1	1	=IMCOS("1e2+2e2j")		{}
+w3-imcos-011	F1	normal	1	1	=IMCOS("3+4I")		{}
+w3-imcos-012	F1	normal	1	1	=IMCOS("abc")		{}
+w3-imcos-013	F1	normal	1	1	=IMCOS("")		{}
+w3-imcos-014	F1	normal	1	1	=IMCOS(3)		{}
+w3-imcos-015	F1	normal	1	1	=IMCOS(TRUE)		{}
+w3-imcos-016	F1	normal	1	1	=IMCOS(A1)	A1=t:3+4i	{}
+w3-imcos-017	F1	normal	1	1	=IMCOS(A1)	A1=t:1-2j	{}
+w3-imcos-018	F1	normal	1	1	=IMCOS(A1)	A1=n:3	{}
+w3-imcos-019	F1	normal	1	1	=IMCOS(A1)	A1=b:1	{}
+w3-imcos-020	F1	normal	1	1	=IMCOS(A1)	A1=blank	{}
+w3-imcos-021	F1	normal	1	1	=IMCOS(A1)	A1=e:#N/A	{}
+w3-imcos-022	F1	normal	1	1	=IMCOS(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imcos-023	F1	normal	1	1	=IMCOS(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imcos-024	F1	normal	1	1	=IMCOS(COMPLEX(3,4))		{}
+w3-imcosh-001	F1	normal	1	1	=IMCOSH("3+4i")		{}
+w3-imcosh-002	F1	normal	1	1	=IMCOSH("3-4i")		{}
+w3-imcosh-003	F1	normal	1	1	=IMCOSH("-3-4j")		{}
+w3-imcosh-004	F1	normal	1	1	=IMCOSH("0")		{}
+w3-imcosh-005	F1	normal	1	1	=IMCOSH("1")		{}
+w3-imcosh-006	F1	normal	1	1	=IMCOSH("-1")		{}
+w3-imcosh-007	F1	normal	1	1	=IMCOSH("2+0i")		{}
+w3-imcosh-008	F1	normal	1	1	=IMCOSH("0-2j")		{}
+w3-imcosh-009	F1	normal	1	1	=IMCOSH("1.5+2.75i")		{}
+w3-imcosh-010	F1	normal	1	1	=IMCOSH("1e2+2e2j")		{}
+w3-imcosh-011	F1	normal	1	1	=IMCOSH("3+4I")		{}
+w3-imcosh-012	F1	normal	1	1	=IMCOSH("abc")		{}
+w3-imcosh-013	F1	normal	1	1	=IMCOSH("")		{}
+w3-imcosh-014	F1	normal	1	1	=IMCOSH(3)		{}
+w3-imcosh-015	F1	normal	1	1	=IMCOSH(TRUE)		{}
+w3-imcosh-016	F1	normal	1	1	=IMCOSH(A1)	A1=t:3+4i	{}
+w3-imcosh-017	F1	normal	1	1	=IMCOSH(A1)	A1=t:1-2j	{}
+w3-imcosh-018	F1	normal	1	1	=IMCOSH(A1)	A1=n:3	{}
+w3-imcosh-019	F1	normal	1	1	=IMCOSH(A1)	A1=b:1	{}
+w3-imcosh-020	F1	normal	1	1	=IMCOSH(A1)	A1=blank	{}
+w3-imcosh-021	F1	normal	1	1	=IMCOSH(A1)	A1=e:#N/A	{}
+w3-imcosh-022	F1	normal	1	1	=IMCOSH(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imcosh-023	F1	normal	1	1	=IMCOSH(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imcosh-024	F1	normal	1	1	=IMCOSH(COMPLEX(3,4))		{}
+w3-imcot-001	F1	normal	1	1	=IMCOT("3+4i")		{}
+w3-imcot-002	F1	normal	1	1	=IMCOT("3-4i")		{}
+w3-imcot-003	F1	normal	1	1	=IMCOT("-3-4j")		{}
+w3-imcot-004	F1	normal	1	1	=IMCOT("0")		{}
+w3-imcot-005	F1	normal	1	1	=IMCOT("1")		{}
+w3-imcot-006	F1	normal	1	1	=IMCOT("-1")		{}
+w3-imcot-007	F1	normal	1	1	=IMCOT("2+0i")		{}
+w3-imcot-008	F1	normal	1	1	=IMCOT("0-2j")		{}
+w3-imcot-009	F1	normal	1	1	=IMCOT("1.5+2.75i")		{}
+w3-imcot-010	F1	normal	1	1	=IMCOT("1e2+2e2j")		{}
+w3-imcot-011	F1	normal	1	1	=IMCOT("3+4I")		{}
+w3-imcot-012	F1	normal	1	1	=IMCOT("abc")		{}
+w3-imcot-013	F1	normal	1	1	=IMCOT("")		{}
+w3-imcot-014	F1	normal	1	1	=IMCOT(3)		{}
+w3-imcot-015	F1	normal	1	1	=IMCOT(TRUE)		{}
+w3-imcot-016	F1	normal	1	1	=IMCOT(A1)	A1=t:3+4i	{}
+w3-imcot-017	F1	normal	1	1	=IMCOT(A1)	A1=t:1-2j	{}
+w3-imcot-018	F1	normal	1	1	=IMCOT(A1)	A1=n:3	{}
+w3-imcot-019	F1	normal	1	1	=IMCOT(A1)	A1=b:1	{}
+w3-imcot-020	F1	normal	1	1	=IMCOT(A1)	A1=blank	{}
+w3-imcot-021	F1	normal	1	1	=IMCOT(A1)	A1=e:#N/A	{}
+w3-imcot-022	F1	normal	1	1	=IMCOT(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imcot-023	F1	normal	1	1	=IMCOT(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imcot-024	F1	normal	1	1	=IMCOT(COMPLEX(3,4))		{}
+w3-imcot-025	F1	normal	1	1	=IMCOT(0)		{}
+w3-imcsc-001	F1	normal	1	1	=IMCSC("3+4i")		{}
+w3-imcsc-002	F1	normal	1	1	=IMCSC("3-4i")		{}
+w3-imcsc-003	F1	normal	1	1	=IMCSC("-3-4j")		{}
+w3-imcsc-004	F1	normal	1	1	=IMCSC("0")		{}
+w3-imcsc-005	F1	normal	1	1	=IMCSC("1")		{}
+w3-imcsc-006	F1	normal	1	1	=IMCSC("-1")		{}
+w3-imcsc-007	F1	normal	1	1	=IMCSC("2+0i")		{}
+w3-imcsc-008	F1	normal	1	1	=IMCSC("0-2j")		{}
+w3-imcsc-009	F1	normal	1	1	=IMCSC("1.5+2.75i")		{}
+w3-imcsc-010	F1	normal	1	1	=IMCSC("1e2+2e2j")		{}
+w3-imcsc-011	F1	normal	1	1	=IMCSC("3+4I")		{}
+w3-imcsc-012	F1	normal	1	1	=IMCSC("abc")		{}
+w3-imcsc-013	F1	normal	1	1	=IMCSC("")		{}
+w3-imcsc-014	F1	normal	1	1	=IMCSC(3)		{}
+w3-imcsc-015	F1	normal	1	1	=IMCSC(TRUE)		{}
+w3-imcsc-016	F1	normal	1	1	=IMCSC(A1)	A1=t:3+4i	{}
+w3-imcsc-017	F1	normal	1	1	=IMCSC(A1)	A1=t:1-2j	{}
+w3-imcsc-018	F1	normal	1	1	=IMCSC(A1)	A1=n:3	{}
+w3-imcsc-019	F1	normal	1	1	=IMCSC(A1)	A1=b:1	{}
+w3-imcsc-020	F1	normal	1	1	=IMCSC(A1)	A1=blank	{}
+w3-imcsc-021	F1	normal	1	1	=IMCSC(A1)	A1=e:#N/A	{}
+w3-imcsc-022	F1	normal	1	1	=IMCSC(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imcsc-023	F1	normal	1	1	=IMCSC(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imcsc-024	F1	normal	1	1	=IMCSC(COMPLEX(3,4))		{}
+w3-imcsc-025	F1	normal	1	1	=IMCSC(0)		{}
+w3-imcsch-001	F1	normal	1	1	=IMCSCH("3+4i")		{}
+w3-imcsch-002	F1	normal	1	1	=IMCSCH("3-4i")		{}
+w3-imcsch-003	F1	normal	1	1	=IMCSCH("-3-4j")		{}
+w3-imcsch-004	F1	normal	1	1	=IMCSCH("0")		{}
+w3-imcsch-005	F1	normal	1	1	=IMCSCH("1")		{}
+w3-imcsch-006	F1	normal	1	1	=IMCSCH("-1")		{}
+w3-imcsch-007	F1	normal	1	1	=IMCSCH("2+0i")		{}
+w3-imcsch-008	F1	normal	1	1	=IMCSCH("0-2j")		{}
+w3-imcsch-009	F1	normal	1	1	=IMCSCH("1.5+2.75i")		{}
+w3-imcsch-010	F1	normal	1	1	=IMCSCH("1e2+2e2j")		{}
+w3-imcsch-011	F1	normal	1	1	=IMCSCH("3+4I")		{}
+w3-imcsch-012	F1	normal	1	1	=IMCSCH("abc")		{}
+w3-imcsch-013	F1	normal	1	1	=IMCSCH("")		{}
+w3-imcsch-014	F1	normal	1	1	=IMCSCH(3)		{}
+w3-imcsch-015	F1	normal	1	1	=IMCSCH(TRUE)		{}
+w3-imcsch-016	F1	normal	1	1	=IMCSCH(A1)	A1=t:3+4i	{}
+w3-imcsch-017	F1	normal	1	1	=IMCSCH(A1)	A1=t:1-2j	{}
+w3-imcsch-018	F1	normal	1	1	=IMCSCH(A1)	A1=n:3	{}
+w3-imcsch-019	F1	normal	1	1	=IMCSCH(A1)	A1=b:1	{}
+w3-imcsch-020	F1	normal	1	1	=IMCSCH(A1)	A1=blank	{}
+w3-imcsch-021	F1	normal	1	1	=IMCSCH(A1)	A1=e:#N/A	{}
+w3-imcsch-022	F1	normal	1	1	=IMCSCH(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imcsch-023	F1	normal	1	1	=IMCSCH(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imcsch-024	F1	normal	1	1	=IMCSCH(COMPLEX(3,4))		{}
+w3-imcsch-025	F1	normal	1	1	=IMCSCH(0)		{}
+w3-imdiv-001	F1	normal	1	1	=IMDIV("3+4i","1+2i")		{}
+w3-imdiv-002	F1	normal	1	1	=IMDIV("1+2i","3+4i")		{}
+w3-imdiv-003	F1	normal	1	1	=IMDIV("3-4i","1-2j")		{}
+w3-imdiv-004	F1	normal	1	1	=IMDIV("3-4i","1-2i")		{}
+w3-imdiv-005	F1	normal	1	1	=IMDIV("1","2")		{}
+w3-imdiv-006	F1	normal	1	1	=IMDIV("0","1")		{}
+w3-imdiv-007	F1	normal	1	1	=IMDIV("3+4i","0")		{}
+w3-imdiv-008	F1	normal	1	1	=IMDIV("-1-2j","-3+4j")		{}
+w3-imdiv-009	F1	normal	1	1	=IMDIV("1.5+2.5i","0.5-1.5i")		{}
+w3-imdiv-010	F1	normal	1	1	=IMDIV("abc","1")		{}
+w3-imdiv-011	F1	normal	1	1	=IMDIV("1","abc")		{}
+w3-imdiv-012	F1	normal	1	1	=IMDIV(A1,A2)	A1=t:3+4i;A2=t:1+2i	{}
+w3-imdiv-013	F1	normal	1	1	=IMDIV(A1,A2)	A1=f:=COMPLEX(3,4);A2=f2:=COMPLEX(1,2)	{}
+w3-imdiv-014	F1	normal	1	1	=IMDIV(A1,A2)	A1=n:3;A2=n:1	{}
+w3-imdiv-015	F1	normal	1	1	=IMDIV(A1,A2)	A1=b:1;A2=b:0	{}
+w3-imdiv-016	F1	normal	1	1	=IMDIV(A1,A2)	A1=blank;A2=t:1+1i	{}
+w3-imdiv-017	F1	normal	1	1	=IMDIV(A1,A2)	A1=e:#N/A;A2=t:1+1i	{}
+w3-imdiv-018	F1	normal	1	1	=IMDIV(A1,A2)	A1=t:1+2i;A2=t:3+4j	{}
+w3-imexp-001	F1	normal	1	1	=IMEXP("3+4i")		{}
+w3-imexp-002	F1	normal	1	1	=IMEXP("3-4i")		{}
+w3-imexp-003	F1	normal	1	1	=IMEXP("-3-4j")		{}
+w3-imexp-004	F1	normal	1	1	=IMEXP("0")		{}
+w3-imexp-005	F1	normal	1	1	=IMEXP("1")		{}
+w3-imexp-006	F1	normal	1	1	=IMEXP("-1")		{}
+w3-imexp-007	F1	normal	1	1	=IMEXP("2+0i")		{}
+w3-imexp-008	F1	normal	1	1	=IMEXP("0-2j")		{}
+w3-imexp-009	F1	normal	1	1	=IMEXP("1.5+2.75i")		{}
+w3-imexp-010	F1	normal	1	1	=IMEXP("1e2+2e2j")		{}
+w3-imexp-011	F1	normal	1	1	=IMEXP("3+4I")		{}
+w3-imexp-012	F1	normal	1	1	=IMEXP("abc")		{}
+w3-imexp-013	F1	normal	1	1	=IMEXP("")		{}
+w3-imexp-014	F1	normal	1	1	=IMEXP(3)		{}
+w3-imexp-015	F1	normal	1	1	=IMEXP(TRUE)		{}
+w3-imexp-016	F1	normal	1	1	=IMEXP(A1)	A1=t:3+4i	{}
+w3-imexp-017	F1	normal	1	1	=IMEXP(A1)	A1=t:1-2j	{}
+w3-imexp-018	F1	normal	1	1	=IMEXP(A1)	A1=n:3	{}
+w3-imexp-019	F1	normal	1	1	=IMEXP(A1)	A1=b:1	{}
+w3-imexp-020	F1	normal	1	1	=IMEXP(A1)	A1=blank	{}
+w3-imexp-021	F1	normal	1	1	=IMEXP(A1)	A1=e:#N/A	{}
+w3-imexp-022	F1	normal	1	1	=IMEXP(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imexp-023	F1	normal	1	1	=IMEXP(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imexp-024	F1	normal	1	1	=IMEXP(COMPLEX(3,4))		{}
+w3-imln-001	F1	normal	1	1	=IMLN("3+4i")		{}
+w3-imln-002	F1	normal	1	1	=IMLN("3-4i")		{}
+w3-imln-003	F1	normal	1	1	=IMLN("-3-4j")		{}
+w3-imln-004	F1	normal	1	1	=IMLN("0")		{}
+w3-imln-005	F1	normal	1	1	=IMLN("1")		{}
+w3-imln-006	F1	normal	1	1	=IMLN("-1")		{}
+w3-imln-007	F1	normal	1	1	=IMLN("2+0i")		{}
+w3-imln-008	F1	normal	1	1	=IMLN("0-2j")		{}
+w3-imln-009	F1	normal	1	1	=IMLN("1.5+2.75i")		{}
+w3-imln-010	F1	normal	1	1	=IMLN("1e2+2e2j")		{}
+w3-imln-011	F1	normal	1	1	=IMLN("3+4I")		{}
+w3-imln-012	F1	normal	1	1	=IMLN("abc")		{}
+w3-imln-013	F1	normal	1	1	=IMLN("")		{}
+w3-imln-014	F1	normal	1	1	=IMLN(3)		{}
+w3-imln-015	F1	normal	1	1	=IMLN(TRUE)		{}
+w3-imln-016	F1	normal	1	1	=IMLN(A1)	A1=t:3+4i	{}
+w3-imln-017	F1	normal	1	1	=IMLN(A1)	A1=t:1-2j	{}
+w3-imln-018	F1	normal	1	1	=IMLN(A1)	A1=n:3	{}
+w3-imln-019	F1	normal	1	1	=IMLN(A1)	A1=b:1	{}
+w3-imln-020	F1	normal	1	1	=IMLN(A1)	A1=blank	{}
+w3-imln-021	F1	normal	1	1	=IMLN(A1)	A1=e:#N/A	{}
+w3-imln-022	F1	normal	1	1	=IMLN(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imln-023	F1	normal	1	1	=IMLN(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imln-024	F1	normal	1	1	=IMLN(COMPLEX(3,4))		{}
+w3-imln-025	F1	normal	1	1	=IMLN(0)		{}
+w3-imlog10-001	F1	normal	1	1	=IMLOG10("3+4i")		{}
+w3-imlog10-002	F1	normal	1	1	=IMLOG10("3-4i")		{}
+w3-imlog10-003	F1	normal	1	1	=IMLOG10("-3-4j")		{}
+w3-imlog10-004	F1	normal	1	1	=IMLOG10("0")		{}
+w3-imlog10-005	F1	normal	1	1	=IMLOG10("1")		{}
+w3-imlog10-006	F1	normal	1	1	=IMLOG10("-1")		{}
+w3-imlog10-007	F1	normal	1	1	=IMLOG10("2+0i")		{}
+w3-imlog10-008	F1	normal	1	1	=IMLOG10("0-2j")		{}
+w3-imlog10-009	F1	normal	1	1	=IMLOG10("1.5+2.75i")		{}
+w3-imlog10-010	F1	normal	1	1	=IMLOG10("1e2+2e2j")		{}
+w3-imlog10-011	F1	normal	1	1	=IMLOG10("3+4I")		{}
+w3-imlog10-012	F1	normal	1	1	=IMLOG10("abc")		{}
+w3-imlog10-013	F1	normal	1	1	=IMLOG10("")		{}
+w3-imlog10-014	F1	normal	1	1	=IMLOG10(3)		{}
+w3-imlog10-015	F1	normal	1	1	=IMLOG10(TRUE)		{}
+w3-imlog10-016	F1	normal	1	1	=IMLOG10(A1)	A1=t:3+4i	{}
+w3-imlog10-017	F1	normal	1	1	=IMLOG10(A1)	A1=t:1-2j	{}
+w3-imlog10-018	F1	normal	1	1	=IMLOG10(A1)	A1=n:3	{}
+w3-imlog10-019	F1	normal	1	1	=IMLOG10(A1)	A1=b:1	{}
+w3-imlog10-020	F1	normal	1	1	=IMLOG10(A1)	A1=blank	{}
+w3-imlog10-021	F1	normal	1	1	=IMLOG10(A1)	A1=e:#N/A	{}
+w3-imlog10-022	F1	normal	1	1	=IMLOG10(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imlog10-023	F1	normal	1	1	=IMLOG10(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imlog10-024	F1	normal	1	1	=IMLOG10(COMPLEX(3,4))		{}
+w3-imlog10-025	F1	normal	1	1	=IMLOG10(0)		{}
+w3-imlog2-001	F1	normal	1	1	=IMLOG2("3+4i")		{}
+w3-imlog2-002	F1	normal	1	1	=IMLOG2("3-4i")		{}
+w3-imlog2-003	F1	normal	1	1	=IMLOG2("-3-4j")		{}
+w3-imlog2-004	F1	normal	1	1	=IMLOG2("0")		{}
+w3-imlog2-005	F1	normal	1	1	=IMLOG2("1")		{}
+w3-imlog2-006	F1	normal	1	1	=IMLOG2("-1")		{}
+w3-imlog2-007	F1	normal	1	1	=IMLOG2("2+0i")		{}
+w3-imlog2-008	F1	normal	1	1	=IMLOG2("0-2j")		{}
+w3-imlog2-009	F1	normal	1	1	=IMLOG2("1.5+2.75i")		{}
+w3-imlog2-010	F1	normal	1	1	=IMLOG2("1e2+2e2j")		{}
+w3-imlog2-011	F1	normal	1	1	=IMLOG2("3+4I")		{}
+w3-imlog2-012	F1	normal	1	1	=IMLOG2("abc")		{}
+w3-imlog2-013	F1	normal	1	1	=IMLOG2("")		{}
+w3-imlog2-014	F1	normal	1	1	=IMLOG2(3)		{}
+w3-imlog2-015	F1	normal	1	1	=IMLOG2(TRUE)		{}
+w3-imlog2-016	F1	normal	1	1	=IMLOG2(A1)	A1=t:3+4i	{}
+w3-imlog2-017	F1	normal	1	1	=IMLOG2(A1)	A1=t:1-2j	{}
+w3-imlog2-018	F1	normal	1	1	=IMLOG2(A1)	A1=n:3	{}
+w3-imlog2-019	F1	normal	1	1	=IMLOG2(A1)	A1=b:1	{}
+w3-imlog2-020	F1	normal	1	1	=IMLOG2(A1)	A1=blank	{}
+w3-imlog2-021	F1	normal	1	1	=IMLOG2(A1)	A1=e:#N/A	{}
+w3-imlog2-022	F1	normal	1	1	=IMLOG2(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imlog2-023	F1	normal	1	1	=IMLOG2(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imlog2-024	F1	normal	1	1	=IMLOG2(COMPLEX(3,4))		{}
+w3-imlog2-025	F1	normal	1	1	=IMLOG2(0)		{}
+w3-impower-001	F1	normal	1	1	=IMPOWER("2+3i",0)		{}
+w3-impower-002	F1	normal	1	1	=IMPOWER("2+3i",1)		{}
+w3-impower-003	F1	normal	1	1	=IMPOWER("2+3i",2)		{}
+w3-impower-004	F1	normal	1	1	=IMPOWER("2+3i",3)		{}
+w3-impower-005	F1	normal	1	1	=IMPOWER("2+3i",-1)		{}
+w3-impower-006	F1	normal	1	1	=IMPOWER("2+3i",-2)		{}
+w3-impower-007	F1	normal	1	1	=IMPOWER("2+3i",2.9)		{}
+w3-impower-008	F1	normal	1	1	=IMPOWER("2+3i",-2.9)		{}
+w3-impower-009	F1	normal	1	1	=IMPOWER("2+3i","2")		{}
+w3-impower-010	F1	normal	1	1	=IMPOWER("2+3i",TRUE)		{}
+w3-impower-011	F1	normal	1	1	=IMPOWER("0",1)		{}
+w3-impower-012	F1	normal	1	1	=IMPOWER("0",0)		{}
+w3-impower-013	F1	normal	1	1	=IMPOWER("0",-1)		{}
+w3-impower-014	F1	normal	1	1	=IMPOWER("1+2i","abc")		{}
+w3-impower-015	F1	normal	1	1	=IMPOWER("abc",2)		{}
+w3-impower-016	F1	normal	1	1	=IMPOWER(A1,A2)	A1=t:2+3i;A2=n:2	{}
+w3-impower-017	F1	normal	1	1	=IMPOWER(A1,A2)	A1=f:=COMPLEX(2,3);A2=f2:=1+1	{}
+w3-impower-018	F1	normal	1	1	=IMPOWER(A1,A2)	A1=t:2+3i;A2=t:2	{}
+w3-impower-019	F1	normal	1	1	=IMPOWER(A1,A2)	A1=t:2+3i;A2=b:1	{}
+w3-impower-020	F1	normal	1	1	=IMPOWER(A1,A2)	A1=blank;A2=n:2	{}
+w3-impower-021	F1	normal	1	1	=IMPOWER(A1,A2)	A1=e:#N/A;A2=n:2	{}
+w3-improduct-001	F1	normal	1	1	=IMPRODUCT("1+2i","3-4i")		{}
+w3-improduct-002	F1	normal	1	1	=IMPRODUCT("1+2i","3-4i","-2+0j")		{}
+w3-improduct-003	F1	normal	1	1	=IMPRODUCT("0","1")		{}
+w3-improduct-004	F1	normal	1	1	=IMPRODUCT("-1","-2")		{}
+w3-improduct-005	F1	normal	1	1	=IMPRODUCT("1.5+2.5i","0.5-1.5j")		{}
+w3-improduct-006	F1	normal	1	1	=IMPRODUCT("1","2","3","4")		{}
+w3-improduct-007	F1	normal	1	1	=IMPRODUCT("1+2i","3+4j")		{}
+w3-improduct-008	F1	normal	1	1	=IMPRODUCT("abc","1")		{}
+w3-improduct-009	F1	normal	1	1	=IMPRODUCT("","1")		{}
+w3-improduct-010	F1	normal	1	1	=IMPRODUCT(A1:A6)	A1=t:1+2i;A2=t:3-4i;A3=t:-2+0j;A4=t:0.5-1.5i;A5=t:4+3i;A6=t:-1-2j	{}
+w3-improduct-011	F1	normal	1	1	=IMPRODUCT(A1:A4)	A1=t:1+2i;A2=blank;A3=t:3-4i;A4=b:1	{}
+w3-improduct-012	F1	normal	1	1	=IMPRODUCT(A1:A4)	A1=t:1+2i;A2=t:abc;A3=t:3-4i;A4=t:4	{}
+w3-improduct-013	F1	normal	1	1	=IMPRODUCT(A1:A4)	A1=t:1+2i;A2=e:#N/A;A3=t:3-4i;A4=t:4	{}
+w3-improduct-014	F1	normal	1	1	=IMPRODUCT(A1:A3)	A1=f:=COMPLEX(1,2);A2=f2:=COMPLEX(3,-4);A3=f:=IMSUM("1","2")	{}
+w3-improduct-015	F1	normal	1	1	=IMPRODUCT(A1:B2)	A1=t:1+2i;A2=t:3-4i;B1=t:-2+0j;B2=t:0.5-1.5i	{}
+w3-improduct-016	F1	normal	1	1	=IMPRODUCT(A1:A2,3)	A1=t:1+2i;A2=t:3-4i	{}
+w3-improduct-017	F1	normal	1	1	=IMPRODUCT(A1:A2)	A1=n:1;A2=n:2	{}
+w3-imreal-001	F1	normal	1	1	=IMREAL("3+4i")		{}
+w3-imreal-002	F1	normal	1	1	=IMREAL("3-4i")		{}
+w3-imreal-003	F1	normal	1	1	=IMREAL("-3-4j")		{}
+w3-imreal-004	F1	normal	1	1	=IMREAL("0")		{}
+w3-imreal-005	F1	normal	1	1	=IMREAL("1")		{}
+w3-imreal-006	F1	normal	1	1	=IMREAL("-1")		{}
+w3-imreal-007	F1	normal	1	1	=IMREAL("2+0i")		{}
+w3-imreal-008	F1	normal	1	1	=IMREAL("0-2j")		{}
+w3-imreal-009	F1	normal	1	1	=IMREAL("1.5+2.75i")		{}
+w3-imreal-010	F1	normal	1	1	=IMREAL("1e2+2e2j")		{}
+w3-imreal-011	F1	normal	1	1	=IMREAL("3+4I")		{}
+w3-imreal-012	F1	normal	1	1	=IMREAL("abc")		{}
+w3-imreal-013	F1	normal	1	1	=IMREAL("")		{}
+w3-imreal-014	F1	normal	1	1	=IMREAL(3)		{}
+w3-imreal-015	F1	normal	1	1	=IMREAL(TRUE)		{}
+w3-imreal-016	F1	normal	1	1	=IMREAL(A1)	A1=t:3+4i	{}
+w3-imreal-017	F1	normal	1	1	=IMREAL(A1)	A1=t:1-2j	{}
+w3-imreal-018	F1	normal	1	1	=IMREAL(A1)	A1=n:3	{}
+w3-imreal-019	F1	normal	1	1	=IMREAL(A1)	A1=b:1	{}
+w3-imreal-020	F1	normal	1	1	=IMREAL(A1)	A1=blank	{}
+w3-imreal-021	F1	normal	1	1	=IMREAL(A1)	A1=e:#N/A	{}
+w3-imreal-022	F1	normal	1	1	=IMREAL(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imreal-023	F1	normal	1	1	=IMREAL(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imreal-024	F1	normal	1	1	=IMREAL(COMPLEX(3,4))		{}
+w3-imsec-001	F1	normal	1	1	=IMSEC("3+4i")		{}
+w3-imsec-002	F1	normal	1	1	=IMSEC("3-4i")		{}
+w3-imsec-003	F1	normal	1	1	=IMSEC("-3-4j")		{}
+w3-imsec-004	F1	normal	1	1	=IMSEC("0")		{}
+w3-imsec-005	F1	normal	1	1	=IMSEC("1")		{}
+w3-imsec-006	F1	normal	1	1	=IMSEC("-1")		{}
+w3-imsec-007	F1	normal	1	1	=IMSEC("2+0i")		{}
+w3-imsec-008	F1	normal	1	1	=IMSEC("0-2j")		{}
+w3-imsec-009	F1	normal	1	1	=IMSEC("1.5+2.75i")		{}
+w3-imsec-010	F1	normal	1	1	=IMSEC("1e2+2e2j")		{}
+w3-imsec-011	F1	normal	1	1	=IMSEC("3+4I")		{}
+w3-imsec-012	F1	normal	1	1	=IMSEC("abc")		{}
+w3-imsec-013	F1	normal	1	1	=IMSEC("")		{}
+w3-imsec-014	F1	normal	1	1	=IMSEC(3)		{}
+w3-imsec-015	F1	normal	1	1	=IMSEC(TRUE)		{}
+w3-imsec-016	F1	normal	1	1	=IMSEC(A1)	A1=t:3+4i	{}
+w3-imsec-017	F1	normal	1	1	=IMSEC(A1)	A1=t:1-2j	{}
+w3-imsec-018	F1	normal	1	1	=IMSEC(A1)	A1=n:3	{}
+w3-imsec-019	F1	normal	1	1	=IMSEC(A1)	A1=b:1	{}
+w3-imsec-020	F1	normal	1	1	=IMSEC(A1)	A1=blank	{}
+w3-imsec-021	F1	normal	1	1	=IMSEC(A1)	A1=e:#N/A	{}
+w3-imsec-022	F1	normal	1	1	=IMSEC(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imsec-023	F1	normal	1	1	=IMSEC(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imsec-024	F1	normal	1	1	=IMSEC(COMPLEX(3,4))		{}
+w3-imsec-025	F1	normal	1	1	=IMSEC(0)		{}
+w3-imsech-001	F1	normal	1	1	=IMSECH("3+4i")		{}
+w3-imsech-002	F1	normal	1	1	=IMSECH("3-4i")		{}
+w3-imsech-003	F1	normal	1	1	=IMSECH("-3-4j")		{}
+w3-imsech-004	F1	normal	1	1	=IMSECH("0")		{}
+w3-imsech-005	F1	normal	1	1	=IMSECH("1")		{}
+w3-imsech-006	F1	normal	1	1	=IMSECH("-1")		{}
+w3-imsech-007	F1	normal	1	1	=IMSECH("2+0i")		{}
+w3-imsech-008	F1	normal	1	1	=IMSECH("0-2j")		{}
+w3-imsech-009	F1	normal	1	1	=IMSECH("1.5+2.75i")		{}
+w3-imsech-010	F1	normal	1	1	=IMSECH("1e2+2e2j")		{}
+w3-imsech-011	F1	normal	1	1	=IMSECH("3+4I")		{}
+w3-imsech-012	F1	normal	1	1	=IMSECH("abc")		{}
+w3-imsech-013	F1	normal	1	1	=IMSECH("")		{}
+w3-imsech-014	F1	normal	1	1	=IMSECH(3)		{}
+w3-imsech-015	F1	normal	1	1	=IMSECH(TRUE)		{}
+w3-imsech-016	F1	normal	1	1	=IMSECH(A1)	A1=t:3+4i	{}
+w3-imsech-017	F1	normal	1	1	=IMSECH(A1)	A1=t:1-2j	{}
+w3-imsech-018	F1	normal	1	1	=IMSECH(A1)	A1=n:3	{}
+w3-imsech-019	F1	normal	1	1	=IMSECH(A1)	A1=b:1	{}
+w3-imsech-020	F1	normal	1	1	=IMSECH(A1)	A1=blank	{}
+w3-imsech-021	F1	normal	1	1	=IMSECH(A1)	A1=e:#N/A	{}
+w3-imsech-022	F1	normal	1	1	=IMSECH(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imsech-023	F1	normal	1	1	=IMSECH(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imsech-024	F1	normal	1	1	=IMSECH(COMPLEX(3,4))		{}
+w3-imsin-001	F1	normal	1	1	=IMSIN("3+4i")		{}
+w3-imsin-002	F1	normal	1	1	=IMSIN("3-4i")		{}
+w3-imsin-003	F1	normal	1	1	=IMSIN("-3-4j")		{}
+w3-imsin-004	F1	normal	1	1	=IMSIN("0")		{}
+w3-imsin-005	F1	normal	1	1	=IMSIN("1")		{}
+w3-imsin-006	F1	normal	1	1	=IMSIN("-1")		{}
+w3-imsin-007	F1	normal	1	1	=IMSIN("2+0i")		{}
+w3-imsin-008	F1	normal	1	1	=IMSIN("0-2j")		{}
+w3-imsin-009	F1	normal	1	1	=IMSIN("1.5+2.75i")		{}
+w3-imsin-010	F1	normal	1	1	=IMSIN("1e2+2e2j")		{}
+w3-imsin-011	F1	normal	1	1	=IMSIN("3+4I")		{}
+w3-imsin-012	F1	normal	1	1	=IMSIN("abc")		{}
+w3-imsin-013	F1	normal	1	1	=IMSIN("")		{}
+w3-imsin-014	F1	normal	1	1	=IMSIN(3)		{}
+w3-imsin-015	F1	normal	1	1	=IMSIN(TRUE)		{}
+w3-imsin-016	F1	normal	1	1	=IMSIN(A1)	A1=t:3+4i	{}
+w3-imsin-017	F1	normal	1	1	=IMSIN(A1)	A1=t:1-2j	{}
+w3-imsin-018	F1	normal	1	1	=IMSIN(A1)	A1=n:3	{}
+w3-imsin-019	F1	normal	1	1	=IMSIN(A1)	A1=b:1	{}
+w3-imsin-020	F1	normal	1	1	=IMSIN(A1)	A1=blank	{}
+w3-imsin-021	F1	normal	1	1	=IMSIN(A1)	A1=e:#N/A	{}
+w3-imsin-022	F1	normal	1	1	=IMSIN(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imsin-023	F1	normal	1	1	=IMSIN(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imsin-024	F1	normal	1	1	=IMSIN(COMPLEX(3,4))		{}
+w3-imsinh-001	F1	normal	1	1	=IMSINH("3+4i")		{}
+w3-imsinh-002	F1	normal	1	1	=IMSINH("3-4i")		{}
+w3-imsinh-003	F1	normal	1	1	=IMSINH("-3-4j")		{}
+w3-imsinh-004	F1	normal	1	1	=IMSINH("0")		{}
+w3-imsinh-005	F1	normal	1	1	=IMSINH("1")		{}
+w3-imsinh-006	F1	normal	1	1	=IMSINH("-1")		{}
+w3-imsinh-007	F1	normal	1	1	=IMSINH("2+0i")		{}
+w3-imsinh-008	F1	normal	1	1	=IMSINH("0-2j")		{}
+w3-imsinh-009	F1	normal	1	1	=IMSINH("1.5+2.75i")		{}
+w3-imsinh-010	F1	normal	1	1	=IMSINH("1e2+2e2j")		{}
+w3-imsinh-011	F1	normal	1	1	=IMSINH("3+4I")		{}
+w3-imsinh-012	F1	normal	1	1	=IMSINH("abc")		{}
+w3-imsinh-013	F1	normal	1	1	=IMSINH("")		{}
+w3-imsinh-014	F1	normal	1	1	=IMSINH(3)		{}
+w3-imsinh-015	F1	normal	1	1	=IMSINH(TRUE)		{}
+w3-imsinh-016	F1	normal	1	1	=IMSINH(A1)	A1=t:3+4i	{}
+w3-imsinh-017	F1	normal	1	1	=IMSINH(A1)	A1=t:1-2j	{}
+w3-imsinh-018	F1	normal	1	1	=IMSINH(A1)	A1=n:3	{}
+w3-imsinh-019	F1	normal	1	1	=IMSINH(A1)	A1=b:1	{}
+w3-imsinh-020	F1	normal	1	1	=IMSINH(A1)	A1=blank	{}
+w3-imsinh-021	F1	normal	1	1	=IMSINH(A1)	A1=e:#N/A	{}
+w3-imsinh-022	F1	normal	1	1	=IMSINH(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imsinh-023	F1	normal	1	1	=IMSINH(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imsinh-024	F1	normal	1	1	=IMSINH(COMPLEX(3,4))		{}
+w3-imsqrt-001	F1	normal	1	1	=IMSQRT("3+4i")		{}
+w3-imsqrt-002	F1	normal	1	1	=IMSQRT("3-4i")		{}
+w3-imsqrt-003	F1	normal	1	1	=IMSQRT("-3-4j")		{}
+w3-imsqrt-004	F1	normal	1	1	=IMSQRT("0")		{}
+w3-imsqrt-005	F1	normal	1	1	=IMSQRT("1")		{}
+w3-imsqrt-006	F1	normal	1	1	=IMSQRT("-1")		{}
+w3-imsqrt-007	F1	normal	1	1	=IMSQRT("2+0i")		{}
+w3-imsqrt-008	F1	normal	1	1	=IMSQRT("0-2j")		{}
+w3-imsqrt-009	F1	normal	1	1	=IMSQRT("1.5+2.75i")		{}
+w3-imsqrt-010	F1	normal	1	1	=IMSQRT("1e2+2e2j")		{}
+w3-imsqrt-011	F1	normal	1	1	=IMSQRT("3+4I")		{}
+w3-imsqrt-012	F1	normal	1	1	=IMSQRT("abc")		{}
+w3-imsqrt-013	F1	normal	1	1	=IMSQRT("")		{}
+w3-imsqrt-014	F1	normal	1	1	=IMSQRT(3)		{}
+w3-imsqrt-015	F1	normal	1	1	=IMSQRT(TRUE)		{}
+w3-imsqrt-016	F1	normal	1	1	=IMSQRT(A1)	A1=t:3+4i	{}
+w3-imsqrt-017	F1	normal	1	1	=IMSQRT(A1)	A1=t:1-2j	{}
+w3-imsqrt-018	F1	normal	1	1	=IMSQRT(A1)	A1=n:3	{}
+w3-imsqrt-019	F1	normal	1	1	=IMSQRT(A1)	A1=b:1	{}
+w3-imsqrt-020	F1	normal	1	1	=IMSQRT(A1)	A1=blank	{}
+w3-imsqrt-021	F1	normal	1	1	=IMSQRT(A1)	A1=e:#N/A	{}
+w3-imsqrt-022	F1	normal	1	1	=IMSQRT(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imsqrt-023	F1	normal	1	1	=IMSQRT(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imsqrt-024	F1	normal	1	1	=IMSQRT(COMPLEX(3,4))		{}
+w3-imsub-001	F1	normal	1	1	=IMSUB("3+4i","1+2i")		{}
+w3-imsub-002	F1	normal	1	1	=IMSUB("1+2i","3+4i")		{}
+w3-imsub-003	F1	normal	1	1	=IMSUB("3-4i","1-2j")		{}
+w3-imsub-004	F1	normal	1	1	=IMSUB("3-4i","1-2i")		{}
+w3-imsub-005	F1	normal	1	1	=IMSUB("1","2")		{}
+w3-imsub-006	F1	normal	1	1	=IMSUB("0","1")		{}
+w3-imsub-007	F1	normal	1	1	=IMSUB("3+4i","0")		{}
+w3-imsub-008	F1	normal	1	1	=IMSUB("-1-2j","-3+4j")		{}
+w3-imsub-009	F1	normal	1	1	=IMSUB("1.5+2.5i","0.5-1.5i")		{}
+w3-imsub-010	F1	normal	1	1	=IMSUB("abc","1")		{}
+w3-imsub-011	F1	normal	1	1	=IMSUB("1","abc")		{}
+w3-imsub-012	F1	normal	1	1	=IMSUB(A1,A2)	A1=t:3+4i;A2=t:1+2i	{}
+w3-imsub-013	F1	normal	1	1	=IMSUB(A1,A2)	A1=f:=COMPLEX(3,4);A2=f2:=COMPLEX(1,2)	{}
+w3-imsub-014	F1	normal	1	1	=IMSUB(A1,A2)	A1=n:3;A2=n:1	{}
+w3-imsub-015	F1	normal	1	1	=IMSUB(A1,A2)	A1=b:1;A2=b:0	{}
+w3-imsub-016	F1	normal	1	1	=IMSUB(A1,A2)	A1=blank;A2=t:1+1i	{}
+w3-imsub-017	F1	normal	1	1	=IMSUB(A1,A2)	A1=e:#N/A;A2=t:1+1i	{}
+w3-imsub-018	F1	normal	1	1	=IMSUB(A1,A2)	A1=t:1+2i;A2=t:3+4j	{}
+w3-imsum-001	F1	normal	1	1	=IMSUM("1+2i")		{}
+w3-imsum-002	F1	normal	1	1	=IMSUM("1+2i","3-4i","-2+0j")		{}
+w3-imsum-003	F1	normal	1	1	=IMSUM("0","1")		{}
+w3-imsum-004	F1	normal	1	1	=IMSUM("-1","-2")		{}
+w3-imsum-005	F1	normal	1	1	=IMSUM("1.5+2.5i","0.5-1.5j")		{}
+w3-imsum-006	F1	normal	1	1	=IMSUM("1","2","3","4")		{}
+w3-imsum-007	F1	normal	1	1	=IMSUM("1+2i","3+4j")		{}
+w3-imsum-008	F1	normal	1	1	=IMSUM("abc","1")		{}
+w3-imsum-009	F1	normal	1	1	=IMSUM("","1")		{}
+w3-imsum-010	F1	normal	1	1	=IMSUM(A1:A6)	A1=t:1+2i;A2=t:3-4i;A3=t:-2+0j;A4=t:0.5-1.5i;A5=t:4+3i;A6=t:-1-2j	{}
+w3-imsum-011	F1	normal	1	1	=IMSUM(A1:A4)	A1=t:1+2i;A2=blank;A3=t:3-4i;A4=b:1	{}
+w3-imsum-012	F1	normal	1	1	=IMSUM(A1:A4)	A1=t:1+2i;A2=t:abc;A3=t:3-4i;A4=t:4	{}
+w3-imsum-013	F1	normal	1	1	=IMSUM(A1:A4)	A1=t:1+2i;A2=e:#N/A;A3=t:3-4i;A4=t:4	{}
+w3-imsum-014	F1	normal	1	1	=IMSUM(A1:A3)	A1=f:=COMPLEX(1,2);A2=f2:=COMPLEX(3,-4);A3=f:=IMSUM("1","2")	{}
+w3-imsum-015	F1	normal	1	1	=IMSUM(A1:B2)	A1=t:1+2i;A2=t:3-4i;B1=t:-2+0j;B2=t:0.5-1.5i	{}
+w3-imsum-016	F1	normal	1	1	=IMSUM(A1:A2,3)	A1=t:1+2i;A2=t:3-4i	{}
+w3-imsum-017	F1	normal	1	1	=IMSUM(A1:A2)	A1=n:1;A2=n:2	{}
+w3-imtan-001	F1	normal	1	1	=IMTAN("3+4i")		{}
+w3-imtan-002	F1	normal	1	1	=IMTAN("3-4i")		{}
+w3-imtan-003	F1	normal	1	1	=IMTAN("-3-4j")		{}
+w3-imtan-004	F1	normal	1	1	=IMTAN("0")		{}
+w3-imtan-005	F1	normal	1	1	=IMTAN("1")		{}
+w3-imtan-006	F1	normal	1	1	=IMTAN("-1")		{}
+w3-imtan-007	F1	normal	1	1	=IMTAN("2+0i")		{}
+w3-imtan-008	F1	normal	1	1	=IMTAN("0-2j")		{}
+w3-imtan-009	F1	normal	1	1	=IMTAN("1.5+2.75i")		{}
+w3-imtan-010	F1	normal	1	1	=IMTAN("1e2+2e2j")		{}
+w3-imtan-011	F1	normal	1	1	=IMTAN("3+4I")		{}
+w3-imtan-012	F1	normal	1	1	=IMTAN("abc")		{}
+w3-imtan-013	F1	normal	1	1	=IMTAN("")		{}
+w3-imtan-014	F1	normal	1	1	=IMTAN(3)		{}
+w3-imtan-015	F1	normal	1	1	=IMTAN(TRUE)		{}
+w3-imtan-016	F1	normal	1	1	=IMTAN(A1)	A1=t:3+4i	{}
+w3-imtan-017	F1	normal	1	1	=IMTAN(A1)	A1=t:1-2j	{}
+w3-imtan-018	F1	normal	1	1	=IMTAN(A1)	A1=n:3	{}
+w3-imtan-019	F1	normal	1	1	=IMTAN(A1)	A1=b:1	{}
+w3-imtan-020	F1	normal	1	1	=IMTAN(A1)	A1=blank	{}
+w3-imtan-021	F1	normal	1	1	=IMTAN(A1)	A1=e:#N/A	{}
+w3-imtan-022	F1	normal	1	1	=IMTAN(A1)	A1=f:=COMPLEX(3,4)	{}
+w3-imtan-023	F1	normal	1	1	=IMTAN(A1)	A1=f2:=IMSUM("1+2i","3+4i")	{}
+w3-imtan-024	F1	normal	1	1	=IMTAN(COMPLEX(3,4))		{}
+w3-iso.ceiling-001	F1	normal	1	1	=ISO.CEILING(0)		{}
+w3-iso.ceiling-002	F1	normal	1	1	=ISO.CEILING(1)		{}
+w3-iso.ceiling-003	F1	normal	1	1	=ISO.CEILING(-1)		{}
+w3-iso.ceiling-004	F1	normal	1	1	=ISO.CEILING(4.3)		{}
+w3-iso.ceiling-005	F1	normal	1	1	=ISO.CEILING(-4.3)		{}
+w3-iso.ceiling-006	F1	normal	1	1	=ISO.CEILING(0.1)		{}
+w3-iso.ceiling-007	F1	normal	1	1	=ISO.CEILING(-0.1)		{}
+w3-iso.ceiling-008	F1	normal	1	1	=ISO.CEILING(2.5)		{}
+w3-iso.ceiling-009	F1	normal	1	1	=ISO.CEILING(-2.5)		{}
+w3-iso.ceiling-010	F1	normal	1	1	=ISO.CEILING("4.3")		{}
+w3-iso.ceiling-011	F1	normal	1	1	=ISO.CEILING(4.3,1)		{}
+w3-iso.ceiling-012	F1	normal	1	1	=ISO.CEILING(-4.3,1)		{}
+w3-iso.ceiling-013	F1	normal	1	1	=ISO.CEILING(4.3,2)		{}
+w3-iso.ceiling-014	F1	normal	1	1	=ISO.CEILING(-4.3,2)		{}
+w3-iso.ceiling-015	F1	normal	1	1	=ISO.CEILING(-4.3,-2)		{}
+w3-iso.ceiling-016	F1	normal	1	1	=ISO.CEILING(4.3,0.5)		{}
+w3-iso.ceiling-017	F1	normal	1	1	=ISO.CEILING(-4.3,0.5)		{}
+w3-iso.ceiling-018	F1	normal	1	1	=ISO.CEILING(6,0)		{}
+w3-iso.ceiling-019	F1	normal	1	1	=ISO.CEILING(A1)	A1=n:4.3	{}
+w3-iso.ceiling-020	F1	normal	1	1	=ISO.CEILING(A1)	A1=t:4.3	{}
+w3-iso.ceiling-021	F1	normal	1	1	=ISO.CEILING(A1)	A1=b:1	{}
+w3-iso.ceiling-022	F1	normal	1	1	=ISO.CEILING(A1)	A1=blank	{}
+w3-iso.ceiling-023	F1	normal	1	1	=ISO.CEILING(A1)	A1=e:#N/A	{}
+w3-iso.ceiling-024	F1	normal	1	1	=ISO.CEILING(A1)	A1=f:=1/4	{}
+w3-iso.ceiling-025	F1	normal	1	1	=ISO.CEILING(A1)	A1=f2:=1/8	{}
+w3-iso.ceiling-026	F1	normal	1	1	=ISO.CEILING(A1)	A1=t:not-a-number	{}
+w3-lcm-001	F1	normal	1	1	=LCM(0,0)		{}
+w3-lcm-002	F1	normal	1	1	=LCM(0,5)		{}
+w3-lcm-003	F1	normal	1	1	=LCM(5,0)		{}
+w3-lcm-004	F1	normal	1	1	=LCM(12,18)		{}
+w3-lcm-005	F1	normal	1	1	=LCM(-12,18)		{}
+w3-lcm-006	F1	normal	1	1	=LCM(12.9,18.1)		{}
+w3-lcm-007	F1	normal	1	1	=LCM(12,18,24)		{}
+w3-lcm-008	F1	normal	1	1	=LCM(7,13)		{}
+w3-lcm-009	F1	normal	1	1	=LCM("12",18)		{}
+w3-lcm-010	F1	normal	1	1	=LCM(TRUE,6)		{}
+w3-lcm-011	F1	normal	1	1	=LCM(A1:A4)	A1=n:12;A2=n:18;A3=n:24;A4=n:30	{}
+w3-lcm-012	F1	normal	1	1	=LCM(A1:A4)	A1=n:12;A2=blank;A3=t:18;A4=b:1	{}
+w3-lcm-013	F1	normal	1	1	=LCM(A1:A4)	A1=n:12;A2=e:#N/A;A3=n:18;A4=n:24	{}
+w3-lcm-014	F1	normal	1	1	=LCM(A1,A2)	A1=f:=6+6;A2=f2:=9+9	{}
+w3-lcm-015	F1	normal	1	1	=LCM(A1:A2,6)	A1=n:4;A2=n:10	{}
+w3-lcm-016	F1	normal	1	1	=LCM("abc",6)		{}
+w3-ln-001	F1	normal	1	1	=LN(1)		{}
+w3-ln-002	F1	normal	1	1	=LN(EXP(1))		{}
+w3-ln-003	F1	normal	1	1	=LN(2)		{}
+w3-ln-004	F1	normal	1	1	=LN(0.5)		{}
+w3-ln-005	F1	normal	1	1	=LN(10)		{}
+w3-ln-006	F1	normal	1	1	=LN(0.0001)		{}
+w3-ln-007	F1	normal	1	1	=LN(1e10)		{}
+w3-ln-008	F1	normal	1	1	=LN("2.5")		{}
+w3-ln-009	F1	normal	1	1	=LN(0)		{}
+w3-ln-010	F1	normal	1	1	=LN(-1)		{}
+w3-ln-011	F1	normal	1	1	=LN(1+1e-12)		{}
+w3-ln-012	F1	normal	1	1	=EXP(LN(7))		{}
+w3-ln-013	F1	normal	1	1	=LN(A1)	A1=n:0.5	{}
+w3-ln-014	F1	normal	1	1	=LN(A1)	A1=t:0.5	{}
+w3-ln-015	F1	normal	1	1	=LN(A1)	A1=b:1	{}
+w3-ln-016	F1	normal	1	1	=LN(A1)	A1=blank	{}
+w3-ln-017	F1	normal	1	1	=LN(A1)	A1=e:#N/A	{}
+w3-ln-018	F1	normal	1	1	=LN(A1)	A1=f:=1/4	{}
+w3-ln-019	F1	normal	1	1	=LN(A1)	A1=f2:=1/8	{}
+w3-ln-020	F1	normal	1	1	=LN(A1)	A1=t:not-a-number	{}
+w3-log-001	F1	normal	1	1	=LOG(8)		{}
+w3-log-002	F1	normal	1	1	=LOG(8,2)		{}
+w3-log-003	F1	normal	1	1	=LOG(100,10)		{}
+w3-log-004	F1	normal	1	1	=LOG(0.125,0.5)		{}
+w3-log-005	F1	normal	1	1	=LOG(2,10)		{}
+w3-log-006	F1	normal	1	1	=LOG(16,2)		{}
+w3-log-007	F1	normal	1	1	=LOG(1,10)		{}
+w3-log-008	F1	normal	1	1	=LOG("16",2)		{}
+w3-log-009	F1	normal	1	1	=LOG(TRUE,2)		{}
+w3-log-010	F1	normal	1	1	=LOG(2,TRUE)		{}
+w3-log-011	F1	normal	1	1	=LOG(A1,3)	A1=n:27	{}
+w3-log-012	F1	normal	1	1	=LOG(A1,3)	A1=t:81	{}
+w3-log-013	F1	normal	1	1	=LOG(A1,3)	A1=blank	{}
+w3-log-014	F1	normal	1	1	=LOG(A1,3)	A1=e:#N/A	{}
+w3-log-015	F1	normal	1	1	=LOG(A1,3)	A1=f:=9*3	{}
+w3-log-016	F1	normal	1	1	=LOG(A1,3)	A1=f2:=3^4	{}
+w3-log-017	F1	normal	1	1	=LOG(0,10)		{}
+w3-log-018	F1	normal	1	1	=LOG(-1,10)		{}
+w3-log-019	F1	normal	1	1	=LOG(10,1)		{}
+w3-log-020	F1	normal	1	1	=LOG(10,0)		{}
+w3-log-021	F1	normal	1	1	=LOG(10,-2)		{}
+w3-log-022	F1	normal	1	1	=LOG("abc",10)		{}
+w3-log10-001	F1	normal	1	1	=LOG10(1)		{}
+w3-log10-002	F1	normal	1	1	=LOG10(10)		{}
+w3-log10-003	F1	normal	1	1	=LOG10(100)		{}
+w3-log10-004	F1	normal	1	1	=LOG10(0.1)		{}
+w3-log10-005	F1	normal	1	1	=LOG10(0.0001)		{}
+w3-log10-006	F1	normal	1	1	=LOG10(2)		{}
+w3-log10-007	F1	normal	1	1	=LOG10(1000000)		{}
+w3-log10-008	F1	normal	1	1	=LOG10("1000")		{}
+w3-log10-009	F1	normal	1	1	=LOG10(0)		{}
+w3-log10-010	F1	normal	1	1	=LOG10(-1)		{}
+w3-log10-011	F1	normal	1	1	=LOG10(10^6)		{}
+w3-log10-012	F1	normal	1	1	=LOG10(A1)	A1=n:0.5	{}
+w3-log10-013	F1	normal	1	1	=LOG10(A1)	A1=t:0.5	{}
+w3-log10-014	F1	normal	1	1	=LOG10(A1)	A1=b:1	{}
+w3-log10-015	F1	normal	1	1	=LOG10(A1)	A1=blank	{}
+w3-log10-016	F1	normal	1	1	=LOG10(A1)	A1=e:#N/A	{}
+w3-log10-017	F1	normal	1	1	=LOG10(A1)	A1=f:=1/4	{}
+w3-log10-018	F1	normal	1	1	=LOG10(A1)	A1=f2:=1/8	{}
+w3-log10-019	F1	normal	1	1	=LOG10(A1)	A1=t:not-a-number	{}
+w3-mdeterm-001	F1	normal	1	1	=MDETERM({5})		{}
+w3-mdeterm-002	F1	normal	1	1	=MDETERM({1,2;3,4})		{}
+w3-mdeterm-003	F1	normal	1	1	=MDETERM({1,2;2,4})		{}
+w3-mdeterm-004	F1	normal	1	1	=MDETERM({1.5,2.25;-0.5,3})		{}
+w3-mdeterm-005	F1	normal	1	1	=MDETERM({-1,2;3,-4})		{}
+w3-mdeterm-006	F1	normal	1	1	=MDETERM({1,0,0;0,1,0;0,0,1})		{}
+w3-mdeterm-007	F1	normal	1	1	=MDETERM({1,2,3;2,4,6;0,1,1})		{}
+w3-mdeterm-008	F1	normal	1	1	=MDETERM(A1:B2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w3-mdeterm-009	F1	normal	1	1	=MDETERM(A1:B2)	A1=n:1;B1=n:2;A2=n:2;B2=n:4	{}
+w3-mdeterm-010	F1	normal	1	1	=MDETERM(A1:B2)	A1=n:1.5;B1=n:2.25;A2=n:-0.5;B2=n:3	{}
+w3-mdeterm-011	F1	normal	1	1	=MDETERM(A1:B3)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:5;B3=n:6	{}
+w3-mdeterm-012	F1	normal	1	1	=MDETERM(A1:B2)	A1=n:1;B1=t:x;A2=n:3;B2=n:4	{}
+w3-mdeterm-013	F1	normal	1	1	=MDETERM(A1:B2)	A1=n:1;B1=blank;A2=n:3;B2=n:4	{}
+w3-mdeterm-014	F1	normal	1	1	=MDETERM(A1:B2)	A1=n:1;B1=e:#N/A;A2=n:3;B2=n:4	{}
+w3-mdeterm-015	F1	normal	1	1	=MDETERM(A1:B2)	A1=f:=1+0;B1=f2:=1+1;A2=f:=2+1;B2=f2:=2+2	{}
+w3-mdeterm-016	F1	normal	1	1	=ROUND(MDETERM(A1:B2),6)	A1=n:1.1;B1=n:2.2;A2=n:3.3;B2=n:4.4	{}
+w3-mdeterm-017	F1	normal	1	1	=ABS(MDETERM(A1:B2))	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w3-mdeterm-018	F1	normal	1	1	=MDETERM(A1:B2)^2	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w3-mdeterm-019	F1	normal	1	1	=ISNUMBER(MDETERM(A1:B2))	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w3-minverse-001	F1	dynamic	1	1	=MINVERSE({1})		{}
+w3-minverse-002	F1	dynamic	1	1	=MINVERSE({1,2;3,4})		{}
+w3-minverse-003	F1	dynamic	1	1	=MINVERSE({2,0;0,4})		{}
+w3-minverse-004	F1	dynamic	1	1	=MINVERSE({1.5,2.25;-0.5,3})		{}
+w3-minverse-005	F1	dynamic	1	1	=MINVERSE({0,1;1,0})		{}
+w3-minverse-006	F1	dynamic	1	1	=MINVERSE({1,2;2,4})		{}
+w3-minverse-007	F1	dynamic	1	1	=MINVERSE({1,0,0;0,1,0;0,0,1})		{}
+w3-minverse-008	F1	dynamic	1	1	=MINVERSE(A1:B2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w3-minverse-009	F1	dynamic	1	1	=MINVERSE(A1:B2)	A1=n:1;B1=n:2;A2=n:2;B2=n:4	{}
+w3-minverse-010	F1	dynamic	1	1	=MINVERSE(A1:B2)	A1=n:1;B1=t:x;A2=n:3;B2=n:4	{}
+w3-minverse-011	F1	dynamic	1	1	=MINVERSE(A1:B2)	A1=n:1;B1=blank;A2=n:3;B2=n:4	{}
+w3-minverse-012	F1	dynamic	1	1	=MINVERSE(A1:B2)	A1=n:1;B1=e:#N/A;A2=n:3;B2=n:4	{}
+w3-minverse-013	F1	dynamic	1	1	=MINVERSE(A1:B3)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:5;B3=n:6	{}
+w3-minverse-014	F1	dynamic	1	1	=INDEX(MINVERSE(A1:B2),1,1)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w3-minverse-015	F1	dynamic	1	1	=INDEX(MINVERSE(A1:B2),2,2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w3-minverse-016	F1	dynamic	1	1	=SUM(MINVERSE({2,0;0,4}))		{}
+w3-minverse-017	F1	dynamic	1	1	=ROUND(INDEX(MINVERSE(A1:B2),1,2),6)	A1=n:1.1;B1=n:2.2;A2=n:3.3;B2=n:4.4	{}
+w3-minverse-018	F1	dynamic	1	1	=MINVERSE(A1:B2)	A1=f:=1+0;B1=f2:=1+1;A2=f:=2+1;B2=f2:=2+2	{}
+w3-mmult-001	F1	dynamic	1	1	=MMULT({1,2;3,4},{5,6;7,8})		{}
+w3-mmult-002	F1	dynamic	1	1	=MMULT({1,2,3},{4;5;6})		{}
+w3-mmult-003	F1	dynamic	1	1	=MMULT({1;2;3},{4,5,6})		{}
+w3-mmult-004	F1	dynamic	1	1	=MMULT({1.5,2.25;-0.5,3},{2,0;0,4})		{}
+w3-mmult-005	F1	dynamic	1	1	=MMULT({1,2},{3})		{}
+w3-mmult-006	F1	dynamic	1	1	=MMULT({1,2;3,4},{5,6,7;8,9,10})		{}
+w3-mmult-007	F1	dynamic	1	1	=MMULT(A1:B2,D1:E2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;D1=n:5;E1=n:6;D2=n:7;E2=n:8	{}
+w3-mmult-008	F1	dynamic	1	1	=MMULT(A1:A2,D1:E2)	A1=n:1;A2=n:2;D1=n:5;E1=n:6;D2=n:7;E2=n:8	{}
+w3-mmult-009	F1	dynamic	1	1	=MMULT(A1:B2,D1:E2)	A1=n:1;B1=t:x;A2=n:3;B2=n:4;D1=n:5;E1=n:6;D2=n:7;E2=n:8	{}
+w3-mmult-010	F1	dynamic	1	1	=MMULT(A1:B2,D1:E2)	A1=n:1;B1=blank;A2=n:3;B2=n:4;D1=n:5;E1=n:6;D2=n:7;E2=n:8	{}
+w3-mmult-011	F1	dynamic	1	1	=MMULT(A1:B2,D1:E2)	A1=n:1;B1=e:#N/A;A2=n:3;B2=n:4;D1=n:5;E1=n:6;D2=n:7;E2=n:8	{}
+w3-mmult-012	F1	dynamic	1	1	=INDEX(MMULT({1,2;3,4},{5,6;7,8}),1,1)		{}
+w3-mmult-013	F1	dynamic	1	1	=INDEX(MMULT({1,2;3,4},{5,6;7,8}),2,2)		{}
+w3-mmult-014	F1	dynamic	1	1	=SUM(MMULT({1,2;3,4},{5,6;7,8}))		{}
+w3-mmult-015	F1	dynamic	1	1	=MMULT(MMULT({1,2;3,4},{5,6;7,8}),{1,0;0,1})		{}
+w3-mmult-016	F1	dynamic	1	1	=MMULT(A1:B2,D1:E2)	A1=f:=1+0;B1=f2:=1+1;A2=f:=2+1;B2=f2:=2+2;D1=n:1;E1=n:0;D2=n:0;E2=n:1	{}
+w3-mmult-017	F1	dynamic	1	1	=MMULT(A1:B2,D1:E2)	A1=b:1;B1=b:0;A2=b:0;B2=b:1;D1=n:2;E1=n:3;D2=n:4;E2=n:5	{}
+w3-mround-001	F1	normal	1	1	=MROUND(0,1)		{}
+w3-mround-002	F1	normal	1	1	=MROUND(1,1)		{}
+w3-mround-003	F1	normal	1	1	=MROUND(-1,1)		{}
+w3-mround-004	F1	normal	1	1	=MROUND(10,5)		{}
+w3-mround-005	F1	normal	1	1	=MROUND(-10,5)		{}
+w3-mround-006	F1	normal	1	1	=MROUND(1.3,0.2)		{}
+w3-mround-007	F1	normal	1	1	=MROUND(-1.3,0.2)		{}
+w3-mround-008	F1	normal	1	1	=MROUND(2.5,1)		{}
+w3-mround-009	F1	normal	1	1	=MROUND(-2.5,1)		{}
+w3-mround-010	F1	normal	1	1	=MROUND("6.4","0.2")		{}
+w3-mround-011	F1	normal	1	1	=MROUND(TRUE,1)		{}
+w3-mround-012	F1	normal	1	1	=MROUND(6,0)		{}
+w3-mround-013	F1	normal	1	1	=MROUND(10,-5)		{}
+w3-mround-014	F1	normal	1	1	=MROUND(-10,-5)		{}
+w3-mround-015	F1	normal	1	1	=MROUND(0,0)		{}
+w3-mround-016	F1	normal	1	1	=MROUND(1.3,-0.2)		{}
+w3-mround-017	F1	normal	1	1	=MROUND(10,6)		{}
+w3-mround-018	F1	normal	1	1	=MROUND(-10,6)		{}
+w3-mround-019	F1	normal	1	1	=MROUND(10,-6)		{}
+w3-mround-020	F1	normal	1	1	=MROUND(-10,-6)		{}
+w3-mround-021	F1	normal	1	1	=MROUND(6.4,0.2)		{}
+w3-mround-022	F1	normal	1	1	=MROUND(5,2)		{}
+w3-mround-023	F1	normal	1	1	=MROUND(-5,2)		{}
+w3-mround-024	F1	normal	1	1	=MROUND(5,0)		{}
+w3-mround-025	F1	normal	1	1	=MROUND(6.05,0.1)		{}
+w3-mround-026	F1	normal	1	1	=MROUND(7.05,0.1)		{}
+w3-mround-027	F1	normal	1	1	=MROUND(A1,A2)	A1=n:6.4;A2=n:0.2	{}
+w3-mround-028	F1	normal	1	1	=MROUND(A1,A2)	A1=t:6.4;A2=t:0.2	{}
+w3-mround-029	F1	normal	1	1	=MROUND(A1,A2)	A1=b:1;A2=n:2	{}
+w3-mround-030	F1	normal	1	1	=MROUND(A1,A2)	A1=blank;A2=n:1	{}
+w3-mround-031	F1	normal	1	1	=MROUND(A1,A2)	A1=e:#N/A;A2=n:2	{}
+w3-mround-032	F1	normal	1	1	=MROUND(A1,A2)	A1=n:6.4;A2=e:#N/A	{}
+w3-mround-033	F1	normal	1	1	=MROUND(A1,A2)	A1=f:=3+3.4;A2=f2:=0.1+0.1	{}
+w3-mround-034	F1	normal	1	1	=MROUND(A1,A2)	A1=t:abc;A2=n:1	{}
+w3-multinomial-001	F1	normal	1	1	=MULTINOMIAL(2)		{}
+w3-multinomial-002	F1	normal	1	1	=MULTINOMIAL(2,3)		{}
+w3-multinomial-003	F1	normal	1	1	=MULTINOMIAL(2,3,4)		{}
+w3-multinomial-004	F1	normal	1	1	=MULTINOMIAL(0,3)		{}
+w3-multinomial-005	F1	normal	1	1	=MULTINOMIAL(3,0)		{}
+w3-multinomial-006	F1	normal	1	1	=MULTINOMIAL(2.9,3.9)		{}
+w3-multinomial-007	F1	normal	1	1	=MULTINOMIAL(-1,2)		{}
+w3-multinomial-008	F1	normal	1	1	=MULTINOMIAL("2",3)		{}
+w3-multinomial-009	F1	normal	1	1	=MULTINOMIAL(TRUE,FALSE)		{}
+w3-multinomial-010	F1	normal	1	1	=MULTINOMIAL(A1:A4)	A1=n:2;A2=n:3;A3=n:4;A4=n:5	{}
+w3-multinomial-011	F1	normal	1	1	=MULTINOMIAL(A1:A4)	A1=n:2;A2=blank;A3=t:4;A4=b:1	{}
+w3-multinomial-012	F1	normal	1	1	=MULTINOMIAL(A1:A4)	A1=n:2;A2=e:#N/A;A3=n:4;A4=n:5	{}
+w3-multinomial-013	F1	normal	1	1	=MULTINOMIAL(A1:A2)	A1=f:=1+1;A2=f2:=2+1	{}
+w3-multinomial-014	F1	normal	1	1	=MULTINOMIAL(A1:B2)	A1=n:1;A2=n:2;B1=n:3;B2=n:4	{}
+w3-multinomial-015	F1	normal	1	1	=MULTINOMIAL(A1:A2,3)	A1=n:1;A2=n:2	{}
+w3-multinomial-016	F1	normal	1	1	=MULTINOMIAL(1,1,2)		{}
+w3-munit-001	F1	dynamic	1	1	=MUNIT(1)		{}
+w3-munit-002	F1	dynamic	1	1	=MUNIT(2)		{}
+w3-munit-003	F1	dynamic	1	1	=MUNIT(3)		{}
+w3-munit-004	F1	dynamic	1	1	=MUNIT(5)		{}
+w3-munit-005	F1	dynamic	1	1	=MUNIT(2.9)		{}
+w3-munit-006	F1	dynamic	1	1	=MUNIT(0)		{}
+w3-munit-007	F1	dynamic	1	1	=MUNIT(-1)		{}
+w3-munit-008	F1	dynamic	1	1	=MUNIT(53)		{}
+w3-munit-009	F1	dynamic	1	1	=MUNIT(52)		{}
+w3-munit-010	F1	dynamic	1	1	=MUNIT("3")		{}
+w3-munit-011	F1	dynamic	1	1	=MUNIT(TRUE)		{}
+w3-munit-012	F1	dynamic	1	1	=SUM(MUNIT(3))		{}
+w3-munit-013	F1	dynamic	1	1	=INDEX(MUNIT(3),2,2)		{}
+w3-munit-014	F1	dynamic	1	1	=MMULT(MUNIT(2),{1,2;3,4})		{}
+w3-munit-015	F1	dynamic	1	1	=MDETERM(MUNIT(3))		{}
+w3-munit-016	F1	dynamic	1	1	=SUM(MUNIT(1))		{}
+w3-munit-017	F1	dynamic	1	1	=MUNIT(A1)	A1=n:3	{}
+w3-munit-018	F1	dynamic	1	1	=MUNIT(A1)	A1=t:2	{}
+w3-munit-019	F1	dynamic	1	1	=MUNIT(A1)	A1=b:1	{}
+w3-munit-020	F1	dynamic	1	1	=MUNIT(A1)	A1=blank	{}
+w3-munit-021	F1	dynamic	1	1	=MUNIT(A1)	A1=e:#N/A	{}
+w3-munit-022	F1	dynamic	1	1	=MUNIT(A1)	A1=f:=1+2	{}
+w3-munit-023	F1	dynamic	1	1	=MUNIT(A1)	A1=f2:=2+1	{}
+w3-oct2bin-001	F1	normal	1	1	=OCT2BIN(3,3)		{}
+w3-oct2bin-002	F1	normal	1	1	=OCT2BIN(10)		{}
+w3-oct2bin-003	F1	normal	1	1	=OCT2BIN(777)		{}
+w3-oct2bin-004	F1	normal	1	1	=OCT2BIN("7",4)		{}
+w3-oct2bin-005	F1	normal	1	1	=OCT2BIN(7777777000)		{}
+w3-oct2bin-006	F1	normal	1	1	=OCT2BIN(7777777533)		{}
+w3-oct2bin-007	F1	normal	1	1	=OCT2BIN(0,8)		{}
+w3-oct2bin-008	F1	normal	1	1	=OCT2BIN(8)		{}
+w3-oct2bin-009	F1	normal	1	1	=OCT2BIN(10000000000)		{}
+w3-oct2bin-010	F1	normal	1	1	=OCT2BIN(1,0)		{}
+w3-oct2bin-011	F1	normal	1	1	=OCT2BIN(1,11)		{}
+w3-oct2bin-012	F1	normal	1	1	=OCT2BIN("")		{}
+w3-oct2bin-013	F1	normal	1	1	=OCT2BIN("abc")		{}
+w3-oct2bin-014	F1	normal	1	1	=OCT2BIN(TRUE,4)		{}
+w3-oct2bin-015	F1	normal	1	1	=OCT2BIN(A1,4)	A1=t:54	{}
+w3-oct2bin-016	F1	normal	1	1	=OCT2BIN(A1,4)	A1=n:10	{}
+w3-oct2bin-017	F1	normal	1	1	=OCT2BIN(A1,4)	A1=blank	{}
+w3-oct2bin-018	F1	normal	1	1	=OCT2BIN(A1,4)	A1=e:#N/A	{}
+w3-oct2bin-019	F1	normal	1	1	=OCT2BIN(A1,4)	A1=f:="10"	{}
+w3-oct2bin-020	F1	normal	1	1	=OCT2BIN(A1,4)	A1=f2:="10"	{}
+w3-oct2dec-001	F1	normal	1	1	=OCT2DEC(0)		{}
+w3-oct2dec-002	F1	normal	1	1	=OCT2DEC(54)		{}
+w3-oct2dec-003	F1	normal	1	1	=OCT2DEC(7777777533)		{}
+w3-oct2dec-004	F1	normal	1	1	=OCT2DEC(1000000000)		{}
+w3-oct2dec-005	F1	normal	1	1	=OCT2DEC(7777777000)		{}
+w3-oct2dec-006	F1	normal	1	1	=OCT2DEC("10")		{}
+w3-oct2dec-007	F1	normal	1	1	=OCT2DEC(8)		{}
+w3-oct2dec-008	F1	normal	1	1	=OCT2DEC(10000000000)		{}
+w3-oct2dec-009	F1	normal	1	1	=OCT2DEC("")		{}
+w3-oct2dec-010	F1	normal	1	1	=OCT2DEC("abc")		{}
+w3-oct2dec-011	F1	normal	1	1	=OCT2DEC(TRUE)		{}
+w3-oct2dec-012	F1	normal	1	1	=OCT2DEC(A1)	A1=t:54	{}
+w3-oct2dec-013	F1	normal	1	1	=OCT2DEC(A1)	A1=n:10	{}
+w3-oct2dec-014	F1	normal	1	1	=OCT2DEC(A1)	A1=blank	{}
+w3-oct2dec-015	F1	normal	1	1	=OCT2DEC(A1)	A1=e:#N/A	{}
+w3-oct2dec-016	F1	normal	1	1	=OCT2DEC(A1)	A1=f:="10"	{}
+w3-oct2dec-017	F1	normal	1	1	=OCT2DEC(A1)	A1=f2:="10"	{}
+w3-oct2hex-001	F1	normal	1	1	=OCT2HEX(100,4)		{}
+w3-oct2hex-002	F1	normal	1	1	=OCT2HEX(7777777533)		{}
+w3-oct2hex-003	F1	normal	1	1	=OCT2HEX(10)		{}
+w3-oct2hex-004	F1	normal	1	1	=OCT2HEX(0,4)		{}
+w3-oct2hex-005	F1	normal	1	1	=OCT2HEX(1,1)		{}
+w3-oct2hex-006	F1	normal	1	1	=OCT2HEX(777,1)		{}
+w3-oct2hex-007	F1	normal	1	1	=OCT2HEX(7777777000)		{}
+w3-oct2hex-008	F1	normal	1	1	=OCT2HEX("10",4)		{}
+w3-oct2hex-009	F1	normal	1	1	=OCT2HEX(8)		{}
+w3-oct2hex-010	F1	normal	1	1	=OCT2HEX(10000000000)		{}
+w3-oct2hex-011	F1	normal	1	1	=OCT2HEX(1,0)		{}
+w3-oct2hex-012	F1	normal	1	1	=OCT2HEX(1,11)		{}
+w3-oct2hex-013	F1	normal	1	1	=OCT2HEX("")		{}
+w3-oct2hex-014	F1	normal	1	1	=OCT2HEX("abc")		{}
+w3-oct2hex-015	F1	normal	1	1	=OCT2HEX(TRUE,4)		{}
+w3-oct2hex-016	F1	normal	1	1	=OCT2HEX(A1,4)	A1=t:54	{}
+w3-oct2hex-017	F1	normal	1	1	=OCT2HEX(A1,4)	A1=n:10	{}
+w3-oct2hex-018	F1	normal	1	1	=OCT2HEX(A1,4)	A1=blank	{}
+w3-oct2hex-019	F1	normal	1	1	=OCT2HEX(A1,4)	A1=e:#N/A	{}
+w3-oct2hex-020	F1	normal	1	1	=OCT2HEX(A1,4)	A1=f:="10"	{}
+w3-oct2hex-021	F1	normal	1	1	=OCT2HEX(A1,4)	A1=f2:="10"	{}
+w3-odd-001	F1	normal	1	1	=ODD(0)		{}
+w3-odd-002	F1	normal	1	1	=ODD(1)		{}
+w3-odd-003	F1	normal	1	1	=ODD(-1)		{}
+w3-odd-004	F1	normal	1	1	=ODD(2)		{}
+w3-odd-005	F1	normal	1	1	=ODD(-2)		{}
+w3-odd-006	F1	normal	1	1	=ODD(1.1)		{}
+w3-odd-007	F1	normal	1	1	=ODD(-1.1)		{}
+w3-odd-008	F1	normal	1	1	=ODD(2.1)		{}
+w3-odd-009	F1	normal	1	1	=ODD(-2.1)		{}
+w3-odd-010	F1	normal	1	1	=ODD("3.1")		{}
+w3-odd-011	F1	normal	1	1	=ODD(0.0001)		{}
+w3-odd-012	F1	normal	1	1	=ODD(-0.0001)		{}
+w3-odd-013	F1	normal	1	1	=ODD(TRUE)		{}
+w3-odd-014	F1	normal	1	1	=ODD(A1-A1)		{}
+w3-odd-015	F1	normal	1	1	=ODD(A1)	A1=n:3.1	{}
+w3-odd-016	F1	normal	1	1	=ODD(A1)	A1=t:3.1	{}
+w3-odd-017	F1	normal	1	1	=ODD(A1)	A1=b:1	{}
+w3-odd-018	F1	normal	1	1	=ODD(A1)	A1=blank	{}
+w3-odd-019	F1	normal	1	1	=ODD(A1)	A1=e:#N/A	{}
+w3-odd-020	F1	normal	1	1	=ODD(A1)	A1=f:=1/4	{}
+w3-odd-021	F1	normal	1	1	=ODD(A1)	A1=f2:=1/8	{}
+w3-odd-022	F1	normal	1	1	=ODD(A1)	A1=t:not-a-number	{}
+w3-pi-001	F1	normal	1	1	=PI()		{}
+w3-pi-002	F1	normal	1	1	=PI()*2		{}
+w3-pi-003	F1	normal	1	1	=PI()/2		{}
+w3-pi-004	F1	normal	1	1	=PI()^2		{}
+w3-pi-005	F1	normal	1	1	=SQRT(PI())		{}
+w3-pi-006	F1	normal	1	1	=ROUND(PI(),6)		{}
+w3-pi-007	F1	normal	1	1	=DEGREES(PI())		{}
+w3-pi-008	F1	normal	1	1	=SIN(PI()/2)		{}
+w3-pi-009	F1	normal	1	1	=COS(PI())		{}
+w3-pi-010	F1	normal	1	1	=EXP(LN(PI()))		{}
+w3-pi-011	F1	normal	1	1	=TEXT(PI(),"0.0000")		{}
+w3-pi-012	F1	normal	1	1	=PI()>3		{}
+w3-pi-013	F1	normal	1	1	=ISNUMBER(PI())		{}
+w3-pi-014	F1	normal	1	1	=PI()-PI()		{}
+w3-pi-015	F1	normal	1	1	=--PI()		{}
+w3-pi-016	F1	normal	1	1	=SUM(PI())		{}
+w3-pi-017	F1	normal	1	1	=PI()+NA()		{}
+w3-quotient-001	F1	normal	1	1	=QUOTIENT(5,2)		{}
+w3-quotient-002	F1	normal	1	1	=QUOTIENT(-5,2)		{}
+w3-quotient-003	F1	normal	1	1	=QUOTIENT(5,-2)		{}
+w3-quotient-004	F1	normal	1	1	=QUOTIENT(-5,-2)		{}
+w3-quotient-005	F1	normal	1	1	=QUOTIENT(5.9,2.9)		{}
+w3-quotient-006	F1	normal	1	1	=QUOTIENT(-5.9,2.9)		{}
+w3-quotient-007	F1	normal	1	1	=QUOTIENT(0,3)		{}
+w3-quotient-008	F1	normal	1	1	=QUOTIENT(1,2)		{}
+w3-quotient-009	F1	normal	1	1	=QUOTIENT("5",2)		{}
+w3-quotient-010	F1	normal	1	1	=QUOTIENT(TRUE,FALSE)		{}
+w3-quotient-011	F1	normal	1	1	=QUOTIENT(5,0)		{}
+w3-quotient-012	F1	normal	1	1	=QUOTIENT(10,3)		{}
+w3-quotient-013	F1	normal	1	1	=QUOTIENT(-10,3)		{}
+w3-quotient-014	F1	normal	1	1	=QUOTIENT(10,-3)		{}
+w3-quotient-015	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=n:5;A2=n:2	{}
+w3-quotient-016	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=t:5;A2=t:2	{}
+w3-quotient-017	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=b:1;A2=n:2	{}
+w3-quotient-018	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=blank;A2=n:1	{}
+w3-quotient-019	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=e:#N/A;A2=n:2	{}
+w3-quotient-020	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=n:5;A2=e:#N/A	{}
+w3-quotient-021	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=f:=4+1;A2=f2:=1+1	{}
+w3-quotient-022	F1	normal	1	1	=QUOTIENT(A1,A2)	A1=t:abc;A2=n:1	{}
+w3-radians-001	F1	normal	1	1	=RADIANS(0)		{}
+w3-radians-002	F1	normal	1	1	=RADIANS(180)		{}
+w3-radians-003	F1	normal	1	1	=RADIANS(-180)		{}
+w3-radians-004	F1	normal	1	1	=RADIANS(90)		{}
+w3-radians-005	F1	normal	1	1	=RADIANS(-45)		{}
+w3-radians-006	F1	normal	1	1	=RADIANS(0.5)		{}
+w3-radians-007	F1	normal	1	1	=RADIANS(-0.5)		{}
+w3-radians-008	F1	normal	1	1	=RADIANS(360)		{}
+w3-radians-009	F1	normal	1	1	=RADIANS(1e-10)		{}
+w3-radians-010	F1	normal	1	1	=RADIANS(1e10)		{}
+w3-radians-011	F1	normal	1	1	=RADIANS("90")		{}
+w3-radians-012	F1	normal	1	1	=RADIANS(DEGREES(PI()))		{}
+w3-radians-013	F1	normal	1	1	=RADIANS(270)		{}
+w3-radians-014	F1	normal	1	1	=RADIANS(A1)	A1=n:0.5	{}
+w3-radians-015	F1	normal	1	1	=RADIANS(A1)	A1=t:0.5	{}
+w3-radians-016	F1	normal	1	1	=RADIANS(A1)	A1=b:1	{}
+w3-radians-017	F1	normal	1	1	=RADIANS(A1)	A1=blank	{}
+w3-radians-018	F1	normal	1	1	=RADIANS(A1)	A1=e:#N/A	{}
+w3-radians-019	F1	normal	1	1	=RADIANS(A1)	A1=f:=1/4	{}
+w3-radians-020	F1	normal	1	1	=RADIANS(A1)	A1=f2:=1/8	{}
+w3-radians-021	F1	normal	1	1	=RADIANS(A1)	A1=t:not-a-number	{}
+w3-rand-001	F1	normal	1	1	=RAND()		{}
+w3-rand-002	F1	normal	1	1	=ISNUMBER(RAND())		{}
+w3-rand-003	F1	normal	1	1	=RAND()>=0		{}
+w3-rand-004	F1	normal	1	1	=RAND()<1		{}
+w3-rand-005	F1	normal	1	1	=AND(RAND()>=0,RAND()<1)		{}
+w3-rand-006	F1	normal	1	1	=INT(RAND()*100)		{}
+w3-rand-007	F1	normal	1	1	=ROUND(RAND(),6)		{}
+w3-rand-008	F1	normal	1	1	=SUM(RAND(),RAND())		{}
+w3-rand-009	F1	normal	1	1	=RAND()-RAND()		{}
+w3-rand-010	F1	normal	1	1	=ABS(RAND()-0.5)<=0.5		{}
+w3-rand-011	F1	normal	1	1	=COUNT(RAND())		{}
+w3-rand-012	F1	normal	1	1	=TYPE(RAND())		{}
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		{}
+w3-rand-014	F1	normal	1	1	=RAND()^2		{}
+w3-rand-015	F1	normal	1	1	=RAND()+NA()		{}
+w3-rand-016	F1	normal	1	1	=1-RAND()		{}
+w3-rand-017	F1	normal	1	1	=RAND()*10-5		{}
+w3-randbetween-001	F1	normal	1	1	=RANDBETWEEN(1,10)		{}
+w3-randbetween-002	F1	normal	1	1	=RANDBETWEEN(10,1)		{}
+w3-randbetween-003	F1	normal	1	1	=RANDBETWEEN(-5,5)		{}
+w3-randbetween-004	F1	normal	1	1	=RANDBETWEEN(0,0)		{}
+w3-randbetween-005	F1	normal	1	1	=RANDBETWEEN(1.9,5.9)		{}
+w3-randbetween-006	F1	normal	1	1	=RANDBETWEEN(-5.9,-1.9)		{}
+w3-randbetween-007	F1	normal	1	1	=RANDBETWEEN("1","10")		{}
+w3-randbetween-008	F1	normal	1	1	=RANDBETWEEN(TRUE,FALSE)		{}
+w3-randbetween-009	F1	normal	1	1	=AND(RANDBETWEEN(1,10)>=1,RANDBETWEEN(1,10)<=10)		{}
+w3-randbetween-010	F1	normal	1	1	=RANDBETWEEN(1,10)+RANDBETWEEN(1,10)		{}
+w3-randbetween-011	F1	normal	1	1	=INT(RANDBETWEEN(1,10)/3)		{}
+w3-randbetween-012	F1	normal	1	1	=ISNUMBER(RANDBETWEEN(-2,2))		{}
+w3-randbetween-013	F1	normal	1	1	=RANDBETWEEN(2,1)		{}
+w3-randbetween-014	F1	normal	1	1	=RANDBETWEEN("abc",10)		{}
+w3-randbetween-015	F1	normal	1	1	=RANDBETWEEN(1,10)+NA()		{}
+w3-randbetween-016	F1	normal	1	1	=TYPE(RANDBETWEEN(1,2))		{}
+w3-randbetween-017	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=n:-3;A2=n:7	{}
+w3-randbetween-018	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=t:1;A2=t:10	{}
+w3-randbetween-019	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=b:0;A2=b:1	{}
+w3-randbetween-020	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=blank;A2=n:10	{}
+w3-randbetween-021	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=e:#N/A;A2=n:10	{}
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	{}
+w3-roman-001	F1	normal	1	1	=ROMAN(I)		{}
+w3-roman-002	F1	normal	1	1	=ROMAN(II)		{}
+w3-roman-003	F1	normal	1	1	=ROMAN(IV)		{}
+w3-roman-004	F1	normal	1	1	=ROMAN(IX)		{}
+w3-roman-005	F1	normal	1	1	=ROMAN(XIV)		{}
+w3-roman-006	F1	normal	1	1	=ROMAN(XLII)		{}
+w3-roman-007	F1	normal	1	1	=ROMAN(XCIX)		{}
+w3-roman-008	F1	normal	1	1	=ROMAN(CDXLIV)		{}
+w3-roman-009	F1	normal	1	1	=ROMAN(MCMXCIX)		{}
+w3-roman-010	F1	normal	1	1	=ROMAN(MMXXVI)		{}
+w3-roman-011	F1	normal	1	1	=ROMAN(MMMCMXCIX)		{}
+w3-roman-012	F1	normal	1	1	=ROMAN(1)		{}
+w3-roman-013	F1	normal	1	1	=ROMAN(4)		{}
+w3-roman-014	F1	normal	1	1	=ROMAN(9)		{}
+w3-roman-015	F1	normal	1	1	=ROMAN(14)		{}
+w3-roman-016	F1	normal	1	1	=ROMAN(40)		{}
+w3-roman-017	F1	normal	1	1	=ROMAN(90)		{}
+w3-roman-018	F1	normal	1	1	=ROMAN(400)		{}
+w3-roman-019	F1	normal	1	1	=ROMAN(944)		{}
+w3-roman-020	F1	normal	1	1	=ROMAN(1999)		{}
+w3-roman-021	F1	normal	1	1	=ROMAN(2026)		{}
+w3-roman-022	F1	normal	1	1	=ROMAN(3999)		{}
+w3-roman-023	F1	normal	1	1	=ROMAN(0)		{}
+w3-roman-024	F1	normal	1	1	=ROMAN(-1)		{}
+w3-roman-025	F1	normal	1	1	=ROMAN(3999.9)		{}
+w3-roman-026	F1	normal	1	1	=ROMAN(4000)		{}
+w3-roman-027	F1	normal	1	1	=ROMAN("14")		{}
+w3-roman-028	F1	normal	1	1	=ROMAN(TRUE)		{}
+w3-roman-029	F1	normal	1	1	=ROMAN(14,1)		{}
+w3-roman-030	F1	normal	1	1	=ROMAN(14,2)		{}
+w3-roman-031	F1	normal	1	1	=ROMAN(14,3)		{}
+w3-roman-032	F1	normal	1	1	=ROMAN(14,4)		{}
+w3-roman-033	F1	normal	1	1	=ROMAN(4,0)		{}
+w3-roman-034	F1	normal	1	1	=ROMAN(9,0)		{}
+w3-roman-035	F1	normal	1	1	=ROMAN(40,0)		{}
+w3-roman-036	F1	normal	1	1	=ROMAN(90,0)		{}
+w3-roman-037	F1	normal	1	1	=ROMAN(400,0)		{}
+w3-roman-038	F1	normal	1	1	=ROMAN(14,-1)		{}
+w3-roman-039	F1	normal	1	1	=ROMAN(14,5)		{}
+w3-roman-040	F1	normal	1	1	=ROMAN(A1)	A1=n:2026	{}
+w3-roman-041	F1	normal	1	1	=ROMAN(A1)	A1=t:14	{}
+w3-roman-042	F1	normal	1	1	=ROMAN(A1)	A1=b:1	{}
+w3-roman-043	F1	normal	1	1	=ROMAN(A1)	A1=blank	{}
+w3-roman-044	F1	normal	1	1	=ROMAN(A1)	A1=e:#N/A	{}
+w3-roman-045	F1	normal	1	1	=ROMAN(A1)	A1=f:=7*2	{}
+w3-roman-046	F1	normal	1	1	=ROMAN(A1)	A1=f2:=1000+24	{}
+w3-roman-047	F1	normal	1	1	=ROMAN("abc")		{}
+w3-sec-001	F1	normal	1	1	=SEC(0)		{}
+w3-sec-002	F1	normal	1	1	=SEC(PI()/4)		{}
+w3-sec-003	F1	normal	1	1	=SEC(-PI()/4)		{}
+w3-sec-004	F1	normal	1	1	=SEC(PI()/6)		{}
+w3-sec-005	F1	normal	1	1	=SEC(-PI()/6)		{}
+w3-sec-006	F1	normal	1	1	=SEC(0.5)		{}
+w3-sec-007	F1	normal	1	1	=SEC(-0.5)		{}
+w3-sec-008	F1	normal	1	1	=SEC(0.0001)		{}
+w3-sec-009	F1	normal	1	1	=SEC(-0.0001)		{}
+w3-sec-010	F1	normal	1	1	=SEC(1e10)		{}
+w3-sec-011	F1	normal	1	1	=SEC("0.75")		{}
+w3-sec-012	F1	normal	1	1	=SEC(PI()/2)		{}
+w3-sec-013	F1	normal	1	1	=SEC(0.75)-1/COS(0.75)		{}
+w3-sec-014	F1	normal	1	1	=SEC(-PI()/3)		{}
+w3-sec-015	F1	normal	1	1	=SEC(A1)	A1=n:0.5	{}
+w3-sec-016	F1	normal	1	1	=SEC(A1)	A1=t:0.5	{}
+w3-sec-017	F1	normal	1	1	=SEC(A1)	A1=b:1	{}
+w3-sec-018	F1	normal	1	1	=SEC(A1)	A1=blank	{}
+w3-sec-019	F1	normal	1	1	=SEC(A1)	A1=e:#N/A	{}
+w3-sec-020	F1	normal	1	1	=SEC(A1)	A1=f:=1/4	{}
+w3-sec-021	F1	normal	1	1	=SEC(A1)	A1=f2:=1/8	{}
+w3-sec-022	F1	normal	1	1	=SEC(A1)	A1=t:not-a-number	{}
+w3-sech-001	F1	normal	1	1	=SECH(0)		{}
+w3-sech-002	F1	normal	1	1	=SECH(1)		{}
+w3-sech-003	F1	normal	1	1	=SECH(-1)		{}
+w3-sech-004	F1	normal	1	1	=SECH(0.5)		{}
+w3-sech-005	F1	normal	1	1	=SECH(-0.5)		{}
+w3-sech-006	F1	normal	1	1	=SECH(0.0001)		{}
+w3-sech-007	F1	normal	1	1	=SECH(-0.0001)		{}
+w3-sech-008	F1	normal	1	1	=SECH(10)		{}
+w3-sech-009	F1	normal	1	1	=SECH(-10)		{}
+w3-sech-010	F1	normal	1	1	=SECH("0.75")		{}
+w3-sech-011	F1	normal	1	1	=SECH(0.75)-1/COSH(0.75)		{}
+w3-sech-012	F1	normal	1	1	=SECH(-LN(2))		{}
+w3-sech-013	F1	normal	1	1	=SECH(1000)		{}
+w3-sech-014	F1	normal	1	1	=SECH(A1)	A1=n:0.5	{}
+w3-sech-015	F1	normal	1	1	=SECH(A1)	A1=t:0.5	{}
+w3-sech-016	F1	normal	1	1	=SECH(A1)	A1=b:1	{}
+w3-sech-017	F1	normal	1	1	=SECH(A1)	A1=blank	{}
+w3-sech-018	F1	normal	1	1	=SECH(A1)	A1=e:#N/A	{}
+w3-sech-019	F1	normal	1	1	=SECH(A1)	A1=f:=1/4	{}
+w3-sech-020	F1	normal	1	1	=SECH(A1)	A1=f2:=1/8	{}
+w3-sech-021	F1	normal	1	1	=SECH(A1)	A1=t:not-a-number	{}
+w3-seriessum-001	F1	normal	1	1	=SERIESSUM(2,1,0,A1:A4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4	{}
+w3-seriessum-002	F1	normal	1	1	=SERIESSUM(1,0,1,{1,1,1})		{}
+w3-seriessum-003	F1	normal	1	1	=SERIESSUM(-1,2,-1,{1,2,3})		{}
+w3-seriessum-004	F1	normal	1	1	=SERIESSUM(0,0,0,{1,2,3})		{}
+w3-seriessum-005	F1	normal	1	1	=SERIESSUM(0.5,1.9,2.9,{1,2,3})		{}
+w3-seriessum-006	F1	normal	1	1	=SERIESSUM(A1,A2,A3,A4:A7)	A1=n:2;A2=n:1;A3=n:0;A4=n:1;A5=n:2;A6=n:3;A7=n:4	{}
+w3-seriessum-007	F1	normal	1	1	=SERIESSUM(A1,A2,A3,A4:A6)	A1=f:=1+1;A2=f2:=0+1;A3=n:0;A4=f:=1;A5=f2:=2;A6=n:3	{}
+w3-seriessum-008	F1	normal	1	1	=SERIESSUM(2,1,0,A1:A4)	A1=n:1;A2=blank;A3=t:3;A4=b:1	{}
+w3-seriessum-009	F1	normal	1	1	=SERIESSUM(2,1,0,A1:A4)	A1=n:1;A2=e:#N/A;A3=n:3;A4=n:4	{}
+w3-seriessum-010	F1	normal	1	1	=SERIESSUM(2,-1,0,{1,1})		{}
+w3-seriessum-011	F1	normal	1	1	=SERIESSUM("2",1,0,{1,2})		{}
+w3-seriessum-012	F1	normal	1	1	=SERIESSUM(2,"1",0,{1,2})		{}
+w3-seriessum-013	F1	normal	1	1	=SERIESSUM(2,1,"0",{1,2})		{}
+w3-seriessum-014	F1	normal	1	1	=SERIESSUM(2,1,0,"abc")		{}
+w3-seriessum-015	F1	normal	1	1	=SERIESSUM(TRUE,1,0,{1,2})		{}
+w3-seriessum-016	F1	normal	1	1	=SUM(SERIESSUM(2,1,0,{1,2,3}))		{}
+w3-seriessum-017	F1	normal	1	1	=ROUND(SERIESSUM(2,1,0,{1,2,3}),6)		{}
+w3-seriessum-018	F1	normal	1	1	=SERIESSUM(PI()/4,0,2,A1:A4)	A1=f:=1;A2=f:=-1/FACT(2);A3=f:=1/FACT(4);A4=f:=-1/FACT(6)	{}
+w3-seriessum-019	F1	normal	1	1	=SERIESSUM(A1:B2,1,0,A4:D5)	A1=n:2;A2=n:3;B1=n:4;B2=n:5;A4=n:1;A5=n:2;B4=n:3;B5=n:4;C4=n:5;C5=n:6;D4=n:7;D5=n:8	{}
+w3-sign-001	F1	normal	1	1	=SIGN(0)		{}
+w3-sign-002	F1	normal	1	1	=SIGN(1)		{}
+w3-sign-003	F1	normal	1	1	=SIGN(-1)		{}
+w3-sign-004	F1	normal	1	1	=SIGN(0.5)		{}
+w3-sign-005	F1	normal	1	1	=SIGN(-0.5)		{}
+w3-sign-006	F1	normal	1	1	=SIGN(1e-300)		{}
+w3-sign-007	F1	normal	1	1	=SIGN(-1e-300)		{}
+w3-sign-008	F1	normal	1	1	=SIGN("2.5")		{}
+w3-sign-009	F1	normal	1	1	=SIGN("-2.5")		{}
+w3-sign-010	F1	normal	1	1	=SIGN(1/0)		{}
+w3-sign-011	F1	normal	1	1	=SIGN(-0)		{}
+w3-sign-012	F1	normal	1	1	=SIGN(A1-A1)		{}
+w3-sign-013	F1	normal	1	1	=SIGN(A1)	A1=n:0.5	{}
+w3-sign-014	F1	normal	1	1	=SIGN(A1)	A1=t:0.5	{}
+w3-sign-015	F1	normal	1	1	=SIGN(A1)	A1=b:1	{}
+w3-sign-016	F1	normal	1	1	=SIGN(A1)	A1=blank	{}
+w3-sign-017	F1	normal	1	1	=SIGN(A1)	A1=e:#N/A	{}
+w3-sign-018	F1	normal	1	1	=SIGN(A1)	A1=f:=1/4	{}
+w3-sign-019	F1	normal	1	1	=SIGN(A1)	A1=f2:=1/8	{}
+w3-sign-020	F1	normal	1	1	=SIGN(A1)	A1=t:not-a-number	{}
+w3-sin-001	F1	normal	1	1	=SIN(0)		{}
+w3-sin-002	F1	normal	1	1	=SIN(1)		{}
+w3-sin-003	F1	normal	1	1	=SIN(-1)		{}
+w3-sin-004	F1	normal	1	1	=SIN(PI()/6)		{}
+w3-sin-005	F1	normal	1	1	=SIN(-PI()/3)		{}
+w3-sin-006	F1	normal	1	1	=SIN(0.0001)		{}
+w3-sin-007	F1	normal	1	1	=SIN(-0.0001)		{}
+w3-sin-008	F1	normal	1	1	=SIN(1e10)		{}
+w3-sin-009	F1	normal	1	1	=SIN("0.75")		{}
+w3-sin-010	F1	normal	1	1	=SIN(PI())		{}
+w3-sin-011	F1	normal	1	1	=SIN(PI()/2)		{}
+w3-sin-012	F1	normal	1	1	=SIN(RADIANS(30))		{}
+w3-sin-013	F1	normal	1	1	=SIN(A1)	A1=n:0.5	{}
+w3-sin-014	F1	normal	1	1	=SIN(A1)	A1=t:0.5	{}
+w3-sin-015	F1	normal	1	1	=SIN(A1)	A1=b:1	{}
+w3-sin-016	F1	normal	1	1	=SIN(A1)	A1=blank	{}
+w3-sin-017	F1	normal	1	1	=SIN(A1)	A1=e:#N/A	{}
+w3-sin-018	F1	normal	1	1	=SIN(A1)	A1=f:=1/4	{}
+w3-sin-019	F1	normal	1	1	=SIN(A1)	A1=f2:=1/8	{}
+w3-sin-020	F1	normal	1	1	=SIN(A1)	A1=t:not-a-number	{}
+w3-sinh-001	F1	normal	1	1	=SINH(0)		{}
+w3-sinh-002	F1	normal	1	1	=SINH(1)		{}
+w3-sinh-003	F1	normal	1	1	=SINH(-1)		{}
+w3-sinh-004	F1	normal	1	1	=SINH(0.5)		{}
+w3-sinh-005	F1	normal	1	1	=SINH(-0.5)		{}
+w3-sinh-006	F1	normal	1	1	=SINH(0.0001)		{}
+w3-sinh-007	F1	normal	1	1	=SINH(-0.0001)		{}
+w3-sinh-008	F1	normal	1	1	=SINH(10)		{}
+w3-sinh-009	F1	normal	1	1	=SINH(-10)		{}
+w3-sinh-010	F1	normal	1	1	=SINH("0.75")		{}
+w3-sinh-011	F1	normal	1	1	=SINH(LN(2))		{}
+w3-sinh-012	F1	normal	1	1	=SINH(-ASINH(1))		{}
+w3-sinh-013	F1	normal	1	1	=SINH(A1)	A1=n:0.5	{}
+w3-sinh-014	F1	normal	1	1	=SINH(A1)	A1=t:0.5	{}
+w3-sinh-015	F1	normal	1	1	=SINH(A1)	A1=b:1	{}
+w3-sinh-016	F1	normal	1	1	=SINH(A1)	A1=blank	{}
+w3-sinh-017	F1	normal	1	1	=SINH(A1)	A1=e:#N/A	{}
+w3-sinh-018	F1	normal	1	1	=SINH(A1)	A1=f:=1/4	{}
+w3-sinh-019	F1	normal	1	1	=SINH(A1)	A1=f2:=1/8	{}
+w3-sinh-020	F1	normal	1	1	=SINH(A1)	A1=t:not-a-number	{}
+w3-sqrtpi-001	F1	normal	1	1	=SQRTPI(0)		{}
+w3-sqrtpi-002	F1	normal	1	1	=SQRTPI(1)		{}
+w3-sqrtpi-003	F1	normal	1	1	=SQRTPI(2)		{}
+w3-sqrtpi-004	F1	normal	1	1	=SQRTPI(0.5)		{}
+w3-sqrtpi-005	F1	normal	1	1	=SQRTPI(-0.5)		{}
+w3-sqrtpi-006	F1	normal	1	1	=SQRTPI(0.0001)		{}
+w3-sqrtpi-007	F1	normal	1	1	=SQRTPI(1e10)		{}
+w3-sqrtpi-008	F1	normal	1	1	=SQRTPI("2.25")		{}
+w3-sqrtpi-009	F1	normal	1	1	=SQRTPI(-1)		{}
+w3-sqrtpi-010	F1	normal	1	1	=SQRTPI(PI())		{}
+w3-sqrtpi-011	F1	normal	1	1	=SQRTPI(4)^2		{}
+w3-sqrtpi-012	F1	normal	1	1	=SQRTPI(A1)	A1=n:0.5	{}
+w3-sqrtpi-013	F1	normal	1	1	=SQRTPI(A1)	A1=t:0.5	{}
+w3-sqrtpi-014	F1	normal	1	1	=SQRTPI(A1)	A1=b:1	{}
+w3-sqrtpi-015	F1	normal	1	1	=SQRTPI(A1)	A1=blank	{}
+w3-sqrtpi-016	F1	normal	1	1	=SQRTPI(A1)	A1=e:#N/A	{}
+w3-sqrtpi-017	F1	normal	1	1	=SQRTPI(A1)	A1=f:=1/4	{}
+w3-sqrtpi-018	F1	normal	1	1	=SQRTPI(A1)	A1=f2:=1/8	{}
+w3-sqrtpi-019	F1	normal	1	1	=SQRTPI(A1)	A1=t:not-a-number	{}
+w3-subtotal-001	F1	normal	1	1	=SUBTOTAL(1,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-002	F1	normal	1	1	=SUBTOTAL(2,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-003	F1	normal	1	1	=SUBTOTAL(3,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-004	F1	normal	1	1	=SUBTOTAL(4,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-005	F1	normal	1	1	=SUBTOTAL(5,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-006	F1	normal	1	1	=SUBTOTAL(6,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-007	F1	normal	1	1	=SUBTOTAL(7,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-008	F1	normal	1	1	=SUBTOTAL(8,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-009	F1	normal	1	1	=SUBTOTAL(9,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-010	F1	normal	1	1	=SUBTOTAL(10,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-011	F1	normal	1	1	=SUBTOTAL(11,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-012	F1	normal	1	1	=SUBTOTAL(101,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-013	F1	normal	1	1	=SUBTOTAL(102,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-014	F1	normal	1	1	=SUBTOTAL(103,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-015	F1	normal	1	1	=SUBTOTAL(104,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-016	F1	normal	1	1	=SUBTOTAL(105,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-017	F1	normal	1	1	=SUBTOTAL(106,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-018	F1	normal	1	1	=SUBTOTAL(107,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-019	F1	normal	1	1	=SUBTOTAL(108,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-020	F1	normal	1	1	=SUBTOTAL(109,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-021	F1	normal	1	1	=SUBTOTAL(110,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-022	F1	normal	1	1	=SUBTOTAL(111,A1:A9)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=b:1;A8=f:=5+1;A9=n:6	{}
+w3-subtotal-023	F1	normal	1	1	=SUBTOTAL(9,A1:A4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4	{}
+w3-subtotal-024	F1	normal	1	1	=SUBTOTAL(109,A1:A4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4	{}
+w3-subtotal-025	F1	normal	1	1	=SUBTOTAL(9,A1:A4,A5:A6)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;A6=n:6	{}
+w3-subtotal-026	F1	normal	1	1	=SUBTOTAL(9,A1:A4,A5:A6)	A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4;A5=n:5;A6=n:6	{}
+w3-subtotal-027	F1	normal	1	1	=SUBTOTAL(109,A1:A4,A5:A6)	A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4;A5=n:5;A6=n:6	{}
+w3-subtotal-028	F1	normal	1	1	=SUBTOTAL(9,A1:A3)	A1=f:=1+1;A2=f2:=2+2;A3=n:5	{}
+w3-subtotal-029	F1	normal	1	1	=SUBTOTAL(9,A1:A3)	A1=t:1;A2=t:2;A3=n:5	{}
+w3-subtotal-030	F1	normal	1	1	=SUBTOTAL(103,A1:A3)	A1=t:1;A2=t:2;A3=n:5	{}
+w3-subtotal-031	F1	normal	1	1	=SUBTOTAL(9,A1:A3)	A1=b:1;A2=b:0;A3=n:5	{}
+w3-subtotal-032	F1	normal	1	1	=SUBTOTAL(9,A1:A3)	A1=blank;A2=blank;A3=n:5	{}
+w3-subtotal-033	F1	normal	1	1	=SUBTOTAL(9,1,2,3)		{}
+w3-subtotal-034	F1	normal	1	1	=SUBTOTAL(9,A1)	A1=e:#N/A	{}
+w3-subtotal-035	F1	normal	1	1	=SUBTOTAL(0,A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-subtotal-036	F1	normal	1	1	=SUBTOTAL(12,A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-subtotal-037	F1	normal	1	1	=SUBTOTAL(100,A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-subtotal-038	F1	normal	1	1	=SUBTOTAL(112,A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+w3-subtotal-039	F1	normal	1	1	=SUBTOTAL(9,A1:A2,3)	A1=n:1;A2=n:2	{}
+w3-subtotal-040	F1	normal	1	1	=SUM(SUBTOTAL(9,A1:A3))	A1=n:1;A2=n:2;A3=n:3	{}
+w3-sumifs-001	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">=2")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-002	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,"<=2")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-003	F1	normal	1	1	=SUMIFS(B1:B5,C1:C5,"east")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-004	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">1",C1:C5,"west")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-005	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-006	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,"<>2")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-007	F1	normal	1	1	=SUMIFS(B1:B5,C1:C5,"e*")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-008	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,"")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-009	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">0",C1:C5,"<>east")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-010	F1	normal	1	1	=SUMIFS(B1:B5,D1:D5,"<>")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-011	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">2",C1:C5,"west")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-012	F1	normal	1	1	=SUMIFS(B1:B5,A1:A3,">1")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-013	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">1",C1:C4,"west")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-014	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">1",C1:C5,"east",D1:D5,"<>")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-015	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,A1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-016	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,"2")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-017	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">"&2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-018	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">=2",C1:C5,"east")+SUMIFS(B1:B5,A1:A5,">=2",C1:C5,"west")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-019	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,NA())	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-020	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,">1",C1:C5,NA())	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-021	F1	normal	1	1	=IFERROR(SUMIFS(B1:B5,A1:A5,">2",C1:C5,"west"),-1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-022	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,TRUE)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-023	F1	normal	1	1	=SUMIFS(B1:B5,A1:A5,"*")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50;C1=t:east;C2=t:west;C3=t:east;C4=t:west;C5=t:east;D1=t:x;D2=blank;D3=t:y;D4=t:x;D5=blank	{}
+w3-sumifs-024	F1	normal	1	1	=SUMIFS(B1:B3,A1:A3,">1")	A1=f:=1+1;A2=f2:=1+2;A3=n:4;B1=n:10;B2=n:20;B3=n:30	{}
+w3-sumifs-025	F1	normal	1	1	=SUMIFS(B1:B3,A1:A3,">1")	A1=t:1;A2=t:2;A3=t:3;B1=n:10;B2=n:20;B3=n:30	{}
+w3-sumifs-026	F1	normal	1	1	=SUMIFS(B1:B3,A1:A3,">0")	A1=b:0;A2=b:1;A3=b:1;B1=n:10;B2=n:20;B3=n:30	{}
+w3-sumifs-027	F1	normal	1	1	=SUMIFS(B1:B3,A1:A3,">0")	A1=blank;A2=blank;A3=n:1;B1=n:10;B2=n:20;B3=n:30	{}
+w3-sumifs-028	F1	normal	1	1	=SUMIFS(B1:B3,A1:A3,">0")	A1=e:#N/A;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30	{}
+w3-sumifs-029	F1	normal	1	1	=SUMIFS(B1:B3,A1:A3,">0")	A1=n:1;A2=n:2;A3=n:3;B1=e:#N/A;B2=n:20;B3=n:30	{}
+w3-sumifs-030	F1	normal	1	1	=SUMIFS(B1:B2,A1:A2,">0")	A1=n:1;A2=n:2;B1=t:10;B2=t:20	{}
+w3-sumsq-001	F1	normal	1	1	=SUMSQ(1,2,3)		{}
+w3-sumsq-002	F1	normal	1	1	=SUMSQ(-1,-2,-3)		{}
+w3-sumsq-003	F1	normal	1	1	=SUMSQ(0)		{}
+w3-sumsq-004	F1	normal	1	1	=SUMSQ(0.5,-1.5)		{}
+w3-sumsq-005	F1	normal	1	1	=SUMSQ("1","2")		{}
+w3-sumsq-006	F1	normal	1	1	=SUMSQ("abc")		{}
+w3-sumsq-007	F1	normal	1	1	=SUMSQ(TRUE,FALSE)		{}
+w3-sumsq-008	F1	normal	1	1	=SUMSQ(A1:A4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumsq-009	F1	normal	1	1	=SUMSQ(A1:B2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumsq-010	F1	normal	1	1	=SUMSQ(A1:A4,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumsq-011	F1	normal	1	1	=SUMSQ(A1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumsq-012	F1	normal	1	1	=SUMSQ(1/0)		{}
+w3-sumsq-013	F1	normal	1	1	=SUMSQ(A1:A3)	A1=n:1;A2=t:2;A3=b:1;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumsq-014	F1	normal	1	1	=SUMSQ(A1:A3)	A1=n:1;A2=blank;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumsq-015	F1	normal	1	1	=SUMSQ(A1:A3)	A1=n:1;A2=e:#N/A;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumsq-016	F1	normal	1	1	=SUMSQ(A1:A2)	A1=f:=1+1;A2=f2:=2+2;B1=f:=4+1;B2=f2:=5+1	{}
+w3-sumx2my2-001	F1	normal	1	1	=SUMX2MY2(A1:A4,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2my2-002	F1	normal	1	1	=SUMX2MY2(A1:B2,B1:B2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2my2-003	F1	normal	1	1	=SUMX2MY2({1,2,3},{4,5,6})		{}
+w3-sumx2my2-004	F1	normal	1	1	=SUMX2MY2({1;2;3},{4;5;6})		{}
+w3-sumx2my2-005	F1	normal	1	1	=SUMX2MY2({1,2},{3,4;5,6})		{}
+w3-sumx2my2-006	F1	normal	1	1	=SUMX2MY2(A1:A3,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2my2-007	F1	normal	1	1	=SUMX2MY2(0,0)		{}
+w3-sumx2my2-008	F1	normal	1	1	=SUMX2MY2(TRUE,FALSE)		{}
+w3-sumx2my2-009	F1	normal	1	1	=SUMX2MY2({-1,-2},{3,4})		{}
+w3-sumx2my2-010	F1	normal	1	1	=SUMX2MY2({0.5,1.5},{2.5,-3.5})		{}
+w3-sumx2my2-011	F1	normal	1	1	=SUMX2MY2({"1","2"},{3,4})		{}
+w3-sumx2my2-012	F1	normal	1	1	=SUMX2MY2({TRUE,FALSE},{1,2})		{}
+w3-sumx2my2-013	F1	normal	1	1	=SUMX2MY2(A1:A2,B1:B2)+SUMX2MY2(A3:A4,B3:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2my2-014	F1	normal	1	1	=SUMX2MY2(A1:A3,B1:B3)	A1=n:1;A2=t:2;A3=b:1;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumx2my2-015	F1	normal	1	1	=SUMX2MY2(A1:A3,B1:B3)	A1=n:1;A2=blank;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumx2my2-016	F1	normal	1	1	=SUMX2MY2(A1:A3,B1:B3)	A1=n:1;A2=e:#N/A;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumx2my2-017	F1	normal	1	1	=SUMX2MY2(A1:A2,B1:B2)	A1=f:=1+1;A2=f2:=2+2;B1=f:=4+1;B2=f2:=5+1	{}
+w3-sumx2py2-001	F1	normal	1	1	=SUMX2PY2(A1:A4,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2py2-002	F1	normal	1	1	=SUMX2PY2(A1:B2,B1:B2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2py2-003	F1	normal	1	1	=SUMX2PY2({1,2,3},{4,5,6})		{}
+w3-sumx2py2-004	F1	normal	1	1	=SUMX2PY2({1;2;3},{4;5;6})		{}
+w3-sumx2py2-005	F1	normal	1	1	=SUMX2PY2({1,2},{3,4;5,6})		{}
+w3-sumx2py2-006	F1	normal	1	1	=SUMX2PY2(A1:A3,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2py2-007	F1	normal	1	1	=SUMX2PY2(0,0)		{}
+w3-sumx2py2-008	F1	normal	1	1	=SUMX2PY2(TRUE,FALSE)		{}
+w3-sumx2py2-009	F1	normal	1	1	=SUMX2PY2({-1,-2},{3,4})		{}
+w3-sumx2py2-010	F1	normal	1	1	=SUMX2PY2({0.5,1.5},{2.5,-3.5})		{}
+w3-sumx2py2-011	F1	normal	1	1	=SUMX2PY2({"1","2"},{3,4})		{}
+w3-sumx2py2-012	F1	normal	1	1	=SUMX2PY2({TRUE,FALSE},{1,2})		{}
+w3-sumx2py2-013	F1	normal	1	1	=SUMX2PY2(A1:A2,B1:B2)+SUMX2PY2(A3:A4,B3:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumx2py2-014	F1	normal	1	1	=SUMX2PY2(A1:A3,B1:B3)	A1=n:1;A2=t:2;A3=b:1;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumx2py2-015	F1	normal	1	1	=SUMX2PY2(A1:A3,B1:B3)	A1=n:1;A2=blank;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumx2py2-016	F1	normal	1	1	=SUMX2PY2(A1:A3,B1:B3)	A1=n:1;A2=e:#N/A;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumx2py2-017	F1	normal	1	1	=SUMX2PY2(A1:A2,B1:B2)	A1=f:=1+1;A2=f2:=2+2;B1=f:=4+1;B2=f2:=5+1	{}
+w3-sumxmy2-001	F1	normal	1	1	=SUMXMY2(A1:A4,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumxmy2-002	F1	normal	1	1	=SUMXMY2(A1:B2,B1:B2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumxmy2-003	F1	normal	1	1	=SUMXMY2({1,2,3},{4,5,6})		{}
+w3-sumxmy2-004	F1	normal	1	1	=SUMXMY2({1;2;3},{4;5;6})		{}
+w3-sumxmy2-005	F1	normal	1	1	=SUMXMY2({1,2},{3,4;5,6})		{}
+w3-sumxmy2-006	F1	normal	1	1	=SUMXMY2(A1:A3,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumxmy2-007	F1	normal	1	1	=SUMXMY2(0,0)		{}
+w3-sumxmy2-008	F1	normal	1	1	=SUMXMY2(TRUE,FALSE)		{}
+w3-sumxmy2-009	F1	normal	1	1	=SUMXMY2({-1,-2},{3,4})		{}
+w3-sumxmy2-010	F1	normal	1	1	=SUMXMY2({0.5,1.5},{2.5,-3.5})		{}
+w3-sumxmy2-011	F1	normal	1	1	=SUMXMY2({"1","2"},{3,4})		{}
+w3-sumxmy2-012	F1	normal	1	1	=SUMXMY2({TRUE,FALSE},{1,2})		{}
+w3-sumxmy2-013	F1	normal	1	1	=SUMXMY2(A1:A2,B1:B2)+SUMXMY2(A3:A4,B3:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:5;B2=n:6;B3=n:7;B4=n:8	{}
+w3-sumxmy2-014	F1	normal	1	1	=SUMXMY2(A1:A3,B1:B3)	A1=n:1;A2=t:2;A3=b:1;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumxmy2-015	F1	normal	1	1	=SUMXMY2(A1:A3,B1:B3)	A1=n:1;A2=blank;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumxmy2-016	F1	normal	1	1	=SUMXMY2(A1:A3,B1:B3)	A1=n:1;A2=e:#N/A;A3=n:3;B1=n:4;B2=n:5;B3=n:6	{}
+w3-sumxmy2-017	F1	normal	1	1	=SUMXMY2(A1:A2,B1:B2)	A1=f:=1+1;A2=f2:=2+2;B1=f:=4+1;B2=f2:=5+1	{}
+w3-tan-001	F1	normal	1	1	=TAN(0)		{}
+w3-tan-002	F1	normal	1	1	=TAN(PI()/4)		{}
+w3-tan-003	F1	normal	1	1	=TAN(-PI()/4)		{}
+w3-tan-004	F1	normal	1	1	=TAN(PI()/6)		{}
+w3-tan-005	F1	normal	1	1	=TAN(-PI()/6)		{}
+w3-tan-006	F1	normal	1	1	=TAN(0.5)		{}
+w3-tan-007	F1	normal	1	1	=TAN(-0.5)		{}
+w3-tan-008	F1	normal	1	1	=TAN(0.0001)		{}
+w3-tan-009	F1	normal	1	1	=TAN(-0.0001)		{}
+w3-tan-010	F1	normal	1	1	=TAN(1e10)		{}
+w3-tan-011	F1	normal	1	1	=TAN("0.75")		{}
+w3-tan-012	F1	normal	1	1	=TAN(PI()/2)		{}
+w3-tan-013	F1	normal	1	1	=TAN(0.75)-SIN(0.75)/COS(0.75)		{}
+w3-tan-014	F1	normal	1	1	=TAN(A1)	A1=n:0.5	{}
+w3-tan-015	F1	normal	1	1	=TAN(A1)	A1=t:0.5	{}
+w3-tan-016	F1	normal	1	1	=TAN(A1)	A1=b:1	{}
+w3-tan-017	F1	normal	1	1	=TAN(A1)	A1=blank	{}
+w3-tan-018	F1	normal	1	1	=TAN(A1)	A1=e:#N/A	{}
+w3-tan-019	F1	normal	1	1	=TAN(A1)	A1=f:=1/4	{}
+w3-tan-020	F1	normal	1	1	=TAN(A1)	A1=f2:=1/8	{}
+w3-tan-021	F1	normal	1	1	=TAN(A1)	A1=t:not-a-number	{}
+w3-tanh-001	F1	normal	1	1	=TANH(0)		{}
+w3-tanh-002	F1	normal	1	1	=TANH(1)		{}
+w3-tanh-003	F1	normal	1	1	=TANH(-1)		{}
+w3-tanh-004	F1	normal	1	1	=TANH(0.5)		{}
+w3-tanh-005	F1	normal	1	1	=TANH(-0.5)		{}
+w3-tanh-006	F1	normal	1	1	=TANH(0.0001)		{}
+w3-tanh-007	F1	normal	1	1	=TANH(-0.0001)		{}
+w3-tanh-008	F1	normal	1	1	=TANH(10)		{}
+w3-tanh-009	F1	normal	1	1	=TANH(-10)		{}
+w3-tanh-010	F1	normal	1	1	=TANH("0.75")		{}
+w3-tanh-011	F1	normal	1	1	=TANH(1000)		{}
+w3-tanh-012	F1	normal	1	1	=TANH(-1000)		{}
+w3-tanh-013	F1	normal	1	1	=TANH(ATANH(0.25))		{}
+w3-tanh-014	F1	normal	1	1	=TANH(A1)	A1=n:0.5	{}
+w3-tanh-015	F1	normal	1	1	=TANH(A1)	A1=t:0.5	{}
+w3-tanh-016	F1	normal	1	1	=TANH(A1)	A1=b:1	{}
+w3-tanh-017	F1	normal	1	1	=TANH(A1)	A1=blank	{}
+w3-tanh-018	F1	normal	1	1	=TANH(A1)	A1=e:#N/A	{}
+w3-tanh-019	F1	normal	1	1	=TANH(A1)	A1=f:=1/4	{}
+w3-tanh-020	F1	normal	1	1	=TANH(A1)	A1=f2:=1/8	{}
+w3-tanh-021	F1	normal	1	1	=TANH(A1)	A1=t:not-a-number	{}
+w3-trunc-001	F1	normal	1	1	=TRUNC(0)		{}
+w3-trunc-002	F1	normal	1	1	=TRUNC(1)		{}
+w3-trunc-003	F1	normal	1	1	=TRUNC(-1)		{}
+w3-trunc-004	F1	normal	1	1	=TRUNC(4.9)		{}
+w3-trunc-005	F1	normal	1	1	=TRUNC(-4.9)		{}
+w3-trunc-006	F1	normal	1	1	=TRUNC(0.99)		{}
+w3-trunc-007	F1	normal	1	1	=TRUNC(-0.99)		{}
+w3-trunc-008	F1	normal	1	1	=TRUNC(123.456)		{}
+w3-trunc-009	F1	normal	1	1	=TRUNC(-123.456)		{}
+w3-trunc-010	F1	normal	1	1	=TRUNC("4.9")		{}
+w3-trunc-011	F1	normal	1	1	=TRUNC(4.9,0)		{}
+w3-trunc-012	F1	normal	1	1	=TRUNC(-4.9,0)		{}
+w3-trunc-013	F1	normal	1	1	=TRUNC(123.456,2)		{}
+w3-trunc-014	F1	normal	1	1	=TRUNC(-123.456,2)		{}
+w3-trunc-015	F1	normal	1	1	=TRUNC(123.456,-1)		{}
+w3-trunc-016	F1	normal	1	1	=TRUNC(-123.456,-1)		{}
+w3-trunc-017	F1	normal	1	1	=TRUNC(1.5,1.9)		{}
+w3-trunc-018	F1	normal	1	1	=TRUNC(A1)	A1=n:123.456	{}
+w3-trunc-019	F1	normal	1	1	=TRUNC(A1)	A1=t:123.456	{}
+w3-trunc-020	F1	normal	1	1	=TRUNC(A1)	A1=b:1	{}
+w3-trunc-021	F1	normal	1	1	=TRUNC(A1)	A1=blank	{}
+w3-trunc-022	F1	normal	1	1	=TRUNC(A1)	A1=e:#N/A	{}
+w3-trunc-023	F1	normal	1	1	=TRUNC(A1)	A1=f:=1/4	{}
+w3-trunc-024	F1	normal	1	1	=TRUNC(A1)	A1=f2:=1/8	{}
+w3-trunc-025	F1	normal	1	1	=TRUNC(A1)	A1=t:not-a-number	{}
+w3-erf.precise-020	F1	normal	1	1	=ERF.PRECISE(0.5)		{}

@@ -1,0 +1,803 @@
+# W6 semantic probes against desktop Excel 2024 / 2611 (COM).
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+# Setup is restricted to A1:H20; J1 is the result anchor. Expected values come from a later Excel v5 run.
+w6-betadist-001	J1	normal	1	1	=BETADIST(0.25,2,5)		{}
+w6-betadist-002	J1	normal	1	1	=BETADIST(0.25,2,5,0,1)		{}
+w6-betadist-003	J1	normal	1	1	=BETADIST(0.5,1,1)		{}
+w6-betadist-004	J1	normal	1	1	=BETADIST(0.2,0.5,0.5)		{}
+w6-betadist-005	J1	normal	1	1	=BETADIST(0.75,3,2)		{}
+w6-betadist-006	J1	normal	1	1	=BETADIST(0.5,2,3,0,2)		{}
+w6-betadist-007	J1	normal	1	1	=BETADIST(3,2,3,0,4)		{}
+w6-betadist-008	J1	normal	1	1	=BETADIST(1.5,2,4,1,2)		{}
+w6-betadist-009	J1	normal	1	1	=BETADIST(2,2,4,1,2)		{}
+w6-betadist-010	J1	normal	1	1	=BETADIST(1,2,4,1,2)		{}
+w6-betadist-011	J1	normal	1	1	=BETADIST(A1,A2,A3,A4,A5)	A1=n:0.4;A2=n:2;A3=n:5;A4=n:0;A5=n:1	{}
+w6-betadist-012	J1	normal	1	1	=BETADIST("0.3","2","3")		{}
+w6-betadist-013	J1	normal	1	1	=BETADIST(TRUE,2,3)		{}
+w6-betadist-014	J1	normal	1	1	=BETADIST(-0.01,2,3)		{}
+w6-betadist-015	J1	normal	1	1	=BETADIST(1.01,2,3)		{}
+w6-betainv-001	J1	normal	1	1	=BETAINV(0.5,2,2)		{}
+w6-betainv-002	J1	normal	1	1	=BETAINV(0.25,2,5)		{}
+w6-betainv-003	J1	normal	1	1	=BETAINV(0.75,3,2)		{}
+w6-betainv-004	J1	normal	1	1	=BETAINV(0.5,1,1)		{}
+w6-betainv-005	J1	normal	1	1	=BETAINV(0.5,2,3,0,2)		{}
+w6-betainv-006	J1	normal	1	1	=BETAINV(0.75,2,3,0,4)		{}
+w6-betainv-007	J1	normal	1	1	=BETAINV(0.5,2,4,1,2)		{}
+w6-betainv-008	J1	normal	1	1	=BETAINV(1,2,4,1,2)		{}
+w6-betainv-009	J1	normal	1	1	=BETAINV(0,2,4,1,2)		{}
+w6-betainv-010	J1	normal	1	1	=BETAINV(A1,A2,A3,A4,A5)	A1=n:0.4;A2=n:2;A3=n:5;A4=n:0;A5=n:1	{}
+w6-betainv-011	J1	normal	1	1	=BETAINV("0.4","2","3")		{}
+w6-betainv-012	J1	normal	1	1	=BETAINV(TRUE,2,3)		{}
+w6-betainv-013	J1	normal	1	1	=BETAINV(-0.1,2,3)		{}
+w6-betainv-014	J1	normal	1	1	=BETAINV(0.5,0,3)		{}
+w6-betainv-015	J1	normal	1	1	=BETAINV(0.5,2,3,1,1)		{}
+w6-binomdist-001	J1	normal	1	1	=BINOMDIST(2,10,0.25,TRUE)		{}
+w6-binomdist-002	J1	normal	1	1	=BINOMDIST(2,10,0.25,FALSE)		{}
+w6-binomdist-003	J1	normal	1	1	=BINOMDIST(0,10,0.25,TRUE)		{}
+w6-binomdist-004	J1	normal	1	1	=BINOMDIST(10,10,0.25,TRUE)		{}
+w6-binomdist-005	J1	normal	1	1	=BINOMDIST(3,6,0.5,FALSE)		{}
+w6-binomdist-006	J1	normal	1	1	=BINOMDIST(5,5,1,TRUE)		{}
+w6-binomdist-007	J1	normal	1	1	=BINOMDIST(0,5,0,FALSE)		{}
+w6-binomdist-008	J1	normal	1	1	=BINOMDIST(0,0,0.3,TRUE)		{}
+w6-binomdist-009	J1	normal	1	1	=BINOMDIST(A1,A2,A3,TRUE)	A1=n:4;A2=n:12;A3=n:0.2	{}
+w6-binomdist-010	J1	normal	1	1	=BINOMDIST("2","10","0.25",FALSE)		{}
+w6-binomdist-011	J1	normal	1	1	=BINOMDIST(2.9,10,0.25,FALSE)		{}
+w6-binomdist-012	J1	normal	1	1	=BINOMDIST(2,10.9,0.25,FALSE)		{}
+w6-binomdist-013	J1	normal	1	1	=BINOMDIST(-1,10,0.25,TRUE)		{}
+w6-binomdist-014	J1	normal	1	1	=BINOMDIST(11,10,0.25,TRUE)		{}
+w6-binomdist-015	J1	normal	1	1	=BINOMDIST(2,10,1.1,TRUE)		{}
+w6-call-001	J1	normal	1	1	=CALL("MoonCalcMissingAddin","MissingProcedure",1)		{}
+w6-call-002	J1	normal	1	1	=CALL("mooncalc_missing.xla","MissingProcedure",1)		{}
+w6-call-003	J1	normal	1	1	=CALL("","MissingProcedure")		{}
+w6-chidist-001	J1	normal	1	1	=CHIDIST(3.84,2)		{}
+w6-chidist-002	J1	normal	1	1	=CHIDIST(0,5)		{}
+w6-chidist-003	J1	normal	1	1	=CHIDIST(18.307,9)		{}
+w6-chidist-004	J1	normal	1	1	=CHIDIST(1,1)		{}
+w6-chidist-005	J1	normal	1	1	=CHIDIST(A1,A2)	A1=n:5.991;A2=n:2	{}
+w6-chidist-006	J1	normal	1	1	=CHIDIST("3.84","2")		{}
+w6-chidist-007	J1	normal	1	1	=CHIDIST(2.5,2.9)		{}
+w6-chidist-008	J1	normal	1	1	=CHIDIST(10,100)		{}
+w6-chidist-009	J1	normal	1	1	=CHIDIST(-1,2)		{}
+w6-chidist-010	J1	normal	1	1	=CHIDIST(1,0)		{}
+w6-chidist-011	J1	normal	1	1	=CHIDIST("abc",2)		{}
+w6-chidist-012	J1	normal	1	1	=CHIDIST(TRUE,2)		{}
+w6-chidist-013	J1	normal	1	1	=CHIDIST(3,TRUE)		{}
+w6-chidist-014	J1	normal	1	1	=CHIDIST(3.84,2.5)		{}
+w6-chidist-015	J1	normal	1	1	=CHIDIST(100000,10)		{}
+w6-chiinv-001	J1	normal	1	1	=CHIINV(0.95,2)		{}
+w6-chiinv-002	J1	normal	1	1	=CHIINV(0.05,1)		{}
+w6-chiinv-003	J1	normal	1	1	=CHIINV(0.5,2)		{}
+w6-chiinv-004	J1	normal	1	1	=CHIINV(0.01,10)		{}
+w6-chiinv-005	J1	normal	1	1	=CHIINV(A1,A2)	A1=n:0.975;A2=n:5	{}
+w6-chiinv-006	J1	normal	1	1	=CHIINV("0.95","2")		{}
+w6-chiinv-007	J1	normal	1	1	=CHIINV(0.95,2.9)		{}
+w6-chiinv-008	J1	normal	1	1	=CHIINV(-0.1,2)		{}
+w6-chiinv-009	J1	normal	1	1	=CHIINV(1.1,2)		{}
+w6-chiinv-010	J1	normal	1	1	=CHIINV(0.95,0)		{}
+w6-chiinv-011	J1	normal	1	1	=CHIINV(0.95,-1)		{}
+w6-chiinv-012	J1	normal	1	1	=CHIINV("abc",2)		{}
+w6-chiinv-013	J1	normal	1	1	=CHIINV(TRUE,2)		{}
+w6-chiinv-014	J1	normal	1	1	=CHIINV(0.95,TRUE)		{}
+w6-chiinv-015	J1	normal	1	1	=CHIINV(0.999999,1000)		{}
+w6-chitest-001	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=n:10;B1=n:20;A2=n:30;B2=n:40;C1=n:10;D1=n:20;C2=n:30;D2=n:40	{}
+w6-chitest-002	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=n:12;B1=n:18;A2=n:27;B2=n:43;C1=n:10;D1=n:20;C2=n:30;D2=n:40	{}
+w6-chitest-003	J1	normal	1	1	=CHITEST(A1:C2,C1:E2)	A1=n:5;B1=n:8;C1=n:7;A2=n:9;B2=n:4;C2=n:6;D1=n:6;E1=n:5;D2=n:3;E2=n:7	{}
+w6-chitest-004	J1	normal	1	1	=CHITEST(A1:C1,E1:G1)	A1=n:1;B1=n:2;C1=n:3;E1=n:2;F1=n:2;G1=n:2	{}
+w6-chitest-005	J1	normal	1	1	=CHITEST(A1:A3,E1:E3)	A1=n:1;A2=n:2;A3=n:3;E1=n:3;E2=n:2;E3=n:1	{}
+w6-chitest-006	J1	normal	1	1	=CHITEST(C1:D2,A1:B2)	A1=n:12;B1=n:18;A2=n:27;B2=n:43;C1=n:10;D1=n:20;C2=n:30;D2=n:40	{}
+w6-chitest-007	J1	normal	1	1	=CHITEST({1,2;3,4},{2,2;2,2})		{}
+w6-chitest-008	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;C1=n:0;D1=n:3;C2=n:3;D2=n:0	{}
+w6-chitest-009	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;C1=n:0;D1=n:1;C2=n:2;D2=n:3	{}
+w6-chitest-010	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;C1=n:-1;D1=n:2;C2=n:3;D2=n:4	{}
+w6-chitest-011	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=t:x;B1=n:2;A2=n:3;B2=n:4;C1=n:1;D1=n:2;C2=n:3;D2=n:4	{}
+w6-chitest-012	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;C1=t:x;D1=n:2;C2=n:3;D2=n:4	{}
+w6-chitest-013	J1	normal	1	1	=CHITEST(A1:B3,C1:D2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:5;B3=n:6;C1=n:1;D1=n:2;C2=n:3;D2=n:4	{}
+w6-chitest-014	J1	normal	1	1	=CHITEST(A1:B2,C1:D2)	A1=e:#N/A;B1=n:2;A2=n:3;B2=n:4;C1=n:1;D1=n:2;C2=n:3;D2=n:4	{}
+w6-chitest-015	J1	normal	1	1	=CHITEST(A1:B1,C1:D1)	A1=n:0;B1=n:0;C1=n:1;D1=n:1	{}
+w6-confidence-001	J1	normal	1	1	=CONFIDENCE(0.05,10,100)		{}
+w6-confidence-002	J1	normal	1	1	=CONFIDENCE(0.01,10,100)		{}
+w6-confidence-003	J1	normal	1	1	=CONFIDENCE(0.5,10,100)		{}
+w6-confidence-004	J1	normal	1	1	=CONFIDENCE(0.95,10,100)		{}
+w6-confidence-005	J1	normal	1	1	=CONFIDENCE(0.05,1,2)		{}
+w6-confidence-006	J1	normal	1	1	=CONFIDENCE(A1,A2,A3)	A1=n:0.05;A2=n:2.5;A3=n:30	{}
+w6-confidence-007	J1	normal	1	1	=CONFIDENCE("0.05","10","100")		{}
+w6-confidence-008	J1	normal	1	1	=CONFIDENCE(0.05,10,100.9)		{}
+w6-confidence-009	J1	normal	1	1	=CONFIDENCE(0.05,10,1)		{}
+w6-confidence-010	J1	normal	1	1	=CONFIDENCE(0,10,100)		{}
+w6-confidence-011	J1	normal	1	1	=CONFIDENCE(1,10,100)		{}
+w6-confidence-012	J1	normal	1	1	=CONFIDENCE(0.05,0,100)		{}
+w6-confidence-013	J1	normal	1	1	=CONFIDENCE(0.05,-10,100)		{}
+w6-confidence-014	J1	normal	1	1	=CONFIDENCE(0.05,10,0)		{}
+w6-confidence-015	J1	normal	1	1	=CONFIDENCE("alpha",10,100)		{}
+w6-covar-001	J1	normal	1	1	=COVAR(A1:A5,B1:B5)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50	{}
+w6-covar-002	J1	normal	1	1	=COVAR(A1:A5,C1:C5)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50;C1=n:5;C2=n:4;C3=n:3;C4=n:2;C5=n:1	{}
+w6-covar-003	J1	normal	1	1	=COVAR(A1:A5,C1:C5)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50;C1=n:2;C2=n:2;C3=n:2;C4=n:2;C5=n:2	{}
+w6-covar-004	J1	normal	1	1	=COVAR(A1,B1)	A1=n:2;B1=n:7	{}
+w6-covar-005	J1	normal	1	1	=COVAR(A1:A5,B1:B5)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50;A3=n:30;A4=n:40;A5=n:50	{}
+w6-covar-006	J1	normal	1	1	=COVAR(A1:A5,A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-covar-007	J1	normal	1	1	=COVAR(B1:B5,{1,2,3,4,5})	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50	{}
+w6-covar-008	J1	normal	1	1	=COVAR(A1:D1,E1:H1)	A1=n:1;B1=n:2;C1=n:3;D1=n:4;E1=n:5;F1=n:6;G1=n:7;H1=n:8	{}
+w6-covar-009	J1	normal	1	1	=COVAR(A1:A3,B1:B3)	A1=n:1;A2=t:x;A3=n:3;B1=n:10;B2=n:20;B3=n:30	{}
+w6-covar-010	J1	normal	1	1	=COVAR(A1:A3,B1:B3)	A1=b:1;A2=b:0;A3=n:3;B1=n:10;B2=n:20;B3=n:30	{}
+w6-covar-011	J1	normal	1	1	=COVAR(A1:A3,B1:B3)	A1=n:1;A3=n:3;B1=n:10;B2=n:20;B3=n:30	{}
+w6-covar-012	J1	normal	1	1	=COVAR(A1:A3,B1:B2)	A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5	{}
+w6-covar-013	J1	normal	1	1	=COVAR(A1:A2,B1:B2)	A1=n:1;A2=e:#N/A;B1=n:4;B2=n:5	{}
+w6-covar-014	J1	normal	1	1	=COVAR("x",A1)	A1=n:1	{}
+w6-covar-015	J1	normal	1	1	=COVAR({1,2,3},{4,5,6})		{}
+w6-critbinom-001	J1	normal	1	1	=CRITBINOM(100,0.5,0.5)		{}
+w6-critbinom-002	J1	normal	1	1	=CRITBINOM(10,0.25,0.95)		{}
+w6-critbinom-003	J1	normal	1	1	=CRITBINOM(10,0.5,0.05)		{}
+w6-critbinom-004	J1	normal	1	1	=CRITBINOM(1,0.5,0.5)		{}
+w6-critbinom-005	J1	normal	1	1	=CRITBINOM(20,0.8,0.9)		{}
+w6-critbinom-006	J1	normal	1	1	=CRITBINOM(1000,0.01,0.99)		{}
+w6-critbinom-007	J1	normal	1	1	=CRITBINOM(A1,A2,A3)	A1=n:40;A2=n:0.2;A3=n:0.75	{}
+w6-critbinom-008	J1	normal	1	1	=CRITBINOM("40","0.2","0.75")		{}
+w6-critbinom-009	J1	normal	1	1	=CRITBINOM(10.9,0.5,0.5)		{}
+w6-critbinom-010	J1	normal	1	1	=CRITBINOM(20,0.999,0.5)		{}
+w6-critbinom-011	J1	normal	1	1	=CRITBINOM(20,0.001,0.5)		{}
+w6-critbinom-012	J1	normal	1	1	=CRITBINOM(0,0.5,0.5)		{}
+w6-critbinom-013	J1	normal	1	1	=CRITBINOM(10,-0.1,0.5)		{}
+w6-critbinom-014	J1	normal	1	1	=CRITBINOM(-1,0.5,0.5)		{}
+w6-critbinom-015	J1	normal	1	1	=CRITBINOM(10,0.5,1.1)		{}
+w6-cubekpimember-001	J1	normal	1	1	=CUBEKPIMEMBER("SalesModel","[Measures].[Revenue]","KPI Name")		{}
+w6-cubekpimember-002	J1	normal	1	1	=CUBEKPIMEMBER("SalesModel","[Measures].[Revenue KPI]","KPI Value")		{}
+w6-cubekpimember-003	J1	normal	1	1	=CUBEKPIMEMBER("","[Measures].[Revenue KPI]","KPI Value")		{}
+w6-cubemember-001	J1	normal	1	1	=CUBEMEMBER("SalesModel","[Product].[Category].[All Products]")		{}
+w6-cubemember-002	J1	normal	1	1	=CUBEMEMBER("SalesModel","[Measures].[Revenue]","Revenue caption")		{}
+w6-cubemember-003	J1	normal	1	1	=CUBEMEMBER("","[Measures].[Revenue]")		{}
+w6-cubememberproperty-001	J1	normal	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),"Name")		{}
+w6-cubememberproperty-002	J1	normal	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Measures].[Revenue]"),"Caption")		{}
+w6-cubememberproperty-003	J1	normal	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[Bikes]"),"Missing Property")		{}
+w6-cuberankedmember-001	J1	normal	1	1	=CUBERANKEDMEMBER("SalesModel","[Product].[Category].Members",1)		{}
+w6-cuberankedmember-002	J1	normal	1	1	=CUBERANKEDMEMBER("SalesModel","[Product].[Category].Members",2,"Second category")		{}
+w6-cuberankedmember-003	J1	normal	1	1	=CUBERANKEDMEMBER("SalesModel","[Product].[Category].Members",0)		{}
+w6-cubeset-001	J1	normal	1	1	=CUBESET("SalesModel","[Product].[Category].Members")		{}
+w6-cubeset-002	J1	normal	1	1	=CUBESET("SalesModel","{[Measures].[Revenue],[Measures].[Cost]}","Measures")		{}
+w6-cubeset-003	J1	normal	1	1	=CUBESET("SalesModel","[Product].[Category].Members",,1,"[Measures].[Revenue]")		{}
+w6-cubesetcount-001	J1	normal	1	1	=CUBESETCOUNT(CUBESET("SalesModel","[Product].[Category].Members"))		{}
+w6-cubesetcount-002	J1	normal	1	1	=CUBESETCOUNT(CUBESET("SalesModel","{[Measures].[Revenue],[Measures].[Cost]}"))		{}
+w6-cubesetcount-003	J1	normal	1	1	=CUBESETCOUNT("Not a cube set")		{}
+w6-cubevalue-001	J1	normal	1	1	=CUBEVALUE("SalesModel","[Measures].[Revenue]")		{}
+w6-cubevalue-002	J1	normal	1	1	=CUBEVALUE("SalesModel","[Measures].[Revenue]","[Product].[Category].[Bikes]")		{}
+w6-cubevalue-003	J1	normal	1	1	=CUBEVALUE("","[Measures].[Revenue]")		{}
+w6-daverage-001	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-daverage-002	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-daverage-003	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-daverage-004	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-daverage-005	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-daverage-006	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-daverage-007	J1	normal	1	1	=DAVERAGE(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-daverage-008	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-daverage-009	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-daverage-010	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-daverage-011	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-daverage-012	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-daverage-013	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:-10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:-5;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-daverage-014	J1	normal	1	1	=DAVERAGE(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-daverage-015	J1	normal	1	1	=DAVERAGE(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dcount-001	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dcount-002	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dcount-003	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dcount-004	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dcount-005	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dcount-006	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dcount-007	J1	normal	1	1	=DCOUNT(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dcount-008	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dcount-009	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dcount-010	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dcount-011	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dcount-012	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dcount-013	J1	normal	1	1	=DCOUNT(A1:D7,"Product",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dcount-014	J1	normal	1	1	=DCOUNT(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dcount-015	J1	normal	1	1	=DCOUNT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dcounta-001	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dcounta-002	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dcounta-003	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dcounta-004	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dcounta-005	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dcounta-006	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dcounta-007	J1	normal	1	1	=DCOUNTA(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dcounta-008	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dcounta-009	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dcounta-010	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dcounta-011	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dcounta-012	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dcounta-013	J1	normal	1	1	=DCOUNTA(A1:D7,"Product",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dcounta-014	J1	normal	1	1	=DCOUNTA(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dcounta-015	J1	normal	1	1	=DCOUNTA(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dget-001	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Apple	{}
+w6-dget-002	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:West;F2=t:Apple	{}
+w6-dget-003	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:South;F2=t:Fig	{}
+w6-dget-004	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dget-005	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>40	{}
+w6-dget-006	J1	normal	1	1	=DGET(A1:D7,2,E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:West;F2=t:Pear	{}
+w6-dget-007	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:North;F2=t:A*	{}
+w6-dget-008	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1;F1=t:Sales;F2=t:>=30	{}
+w6-dget-009	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear;E3=t:West	{}
+w6-dget-010	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dget-011	J1	normal	1	1	=DGET(A1:D8,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;A8=t:East;B8=t:Apple;C8=n:99;D8=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Apple	{}
+w6-dget-012	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=blank;D7=b:1;E1=t:Region;F1=t:Product;E2=t:South;F2=t:Fig	{}
+w6-dget-013	J1	normal	1	1	=DGET(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dget-014	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Apple	{}
+w6-dget-015	J1	normal	1	1	=DGET(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=e:#N/A	{}
+w6-dmax-001	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dmax-002	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dmax-003	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dmax-004	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dmax-005	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dmax-006	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dmax-007	J1	normal	1	1	=DMAX(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dmax-008	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dmax-009	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dmax-010	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dmax-011	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dmax-012	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dmax-013	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:-10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:-5;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dmax-014	J1	normal	1	1	=DMAX(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dmax-015	J1	normal	1	1	=DMAX(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dmin-001	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dmin-002	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dmin-003	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dmin-004	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dmin-005	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dmin-006	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dmin-007	J1	normal	1	1	=DMIN(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dmin-008	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dmin-009	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dmin-010	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dmin-011	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dmin-012	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dmin-013	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:-10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:-5;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dmin-014	J1	normal	1	1	=DMIN(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dmin-015	J1	normal	1	1	=DMIN(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dproduct-001	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dproduct-002	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dproduct-003	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dproduct-004	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dproduct-005	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dproduct-006	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dproduct-007	J1	normal	1	1	=DPRODUCT(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dproduct-008	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dproduct-009	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dproduct-010	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dproduct-011	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dproduct-012	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dproduct-013	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:-10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:-5;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dproduct-014	J1	normal	1	1	=DPRODUCT(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dproduct-015	J1	normal	1	1	=DPRODUCT(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dstdev-001	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dstdev-002	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dstdev-003	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dstdev-004	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dstdev-005	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dstdev-006	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dstdev-007	J1	normal	1	1	=DSTDEV(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dstdev-008	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dstdev-009	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dstdev-010	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dstdev-011	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dstdev-012	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dstdev-013	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:North	{}
+w6-dstdev-014	J1	normal	1	1	=DSTDEV(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dstdev-015	J1	normal	1	1	=DSTDEV(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dstdevp-001	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dstdevp-002	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dstdevp-003	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dstdevp-004	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dstdevp-005	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dstdevp-006	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dstdevp-007	J1	normal	1	1	=DSTDEVP(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dstdevp-008	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dstdevp-009	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dstdevp-010	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dstdevp-011	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dstdevp-012	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dstdevp-013	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:North	{}
+w6-dstdevp-014	J1	normal	1	1	=DSTDEVP(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dstdevp-015	J1	normal	1	1	=DSTDEVP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dsum-001	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dsum-002	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dsum-003	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dsum-004	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dsum-005	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dsum-006	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dsum-007	J1	normal	1	1	=DSUM(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dsum-008	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dsum-009	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dsum-010	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dsum-011	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dsum-012	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dsum-013	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:-10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:-5;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dsum-014	J1	normal	1	1	=DSUM(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dsum-015	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dvar-001	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dvar-002	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dvar-003	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dvar-004	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dvar-005	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dvar-006	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dvar-007	J1	normal	1	1	=DVAR(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dvar-008	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dvar-009	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dvar-010	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dvar-011	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dvar-012	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dvar-013	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:North	{}
+w6-dvar-014	J1	normal	1	1	=DVAR(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dvar-015	J1	normal	1	1	=DVAR(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dvarp-001	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dvarp-002	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:Apple	{}
+w6-dvarp-003	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>25	{}
+w6-dvarp-004	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:F2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;F1=t:Product;E2=t:East;F2=t:Pear	{}
+w6-dvarp-005	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+w6-dvarp-006	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>=30;E3=t:<=50	{}
+w6-dvarp-007	J1	normal	1	1	=DVARP(A1:D7,3,E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Sales;E2=t:>20	{}
+w6-dvarp-008	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:A*	{}
+w6-dvarp-009	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Product;E2=t:<>Apple	{}
+w6-dvarp-010	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Active;E2=b:1	{}
+w6-dvarp-011	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:<>Never	{}
+w6-dvarp-012	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:Nowhere	{}
+w6-dvarp-013	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:North	{}
+w6-dvarp-014	J1	normal	1	1	=DVARP(A1:D7,"NoSuchField",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-dvarp-015	J1	normal	1	1	=DVARP(A1:D7,"Sales",E1:E2)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=e:#N/A;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East	{}
+w6-encodeurl-001	J1	normal	1	1	=ENCODEURL("https://example.invalid/a b?q=月相&x=1")		{}
+w6-encodeurl-002	J1	normal	1	1	=ENCODEURL("folder/100% ready#part")		{}
+w6-encodeurl-003	J1	normal	1	1	=ENCODEURL(1/0)		{}
+w6-expondist-001	J1	normal	1	1	=EXPONDIST(0.5,2,TRUE)		{}
+w6-expondist-002	J1	normal	1	1	=EXPONDIST(0.5,2,FALSE)		{}
+w6-expondist-003	J1	normal	1	1	=EXPONDIST(0,2,TRUE)		{}
+w6-expondist-004	J1	normal	1	1	=EXPONDIST(20,2,TRUE)		{}
+w6-expondist-005	J1	normal	1	1	=EXPONDIST(0,2,FALSE)		{}
+w6-expondist-006	J1	normal	1	1	=EXPONDIST(2.5,1.5,TRUE)		{}
+w6-expondist-007	J1	normal	1	1	=EXPONDIST(A1,A2,TRUE)	A1=n:1.5;A2=n:0.75	{}
+w6-expondist-008	J1	normal	1	1	=EXPONDIST("1.5","0.75",FALSE)		{}
+w6-expondist-009	J1	normal	1	1	=EXPONDIST(-1,2,TRUE)		{}
+w6-expondist-010	J1	normal	1	1	=EXPONDIST(1,0,TRUE)		{}
+w6-expondist-011	J1	normal	1	1	=EXPONDIST(1,-2,TRUE)		{}
+w6-expondist-012	J1	normal	1	1	=EXPONDIST("x",2,TRUE)		{}
+w6-expondist-013	J1	normal	1	1	=EXPONDIST(1,"lambda",TRUE)		{}
+w6-expondist-014	J1	normal	1	1	=EXPONDIST(TRUE,TRUE,TRUE)		{}
+w6-expondist-015	J1	normal	1	1	=EXPONDIST(1,2,0)		{}
+w6-fdist-001	J1	normal	1	1	=FDIST(4.96,2,10)		{}
+w6-fdist-002	J1	normal	1	1	=FDIST(0,5,5)		{}
+w6-fdist-003	J1	normal	1	1	=FDIST(1,2,10)		{}
+w6-fdist-004	J1	normal	1	1	=FDIST(19,1,1)		{}
+w6-fdist-005	J1	normal	1	1	=FDIST(3,10,5)		{}
+w6-fdist-006	J1	normal	1	1	=FDIST(A1,A2,A3)	A1=n:2.5;A2=n:4;A3=n:8	{}
+w6-fdist-007	J1	normal	1	1	=FDIST("2.5","4","8")		{}
+w6-fdist-008	J1	normal	1	1	=FDIST(2.5,4.9,8.9)		{}
+w6-fdist-009	J1	normal	1	1	=FDIST(TRUE,TRUE,2)		{}
+w6-fdist-010	J1	normal	1	1	=FDIST(1000,2,2)		{}
+w6-fdist-011	J1	normal	1	1	=FDIST(-1,2,2)		{}
+w6-fdist-012	J1	normal	1	1	=FDIST(1,0,2)		{}
+w6-fdist-013	J1	normal	1	1	=FDIST(1,2,0)		{}
+w6-fdist-014	J1	normal	1	1	=FDIST("x",2,2)		{}
+w6-fdist-015	J1	normal	1	1	=FDIST(2,0.5,0.5)		{}
+w6-filterxml-001	J1	normal	1	1	=FILTERXML("<root><item>alpha</item><item>beta</item></root>","/root/item[2]")		{}
+w6-filterxml-002	J1	normal	1	1	=FILTERXML("<root><item>月相</item></root>","/root/item")		{}
+w6-filterxml-003	J1	normal	1	1	=FILTERXML("<root><item>broken</root>","/root/item")		{}
+w6-finv-001	J1	normal	1	1	=FINV(0.05,2,10)		{}
+w6-finv-002	J1	normal	1	1	=FINV(0.5,5,5)		{}
+w6-finv-003	J1	normal	1	1	=FINV(0.95,1,2)		{}
+w6-finv-004	J1	normal	1	1	=FINV(0.01,10,10)		{}
+w6-finv-005	J1	normal	1	1	=FINV(A1,A2,A3)	A1=n:0.1;A2=n:3;A3=n:12	{}
+w6-finv-006	J1	normal	1	1	=FINV("0.1","3","12")		{}
+w6-finv-007	J1	normal	1	1	=FINV(0.1,3.9,12.9)		{}
+w6-finv-008	J1	normal	1	1	=FINV(TRUE,2,2)		{}
+w6-finv-009	J1	normal	1	1	=FINV(0.05,TRUE,2)		{}
+w6-finv-010	J1	normal	1	1	=FINV(0.001,100,100)		{}
+w6-finv-011	J1	normal	1	1	=FINV(0,2,2)		{}
+w6-finv-012	J1	normal	1	1	=FINV(1.1,2,2)		{}
+w6-finv-013	J1	normal	1	1	=FINV(-0.1,2,2)		{}
+w6-finv-014	J1	normal	1	1	=FINV(0.05,0,2)		{}
+w6-finv-015	J1	normal	1	1	=FINV(0.05,2,-1)		{}
+w6-ftest-001	J1	normal	1	1	=FTEST(A1:A5,B1:B5)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50	{}
+w6-ftest-002	J1	normal	1	1	=FTEST(A1:A5,B1:B5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:1;B2=n:2;B3=n:3;B4=n:4;B5=n:5	{}
+w6-ftest-003	J1	normal	1	1	=FTEST(A1:A5,B1:B5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50	{}
+w6-ftest-004	J1	normal	1	1	=FTEST(B1:B5,A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:10;B2=n:20;B3=n:30;B4=n:40;B5=n:50	{}
+w6-ftest-005	J1	normal	1	1	=FTEST(A1:A5,B1:B5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:101;B2=n:102;B3=n:103;B4=n:104;B5=n:105	{}
+w6-ftest-006	J1	normal	1	1	=FTEST(A1:D1,E1:H1)	A1=n:1;B1=n:2;C1=n:3;D1=n:4;E1=n:2;F1=n:4;G1=n:6;H1=n:8	{}
+w6-ftest-007	J1	normal	1	1	=FTEST({1,2,3,4},{2,4,6,8})		{}
+w6-ftest-008	J1	normal	1	1	=FTEST(A1:A4,B1:B4)	A1=n:1;A2=t:x;A3=n:3;A4=n:5;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ftest-009	J1	normal	1	1	=FTEST(A1:A4,B1:B4)	A1=b:1;A2=b:0;A3=n:3;A4=n:5;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ftest-010	J1	normal	1	1	=FTEST(A1:A4,B1:B4)	A1=n:1;A3=n:3;A4=n:5;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ftest-011	J1	normal	1	1	=FTEST(A1:A5,B1:B4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ftest-012	J1	normal	1	1	=FTEST(A1:A4,B1:B4)	A1=e:#N/A;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ftest-013	J1	normal	1	1	=FTEST(A1:A4,B1:B4)	A1=n:1;A2=n:1;A3=n:1;A4=n:1;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ftest-014	J1	normal	1	1	=FTEST(A1:A4,B1:B4)	A1=n:1;A2=n:1;A3=n:1;A4=n:1;B1=n:1;B2=n:1;B3=n:1;B4=n:1	{}
+w6-ftest-015	J1	normal	1	1	=FTEST({1,2,3},{1,2})		{}
+w6-gammadist-001	J1	normal	1	1	=GAMMADIST(2,2,1,TRUE)		{}
+w6-gammadist-002	J1	normal	1	1	=GAMMADIST(2,2,1,FALSE)		{}
+w6-gammadist-003	J1	normal	1	1	=GAMMADIST(0,2,1,TRUE)		{}
+w6-gammadist-004	J1	normal	1	1	=GAMMADIST(0,1,1,FALSE)		{}
+w6-gammadist-005	J1	normal	1	1	=GAMMADIST(5,5,2,TRUE)		{}
+w6-gammadist-006	J1	normal	1	1	=GAMMADIST(1,2,0.5,TRUE)		{}
+w6-gammadist-007	J1	normal	1	1	=GAMMADIST(A1,A2,A3,TRUE)	A1=n:2.5;A2=n:3;A3=n:1.5	{}
+w6-gammadist-008	J1	normal	1	1	=GAMMADIST("2.5","3","1.5",FALSE)		{}
+w6-gammadist-009	J1	normal	1	1	=GAMMADIST(2.5,3.9,1.5,TRUE)		{}
+w6-gammadist-010	J1	normal	1	1	=GAMMADIST(1,2,TRUE,TRUE)		{}
+w6-gammadist-011	J1	normal	1	1	=GAMMADIST(-1,2,1,TRUE)		{}
+w6-gammadist-012	J1	normal	1	1	=GAMMADIST(1,0,1,TRUE)		{}
+w6-gammadist-013	J1	normal	1	1	=GAMMADIST(1,2,0,TRUE)		{}
+w6-gammadist-014	J1	normal	1	1	=GAMMADIST("x",2,1,TRUE)		{}
+w6-gammadist-015	J1	normal	1	1	=GAMMADIST(1,2,3,0)		{}
+w6-gammainv-001	J1	normal	1	1	=GAMMAINV(0.5,2,1)		{}
+w6-gammainv-002	J1	normal	1	1	=GAMMAINV(0.9,2,3)		{}
+w6-gammainv-003	J1	normal	1	1	=GAMMAINV(0.1,1,0.5)		{}
+w6-gammainv-004	J1	normal	1	1	=GAMMAINV(0.99,5,2)		{}
+w6-gammainv-005	J1	normal	1	1	=GAMMAINV(A1,A2,A3)	A1=n:0.25;A2=n:3;A3=n:1.5	{}
+w6-gammainv-006	J1	normal	1	1	=GAMMAINV("0.25","3","1.5")		{}
+w6-gammainv-007	J1	normal	1	1	=GAMMAINV(0.25,3.9,1.5)		{}
+w6-gammainv-008	J1	normal	1	1	=GAMMAINV(TRUE,2,1)		{}
+w6-gammainv-009	J1	normal	1	1	=GAMMAINV(0.5,TRUE,1)		{}
+w6-gammainv-010	J1	normal	1	1	=GAMMAINV(0.5,2,TRUE)		{}
+w6-gammainv-011	J1	normal	1	1	=GAMMAINV(0,2,1)		{}
+w6-gammainv-012	J1	normal	1	1	=GAMMAINV(1,2,1)		{}
+w6-gammainv-013	J1	normal	1	1	=GAMMAINV(1.1,2,1)		{}
+w6-gammainv-014	J1	normal	1	1	=GAMMAINV(0.5,0,1)		{}
+w6-gammainv-015	J1	normal	1	1	=GAMMAINV(0.5,2,0)		{}
+w6-getpivotdata-001	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1)		{}
+w6-getpivotdata-002	J1	normal	1	1	=GETPIVOTDATA("Sum of Sales",$A$3,"Region","East")		{}
+w6-getpivotdata-003	J1	normal	1	1	=GETPIVOTDATA("Revenue",$A$1,"Year",2024,"Month","Jan")		{}
+w6-hyperlink-001	J1	normal	1	1	=HYPERLINK("https://example.invalid/report","Open report")		{}
+w6-hyperlink-002	J1	normal	1	1	=HYPERLINK("#A1","Jump to input")		{}
+w6-hyperlink-003	J1	normal	1	1	=HYPERLINK(1/0,"Broken target")		{}
+w6-hypgeomdist-001	J1	normal	1	1	=HYPGEOMDIST(1,4,10,20)		{}
+w6-hypgeomdist-002	J1	normal	1	1	=HYPGEOMDIST(0,5,6,20)		{}
+w6-hypgeomdist-003	J1	normal	1	1	=HYPGEOMDIST(2,6,10,20)		{}
+w6-hypgeomdist-004	J1	normal	1	1	=HYPGEOMDIST(4,10,10,20)		{}
+w6-hypgeomdist-005	J1	normal	1	1	=HYPGEOMDIST(0,0,5,10)		{}
+w6-hypgeomdist-006	J1	normal	1	1	=HYPGEOMDIST(7,10,10,10)		{}
+w6-hypgeomdist-007	J1	normal	1	1	=HYPGEOMDIST(A1,A2,A3,A4)	A1=n:3;A2=n:8;A3=n:12;A4=n:30	{}
+w6-hypgeomdist-008	J1	normal	1	1	=HYPGEOMDIST("3","8","12","30")		{}
+w6-hypgeomdist-009	J1	normal	1	1	=HYPGEOMDIST(1.9,8,12,30)		{}
+w6-hypgeomdist-010	J1	normal	1	1	=HYPGEOMDIST(3,8.9,12,30)		{}
+w6-hypgeomdist-011	J1	normal	1	1	=HYPGEOMDIST(3,8,12.9,30)		{}
+w6-hypgeomdist-012	J1	normal	1	1	=HYPGEOMDIST(3,8,12,30.9)		{}
+w6-hypgeomdist-013	J1	normal	1	1	=HYPGEOMDIST(9,8,12,30)		{}
+w6-hypgeomdist-014	J1	normal	1	1	=HYPGEOMDIST(3,31,12,30)		{}
+w6-hypgeomdist-015	J1	normal	1	1	=HYPGEOMDIST(3,8,31,30)		{}
+w6-image-001	J1	normal	1	1	=IMAGE("https://example.invalid/w6.png")		{}
+w6-image-002	J1	normal	1	1	=IMAGE("https://example.invalid/w6.png","Offline image")		{}
+w6-image-003	J1	normal	1	1	=IMAGE("","Missing image")		{}
+w6-loginv-001	J1	normal	1	1	=LOGINV(0.5,0,1)		{}
+w6-loginv-002	J1	normal	1	1	=LOGINV(0.9,0,1)		{}
+w6-loginv-003	J1	normal	1	1	=LOGINV(0.1,0,2)		{}
+w6-loginv-004	J1	normal	1	1	=LOGINV(0.99,2,0.5)		{}
+w6-loginv-005	J1	normal	1	1	=LOGINV(A1,A2,A3)	A1=n:0.75;A2=n:1;A3=n:0.25	{}
+w6-loginv-006	J1	normal	1	1	=LOGINV("0.75","1","0.25")		{}
+w6-loginv-007	J1	normal	1	1	=LOGINV(0.5,TRUE,1)		{}
+w6-loginv-008	J1	normal	1	1	=LOGINV(0.5,0,TRUE)		{}
+w6-loginv-009	J1	normal	1	1	=LOGINV(TRUE,0,1)		{}
+w6-loginv-010	J1	normal	1	1	=LOGINV(0.000001,0,1)		{}
+w6-loginv-011	J1	normal	1	1	=LOGINV(0,0,1)		{}
+w6-loginv-012	J1	normal	1	1	=LOGINV(1,0,1)		{}
+w6-loginv-013	J1	normal	1	1	=LOGINV(1.1,0,1)		{}
+w6-loginv-014	J1	normal	1	1	=LOGINV(0.5,0,0)		{}
+w6-loginv-015	J1	normal	1	1	=LOGINV(0.5,0,-1)		{}
+w6-lognormdist-001	J1	normal	1	1	=LOGNORMDIST(1,0,1)		{}
+w6-lognormdist-002	J1	normal	1	1	=LOGNORMDIST(2,0,1)		{}
+w6-lognormdist-003	J1	normal	1	1	=LOGNORMDIST(0,0,1)		{}
+w6-lognormdist-004	J1	normal	1	1	=LOGNORMDIST(5,2,1)		{}
+w6-lognormdist-005	J1	normal	1	1	=LOGNORMDIST(3,0,0.5)		{}
+w6-lognormdist-006	J1	normal	1	1	=LOGNORMDIST(A1,A2,A3)	A1=n:4;A2=n:1;A3=n:0.5	{}
+w6-lognormdist-007	J1	normal	1	1	=LOGNORMDIST("4","1","0.5")		{}
+w6-lognormdist-008	J1	normal	1	1	=LOGNORMDIST(TRUE,0,1)		{}
+w6-lognormdist-009	J1	normal	1	1	=LOGNORMDIST(2,TRUE,1)		{}
+w6-lognormdist-010	J1	normal	1	1	=LOGNORMDIST(2,0,TRUE)		{}
+w6-lognormdist-011	J1	normal	1	1	=LOGNORMDIST(-1,0,1)		{}
+w6-lognormdist-012	J1	normal	1	1	=LOGNORMDIST(1,0,0)		{}
+w6-lognormdist-013	J1	normal	1	1	=LOGNORMDIST(1,0,-1)		{}
+w6-lognormdist-014	J1	normal	1	1	=LOGNORMDIST("x",0,1)		{}
+w6-lognormdist-015	J1	normal	1	1	=LOGNORMDIST(1E+100,0,1)		{}
+w6-mode-001	J1	normal	1	1	=MODE(1,2,2,3)		{}
+w6-mode-002	J1	normal	1	1	=MODE(A1:A6)	A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:3;A6=n:3	{}
+w6-mode-003	J1	normal	1	1	=MODE(A1:A4)	A1=n:1;A2=n:2;A3=n:1;A4=n:2	{}
+w6-mode-004	J1	normal	1	1	=MODE(1,2,3,4)		{}
+w6-mode-005	J1	normal	1	1	=MODE(2,2)		{}
+w6-mode-006	J1	normal	1	1	=MODE(TRUE,TRUE,FALSE)		{}
+w6-mode-007	J1	normal	1	1	=MODE("2","2","3")		{}
+w6-mode-008	J1	normal	1	1	=MODE(A1:A4)	A1=t:x;A2=t:y;A3=t:z;A4=t:x	{}
+w6-mode-009	J1	normal	1	1	=MODE(A1:A3)	A1=n:1;A2=e:#N/A;A3=n:1	{}
+w6-mode-010	J1	normal	1	1	=MODE(A1:A4)	A1=n:0;A2=n:0;A4=n:1	{}
+w6-mode-011	J1	normal	1	1	=MODE(-3,-3,2,2)		{}
+w6-mode-012	J1	normal	1	1	=MODE(1.25,1.25,2.5,2.5)		{}
+w6-mode-013	J1	normal	1	1	=MODE(1,2,2,3,3,3,4,4)		{}
+w6-mode-014	J1	normal	1	1	=MODE({4,4,7,7,7})		{}
+w6-mode-015	J1	normal	1	1	=MODE(A1:A4)	A1=b:1;A2=b:1;A3=b:0;A4=n:2	{}
+w6-negbinomdist-001	J1	normal	1	1	=NEGBINOMDIST(2,5,0.3)		{}
+w6-negbinomdist-002	J1	normal	1	1	=NEGBINOMDIST(0,1,0.5)		{}
+w6-negbinomdist-003	J1	normal	1	1	=NEGBINOMDIST(10,10,0.5)		{}
+w6-negbinomdist-004	J1	normal	1	1	=NEGBINOMDIST(3,2,0.8)		{}
+w6-negbinomdist-005	J1	normal	1	1	=NEGBINOMDIST(1,100,0.01)		{}
+w6-negbinomdist-006	J1	normal	1	1	=NEGBINOMDIST(A1,A2,A3)	A1=n:4;A2=n:8;A3=n:0.25	{}
+w6-negbinomdist-007	J1	normal	1	1	=NEGBINOMDIST("4","8","0.25")		{}
+w6-negbinomdist-008	J1	normal	1	1	=NEGBINOMDIST(3.9,8,0.25)		{}
+w6-negbinomdist-009	J1	normal	1	1	=NEGBINOMDIST(4,8.9,0.25)		{}
+w6-negbinomdist-010	J1	normal	1	1	=NEGBINOMDIST(2,10,0.999)		{}
+w6-negbinomdist-011	J1	normal	1	1	=NEGBINOMDIST(2,10,0.001)		{}
+w6-negbinomdist-012	J1	normal	1	1	=NEGBINOMDIST(-1,5,0.3)		{}
+w6-negbinomdist-013	J1	normal	1	1	=NEGBINOMDIST(2,0,0.3)		{}
+w6-negbinomdist-014	J1	normal	1	1	=NEGBINOMDIST(2,5,-0.1)		{}
+w6-negbinomdist-015	J1	normal	1	1	=NEGBINOMDIST(2,5,1.1)		{}
+w6-norm.inv-001	J1	normal	1	1	=NORM.INV(0.5,0,1)		{}
+w6-norm.inv-002	J1	normal	1	1	=NORM.INV(0.841344746,0,1)		{}
+w6-norm.inv-003	J1	normal	1	1	=NORM.INV(0.158655254,0,1)		{}
+w6-norm.inv-004	J1	normal	1	1	=NORM.INV(0.9,100,15)		{}
+w6-norm.inv-005	J1	normal	1	1	=NORM.INV(0.01,-5,2)		{}
+w6-norm.inv-006	J1	normal	1	1	=NORM.INV(A1,A2,A3)	A1=n:0.975;A2=n:10;A3=n:2	{}
+w6-norm.inv-007	J1	normal	1	1	=NORM.INV("0.975","10","2")		{}
+w6-norm.inv-008	J1	normal	1	1	=NORM.INV(0.5,TRUE,1)		{}
+w6-norm.inv-009	J1	normal	1	1	=NORM.INV(0.5,0,TRUE)		{}
+w6-norm.inv-010	J1	normal	1	1	=NORM.INV(TRUE,0,1)		{}
+w6-norm.inv-011	J1	normal	1	1	=NORM.INV(0.000001,0,1)		{}
+w6-norm.inv-012	J1	normal	1	1	=NORM.INV(0,0,1)		{}
+w6-norm.inv-013	J1	normal	1	1	=NORM.INV(1.1,0,1)		{}
+w6-norm.inv-014	J1	normal	1	1	=NORM.INV(0.5,0,0)		{}
+w6-norm.inv-015	J1	normal	1	1	=NORM.INV(0.5,0,-1)		{}
+w6-normdist-001	J1	normal	1	1	=NORMDIST(0,0,1,TRUE)		{}
+w6-normdist-002	J1	normal	1	1	=NORMDIST(0,0,1,FALSE)		{}
+w6-normdist-003	J1	normal	1	1	=NORMDIST(1,0,1,TRUE)		{}
+w6-normdist-004	J1	normal	1	1	=NORMDIST(-1,0,1,TRUE)		{}
+w6-normdist-005	J1	normal	1	1	=NORMDIST(110,100,15,TRUE)		{}
+w6-normdist-006	J1	normal	1	1	=NORMDIST(A1,A2,A3,TRUE)	A1=n:3;A2=n:1;A3=n:2	{}
+w6-normdist-007	J1	normal	1	1	=NORMDIST("3","1","2",FALSE)		{}
+w6-normdist-008	J1	normal	1	1	=NORMDIST(TRUE,0,1,TRUE)		{}
+w6-normdist-009	J1	normal	1	1	=NORMDIST(2,TRUE,1,TRUE)		{}
+w6-normdist-010	J1	normal	1	1	=NORMDIST(1,0,TRUE,TRUE)		{}
+w6-normdist-011	J1	normal	1	1	=NORMDIST(1,0,0,TRUE)		{}
+w6-normdist-012	J1	normal	1	1	=NORMDIST(1,0,-1,TRUE)		{}
+w6-normdist-013	J1	normal	1	1	=NORMDIST("x",0,1,TRUE)		{}
+w6-normdist-014	J1	normal	1	1	=NORMDIST(1,0,1,1)		{}
+w6-normdist-015	J1	normal	1	1	=NORMDIST(1,0,1,0)		{}
+w6-normsdist-001	J1	normal	1	1	=NORMSDIST(0)		{}
+w6-normsdist-002	J1	normal	1	1	=NORMSDIST(1)		{}
+w6-normsdist-003	J1	normal	1	1	=NORMSDIST(-1)		{}
+w6-normsdist-004	J1	normal	1	1	=NORMSDIST(1.959963985)		{}
+w6-normsdist-005	J1	normal	1	1	=NORMSDIST(-3)		{}
+w6-normsdist-006	J1	normal	1	1	=NORMSDIST(5)		{}
+w6-normsdist-007	J1	normal	1	1	=NORMSDIST(A1)	A1=n:1.281551566	{}
+w6-normsdist-008	J1	normal	1	1	=NORMSDIST("1.28")		{}
+w6-normsdist-009	J1	normal	1	1	=NORMSDIST(TRUE)		{}
+w6-normsdist-010	J1	normal	1	1	=NORMSDIST(FALSE)		{}
+w6-normsdist-011	J1	normal	1	1	=NORMSDIST(2.9)		{}
+w6-normsdist-012	J1	normal	1	1	=NORMSDIST(-1E+100)		{}
+w6-normsdist-013	J1	normal	1	1	=NORMSDIST(1E+100)		{}
+w6-normsdist-014	J1	normal	1	1	=NORMSDIST("abc")		{}
+w6-normsdist-015	J1	normal	1	1	=NORMSDIST(A1)	A1=e:#N/A	{}
+w6-normsinv-001	J1	normal	1	1	=NORMSINV(0.5)		{}
+w6-normsinv-002	J1	normal	1	1	=NORMSINV(0.975)		{}
+w6-normsinv-003	J1	normal	1	1	=NORMSINV(0.025)		{}
+w6-normsinv-004	J1	normal	1	1	=NORMSINV(0.9)		{}
+w6-normsinv-005	J1	normal	1	1	=NORMSINV(0.01)		{}
+w6-normsinv-006	J1	normal	1	1	=NORMSINV(A1)	A1=n:0.001	{}
+w6-normsinv-007	J1	normal	1	1	=NORMSINV("0.75")		{}
+w6-normsinv-008	J1	normal	1	1	=NORMSINV(TRUE)		{}
+w6-normsinv-009	J1	normal	1	1	=NORMSINV(FALSE)		{}
+w6-normsinv-010	J1	normal	1	1	=NORMSINV(0.999999)		{}
+w6-normsinv-011	J1	normal	1	1	=NORMSINV(0.000001)		{}
+w6-normsinv-012	J1	normal	1	1	=NORMSINV(0)		{}
+w6-normsinv-013	J1	normal	1	1	=NORMSINV(1)		{}
+w6-normsinv-014	J1	normal	1	1	=NORMSINV(1.1)		{}
+w6-normsinv-015	J1	normal	1	1	=NORMSINV(-0.1)		{}
+w6-percentrank-001	J1	normal	1	1	=PERCENTRANK(A1:A5,3)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-002	J1	normal	1	1	=PERCENTRANK(A1:A5,3.5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-003	J1	normal	1	1	=PERCENTRANK(A1:A5,0)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-004	J1	normal	1	1	=PERCENTRANK(A1:A5,6)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-005	J1	normal	1	1	=PERCENTRANK(A1:A5,3.5,6)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-006	J1	normal	1	1	=PERCENTRANK(A1:A5,3)	A1=n:3;A2=n:1;A3=n:5;A4=n:2;A5=n:4	{}
+w6-percentrank-007	J1	normal	1	1	=PERCENTRANK(A1:A5,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=n:5	{}
+w6-percentrank-008	J1	normal	1	1	=PERCENTRANK(A1,2)	A1=n:2	{}
+w6-percentrank-009	J1	normal	1	1	=PERCENTRANK(A1:A3,2)	A1=n:2;A2=n:2;A3=n:2	{}
+w6-percentrank-010	J1	normal	1	1	=PERCENTRANK(A1:A5,B1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:3.5	{}
+w6-percentrank-011	J1	normal	1	1	=PERCENTRANK(A1:A5,"3.5")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-012	J1	normal	1	1	=PERCENTRANK(A1:A3,2)	A1=n:1;A2=t:2;A3=n:3	{}
+w6-percentrank-013	J1	normal	1	1	=PERCENTRANK(A1:A5,3,0)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-014	J1	normal	1	1	=PERCENTRANK(A1:A5,3,-1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-percentrank-015	J1	normal	1	1	=PERCENTRANK(A1:A3,2)	A1=n:1;A2=e:#N/A;A3=n:3	{}
+w6-poisson-001	J1	normal	1	1	=POISSON(2,5,TRUE)		{}
+w6-poisson-002	J1	normal	1	1	=POISSON(2,5,FALSE)		{}
+w6-poisson-003	J1	normal	1	1	=POISSON(0,0,TRUE)		{}
+w6-poisson-004	J1	normal	1	1	=POISSON(0,0,FALSE)		{}
+w6-poisson-005	J1	normal	1	1	=POISSON(10,2.5,TRUE)		{}
+w6-poisson-006	J1	normal	1	1	=POISSON(10,10,FALSE)		{}
+w6-poisson-007	J1	normal	1	1	=POISSON(A1,A2,TRUE)	A1=n:3;A2=n:4.5	{}
+w6-poisson-008	J1	normal	1	1	=POISSON("3","4.5",FALSE)		{}
+w6-poisson-009	J1	normal	1	1	=POISSON(2.9,5,FALSE)		{}
+w6-poisson-010	J1	normal	1	1	=POISSON(2,5.9,FALSE)		{}
+w6-poisson-011	J1	normal	1	1	=POISSON(TRUE,TRUE,TRUE)		{}
+w6-poisson-012	J1	normal	1	1	=POISSON(-1,5,TRUE)		{}
+w6-poisson-013	J1	normal	1	1	=POISSON(2,-5,TRUE)		{}
+w6-poisson-014	J1	normal	1	1	=POISSON("x",5,TRUE)		{}
+w6-poisson-015	J1	normal	1	1	=POISSON(2,"mean",TRUE)		{}
+w6-quartile-001	J1	normal	1	1	=QUARTILE(A1:A5,0)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-002	J1	normal	1	1	=QUARTILE(A1:A5,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-003	J1	normal	1	1	=QUARTILE(A1:A5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-004	J1	normal	1	1	=QUARTILE(A1:A5,3)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-005	J1	normal	1	1	=QUARTILE(A1:A5,4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-006	J1	normal	1	1	=QUARTILE(A1:A8,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;A6=n:6;A7=n:7;A8=n:8	{}
+w6-quartile-007	J1	normal	1	1	=QUARTILE(A1:A5,3)	A1=n:4;A2=n:1;A3=n:5;A4=n:2;A5=n:3	{}
+w6-quartile-008	J1	normal	1	1	=QUARTILE(A1:A5,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=n:5	{}
+w6-quartile-009	J1	normal	1	1	=QUARTILE(A1:A4,1)	A1=n:1;A2=t:x;A3=n:3;A4=n:5	{}
+w6-quartile-010	J1	normal	1	1	=QUARTILE(A1:A4,1)	A1=b:1;A2=b:0;A3=n:3;A4=n:5	{}
+w6-quartile-011	J1	normal	1	1	=QUARTILE(A1:A4,1)	A1=n:1;A3=n:3;A4=n:5	{}
+w6-quartile-012	J1	normal	1	1	=QUARTILE(A1:A5,TRUE)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-013	J1	normal	1	1	=QUARTILE(A1:A5,FALSE)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-014	J1	normal	1	1	=QUARTILE(A1:A5,1.9)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-quartile-015	J1	normal	1	1	=QUARTILE(A1:A5,5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-001	J1	normal	1	1	=RANK(3,A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-002	J1	normal	1	1	=RANK(3,A1:A5,0)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-003	J1	normal	1	1	=RANK(2.5,{1,2,3,4,5})		{}
+w6-rank-004	J1	normal	1	1	=RANK(6,{1,2,3,4,5})		{}
+w6-rank-005	J1	normal	1	1	=RANK(0,{1,2,3,4,5})		{}
+w6-rank-006	J1	normal	1	1	=RANK(3,A1:A5)	A1=n:4;A2=n:1;A3=n:5;A4=n:2;A5=n:3	{}
+w6-rank-007	J1	normal	1	1	=RANK(3,A1:A6)	A1=n:5;A2=n:3;A3=n:3;A4=n:2;A5=n:1;A6=n:4	{}
+w6-rank-008	J1	normal	1	1	=RANK(3,A1:A5)	A1=n:5;A2=t:x;A3=n:3;A4=n:2;A5=n:1	{}
+w6-rank-009	J1	normal	1	1	=RANK("3",A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-010	J1	normal	1	1	=RANK(TRUE,A1:B2)	A1=n:0;B1=n:1;A2=n:2;B2=n:3	{}
+w6-rank-011	J1	normal	1	1	=RANK(3,A1:A3)	A1=n:1;A2=e:#N/A;A3=n:3	{}
+w6-rank-012	J1	normal	1	1	=RANK(3,A1:A5)	A1=n:5;A2=n:4;A4=n:2;A5=n:1	{}
+w6-rank-013	J1	normal	1	1	=RANK(3,A1:A5,TRUE)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-014	J1	normal	1	1	=RANK(3,A1:A5,"0")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-015	J1	normal	1	1	=RANK(2,A1:A4)	A1=n:2;A2=n:2;A3=n:2;A4=n:2	{}
+w6-register.id-001	J1	normal	1	1	=REGISTER.ID("MoonCalc.MissingAddin")		{}
+w6-register.id-002	J1	normal	1	1	=REGISTER.ID("Not.A.Registered.ProgID")		{}
+w6-register.id-003	J1	normal	1	1	=REGISTER.ID("")		{}
+w6-rtd-001	J1	normal	1	1	=RTD("MoonCalc.MissingRTD","Server1","Price")		{}
+w6-rtd-002	J1	normal	1	1	=RTD("Not.A.Registered.ProgID","Server1","Price")		{}
+w6-rtd-003	J1	normal	1	1	=RTD("MoonCalc.MissingRTD","Server1","Price","USD")		{}
+w6-stdevp-001	J1	normal	1	1	=STDEVP(1,2,3)		{}
+w6-stdevp-002	J1	normal	1	1	=STDEVP(A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-stdevp-003	J1	normal	1	1	=STDEVP(A1:B2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w6-stdevp-004	J1	normal	1	1	=STDEVP(A1:A5,C1:C5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;C1=n:10;C2=n:20;C3=n:30;C4=n:40;C5=n:50	{}
+w6-stdevp-005	J1	normal	1	1	=STDEVP(-3,-1,1,3)		{}
+w6-stdevp-006	J1	normal	1	1	=STDEVP(2,2,2)		{}
+w6-stdevp-007	J1	normal	1	1	=STDEVP(7)		{}
+w6-stdevp-008	J1	normal	1	1	=STDEVP(A1:A4)	A1=n:1;A2=t:x;A3=n:3;A4=n:5	{}
+w6-stdevp-009	J1	normal	1	1	=STDEVP(A1:A4)	A1=b:1;A2=b:0;A3=n:3;A4=n:5	{}
+w6-stdevp-010	J1	normal	1	1	=STDEVP(A1:A4)	A1=n:1;A3=n:3;A4=n:5	{}
+w6-stdevp-011	J1	normal	1	1	=STDEVP("1","2","3")		{}
+w6-stdevp-012	J1	normal	1	1	=STDEVP(TRUE,TRUE,FALSE)		{}
+w6-stdevp-013	J1	normal	1	1	=STDEVP(A1:A3)	A1=n:1;A2=e:#N/A;A3=n:3	{}
+w6-stdevp-014	J1	normal	1	1	=STDEVP({1,2,3,4})		{}
+w6-stdevp-015	J1	normal	1	1	=STDEVP("x","y")		{}
+w6-stockhistory-001	J1	normal	1	1	=STOCKHISTORY("MSFT",DATE(2024,1,2),DATE(2024,1,5))		{}
+w6-stockhistory-002	J1	normal	1	1	=STOCKHISTORY("MSFT",DATE(2024,1,2),DATE(2024,1,5),0,1,"Date,Close,Volume")		{}
+w6-stockhistory-003	J1	normal	1	1	=STOCKHISTORY("MSFT",DATE(2024,1,2),DATE(2024,1,5),3)		{}
+w6-tdist-001	J1	normal	1	1	=TDIST(2,10,2)		{}
+w6-tdist-002	J1	normal	1	1	=TDIST(2,10,1)		{}
+w6-tdist-003	J1	normal	1	1	=TDIST(0,5,1)		{}
+w6-tdist-004	J1	normal	1	1	=TDIST(0,5,2)		{}
+w6-tdist-005	J1	normal	1	1	=TDIST(1,1,2)		{}
+w6-tdist-006	J1	normal	1	1	=TDIST(5,30,1)		{}
+w6-tdist-007	J1	normal	1	1	=TDIST(A1,A2,A3)	A1=n:2.5;A2=n:8;A3=n:1	{}
+w6-tdist-008	J1	normal	1	1	=TDIST("2.5","8","1")		{}
+w6-tdist-009	J1	normal	1	1	=TDIST(2.5,8.9,1)		{}
+w6-tdist-010	J1	normal	1	1	=TDIST(TRUE,1,1)		{}
+w6-tdist-011	J1	normal	1	1	=TDIST(1,TRUE,1)		{}
+w6-tdist-012	J1	normal	1	1	=TDIST(-1,10,2)		{}
+w6-tdist-013	J1	normal	1	1	=TDIST(1,0,2)		{}
+w6-tdist-014	J1	normal	1	1	=TDIST(1,10,0)		{}
+w6-tdist-015	J1	normal	1	1	=TDIST(1,10,3)		{}
+w6-tinv-001	J1	normal	1	1	=TINV(0.05,10,2)		{}
+w6-tinv-002	J1	normal	1	1	=TINV(0.05,10,1)		{}
+w6-tinv-003	J1	normal	1	1	=TINV(0.5,5,2)		{}
+w6-tinv-004	J1	normal	1	1	=TINV(0.01,30,2)		{}
+w6-tinv-005	J1	normal	1	1	=TINV(0.95,2,2)		{}
+w6-tinv-006	J1	normal	1	1	=TINV(A1,A2,A3)	A1=n:0.1;A2=n:12;A3=n:2	{}
+w6-tinv-007	J1	normal	1	1	=TINV("0.1","12","2")		{}
+w6-tinv-008	J1	normal	1	1	=TINV(0.1,12.9,2)		{}
+w6-tinv-009	J1	normal	1	1	=TINV(TRUE,10,2)		{}
+w6-tinv-010	J1	normal	1	1	=TINV(0.05,TRUE,1)		{}
+w6-tinv-011	J1	normal	1	1	=TINV(0,10,2)		{}
+w6-tinv-012	J1	normal	1	1	=TINV(1.1,10,2)		{}
+w6-tinv-013	J1	normal	1	1	=TINV(0.05,0,2)		{}
+w6-tinv-014	J1	normal	1	1	=TINV(0.05,10,0)		{}
+w6-tinv-015	J1	normal	1	1	=TINV(0.05,10,3)		{}
+w6-ttest-001	J1	normal	1	1	=TTEST(A1:A5,B1:B5,2,1)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50	{}
+w6-ttest-002	J1	normal	1	1	=TTEST(A1:A5,B1:B5,1,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:1;B2=n:2;B3=n:3;B4=n:4;B5=n:5	{}
+w6-ttest-003	J1	normal	1	1	=TTEST(A1:A5,B1:B5,2,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:6;B2=n:7;B3=n:8;B4=n:9;B5=n:10	{}
+w6-ttest-004	J1	normal	1	1	=TTEST(A1:A5,B1:B4,2,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:6;B2=n:7;B3=n:8;B4=n:9	{}
+w6-ttest-005	J1	normal	1	1	=TTEST(A1:A5,B1:B5,2,2)	A1=n:1;A2=n:2;A3=n:4;A4=n:8;A5=n:16;B1=n:2;B2=n:3;B3=n:5;B4=n:7;B5=n:11	{}
+w6-ttest-006	J1	normal	1	1	=TTEST(A1:A5,B1:B5,2,3)	A1=n:1;A2=n:2;A3=n:4;A4=n:8;A5=n:16;B1=n:2;B2=n:3;B3=n:5;B4=n:7;B5=n:11	{}
+w6-ttest-007	J1	normal	1	1	=TTEST(A1:A5,B1:B5,1,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:5;B2=n:3;B3=n:4;B4=n:1;B5=n:2	{}
+w6-ttest-008	J1	normal	1	1	=TTEST(A1:A5,B1:B5,1,2)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50	{}
+w6-ttest-009	J1	normal	1	1	=TTEST(A1:A5,B1:B5,1,3)	A1=n:1;B1=n:10;A2=n:2;B2=n:20;A3=n:3;B3=n:30;A4=n:4;B4=n:40;A5=n:5;B5=n:50	{}
+w6-ttest-010	J1	normal	1	1	=TTEST({1,2,3,4},{2,4,6,8},2,2)		{}
+w6-ttest-011	J1	normal	1	1	=TTEST(A1:A4,B1:B4,2,1)	A1=n:1;A2=t:x;A3=n:3;A4=n:5;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ttest-012	J1	normal	1	1	=TTEST(A1:A4,B1:B4,2,2)	A1=e:#N/A;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ttest-013	J1	normal	1	1	=TTEST(A1:A4,B1:B4,2,2)	A1=n:1;A2=n:1;A3=n:1;A4=n:1;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ttest-014	J1	normal	1	1	=TTEST(A1:A4,B1:B4,0,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-ttest-015	J1	normal	1	1	=TTEST(A1:A4,B1:B4,2,0)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w6-varp-001	J1	normal	1	1	=VARP(1,2,3)		{}
+w6-varp-002	J1	normal	1	1	=VARP(A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-varp-003	J1	normal	1	1	=VARP(A1:B2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+w6-varp-004	J1	normal	1	1	=VARP(A1:A5,C1:C5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;C1=n:10;C2=n:20;C3=n:30;C4=n:40;C5=n:50	{}
+w6-varp-005	J1	normal	1	1	=VARP(-3,-1,1,3)		{}
+w6-varp-006	J1	normal	1	1	=VARP(2,2,2)		{}
+w6-varp-007	J1	normal	1	1	=VARP(7)		{}
+w6-varp-008	J1	normal	1	1	=VARP(A1:A4)	A1=n:1;A2=t:x;A3=n:3;A4=n:5	{}
+w6-varp-009	J1	normal	1	1	=VARP(A1:A4)	A1=b:1;A2=b:0;A3=n:3;A4=n:5	{}
+w6-varp-010	J1	normal	1	1	=VARP(A1:A4)	A1=n:1;A3=n:3;A4=n:5	{}
+w6-varp-011	J1	normal	1	1	=VARP("1","2","3")		{}
+w6-varp-012	J1	normal	1	1	=VARP(TRUE,TRUE,FALSE)		{}
+w6-varp-013	J1	normal	1	1	=VARP(A1:A3)	A1=n:1;A2=e:#N/A;A3=n:3	{}
+w6-varp-014	J1	normal	1	1	=VARP({1,2,3,4})		{}
+w6-varp-015	J1	normal	1	1	=VARP("x","y")		{}
+w6-webservice-001	J1	normal	1	1	=WEBSERVICE("https://example.invalid/w6.xml")		{}
+w6-webservice-002	J1	normal	1	1	=WEBSERVICE("not a url")		{}
+w6-webservice-003	J1	normal	1	1	=WEBSERVICE("")		{}
+w6-weibull-001	J1	normal	1	1	=WEIBULL(1,1,1,TRUE)		{}
+w6-weibull-002	J1	normal	1	1	=WEIBULL(1,1,1,FALSE)		{}
+w6-weibull-003	J1	normal	1	1	=WEIBULL(0,2,1,TRUE)		{}
+w6-weibull-004	J1	normal	1	1	=WEIBULL(0,1,1,FALSE)		{}
+w6-weibull-005	J1	normal	1	1	=WEIBULL(2,2,3,TRUE)		{}
+w6-weibull-006	J1	normal	1	1	=WEIBULL(A1,A2,A3,TRUE)	A1=n:1.5;A2=n:2.5;A3=n:2	{}
+w6-weibull-007	J1	normal	1	1	=WEIBULL("1.5","2.5","2",FALSE)		{}
+w6-weibull-008	J1	normal	1	1	=WEIBULL(1.5,2.9,2,TRUE)		{}
+w6-weibull-009	J1	normal	1	1	=WEIBULL(TRUE,2,1,TRUE)		{}
+w6-weibull-010	J1	normal	1	1	=WEIBULL(1,TRUE,1,TRUE)		{}
+w6-weibull-011	J1	normal	1	1	=WEIBULL(-1,2,1,TRUE)		{}
+w6-weibull-012	J1	normal	1	1	=WEIBULL(1,0,1,TRUE)		{}
+w6-weibull-013	J1	normal	1	1	=WEIBULL(1,2,0,TRUE)		{}
+w6-weibull-014	J1	normal	1	1	=WEIBULL("x",2,1,TRUE)		{}
+w6-weibull-015	J1	normal	1	1	=WEIBULL(1,2,3,0)		{}
+w6-ztest-001	J1	normal	1	1	=ZTEST(A1:A5,3)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-ztest-002	J1	normal	1	1	=ZTEST(A1:A5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-ztest-003	J1	normal	1	1	=ZTEST(A1:A5,4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-ztest-004	J1	normal	1	1	=ZTEST(A1:A5,3,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-ztest-005	J1	normal	1	1	=ZTEST(A1:A5,3,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-ztest-006	J1	normal	1	1	=ZTEST(A1:A5,B1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5;B1=n:3.5	{}
+w6-ztest-007	J1	normal	1	1	=ZTEST(A1:A5,"3")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-ztest-008	J1	normal	1	1	=ZTEST({1,2,3,4,5},3)		{}
+w6-ztest-009	J1	normal	1	1	=ZTEST(A1:A4,3)	A1=n:1;A2=t:x;A3=n:3;A4=n:5	{}
+w6-ztest-010	J1	normal	1	1	=ZTEST(A1:A4,3)	A1=b:1;A2=b:0;A3=n:3;A4=n:5	{}
+w6-ztest-011	J1	normal	1	1	=ZTEST(A1:A4,3)	A1=n:1;A3=n:3;A4=n:5	{}
+w6-ztest-012	J1	normal	1	1	=ZTEST(A1:A3,3)	A1=n:1;A2=e:#N/A;A3=n:3	{}
+w6-ztest-013	J1	normal	1	1	=ZTEST(A1,3)	A1=n:1	{}
+w6-ztest-014	J1	normal	1	1	=ZTEST(A1:A3,3)	A1=n:1;A2=n:1;A3=n:1	{}
+w6-ztest-015	J1	normal	1	1	=ZTEST(A1:A5,"x")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-020	F1	normal	1	1	=RANK(4,A1:A5,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-021	F1	normal	1	1	=RANK(2,A1:A5,0)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=n:5	{}
+w6-rank-022	F1	normal	1	1	=RANK(3,A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-tinv-016	F1	normal	1	1	=_xlfn.TINV(0.05,10,2)		{}
+w6-tinv-017	F1	normal	1	1	=TINV		{}
+w6-tinv-018	F1	normal	1	1	=T.INV.2T(0.05,10)		{}
+w6-encodeurl-004	F1	normal	1	1	=ENCODEURL("item 4 /月相?x=4&y=ok")		{}
+w6-encodeurl-005	F1	normal	1	1	=ENCODEURL("item 5 /月相?x=5&y=ok")		{}
+w6-encodeurl-006	F1	normal	1	1	=ENCODEURL("item 6 /月相?x=6&y=ok")		{}
+w6-encodeurl-007	F1	normal	1	1	=ENCODEURL("item 7 /月相?x=7&y=ok")		{}
+w6-encodeurl-008	F1	normal	1	1	=ENCODEURL("item 8 /月相?x=8&y=ok")		{}
+w6-encodeurl-009	F1	normal	1	1	=ENCODEURL("item 9 /月相?x=9&y=ok")		{}
+w6-encodeurl-010	F1	normal	1	1	=ENCODEURL("item 10 /月相?x=10&y=ok")		{}
+w6-encodeurl-011	F1	normal	1	1	=ENCODEURL("item 11 /月相?x=11&y=ok")		{}
+w6-encodeurl-012	F1	normal	1	1	=ENCODEURL("item 12 /月相?x=12&y=ok")		{}
+w6-encodeurl-013	F1	normal	1	1	=ENCODEURL("item 13 /月相?x=13&y=ok")		{}
+w6-encodeurl-014	F1	normal	1	1	=ENCODEURL("item 14 /月相?x=14&y=ok")		{}
+w6-encodeurl-015	F1	normal	1	1	=ENCODEURL("item 15 /月相?x=15&y=ok")		{}
+w6-filterxml-004	F1	normal	1	1	=FILTERXML("<r><a>1</a></r>","/r/a")		{}
+w6-filterxml-005	F1	normal	1	1	=FILTERXML("<r><a>1</a><a>2</a></r>","/r/a[2]")		{}
+w6-filterxml-006	F1	normal	1	1	=FILTERXML("<r><a x="1">v</a></r>","/r/a/@x")		{}
+w6-filterxml-007	F1	normal	1	1	=FILTERXML("<r><a> </a></r>","/r/a")		{}
+w6-filterxml-008	F1	normal	1	1	=FILTERXML("<r><a></a></r>","/r/a")		{}
+w6-filterxml-009	F1	normal	1	1	=FILTERXML("<r><a>é</a></r>","/r/a")		{}
+w6-filterxml-010	F1	normal	1	1	=FILTERXML("<r><a>1</a><b>2</b></r>","/r/b")		{}
+w6-filterxml-011	F1	normal	1	1	=FILTERXML("<r><a><b>nested</b></a></r>","/r/a/b")		{}
+w6-filterxml-012	F1	normal	1	1	=FILTERXML("<r/>","/r")		{}
+w6-filterxml-013	F1	normal	1	1	=FILTERXML("<r><a>abc</a></r>","/r/a")		{}
+w6-filterxml-014	F1	normal	1	1	=FILTERXML("<r><a>123</a></r>","/r/a")		{}
+w6-filterxml-015	F1	normal	1	1	=FILTERXML("<r><a>月相</a></r>","/r/a")		{}
+w6-hyperlink-004	F1	normal	1	1	=HYPERLINK("https://example.invalid/4","Item 4")		{}
+w6-hyperlink-005	F1	normal	1	1	=HYPERLINK("https://example.invalid/5","Item 5")		{}
+w6-hyperlink-006	F1	normal	1	1	=HYPERLINK("https://example.invalid/6","Item 6")		{}
+w6-hyperlink-007	F1	normal	1	1	=HYPERLINK("https://example.invalid/7","Item 7")		{}
+w6-hyperlink-008	F1	normal	1	1	=HYPERLINK("https://example.invalid/8","Item 8")		{}
+w6-hyperlink-009	F1	normal	1	1	=HYPERLINK("https://example.invalid/9","Item 9")		{}
+w6-hyperlink-010	F1	normal	1	1	=HYPERLINK("https://example.invalid/10","Item 10")		{}
+w6-hyperlink-011	F1	normal	1	1	=HYPERLINK("https://example.invalid/11","Item 11")		{}
+w6-hyperlink-012	F1	normal	1	1	=HYPERLINK("https://example.invalid/12","Item 12")		{}
+w6-hyperlink-013	F1	normal	1	1	=HYPERLINK("https://example.invalid/13","Item 13")		{}
+w6-hyperlink-014	F1	normal	1	1	=HYPERLINK("https://example.invalid/14","Item 14")		{}
+w6-hyperlink-015	F1	normal	1	1	=HYPERLINK("https://example.invalid/15","Item 15")		{}
+w6-filterxml-020	F1	normal	1	1	=FILTERXML("<r><a>x</a></r>","/r/a")		{}
+w6-filterxml-021	F1	normal	1	1	=FILTERXML("<r><a>1</a><a>2</a></r>","/r/a[1]")		{}

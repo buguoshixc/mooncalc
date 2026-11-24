@@ -1,0 +1,1264 @@
+# W4 real-Excel probe specification; Excel 2024 / 2611 target.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+# setup: A1:H20 only; n:/t:/b:/e:/f:/f2:/blank. Options are usually {}.
+w4-accrint-001	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,2)		{}
+w4-accrint-002	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,2,0,TRUE)		{}
+w4-accrint-003	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,2,1)		{}
+w4-accrint-004	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,2,2)		{}
+w4-accrint-005	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,2,3)		{}
+w4-accrint-006	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,2,4)		{}
+w4-accrint-007	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,10,15),0.1,1000,2,1,FALSE)		{}
+w4-accrint-008	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,10,15),0.1,1000,2,1,TRUE)		{}
+w4-accrint-009	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2012,1,1),DATE(2011,6,15),0.08,2500,1,0)		{}
+w4-accrint-010	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,4,1),DATE(2011,2,15),0.06,100,4,1)		{}
+w4-accrint-011	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,7,1),0.1,1000,2,0)		{}
+w4-accrint-012	F1	normal	1	1	=ACCRINT(DATE(2011,1,1)+0.75,DATE(2011,7,1)+0.5,DATE(2011,4,15)+0.25,0.1,1000,2.9,1.9)		{}
+w4-accrint-013	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),"0.1",1000,2,0)		{}
+w4-accrint-014	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,"2",0)		{}
+w4-accrint-015	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0,1000,2,0)		{}
+w4-accrint-016	F1	normal	1	1	=ACCRINT(DATE(2011,1,1),DATE(2011,7,1),DATE(2011,4,15),0.1,0,2,0)		{}
+w4-accrint-017	F1	normal	1	1	=ACCRINT(DATE(2011,4,15),DATE(2011,7,1),DATE(2011,4,15),0.1,1000,2,0)		{}
+w4-accrint-018	F1	normal	1	1	=ACCRINT(A1,A2,A3,A4,A5,2,1)	A1=f:=DATE(2011,1,1);A2=f2:=DATE(2011,7,1);A3=e:#N/A;A4=n:0.1;A5=n:1000	{}
+w4-accrintm-001	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000)		{}
+w4-accrintm-002	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000,0)		{}
+w4-accrintm-003	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000,1)		{}
+w4-accrintm-004	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000,2)		{}
+w4-accrintm-005	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000,3)		{}
+w4-accrintm-006	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000,4)		{}
+w4-accrintm-007	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,1,1),0.1,1000,0)		{}
+w4-accrintm-008	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),"0.1",1000,0)		{}
+w4-accrintm-009	F1	normal	1	1	=ACCRINTM("2011-01-01",DATE(2011,7,1),0.1,1000,0)		{}
+w4-accrintm-010	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),TRUE,1000,0)		{}
+w4-accrintm-011	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,0,0)		{}
+w4-accrintm-012	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0,1000,0)		{}
+w4-accrintm-013	F1	normal	1	1	=ACCRINTM(DATE(2011,7,1),DATE(2011,1,1),0.1,1000,0)		{}
+w4-accrintm-014	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1)+0.9,DATE(2011,7,1)+0.1,0.1,1000,1.9)		{}
+w4-accrintm-015	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000,-1)		{}
+w4-accrintm-016	F1	normal	1	1	=ACCRINTM(DATE(2011,1,1),DATE(2011,7,1),0.1,1000,5)		{}
+w4-accrintm-017	F1	normal	1	1	=ACCRINTM(A1,A2,A3,A4,1)	A1=f:=DATE(2011,1,1);A2=f2:=DATE(2011,7,1);A3=e:#N/A;A4=n:1000	{}
+w4-amordegrc-001	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15)		{}
+w4-amordegrc-002	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,0)		{}
+w4-amordegrc-003	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amordegrc-004	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,3)		{}
+w4-amordegrc-005	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,4)		{}
+w4-amordegrc-006	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,2,0.15,1)		{}
+w4-amordegrc-007	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,3,0.15,1)		{}
+w4-amordegrc-008	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,8,15),DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amordegrc-009	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,12,31),DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amordegrc-010	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1.9,0.15,1)		{}
+w4-amordegrc-011	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,"0.15",1)		{}
+w4-amordegrc-012	F1	normal	1	1	=AMORDEGRC(2400,"2008-08-15",DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amordegrc-013	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0,1)		{}
+w4-amordegrc-014	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),2400,1,0.15,1)		{}
+w4-amordegrc-015	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,2)		{}
+w4-amordegrc-016	F1	normal	1	1	=AMORDEGRC(2400,DATE(2008,1,15),DATE(2008,8,1),300,1,0.15,1)		{}
+w4-amordegrc-017	F1	normal	1	1	=AMORDEGRC(A1,A2,A3,A4,A5,A6,1)	A1=f:=2400;A2=f2:=DATE(2008,1,15);A3=e:#N/A;A4=n:300;A5=n:1;A6=n:0.15	{}
+w4-amorlinc-001	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15)		{}
+w4-amorlinc-002	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,0)		{}
+w4-amorlinc-003	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amorlinc-004	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,3)		{}
+w4-amorlinc-005	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,4)		{}
+w4-amorlinc-006	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,2,0.15,1)		{}
+w4-amorlinc-007	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,3,0.15,1)		{}
+w4-amorlinc-008	F1	normal	1	1	=AMORLINC(2400,DATE(2008,8,15),DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amorlinc-009	F1	normal	1	1	=AMORLINC(2400,DATE(2008,12,31),DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amorlinc-010	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1.9,0.15,1)		{}
+w4-amorlinc-011	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,"0.15",1)		{}
+w4-amorlinc-012	F1	normal	1	1	=AMORLINC(2400,"2008-08-15",DATE(2008,12,31),300,1,0.15,1)		{}
+w4-amorlinc-013	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0,1)		{}
+w4-amorlinc-014	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),2400,1,0.15,1)		{}
+w4-amorlinc-015	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,12,31),300,1,0.15,2)		{}
+w4-amorlinc-016	F1	normal	1	1	=AMORLINC(2400,DATE(2008,1,15),DATE(2008,8,1),300,1,0.15,1)		{}
+w4-amorlinc-017	F1	normal	1	1	=AMORLINC(A1,A2,A3,A4,A5,A6,1)	A1=f:=2400;A2=f2:=DATE(2008,1,15);A3=e:#N/A;A4=n:300;A5=n:1;A6=n:0.15	{}
+w4-coupdaybs-001	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),2,1)		{}
+w4-coupdaybs-002	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),2)		{}
+w4-coupdaybs-003	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),2,0)		{}
+w4-coupdaybs-004	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),2,2)		{}
+w4-coupdaybs-005	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),2,3)		{}
+w4-coupdaybs-006	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),2,4)		{}
+w4-coupdaybs-007	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2012,11,15),1,1)		{}
+w4-coupdaybs-008	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),4,1)		{}
+w4-coupdaybs-009	F1	normal	1	1	=COUPDAYBS(DATE(2011,5,15),DATE(2012,11,15),2,1)		{}
+w4-coupdaybs-010	F1	normal	1	1	=COUPDAYBS(DATE(2024,2,29),DATE(2024,7,31),4,1)		{}
+w4-coupdaybs-011	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.5,2.9,1.9)		{}
+w4-coupdaybs-012	F1	normal	1	1	=COUPDAYBS("2011-01-25",DATE(2011,11,15),2,1)		{}
+w4-coupdaybs-013	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),"2",1)		{}
+w4-coupdaybs-014	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),3,1)		{}
+w4-coupdaybs-015	F1	normal	1	1	=COUPDAYBS(DATE(2011,1,25),DATE(2011,11,15),2,5)		{}
+w4-coupdaybs-016	F1	normal	1	1	=COUPDAYBS(DATE(2011,11,15),DATE(2011,11,15),2,1)		{}
+w4-coupdaybs-017	F1	normal	1	1	=COUPDAYBS(A1,A2,A3,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A	{}
+w4-coupdays-001	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),2,1)		{}
+w4-coupdays-002	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),2)		{}
+w4-coupdays-003	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),2,0)		{}
+w4-coupdays-004	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),2,2)		{}
+w4-coupdays-005	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),2,3)		{}
+w4-coupdays-006	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),2,4)		{}
+w4-coupdays-007	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2012,11,15),1,1)		{}
+w4-coupdays-008	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),4,1)		{}
+w4-coupdays-009	F1	normal	1	1	=COUPDAYS(DATE(2011,5,15),DATE(2012,11,15),2,1)		{}
+w4-coupdays-010	F1	normal	1	1	=COUPDAYS(DATE(2024,2,29),DATE(2024,7,31),4,1)		{}
+w4-coupdays-011	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.5,2.9,1.9)		{}
+w4-coupdays-012	F1	normal	1	1	=COUPDAYS("2011-01-25",DATE(2011,11,15),2,1)		{}
+w4-coupdays-013	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),"2",1)		{}
+w4-coupdays-014	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),3,1)		{}
+w4-coupdays-015	F1	normal	1	1	=COUPDAYS(DATE(2011,1,25),DATE(2011,11,15),2,5)		{}
+w4-coupdays-016	F1	normal	1	1	=COUPDAYS(DATE(2011,11,15),DATE(2011,11,15),2,1)		{}
+w4-coupdays-017	F1	normal	1	1	=COUPDAYS(A1,A2,A3,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A	{}
+w4-coupdaysnc-001	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),2,1)		{}
+w4-coupdaysnc-002	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),2)		{}
+w4-coupdaysnc-003	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),2,0)		{}
+w4-coupdaysnc-004	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),2,2)		{}
+w4-coupdaysnc-005	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),2,3)		{}
+w4-coupdaysnc-006	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),2,4)		{}
+w4-coupdaysnc-007	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2012,11,15),1,1)		{}
+w4-coupdaysnc-008	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),4,1)		{}
+w4-coupdaysnc-009	F1	normal	1	1	=COUPDAYSNC(DATE(2011,5,15),DATE(2012,11,15),2,1)		{}
+w4-coupdaysnc-010	F1	normal	1	1	=COUPDAYSNC(DATE(2024,2,29),DATE(2024,7,31),4,1)		{}
+w4-coupdaysnc-011	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.5,2.9,1.9)		{}
+w4-coupdaysnc-012	F1	normal	1	1	=COUPDAYSNC("2011-01-25",DATE(2011,11,15),2,1)		{}
+w4-coupdaysnc-013	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),"2",1)		{}
+w4-coupdaysnc-014	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),3,1)		{}
+w4-coupdaysnc-015	F1	normal	1	1	=COUPDAYSNC(DATE(2011,1,25),DATE(2011,11,15),2,5)		{}
+w4-coupdaysnc-016	F1	normal	1	1	=COUPDAYSNC(DATE(2011,11,15),DATE(2011,11,15),2,1)		{}
+w4-coupdaysnc-017	F1	normal	1	1	=COUPDAYSNC(A1,A2,A3,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A	{}
+w4-coupncd-001	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),2,1)		{}
+w4-coupncd-002	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),2)		{}
+w4-coupncd-003	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),2,0)		{}
+w4-coupncd-004	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),2,2)		{}
+w4-coupncd-005	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),2,3)		{}
+w4-coupncd-006	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),2,4)		{}
+w4-coupncd-007	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2012,11,15),1,1)		{}
+w4-coupncd-008	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),4,1)		{}
+w4-coupncd-009	F1	normal	1	1	=COUPNCD(DATE(2011,5,15),DATE(2012,11,15),2,1)		{}
+w4-coupncd-010	F1	normal	1	1	=COUPNCD(DATE(2024,2,29),DATE(2024,7,31),4,1)		{}
+w4-coupncd-011	F1	normal	1	1	=COUPNCD(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.5,2.9,1.9)		{}
+w4-coupncd-012	F1	normal	1	1	=COUPNCD("2011-01-25",DATE(2011,11,15),2,1)		{}
+w4-coupncd-013	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),"2",1)		{}
+w4-coupncd-014	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),3,1)		{}
+w4-coupncd-015	F1	normal	1	1	=COUPNCD(DATE(2011,1,25),DATE(2011,11,15),2,5)		{}
+w4-coupncd-016	F1	normal	1	1	=COUPNCD(DATE(2011,11,15),DATE(2011,11,15),2,1)		{}
+w4-coupncd-017	F1	normal	1	1	=COUPNCD(A1,A2,A3,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A	{}
+w4-coupnum-001	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2,1)		{}
+w4-coupnum-002	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2)		{}
+w4-coupnum-003	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2,0)		{}
+w4-coupnum-004	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2,2)		{}
+w4-coupnum-005	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2,3)		{}
+w4-coupnum-006	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2,4)		{}
+w4-coupnum-007	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2012,11,15),1,1)		{}
+w4-coupnum-008	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),4,1)		{}
+w4-coupnum-009	F1	normal	1	1	=COUPNUM(DATE(2011,5,15),DATE(2012,11,15),2,1)		{}
+w4-coupnum-010	F1	normal	1	1	=COUPNUM(DATE(2024,2,29),DATE(2024,7,31),4,1)		{}
+w4-coupnum-011	F1	normal	1	1	=COUPNUM(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.5,2.9,1.9)		{}
+w4-coupnum-012	F1	normal	1	1	=COUPNUM("2011-01-25",DATE(2011,11,15),2,1)		{}
+w4-coupnum-013	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),"2",1)		{}
+w4-coupnum-014	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),3,1)		{}
+w4-coupnum-015	F1	normal	1	1	=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2,5)		{}
+w4-coupnum-016	F1	normal	1	1	=COUPNUM(DATE(2011,11,15),DATE(2011,11,15),2,1)		{}
+w4-coupnum-017	F1	normal	1	1	=COUPNUM(A1,A2,A3,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A	{}
+w4-couppcd-001	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),2,1)		{}
+w4-couppcd-002	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),2)		{}
+w4-couppcd-003	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),2,0)		{}
+w4-couppcd-004	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),2,2)		{}
+w4-couppcd-005	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),2,3)		{}
+w4-couppcd-006	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),2,4)		{}
+w4-couppcd-007	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2012,11,15),1,1)		{}
+w4-couppcd-008	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),4,1)		{}
+w4-couppcd-009	F1	normal	1	1	=COUPPCD(DATE(2011,5,15),DATE(2012,11,15),2,1)		{}
+w4-couppcd-010	F1	normal	1	1	=COUPPCD(DATE(2024,2,29),DATE(2024,7,31),4,1)		{}
+w4-couppcd-011	F1	normal	1	1	=COUPPCD(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.5,2.9,1.9)		{}
+w4-couppcd-012	F1	normal	1	1	=COUPPCD("2011-01-25",DATE(2011,11,15),2,1)		{}
+w4-couppcd-013	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),"2",1)		{}
+w4-couppcd-014	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),3,1)		{}
+w4-couppcd-015	F1	normal	1	1	=COUPPCD(DATE(2011,1,25),DATE(2011,11,15),2,5)		{}
+w4-couppcd-016	F1	normal	1	1	=COUPPCD(DATE(2011,11,15),DATE(2011,11,15),2,1)		{}
+w4-couppcd-017	F1	normal	1	1	=COUPPCD(A1,A2,A3,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A	{}
+w4-cumipmt-001	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1,12,0)		{}
+w4-cumipmt-002	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1,12,1)		{}
+w4-cumipmt-003	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,6,6,0)		{}
+w4-cumipmt-004	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1,360,0)		{}
+w4-cumipmt-005	F1	normal	1	1	=CUMIPMT(0,360,200000,1,12,0)		{}
+w4-cumipmt-006	F1	normal	1	1	=CUMIPMT(-0.01,360,200000,1,12,0)		{}
+w4-cumipmt-007	F1	normal	1	1	=CUMIPMT(0.05/12,360,-200000,1,12,0)		{}
+w4-cumipmt-008	F1	normal	1	1	=CUMIPMT(0.05/12,360.9,200000,1,12,0)		{}
+w4-cumipmt-009	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1.9,12.9,0)		{}
+w4-cumipmt-010	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,0,12,0)		{}
+w4-cumipmt-011	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1,361,0)		{}
+w4-cumipmt-012	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,12,1,0)		{}
+w4-cumipmt-013	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1,12,2)		{}
+w4-cumipmt-014	F1	normal	1	1	=CUMIPMT("0.05",360,200000,1,12,0)		{}
+w4-cumipmt-015	F1	normal	1	1	=CUMIPMT(0.05/12,"360",200000,1,12,0)		{}
+w4-cumipmt-016	F1	normal	1	1	=CUMIPMT(0.05/12,360,TRUE,1,12,0)		{}
+w4-cumipmt-017	F1	normal	1	1	=CUMIPMT(A1,A2,A3,1,12,0)	A1=f:=0.05/12;A2=f2:=360;A3=e:#N/A	{}
+w4-cumprinc-001	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,1,12,0)		{}
+w4-cumprinc-002	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,1,12,1)		{}
+w4-cumprinc-003	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,6,6,0)		{}
+w4-cumprinc-004	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,1,360,0)		{}
+w4-cumprinc-005	F1	normal	1	1	=CUMPRINC(0,360,200000,1,12,0)		{}
+w4-cumprinc-006	F1	normal	1	1	=CUMPRINC(-0.01,360,200000,1,12,0)		{}
+w4-cumprinc-007	F1	normal	1	1	=CUMPRINC(0.05/12,360,-200000,1,12,0)		{}
+w4-cumprinc-008	F1	normal	1	1	=CUMPRINC(0.05/12,360.9,200000,1,12,0)		{}
+w4-cumprinc-009	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,1.9,12.9,0)		{}
+w4-cumprinc-010	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,0,12,0)		{}
+w4-cumprinc-011	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,1,361,0)		{}
+w4-cumprinc-012	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,12,1,0)		{}
+w4-cumprinc-013	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,1,12,2)		{}
+w4-cumprinc-014	F1	normal	1	1	=CUMPRINC("0.05",360,200000,1,12,0)		{}
+w4-cumprinc-015	F1	normal	1	1	=CUMPRINC(0.05/12,"360",200000,1,12,0)		{}
+w4-cumprinc-016	F1	normal	1	1	=CUMPRINC(0.05/12,360,TRUE,1,12,0)		{}
+w4-cumprinc-017	F1	normal	1	1	=CUMPRINC(A1,A2,A3,1,12,0)	A1=f:=0.05/12;A2=f2:=360;A3=e:#N/A	{}
+w4-datedif-001	F1	normal	1	1	=DATEDIF(DATE(2001,1,1),DATE(2003,1,1),"Y")		{}
+w4-datedif-002	F1	normal	1	1	=DATEDIF(DATE(2001,6,1),DATE(2002,8,15),"M")		{}
+w4-datedif-003	F1	normal	1	1	=DATEDIF(DATE(2001,6,1),DATE(2002,8,15),"D")		{}
+w4-datedif-004	F1	normal	1	1	=DATEDIF(DATE(2001,6,1),DATE(2002,8,15),"MD")		{}
+w4-datedif-005	F1	normal	1	1	=DATEDIF(DATE(2001,6,1),DATE(2002,8,15),"YM")		{}
+w4-datedif-006	F1	normal	1	1	=DATEDIF(DATE(2001,6,1),DATE(2002,8,15),"YD")		{}
+w4-datedif-007	F1	normal	1	1	=DATEDIF(DATE(2024,2,29),DATE(2025,2,28),"Y")		{}
+w4-datedif-008	F1	normal	1	1	=DATEDIF(DATE(2024,1,31),DATE(2024,2,29),"M")		{}
+w4-datedif-009	F1	normal	1	1	=DATEDIF(DATE(2024,2,29),DATE(2024,2,29),"D")		{}
+w4-datedif-010	F1	normal	1	1	=DATEDIF(DATE(2024,3,1),DATE(2024,2,29),"D")		{}
+w4-datedif-011	F1	normal	1	1	=DATEDIF(DATE(2001,1,30),DATE(2003,1,29),"Q")		{}
+w4-datedif-012	F1	normal	1	1	=DATEDIF(DATE(2001,1,30),DATE(2003,1,29),"y")		{}
+w4-datedif-013	F1	normal	1	1	=DATEDIF("2001-01-30",DATE(2003,1,29),"Y")		{}
+w4-datedif-014	F1	normal	1	1	=DATEDIF(DATE(2001,1,30),"2003-01-29","Y")		{}
+w4-datedif-015	F1	normal	1	1	=DATEDIF(DATE(2001,1,30)+0.9,DATE(2003,1,29)+0.1,"Y")		{}
+w4-datedif-016	F1	normal	1	1	=DATEDIF(A1,A2,A3)	A1=f:=DATE(2001,1,30);A2=f2:=DATE(2003,1,29);A3=e:#N/A	{}
+w4-datedif-017	F1	normal	1	1	=DATEDIF(A1,A2,A3)	A1=f:=DATE(2001,1,30);A2=f2:=DATE(2003,1,29);A3=blank	{}
+w4-datevalue-001	F1	normal	1	1	=DATEVALUE("2024-02-29")		{}
+w4-datevalue-002	F1	normal	1	1	=DATEVALUE("29-Feb-2024")		{}
+w4-datevalue-003	F1	normal	1	1	=DATEVALUE("February 29, 2024")		{}
+w4-datevalue-004	F1	normal	1	1	=DATEVALUE("2023-02-29")		{}
+w4-datevalue-005	F1	normal	1	1	=DATEVALUE("2024-13-01")		{}
+w4-datevalue-006	F1	normal	1	1	=DATEVALUE("1900-01-01")		{}
+w4-datevalue-007	F1	normal	1	1	=DATEVALUE("9999-12-31")		{}
+w4-datevalue-008	F1	normal	1	1	=DATEVALUE(45292)		{}
+w4-datevalue-009	F1	normal	1	1	=DATEVALUE("45292")		{}
+w4-datevalue-010	F1	normal	1	1	=DATEVALUE("  2024-02-29  ")		{}
+w4-datevalue-011	F1	normal	1	1	=DATEVALUE(TRUE)		{}
+w4-datevalue-012	F1	normal	1	1	=DATEVALUE(A1)	A1=blank	{}
+w4-datevalue-013	F1	normal	1	1	=DATEVALUE("not a date")		{}
+w4-datevalue-014	F1	normal	1	1	=DATEVALUE("2024-02-29 12:34:56")		{}
+w4-datevalue-015	F1	normal	1	1	=DATEVALUE("01/02/2024")		{}
+w4-datevalue-016	F1	normal	1	1	=DATEVALUE(A1)	A1=e:#N/A	{}
+w4-datevalue-017	F1	normal	1	1	=DATEVALUE(A1)	A1=f2:=TEXT(DATE(2024,2,29),"yyyy-mm-dd")	{}
+w4-days-001	F1	normal	1	1	=DAYS(DATE(2024,3,1),DATE(2024,2,28))		{}
+w4-days-002	F1	normal	1	1	=DAYS(DATE(2024,2,29),DATE(2024,2,29))		{}
+w4-days-003	F1	normal	1	1	=DAYS(DATE(2024,2,28),DATE(2024,3,1))		{}
+w4-days-004	F1	normal	1	1	=DAYS(DATE(2023,3,1),DATE(2023,2,28))		{}
+w4-days-005	F1	normal	1	1	=DAYS(DATE(1900,3,1),DATE(1900,2,28))		{}
+w4-days-006	F1	normal	1	1	=DAYS(DATE(9999,12,31),DATE(1900,1,1))		{}
+w4-days-007	F1	normal	1	1	=DAYS(DATE(2024,3,1)+0.9,DATE(2024,2,28)+0.1)		{}
+w4-days-008	F1	normal	1	1	=DAYS("45292","45291")		{}
+w4-days-009	F1	normal	1	1	=DAYS(TRUE,FALSE)		{}
+w4-days-010	F1	normal	1	1	=DAYS(A1,A2)	A1=blank;A2=n:1	{}
+w4-days-011	F1	normal	1	1	=DAYS("2024-03-01",DATE(2024,2,28))		{}
+w4-days-012	F1	normal	1	1	=DAYS(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w4-days-013	F1	normal	1	1	=DAYS(A1,A2)	A1=f:=DATE(2024,3,1);A2=f2:=DATE(2024,2,28)	{}
+w4-days-014	F1	normal	1	1	=DAYS(2958465,0)		{}
+w4-days-015	F1	normal	1	1	=DAYS(-1,0)		{}
+w4-days-016	F1	normal	1	1	=DAYS("1","0")		{}
+w4-days-017	F1	normal	1	1	=DAYS(1.9,0.1)		{}
+w4-days360-001	F1	normal	1	1	=DAYS360(DATE(2008,1,30),DATE(2008,2,1))		{}
+w4-days360-002	F1	normal	1	1	=DAYS360(DATE(2008,1,30),DATE(2008,2,1),FALSE)		{}
+w4-days360-003	F1	normal	1	1	=DAYS360(DATE(2008,1,30),DATE(2008,2,1),TRUE)		{}
+w4-days360-004	F1	normal	1	1	=DAYS360(DATE(2008,1,31),DATE(2008,3,31))		{}
+w4-days360-005	F1	normal	1	1	=DAYS360(DATE(2008,1,31),DATE(2008,3,31),TRUE)		{}
+w4-days360-006	F1	normal	1	1	=DAYS360(DATE(2008,1,1),DATE(2008,2,29))		{}
+w4-days360-007	F1	normal	1	1	=DAYS360(DATE(2008,2,29),DATE(2008,3,31))		{}
+w4-days360-008	F1	normal	1	1	=DAYS360(DATE(2008,3,31),DATE(2008,1,1))		{}
+w4-days360-009	F1	normal	1	1	=DAYS360(DATE(2008,2,29),DATE(2008,2,29))		{}
+w4-days360-010	F1	normal	1	1	=DAYS360(DATE(2008,1,31)+0.9,DATE(2008,3,31)+0.1,1.9)		{}
+w4-days360-011	F1	normal	1	1	=DAYS360("39448","39479")		{}
+w4-days360-012	F1	normal	1	1	=DAYS360("2008-01-31",DATE(2008,3,31),TRUE)		{}
+w4-days360-013	F1	normal	1	1	=DAYS360(TRUE,FALSE,FALSE)		{}
+w4-days360-014	F1	normal	1	1	=DAYS360(A1,A2)	A1=blank;A2=n:1	{}
+w4-days360-015	F1	normal	1	1	=DAYS360(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w4-days360-016	F1	normal	1	1	=DAYS360(A1,A2,A3)	A1=f:=DATE(2008,1,31);A2=f2:=DATE(2008,3,31);A3=b:1	{}
+w4-days360-017	F1	normal	1	1	=DAYS360(DATE(1900,2,28),DATE(1900,3,1),FALSE)		{}
+w4-db-001	F1	normal	1	1	=DB(24000,3000,10,1,12)		{}
+w4-db-002	F1	normal	1	1	=DB(24000,3000,10,2,12)		{}
+w4-db-003	F1	normal	1	1	=DB(24000,3000,10,10,12)		{}
+w4-db-004	F1	normal	1	1	=DB(24000,3000,10,1,1)		{}
+w4-db-005	F1	normal	1	1	=DB(24000,3000,10,1,6)		{}
+w4-db-006	F1	normal	1	1	=DB(24000,3000,10,1,0)		{}
+w4-db-007	F1	normal	1	1	=DB(24000,3000,18,5,12)		{}
+w4-db-008	F1	normal	1	1	=DB(24000,3000,10.9,5.9,12.9)		{}
+w4-db-009	F1	normal	1	1	=DB(3000,3000,10,1,12)		{}
+w4-db-010	F1	normal	1	1	=DB(24000,0,10,1,12)		{}
+w4-db-011	F1	normal	1	1	=DB(0,0,10,1,12)		{}
+w4-db-012	F1	normal	1	1	=DB(-24000,3000,10,1,12)		{}
+w4-db-013	F1	normal	1	1	=DB(24000,3000,0,1,12)		{}
+w4-db-014	F1	normal	1	1	=DB(24000,3000,10,0,12)		{}
+w4-db-015	F1	normal	1	1	=DB(24000,3000,10,11,12)		{}
+w4-db-016	F1	normal	1	1	=DB("24000",3000,10,1,"12")		{}
+w4-db-017	F1	normal	1	1	=DB(A1,A2,A3,A4,A5)	A1=f:=24000;A2=f2:=3000;A3=e:#N/A;A4=n:1;A5=n:12	{}
+w4-ddb-001	F1	normal	1	1	=DDB(24000,3000,10,1)		{}
+w4-ddb-002	F1	normal	1	1	=DDB(24000,3000,10,2)		{}
+w4-ddb-003	F1	normal	1	1	=DDB(24000,3000,10,10)		{}
+w4-ddb-004	F1	normal	1	1	=DDB(24000,3000,10,1,2)		{}
+w4-ddb-005	F1	normal	1	1	=DDB(24000,3000,10,2,1.5)		{}
+w4-ddb-006	F1	normal	1	1	=DDB(24000,3000,10,5,3)		{}
+w4-ddb-007	F1	normal	1	1	=DDB(24000,3000,120,1,2)		{}
+w4-ddb-008	F1	normal	1	1	=DDB(24000,3000,10.9,5.9,1.5)		{}
+w4-ddb-009	F1	normal	1	1	=DDB(3000,3000,10,1)		{}
+w4-ddb-010	F1	normal	1	1	=DDB(24000,0,10,1)		{}
+w4-ddb-011	F1	normal	1	1	=DDB(0,0,10,1)		{}
+w4-ddb-012	F1	normal	1	1	=DDB(24000,3000,0,1)		{}
+w4-ddb-013	F1	normal	1	1	=DDB(24000,3000,10,0)		{}
+w4-ddb-014	F1	normal	1	1	=DDB(24000,3000,10,11)		{}
+w4-ddb-015	F1	normal	1	1	=DDB("24000","3000","10","1","2")		{}
+w4-ddb-016	F1	normal	1	1	=DDB(24000,3000,TRUE,1)		{}
+w4-ddb-017	F1	normal	1	1	=DDB(A1,A2,A3,A4,A5)	A1=f:=24000;A2=f2:=3000;A3=e:#N/A;A4=n:1;A5=n:2	{}
+w4-disc-001	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100)		{}
+w4-disc-002	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,0)		{}
+w4-disc-003	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,1)		{}
+w4-disc-004	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,2)		{}
+w4-disc-005	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,3)		{}
+w4-disc-006	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,4)		{}
+w4-disc-007	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),100,100,1)		{}
+w4-disc-008	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),105,100,1)		{}
+w4-disc-009	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),0,100,1)		{}
+w4-disc-010	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,0,1)		{}
+w4-disc-011	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),"97.5",100,1)		{}
+w4-disc-012	F1	normal	1	1	=DISC("2011-01-25",DATE(2011,11,15),97.5,100,1)		{}
+w4-disc-013	F1	normal	1	1	=DISC(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.25,97.5,100,1.9)		{}
+w4-disc-014	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,-1)		{}
+w4-disc-015	F1	normal	1	1	=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,5)		{}
+w4-disc-016	F1	normal	1	1	=DISC(DATE(2011,11,15),DATE(2011,11,15),97.5,100,1)		{}
+w4-disc-017	F1	normal	1	1	=DISC(A1,A2,A3,A4,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A;A4=n:100	{}
+w4-dollarde-001	F1	normal	1	1	=DOLLARDE(1.02,2)		{}
+w4-dollarde-002	F1	normal	1	1	=DOLLARDE(1.02,8)		{}
+w4-dollarde-003	F1	normal	1	1	=DOLLARDE(1.02,16)		{}
+w4-dollarde-004	F1	normal	1	1	=DOLLARDE(1.02,32)		{}
+w4-dollarde-005	F1	normal	1	1	=DOLLARDE(1.02,1)		{}
+w4-dollarde-006	F1	normal	1	1	=DOLLARDE(1.02,2.9)		{}
+w4-dollarde-007	F1	normal	1	1	=DOLLARDE(-1.02,8)		{}
+w4-dollarde-008	F1	normal	1	1	=DOLLARDE(0,8)		{}
+w4-dollarde-009	F1	normal	1	1	=DOLLARDE(1,8)		{}
+w4-dollarde-010	F1	normal	1	1	=DOLLARDE(1000000.125,32)		{}
+w4-dollarde-011	F1	normal	1	1	=DOLLARDE("1.02","8")		{}
+w4-dollarde-012	F1	normal	1	1	=DOLLARDE(TRUE,8)		{}
+w4-dollarde-013	F1	normal	1	1	=DOLLARDE(1.02,0)		{}
+w4-dollarde-014	F1	normal	1	1	=DOLLARDE(1.02,-1)		{}
+w4-dollarde-015	F1	normal	1	1	=DOLLARDE(1.02,0.9)		{}
+w4-dollarde-016	F1	normal	1	1	=DOLLARDE(A1,A2)	A1=f:=1.125;A2=f2:=8	{}
+w4-dollarde-017	F1	normal	1	1	=DOLLARDE(A1,A2)	A1=e:#N/A;A2=n:8	{}
+w4-dollarfr-001	F1	normal	1	1	=DOLLARFR(1.125,2)		{}
+w4-dollarfr-002	F1	normal	1	1	=DOLLARFR(1.125,8)		{}
+w4-dollarfr-003	F1	normal	1	1	=DOLLARFR(1.125,16)		{}
+w4-dollarfr-004	F1	normal	1	1	=DOLLARFR(1.125,32)		{}
+w4-dollarfr-005	F1	normal	1	1	=DOLLARFR(1.125,1)		{}
+w4-dollarfr-006	F1	normal	1	1	=DOLLARFR(1.125,2.9)		{}
+w4-dollarfr-007	F1	normal	1	1	=DOLLARFR(-1.125,8)		{}
+w4-dollarfr-008	F1	normal	1	1	=DOLLARFR(0,8)		{}
+w4-dollarfr-009	F1	normal	1	1	=DOLLARFR(1,8)		{}
+w4-dollarfr-010	F1	normal	1	1	=DOLLARFR(1000000.125,32)		{}
+w4-dollarfr-011	F1	normal	1	1	=DOLLARFR("1.125","8")		{}
+w4-dollarfr-012	F1	normal	1	1	=DOLLARFR(TRUE,8)		{}
+w4-dollarfr-013	F1	normal	1	1	=DOLLARFR(1.125,0)		{}
+w4-dollarfr-014	F1	normal	1	1	=DOLLARFR(1.125,-1)		{}
+w4-dollarfr-015	F1	normal	1	1	=DOLLARFR(1.125,0.9)		{}
+w4-dollarfr-016	F1	normal	1	1	=DOLLARFR(A1,A2)	A1=f:=1.125;A2=f2:=8	{}
+w4-dollarfr-017	F1	normal	1	1	=DOLLARFR(A1,A2)	A1=e:#N/A;A2=n:8	{}
+w4-duration-001	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2)		{}
+w4-duration-002	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,0)		{}
+w4-duration-003	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,1)		{}
+w4-duration-004	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,2)		{}
+w4-duration-005	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,3)		{}
+w4-duration-006	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,4)		{}
+w4-duration-007	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,1,1)		{}
+w4-duration-008	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,4,1)		{}
+w4-duration-009	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0,0.06,2,1)		{}
+w4-duration-010	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0,2,1)		{}
+w4-duration-011	F1	normal	1	1	=DURATION(DATE(2024,2,29),DATE(2029,2,28),0.04,0.05,4,1)		{}
+w4-duration-012	F1	normal	1	1	=DURATION(DATE(2018,7,1)+0.75,DATE(2048,1,1)+0.25,0.05,0.06,2.9,1.9)		{}
+w4-duration-013	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),"0.05",0.06,2,1)		{}
+w4-duration-014	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,"2",1)		{}
+w4-duration-015	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,3,1)		{}
+w4-duration-016	F1	normal	1	1	=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,5)		{}
+w4-duration-017	F1	normal	1	1	=DURATION(A1,A2,A3,A4,A5,A6)	A1=f:=DATE(2018,7,1);A2=f2:=DATE(2048,1,1);A3=e:#N/A;A4=n:0.05;A5=n:0.06;A6=n:2	{}
+w4-edate-001	F1	normal	1	1	=EDATE(DATE(2024,1,31),1)		{}
+w4-edate-002	F1	normal	1	1	=EDATE(DATE(2024,1,31),-1)		{}
+w4-edate-003	F1	normal	1	1	=EDATE(DATE(2024,3,31),-1)		{}
+w4-edate-004	F1	normal	1	1	=EDATE(DATE(2024,2,29),12)		{}
+w4-edate-005	F1	normal	1	1	=EDATE(DATE(2024,2,29),48)		{}
+w4-edate-006	F1	normal	1	1	=EDATE(DATE(2024,2,29),0)		{}
+w4-edate-007	F1	normal	1	1	=EDATE(DATE(2024,1,31),1.9)		{}
+w4-edate-008	F1	normal	1	1	=EDATE(DATE(2024,1,31),-1.9)		{}
+w4-edate-009	F1	normal	1	1	=EDATE(DATE(2024,1,31),"1")		{}
+w4-edate-010	F1	normal	1	1	=EDATE(DATE(2024,1,31),TRUE)		{}
+w4-edate-011	F1	normal	1	1	=EDATE("2024-01-31",1)		{}
+w4-edate-012	F1	normal	1	1	=EDATE(DATE(2024,1,31)+0.9,1)		{}
+w4-edate-013	F1	normal	1	1	=EDATE(DATE(9999,12,31),1)		{}
+w4-edate-014	F1	normal	1	1	=EDATE(DATE(1900,1,1),-1)		{}
+w4-edate-015	F1	normal	1	1	=EDATE(A1,A2)	A1=e:#N/A;A2=n:1	{}
+w4-edate-016	F1	normal	1	1	=EDATE(A1,A2)	A1=f:=DATE(2024,1,31);A2=f2:=1	{}
+w4-edate-017	F1	normal	1	1	=EDATE(A1,A2)	A1=f:=DATE(2024,1,31);A2=blank	{}
+w4-effect-001	F1	normal	1	1	=EFFECT(0.1,12)		{}
+w4-effect-002	F1	normal	1	1	=EFFECT(0,12)		{}
+w4-effect-003	F1	normal	1	1	=EFFECT(-0.1,12)		{}
+w4-effect-004	F1	normal	1	1	=EFFECT(0.1,1)		{}
+w4-effect-005	F1	normal	1	1	=EFFECT(0.1,2)		{}
+w4-effect-006	F1	normal	1	1	=EFFECT(0.1,4)		{}
+w4-effect-007	F1	normal	1	1	=EFFECT(0.1,365)		{}
+w4-effect-008	F1	normal	1	1	=EFFECT(1,12)		{}
+w4-effect-009	F1	normal	1	1	=EFFECT(0.1,12.9)		{}
+w4-effect-010	F1	normal	1	1	=EFFECT(0.1,0.9)		{}
+w4-effect-011	F1	normal	1	1	=EFFECT(0.1,0)		{}
+w4-effect-012	F1	normal	1	1	=EFFECT(0.1,-1)		{}
+w4-effect-013	F1	normal	1	1	=EFFECT("0.1","12")		{}
+w4-effect-014	F1	normal	1	1	=EFFECT(TRUE,12)		{}
+w4-effect-015	F1	normal	1	1	=EFFECT(0.1,1000000)		{}
+w4-effect-016	F1	normal	1	1	=EFFECT(A1,A2)	A1=f:=0.1;A2=f2:=12	{}
+w4-effect-017	F1	normal	1	1	=EFFECT(A1,A2)	A1=e:#N/A;A2=n:12	{}
+w4-fv-001	F1	normal	1	1	=FV(0.05/12,360,-200000)		{}
+w4-fv-002	F1	normal	1	1	=FV(0.05/12,360,-200000,0,0)		{}
+w4-fv-003	F1	normal	1	1	=FV(0.05/12,360,-200000,0,1)		{}
+w4-fv-004	F1	normal	1	1	=FV(0,10,-100,0,0)		{}
+w4-fv-005	F1	normal	1	1	=FV(0.05,10,100,0,0)		{}
+w4-fv-006	F1	normal	1	1	=FV(-0.01,10,-100,0,0)		{}
+w4-fv-007	F1	normal	1	1	=FV(0.05,0,-100,0,0)		{}
+w4-fv-008	F1	normal	1	1	=FV(0.05,10,0,-1000,0)		{}
+w4-fv-009	F1	normal	1	1	=FV(0.05,10,-100,-1000,0)		{}
+w4-fv-010	F1	normal	1	1	=FV(0.05,10.9,-100,0,0)		{}
+w4-fv-011	F1	normal	1	1	=FV("0.05","10","-100","0","0")		{}
+w4-fv-012	F1	normal	1	1	=FV(TRUE,10,-100)		{}
+w4-fv-013	F1	normal	1	1	=FV(0.05,10,-100,0,2)		{}
+w4-fv-014	F1	normal	1	1	=FV(0.05,10,,0,0)		{}
+w4-fv-015	F1	normal	1	1	=FV(A1,A2,A3,A4,A5)	A1=f:=0.05;A2=f2:=10;A3=e:#N/A;A4=n:0;A5=n:0	{}
+w4-fv-016	F1	normal	1	1	=FV(A1,A2,A3)	A1=f:=0.05;A2=f2:=10;A3=n:-100	{}
+w4-fv-017	F1	normal	1	1	=FV(1,1000,-1)		{}
+w4-fvschedule-001	F1	normal	1	1	=FVSCHEDULE(1000,{0.01;0.02;0.03})		{}
+w4-fvschedule-002	F1	normal	1	1	=FVSCHEDULE(1000,A1:A3)	A1=n:0.01;A2=n:0.02;A3=n:0.03	{}
+w4-fvschedule-003	F1	normal	1	1	=FVSCHEDULE(1000,{0;0;0})		{}
+w4-fvschedule-004	F1	normal	1	1	=FVSCHEDULE(1000,{-0.01;-0.02;-0.03})		{}
+w4-fvschedule-005	F1	normal	1	1	=FVSCHEDULE(1000,A1:A3)	A1=n:0.01;A2=blank;A3=n:0.03	{}
+w4-fvschedule-006	F1	normal	1	1	=FVSCHEDULE(1000,A1:A3)	A1=n:0.01;A2=t:abc;A3=n:0.03	{}
+w4-fvschedule-007	F1	normal	1	1	=FVSCHEDULE(1000,A1:A3)	A1=n:0.01;A2=b:1;A3=n:0.03	{}
+w4-fvschedule-008	F1	normal	1	1	=FVSCHEDULE(1000,A1:A3)	A1=n:0.01;A2=e:#N/A;A3=n:0.03	{}
+w4-fvschedule-009	F1	normal	1	1	=FVSCHEDULE(0,{0.1;0.2})		{}
+w4-fvschedule-010	F1	normal	1	1	=FVSCHEDULE(-1000,{0.1;0.2})		{}
+w4-fvschedule-011	F1	normal	1	1	=FVSCHEDULE(1000,"0.1")		{}
+w4-fvschedule-012	F1	normal	1	1	=FVSCHEDULE("1000",{0.1;0.2})		{}
+w4-fvschedule-013	F1	normal	1	1	=FVSCHEDULE(1000,A1:A2)	A1=f:=0.1;A2=f2:=0.2	{}
+w4-fvschedule-014	F1	normal	1	1	=FVSCHEDULE(1000,{1;1;1})		{}
+w4-fvschedule-015	F1	normal	1	1	=FVSCHEDULE(1000,A1:A8)	A1=n:0.001;A2=n:0.002;A3=n:0.003;A4=n:0.004;A5=n:0.005;A6=n:0.006;A7=n:0.007;A8=n:0.008	{}
+w4-fvschedule-016	F1	normal	1	1	=FVSCHEDULE(1000,0.1)		{}
+w4-fvschedule-017	F1	normal	1	1	=FVSCHEDULE(A1,{0.1})	A1=e:#N/A	{}
+w4-hour-001	F1	normal	1	1	=HOUR(0)		{}
+w4-hour-002	F1	normal	1	1	=HOUR(0.5)		{}
+w4-hour-003	F1	normal	1	1	=HOUR(TIME(13,45,30))		{}
+w4-hour-004	F1	normal	1	1	=HOUR(DATE(2024,2,29)+TIME(23,59,59))		{}
+w4-hour-005	F1	normal	1	1	=HOUR(TIME(13,45,30)-1/86400)		{}
+w4-hour-006	F1	normal	1	1	=HOUR(TIME(13,45,30)+0.999/86400)		{}
+w4-hour-007	F1	normal	1	1	=HOUR(-0.5)		{}
+w4-hour-008	F1	normal	1	1	=HOUR("0.5")		{}
+w4-hour-009	F1	normal	1	1	=HOUR("13:45:30")		{}
+w4-hour-010	F1	normal	1	1	=HOUR(TRUE)		{}
+w4-hour-011	F1	normal	1	1	=HOUR(A1)	A1=blank	{}
+w4-hour-012	F1	normal	1	1	=HOUR(A1)	A1=e:#N/A	{}
+w4-hour-013	F1	normal	1	1	=HOUR(2958465)		{}
+w4-hour-014	F1	normal	1	1	=HOUR(DATE(2024,2,29)+0.99999)		{}
+w4-hour-015	F1	normal	1	1	=HOUR(A1)	A1=f:=TIME(7,8,9)	{}
+w4-hour-016	F1	normal	1	1	=HOUR(A1)	A1=f2:=TIME(17,18,19)	{}
+w4-hour-017	F1	normal	1	1	=HOUR(A1+A2)	A1=f:=DATE(2024,2,29);A2=f2:=TIME(6,7,8)	{}
+w4-intrate-001	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100)		{}
+w4-intrate-002	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100,0)		{}
+w4-intrate-003	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100,1)		{}
+w4-intrate-004	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100,2)		{}
+w4-intrate-005	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100,3)		{}
+w4-intrate-006	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100,4)		{}
+w4-intrate-007	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100,100,1)		{}
+w4-intrate-008	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),105,100,1)		{}
+w4-intrate-009	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),0,100,1)		{}
+w4-intrate-010	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,0,1)		{}
+w4-intrate-011	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),"100000",100,1)		{}
+w4-intrate-012	F1	normal	1	1	=INTRATE("2011-01-25",DATE(2011,11,15),100000,100,1)		{}
+w4-intrate-013	F1	normal	1	1	=INTRATE(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.25,100000,100,1.9)		{}
+w4-intrate-014	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100,-1)		{}
+w4-intrate-015	F1	normal	1	1	=INTRATE(DATE(2011,1,25),DATE(2011,11,15),100000,100,5)		{}
+w4-intrate-016	F1	normal	1	1	=INTRATE(DATE(2011,11,15),DATE(2011,11,15),100000,100,1)		{}
+w4-intrate-017	F1	normal	1	1	=INTRATE(A1,A2,A3,A4,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A;A4=n:100	{}
+w4-ipmt-001	F1	normal	1	1	=IPMT(0.05/12,360,200000,1)		{}
+w4-ipmt-002	F1	normal	1	1	=IPMT(0.05/12,360,200000,12)		{}
+w4-ipmt-003	F1	normal	1	1	=IPMT(0.05/12,360,200000,24,0,0)		{}
+w4-ipmt-004	F1	normal	1	1	=IPMT(0.05/12,360,200000,1,0,1)		{}
+w4-ipmt-005	F1	normal	1	1	=IPMT(0,360,200000,1)		{}
+w4-ipmt-006	F1	normal	1	1	=IPMT(-0.01,360,200000,1)		{}
+w4-ipmt-007	F1	normal	1	1	=IPMT(0.05/12,360,200000,0)		{}
+w4-ipmt-008	F1	normal	1	1	=IPMT(0.05/12,360,200000,361)		{}
+w4-ipmt-009	F1	normal	1	1	=IPMT(0.05/12,360,200000,1,-10000,0)		{}
+w4-ipmt-010	F1	normal	1	1	=IPMT(0.05/12,360.9,200000,12.9)		{}
+w4-ipmt-011	F1	normal	1	1	=IPMT("0.05",360,200000,"12")		{}
+w4-ipmt-012	F1	normal	1	1	=IPMT(0.05/12,360,TRUE,1)		{}
+w4-ipmt-013	F1	normal	1	1	=IPMT(0.05/12,360,200000,1,0,2)		{}
+w4-ipmt-014	F1	normal	1	1	=IPMT(0.05/12,360,,1)		{}
+w4-ipmt-015	F1	normal	1	1	=IPMT(A1,A2,A3,A4,A5,A6)	A1=f:=0.05/12;A2=f2:=360;A3=e:#N/A;A4=n:1;A5=n:0;A6=n:0	{}
+w4-ipmt-016	F1	normal	1	1	=IPMT(A1,A2,A3,A4)	A1=f:=0.05/12;A2=f2:=360;A3=n:200000;A4=n:1	{}
+w4-ipmt-017	F1	normal	1	1	=IPMT(0.05/12,1,100,1)		{}
+w4-irr-001	F1	normal	1	1	=IRR(A1:A5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600	{}
+w4-irr-002	F1	normal	1	1	=IRR(A1:A5,0)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600	{}
+w4-irr-003	F1	normal	1	1	=IRR(A1:A5,0.5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600	{}
+w4-irr-004	F1	normal	1	1	=IRR({-1000,300,400,500,600})		{}
+w4-irr-005	F1	normal	1	1	=IRR({-100,110})		{}
+w4-irr-006	F1	normal	1	1	=IRR({-100,0,120})		{}
+w4-irr-007	F1	normal	1	1	=IRR(A1:A4)	A1=n:-100;A2=blank;A3=n:50;A4=n:60	{}
+w4-irr-008	F1	normal	1	1	=IRR(A1:A4)	A1=n:-100;A2=t:abc;A3=n:50;A4=n:60	{}
+w4-irr-009	F1	normal	1	1	=IRR(A1:A4)	A1=n:-100;A2=b:1;A3=n:50;A4=n:60	{}
+w4-irr-010	F1	normal	1	1	=IRR({1,2,3})		{}
+w4-irr-011	F1	normal	1	1	=IRR({-1,-2,-3})		{}
+w4-irr-012	F1	normal	1	1	=IRR({-1,0,1})		{}
+w4-irr-013	F1	normal	1	1	=IRR({-100})		{}
+w4-irr-014	F1	normal	1	1	=IRR({-100,230,-132},0.1)		{}
+w4-irr-015	F1	normal	1	1	=IRR({-100,230,-132},-0.1)		{}
+w4-irr-016	F1	normal	1	1	=IRR(A1:A3)	A1=n:-100;A2=e:#N/A;A3=n:120	{}
+w4-irr-017	F1	normal	1	1	=IRR(A1:A3)	A1=f:=-100;A2=f2:=50;A3=f:=70	{}
+w4-irr-018	F1	normal	1	1	=IRR("100")		{}
+w4-isoweeknum-001	F1	normal	1	1	=ISOWEEKNUM(DATE(2021,1,1))		{}
+w4-isoweeknum-002	F1	normal	1	1	=ISOWEEKNUM(DATE(2021,1,4))		{}
+w4-isoweeknum-003	F1	normal	1	1	=ISOWEEKNUM(DATE(2023,1,1))		{}
+w4-isoweeknum-004	F1	normal	1	1	=ISOWEEKNUM(DATE(2024,12,30))		{}
+w4-isoweeknum-005	F1	normal	1	1	=ISOWEEKNUM(DATE(2025,1,5))		{}
+w4-isoweeknum-006	F1	normal	1	1	=ISOWEEKNUM(DATE(2024,2,29))		{}
+w4-isoweeknum-007	F1	normal	1	1	=ISOWEEKNUM(DATE(2000,1,1))		{}
+w4-isoweeknum-008	F1	normal	1	1	=ISOWEEKNUM(DATE(1900,1,1))		{}
+w4-isoweeknum-009	F1	normal	1	1	=ISOWEEKNUM(DATE(9999,12,31))		{}
+w4-isoweeknum-010	F1	normal	1	1	=ISOWEEKNUM(DATE(2024,2,29)+0.9)		{}
+w4-isoweeknum-011	F1	normal	1	1	=ISOWEEKNUM(45292)		{}
+w4-isoweeknum-012	F1	normal	1	1	=ISOWEEKNUM("45292")		{}
+w4-isoweeknum-013	F1	normal	1	1	=ISOWEEKNUM("2024-02-29")		{}
+w4-isoweeknum-014	F1	normal	1	1	=ISOWEEKNUM(TRUE)		{}
+w4-isoweeknum-015	F1	normal	1	1	=ISOWEEKNUM(A1)	A1=blank	{}
+w4-isoweeknum-016	F1	normal	1	1	=ISOWEEKNUM(A1)	A1=e:#N/A	{}
+w4-isoweeknum-017	F1	normal	1	1	=ISOWEEKNUM(A1)	A1=f:=DATE(2024,12,30);A2=f2:=DATE(2025,1,5)	{}
+w4-ispmt-001	F1	normal	1	1	=ISPMT(0.05,4,20000,1)		{}
+w4-ispmt-002	F1	normal	1	1	=ISPMT(0.05,4,20000,2)		{}
+w4-ispmt-003	F1	normal	1	1	=ISPMT(0.05,4,20000,4)		{}
+w4-ispmt-004	F1	normal	1	1	=ISPMT(0,4,20000,1)		{}
+w4-ispmt-005	F1	normal	1	1	=ISPMT(-0.05,4,20000,1)		{}
+w4-ispmt-006	F1	normal	1	1	=ISPMT(0.05,4.9,20000,1.9)		{}
+w4-ispmt-007	F1	normal	1	1	=ISPMT(0.05,4,20000,0)		{}
+w4-ispmt-008	F1	normal	1	1	=ISPMT(0.05,4,20000,5)		{}
+w4-ispmt-009	F1	normal	1	1	=ISPMT(0.05,4,-20000,1)		{}
+w4-ispmt-010	F1	normal	1	1	=ISPMT("0.05","4","20000","1")		{}
+w4-ispmt-011	F1	normal	1	1	=ISPMT(TRUE,4,20000,1)		{}
+w4-ispmt-012	F1	normal	1	1	=ISPMT(0.05,4,,1)		{}
+w4-ispmt-013	F1	normal	1	1	=ISPMT(0.05,0,20000,1)		{}
+w4-ispmt-014	F1	normal	1	1	=ISPMT(A1,A2,A3,A4)	A1=f:=0.05;A2=f2:=4;A3=e:#N/A;A4=n:1	{}
+w4-ispmt-015	F1	normal	1	1	=ISPMT(A1,A2,A3,A4)	A1=f:=0.05;A2=f2:=4;A3=n:20000;A4=n:1	{}
+w4-ispmt-016	F1	normal	1	1	=ISPMT(1,1000,1,1)		{}
+w4-ispmt-017	F1	normal	1	1	=ISPMT(0.05,4,20000,-1)		{}
+w4-mduration-001	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2)		{}
+w4-mduration-002	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,0)		{}
+w4-mduration-003	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,1)		{}
+w4-mduration-004	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,2)		{}
+w4-mduration-005	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,3)		{}
+w4-mduration-006	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,4)		{}
+w4-mduration-007	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,1,1)		{}
+w4-mduration-008	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,4,1)		{}
+w4-mduration-009	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0,0.06,2,1)		{}
+w4-mduration-010	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0,2,1)		{}
+w4-mduration-011	F1	normal	1	1	=MDURATION(DATE(2024,2,29),DATE(2029,2,28),0.04,0.05,4,1)		{}
+w4-mduration-012	F1	normal	1	1	=MDURATION(DATE(2018,7,1)+0.75,DATE(2048,1,1)+0.25,0.05,0.06,2.9,1.9)		{}
+w4-mduration-013	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),"0.05",0.06,2,1)		{}
+w4-mduration-014	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,"2",1)		{}
+w4-mduration-015	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,3,1)		{}
+w4-mduration-016	F1	normal	1	1	=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,5)		{}
+w4-mduration-017	F1	normal	1	1	=MDURATION(A1,A2,A3,A4,A5,A6)	A1=f:=DATE(2018,7,1);A2=f2:=DATE(2048,1,1);A3=e:#N/A;A4=n:0.05;A5=n:0.06;A6=n:2	{}
+w4-minute-001	F1	normal	1	1	=MINUTE(0)		{}
+w4-minute-002	F1	normal	1	1	=MINUTE(0.5)		{}
+w4-minute-003	F1	normal	1	1	=MINUTE(TIME(13,45,30))		{}
+w4-minute-004	F1	normal	1	1	=MINUTE(DATE(2024,2,29)+TIME(23,59,59))		{}
+w4-minute-005	F1	normal	1	1	=MINUTE(TIME(13,45,30)-1/86400)		{}
+w4-minute-006	F1	normal	1	1	=MINUTE(TIME(13,45,30)+0.999/86400)		{}
+w4-minute-007	F1	normal	1	1	=MINUTE(-0.5)		{}
+w4-minute-008	F1	normal	1	1	=MINUTE("0.5")		{}
+w4-minute-009	F1	normal	1	1	=MINUTE("13:45:30")		{}
+w4-minute-010	F1	normal	1	1	=MINUTE(TRUE)		{}
+w4-minute-011	F1	normal	1	1	=MINUTE(A1)	A1=blank	{}
+w4-minute-012	F1	normal	1	1	=MINUTE(A1)	A1=e:#N/A	{}
+w4-minute-013	F1	normal	1	1	=MINUTE(2958465)		{}
+w4-minute-014	F1	normal	1	1	=MINUTE(DATE(2024,2,29)+0.99999)		{}
+w4-minute-015	F1	normal	1	1	=MINUTE(A1)	A1=f:=TIME(7,8,9)	{}
+w4-minute-016	F1	normal	1	1	=MINUTE(A1)	A1=f2:=TIME(17,18,19)	{}
+w4-minute-017	F1	normal	1	1	=MINUTE(A1+A2)	A1=f:=DATE(2024,2,29);A2=f2:=TIME(6,7,8)	{}
+w4-mirr-001	F1	normal	1	1	=MIRR(A1:A5,0.05,0.08)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600	{}
+w4-mirr-002	F1	normal	1	1	=MIRR(A1:A5,0,0)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600	{}
+w4-mirr-003	F1	normal	1	1	=MIRR(A1:A5,-0.05,0.08)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600	{}
+w4-mirr-004	F1	normal	1	1	=MIRR(A1:A5,0.08,-0.05)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600	{}
+w4-mirr-005	F1	normal	1	1	=MIRR({-1000,300,400,500,600},0.05,0.08)		{}
+w4-mirr-006	F1	normal	1	1	=MIRR(A1:A4,0.05,0.08)	A1=n:-100;A2=blank;A3=n:50;A4=n:60	{}
+w4-mirr-007	F1	normal	1	1	=MIRR(A1:A4,0.05,0.08)	A1=n:-100;A2=t:abc;A3=n:50;A4=n:60	{}
+w4-mirr-008	F1	normal	1	1	=MIRR(A1:A4,0.05,0.08)	A1=n:-100;A2=b:1;A3=n:50;A4=n:60	{}
+w4-mirr-009	F1	normal	1	1	=MIRR({1,2,3},0.05,0.08)		{}
+w4-mirr-010	F1	normal	1	1	=MIRR({-1,-2,-3},0.05,0.08)		{}
+w4-mirr-011	F1	normal	1	1	=MIRR({-100,0,120},0.05,0.08)		{}
+w4-mirr-012	F1	normal	1	1	=MIRR({0,0,0},0.05,0.08)		{}
+w4-mirr-013	F1	normal	1	1	=MIRR(A1:A3,0.05,0.08)	A1=n:-100;A2=e:#N/A;A3=n:120	{}
+w4-mirr-014	F1	normal	1	1	=MIRR(A1:A3,A4,A5)	A1=f:=-100;A2=f2:=50;A3=f:=70;A4=n:0.05;A5=n:0.08	{}
+w4-mirr-015	F1	normal	1	1	=MIRR("100",0.05,0.08)		{}
+w4-mirr-016	F1	normal	1	1	=MIRR({-100,110},TRUE,FALSE)		{}
+w4-mirr-017	F1	normal	1	1	=MIRR({-100,110},0.05,-1)		{}
+w4-mirr-018	F1	normal	1	1	=MIRR({-100,110},0,0.08)		{}
+w4-networkdays-001	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,31))		{}
+w4-networkdays-002	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,1))		{}
+w4-networkdays-003	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,31),DATE(2024,1,1))		{}
+w4-networkdays-004	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,7))		{}
+w4-networkdays-005	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,6),DATE(2024,1,7))		{}
+w4-networkdays-006	F1	normal	1	1	=NETWORKDAYS(A1,A2,A3:A4)	A1=f:=DATE(2024,1,1);A2=f2:=DATE(2024,1,31);A3=n:45292;A4=n:45296	{}
+w4-networkdays-007	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,10),A1:A2)	A1=f:=DATE(2024,1,2);A2=f2:=DATE(2024,1,3)	{}
+w4-networkdays-008	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,10),A1:A2)	A1=n:45292;A2=n:45292	{}
+w4-networkdays-009	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,10),A1)	A1=n:1	{}
+w4-networkdays-010	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,10),A1:A2)	A1=n:45292;A2=blank	{}
+w4-networkdays-011	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,10),A1:A2)	A1=n:45292;A2=t:holiday	{}
+w4-networkdays-012	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,10),{45292,45293})		{}
+w4-networkdays-013	F1	normal	1	1	=NETWORKDAYS("2024-01-01",DATE(2024,1,10))		{}
+w4-networkdays-014	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1),DATE(2024,1,10),A1)	A1=e:#N/A	{}
+w4-networkdays-015	F1	normal	1	1	=NETWORKDAYS(DATE(2024,1,1)+0.9,DATE(2024,1,10)+0.1)		{}
+w4-networkdays-016	F1	normal	1	1	=NETWORKDAYS(DATE(1900,1,1),DATE(1900,1,10))		{}
+w4-networkdays-017	F1	normal	1	1	=NETWORKDAYS(A1,A2)	A1=f:=DATE(2024,1,1);A2=f2:=DATE(2024,1,10)	{}
+w4-networkdays.intl-001	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31))		{}
+w4-networkdays.intl-002	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,31),DATE(2024,1,1))		{}
+w4-networkdays.intl-003	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,1))		{}
+w4-networkdays.intl-004	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),2)		{}
+w4-networkdays.intl-005	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),7)		{}
+w4-networkdays.intl-006	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),11)		{}
+w4-networkdays.intl-007	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),17)		{}
+w4-networkdays.intl-008	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),"0000011")		{}
+w4-networkdays.intl-009	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),"0010001")		{}
+w4-networkdays.intl-010	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),"1111111")		{}
+w4-networkdays.intl-011	F1	normal	1	1	=NETWORKDAYS.INTL(A1,A2,1,A3:A4)	A1=f:=DATE(2024,1,1);A2=f2:=DATE(2024,1,31);A3=n:45292;A4=n:45296	{}
+w4-networkdays.intl-012	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,10),1,{45292,45293})		{}
+w4-networkdays.intl-013	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),"000001")		{}
+w4-networkdays.intl-014	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),"00000x1")		{}
+w4-networkdays.intl-015	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,31),0)		{}
+w4-networkdays.intl-016	F1	normal	1	1	=NETWORKDAYS.INTL(DATE(2024,1,1),DATE(2024,1,10),1,A1)	A1=e:#N/A	{}
+w4-networkdays.intl-017	F1	normal	1	1	=NETWORKDAYS.INTL(A1,A2,1)	A1=f:=DATE(2024,1,1)+0.9;A2=f2:=DATE(2024,1,10)+0.1	{}
+w4-nominal-001	F1	normal	1	1	=NOMINAL(0.1,12)		{}
+w4-nominal-002	F1	normal	1	1	=NOMINAL(0,12)		{}
+w4-nominal-003	F1	normal	1	1	=NOMINAL(-0.1,12)		{}
+w4-nominal-004	F1	normal	1	1	=NOMINAL(0.1,1)		{}
+w4-nominal-005	F1	normal	1	1	=NOMINAL(0.1,2)		{}
+w4-nominal-006	F1	normal	1	1	=NOMINAL(0.1,4)		{}
+w4-nominal-007	F1	normal	1	1	=NOMINAL(0.1,365)		{}
+w4-nominal-008	F1	normal	1	1	=NOMINAL(1,12)		{}
+w4-nominal-009	F1	normal	1	1	=NOMINAL(0.1,12.9)		{}
+w4-nominal-010	F1	normal	1	1	=NOMINAL(0.1,0.9)		{}
+w4-nominal-011	F1	normal	1	1	=NOMINAL(0.1,0)		{}
+w4-nominal-012	F1	normal	1	1	=NOMINAL(0.1,-1)		{}
+w4-nominal-013	F1	normal	1	1	=NOMINAL("0.1","12")		{}
+w4-nominal-014	F1	normal	1	1	=NOMINAL(TRUE,12)		{}
+w4-nominal-015	F1	normal	1	1	=NOMINAL(0.1,1000000)		{}
+w4-nominal-016	F1	normal	1	1	=NOMINAL(A1,A2)	A1=f:=0.1;A2=f2:=12	{}
+w4-nominal-017	F1	normal	1	1	=NOMINAL(A1,A2)	A1=e:#N/A;A2=n:12	{}
+w4-nper-001	F1	normal	1	1	=NPER(0.05/12,-200000,2000000)		{}
+w4-nper-002	F1	normal	1	1	=NPER(0.05/12,-200000,2000000,0,0)		{}
+w4-nper-003	F1	normal	1	1	=NPER(0.05/12,-200000,2000000,0,1)		{}
+w4-nper-004	F1	normal	1	1	=NPER(0,-200000,2000000)		{}
+w4-nper-005	F1	normal	1	1	=NPER(0.05/12,-200000,2000000,-500000,0)		{}
+w4-nper-006	F1	normal	1	1	=NPER(0.05/12,0,2000000)		{}
+w4-nper-007	F1	normal	1	1	=NPER(0.05/12,-200000,0,-2000000)		{}
+w4-nper-008	F1	normal	1	1	=NPER(-0.01,-100,1000)		{}
+w4-nper-009	F1	normal	1	1	=NPER("0.05","-200000","2000000")		{}
+w4-nper-010	F1	normal	1	1	=NPER(0.05/12,-200000,TRUE)		{}
+w4-nper-011	F1	normal	1	1	=NPER(0.05/12.9,-200000.9,2000000.9)		{}
+w4-nper-012	F1	normal	1	1	=NPER(0.05/12,-200000,2000000,0,2)		{}
+w4-nper-013	F1	normal	1	1	=NPER(-1,-100,1000)		{}
+w4-nper-014	F1	normal	1	1	=NPER(0.05/12,-200000,2000000,,)		{}
+w4-nper-015	F1	normal	1	1	=NPER(A1,A2,A3,A4,A5)	A1=f:=0.05/12;A2=f2:=-200000;A3=e:#N/A;A4=n:0;A5=n:0	{}
+w4-nper-016	F1	normal	1	1	=NPER(A1,A2,A3)	A1=f:=0.05/12;A2=f2:=-200000;A3=n:2000000	{}
+w4-nper-017	F1	normal	1	1	=NPER(1,-1,1)		{}
+w4-npv-001	F1	normal	1	1	=NPV(0.1,100,200,300)		{}
+w4-npv-002	F1	normal	1	1	=NPV(0.1,A1:A3)	A1=n:100;A2=n:200;A3=n:300	{}
+w4-npv-003	F1	normal	1	1	=NPV(0.1,A1:A4)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500	{}
+w4-npv-004	F1	normal	1	1	=NPV(0,100,200,300)		{}
+w4-npv-005	F1	normal	1	1	=NPV(-0.1,100,200,300)		{}
+w4-npv-006	F1	normal	1	1	=NPV(0.1,A1:A4)	A1=n:100;A2=blank;A3=n:300;A4=n:400	{}
+w4-npv-007	F1	normal	1	1	=NPV(0.1,A1:A4)	A1=n:100;A2=t:abc;A3=n:300;A4=n:400	{}
+w4-npv-008	F1	normal	1	1	=NPV(0.1,A1:A4)	A1=n:100;A2=b:1;A3=n:300;A4=n:400	{}
+w4-npv-009	F1	normal	1	1	=NPV(0.1,{100,200,300})		{}
+w4-npv-010	F1	normal	1	1	=NPV(0.1,0,0,0)		{}
+w4-npv-011	F1	normal	1	1	=NPV(0.1,A1:A3)	A1=n:100;A2=e:#N/A;A3=n:300	{}
+w4-npv-012	F1	normal	1	1	=NPV(A1,A2:A4)	A1=f:=0.1;A2=f2:=100;A3=f:=200;A4=f:=300	{}
+w4-npv-013	F1	normal	1	1	=NPV("0.1",100,200)		{}
+w4-npv-014	F1	normal	1	1	=NPV(TRUE,100,200)		{}
+w4-npv-015	F1	normal	1	1	=NPV(0.1,100.9,200.1)		{}
+w4-npv-016	F1	normal	1	1	=NPV(A1,A2:A4)	A1=n:0.1;A2=n:100;A3=n:200;A4=blank	{}
+w4-npv-017	F1	normal	1	1	=NPV(0.1,"100",200)		{}
+w4-oddfprice-001	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,1)		{}
+w4-oddfprice-002	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2)		{}
+w4-oddfprice-003	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,0)		{}
+w4-oddfprice-004	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,2)		{}
+w4-oddfprice-005	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,3)		{}
+w4-oddfprice-006	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,4)		{}
+w4-oddfprice-007	F1	normal	1	1	=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0.05,0.06,100,1,1)		{}
+w4-oddfprice-008	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0.05,0.06,100,4,1)		{}
+w4-oddfprice-009	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0,0.06,100,2,1)		{}
+w4-oddfprice-010	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,1)		{}
+w4-oddfprice-011	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),-0.05,0.06,100,2,1)		{}
+w4-oddfprice-012	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,-0.06,100,2,1)		{}
+w4-oddfprice-013	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15)+0.75,DATE(2023,10,15)+0.25,DATE(2020,1,15),DATE(2020,10,15)+0.5,0.05,0.06,100,2.9,1.9)		{}
+w4-oddfprice-014	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),"0.05",0.06,100,2,1)		{}
+w4-oddfprice-015	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,"0.06",100,2,1)		{}
+w4-oddfprice-016	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,3,1)		{}
+w4-oddfprice-017	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,5)		{}
+w4-oddfprice-018	F1	normal	1	1	=ODDFPRICE(A1,A2,A3,A4,A5,A6,A7,A8)	A1=f:=DATE(2020,3,15);A2=f2:=DATE(2023,10,15);A3=e:#N/A;A4=n:1;A5=n:0.05;A6=n:0.06;A7=n:100;A8=n:2;A9=n:1	{}
+w4-oddfyield-001	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,2,1)		{}
+w4-oddfyield-002	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,2)		{}
+w4-oddfyield-003	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,2,0)		{}
+w4-oddfyield-004	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,2,2)		{}
+w4-oddfyield-005	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,2,3)		{}
+w4-oddfyield-006	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,2,4)		{}
+w4-oddfyield-007	F1	normal	1	1	=ODDFYIELD(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0.05,99.5,100,1,1)		{}
+w4-oddfyield-008	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0.05,99.5,100,4,1)		{}
+w4-oddfyield-009	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0,99.5,100,2,1)		{}
+w4-oddfyield-010	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,100,100,2,1)		{}
+w4-oddfyield-011	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),-0.05,99.5,100,2,1)		{}
+w4-oddfyield-012	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,1)		{}
+w4-oddfyield-013	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15)+0.75,DATE(2023,10,15)+0.25,DATE(2020,1,15),DATE(2020,10,15)+0.5,0.05,99.5,100,2.9,1.9)		{}
+w4-oddfyield-014	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),"0.05",99.5,100,2,1)		{}
+w4-oddfyield-015	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,"99.5",100,2,1)		{}
+w4-oddfyield-016	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,3,1)		{}
+w4-oddfyield-017	F1	normal	1	1	=ODDFYIELD(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,99.5,100,2,5)		{}
+w4-oddfyield-018	F1	normal	1	1	=ODDFYIELD(A1,A2,A3,A4,A5,A6,A7,A8,A9)	A1=f:=DATE(2020,3,15);A2=f2:=DATE(2023,10,15);A3=e:#N/A;A4=n:1;A5=n:0.05;A6=n:99.5;A7=n:100;A8=n:2;A9=n:1	{}
+w4-oddlprice-001	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2,1)		{}
+w4-oddlprice-002	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2)		{}
+w4-oddlprice-003	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2,0)		{}
+w4-oddlprice-004	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2,2)		{}
+w4-oddlprice-005	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2,3)		{}
+w4-oddlprice-006	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2,4)		{}
+w4-oddlprice-007	F1	normal	1	1	=ODDLPRICE(DATE(2008,7,7),DATE(2009,6,15),DATE(2008,6,15),0.0375,0.0405,100,1,1)		{}
+w4-oddlprice-008	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,7,15),DATE(2008,1,15),0.0375,0.0405,100,4,1)		{}
+w4-oddlprice-009	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0,0.0405,100,2,1)		{}
+w4-oddlprice-010	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0,100,2,1)		{}
+w4-oddlprice-011	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),-0.0375,0.0405,100,2,1)		{}
+w4-oddlprice-012	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,-0.0405,100,2,1)		{}
+w4-oddlprice-013	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7)+0.75,DATE(2008,6,15)+0.25,DATE(2007,10,15)+0.5,0.0375,0.0405,100,2.9,1.9)		{}
+w4-oddlprice-014	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),"0.0375",0.0405,100,2,1)		{}
+w4-oddlprice-015	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,"0.0405",100,2,1)		{}
+w4-oddlprice-016	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,3,1)		{}
+w4-oddlprice-017	F1	normal	1	1	=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2,5)		{}
+w4-oddlprice-018	F1	normal	1	1	=ODDLPRICE(A1,A2,A3,A4,A5,A6,A7)	A1=f:=DATE(2008,2,7);A2=f2:=DATE(2008,6,15);A3=e:#N/A;A4=n:0.0375;A5=n:0.0405;A6=n:100;A7=n:2;A8=n:1	{}
+w4-oddlyield-001	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,2,1)		{}
+w4-oddlyield-002	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,2)		{}
+w4-oddlyield-003	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,2,0)		{}
+w4-oddlyield-004	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,2,2)		{}
+w4-oddlyield-005	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,2,3)		{}
+w4-oddlyield-006	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,2,4)		{}
+w4-oddlyield-007	F1	normal	1	1	=ODDLYIELD(DATE(2008,7,7),DATE(2009,6,15),DATE(2008,6,15),0.0375,998.75,100,1,1)		{}
+w4-oddlyield-008	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,7,15),DATE(2008,1,15),0.0375,998.75,100,4,1)		{}
+w4-oddlyield-009	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0,998.75,100,2,1)		{}
+w4-oddlyield-010	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,100,100,2,1)		{}
+w4-oddlyield-011	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),-0.0375,998.75,100,2,1)		{}
+w4-oddlyield-012	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0,100,2,1)		{}
+w4-oddlyield-013	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7)+0.75,DATE(2008,6,15)+0.25,DATE(2007,10,15)+0.5,0.0375,998.75,100,2.9,1.9)		{}
+w4-oddlyield-014	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),"0.0375",998.75,100,2,1)		{}
+w4-oddlyield-015	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,"998.75",100,2,1)		{}
+w4-oddlyield-016	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,3,1)		{}
+w4-oddlyield-017	F1	normal	1	1	=ODDLYIELD(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,998.75,100,2,5)		{}
+w4-oddlyield-018	F1	normal	1	1	=ODDLYIELD(A1,A2,A3,A4,A5,A6,A7,A8)	A1=f:=DATE(2008,2,7);A2=f2:=DATE(2008,6,15);A3=e:#N/A;A4=n:0.0375;A5=n:998.75;A6=n:100;A7=n:2;A8=n:1	{}
+w4-pduration-001	F1	normal	1	1	=PDURATION(0.05,1000,2000)		{}
+w4-pduration-002	F1	normal	1	1	=PDURATION(0,1000,2000)		{}
+w4-pduration-003	F1	normal	1	1	=PDURATION(-0.05,1000,500)		{}
+w4-pduration-004	F1	normal	1	1	=PDURATION(0.05,1000,1000)		{}
+w4-pduration-005	F1	normal	1	1	=PDURATION(0.05,0,2000)		{}
+w4-pduration-006	F1	normal	1	1	=PDURATION(0.05,1000,0)		{}
+w4-pduration-007	F1	normal	1	1	=PDURATION(-1,1000,2000)		{}
+w4-pduration-008	F1	normal	1	1	=PDURATION("0.05","1000","2000")		{}
+w4-pduration-009	F1	normal	1	1	=PDURATION(TRUE,1000,2000)		{}
+w4-pduration-010	F1	normal	1	1	=PDURATION(0.05,1000.9,2000.1)		{}
+w4-pduration-011	F1	normal	1	1	=PDURATION(1,1,2)		{}
+w4-pduration-012	F1	normal	1	1	=PDURATION(0.000001,1000,2000)		{}
+w4-pduration-013	F1	normal	1	1	=PDURATION(0.05,-1000,-2000)		{}
+w4-pduration-014	F1	normal	1	1	=PDURATION(0.05,1000,-2000)		{}
+w4-pduration-015	F1	normal	1	1	=PDURATION(A1,A2,A3)	A1=f:=0.05;A2=f2:=1000;A3=e:#N/A	{}
+w4-pduration-016	F1	normal	1	1	=PDURATION(A1,A2,A3)	A1=f:=0.05;A2=f2:=1000;A3=n:2000	{}
+w4-pduration-017	F1	normal	1	1	=PDURATION(0.05,,2000)		{}
+w4-pmt-001	F1	normal	1	1	=PMT(0.05/12,360,200000)		{}
+w4-pmt-002	F1	normal	1	1	=PMT(0.05/12,360,200000,0,0)		{}
+w4-pmt-003	F1	normal	1	1	=PMT(0.05/12,360,200000,0,1)		{}
+w4-pmt-004	F1	normal	1	1	=PMT(0,10,1000)		{}
+w4-pmt-005	F1	normal	1	1	=PMT(0.05,10,-1000)		{}
+w4-pmt-006	F1	normal	1	1	=PMT(-0.05,10,1000)		{}
+w4-pmt-007	F1	normal	1	1	=PMT(0.05,0,1000)		{}
+w4-pmt-008	F1	normal	1	1	=PMT(0.05,10,0,1000)		{}
+w4-pmt-009	F1	normal	1	1	=PMT(0.05,10,1000,-500)		{}
+w4-pmt-010	F1	normal	1	1	=PMT(0.05,10.9,1000)		{}
+w4-pmt-011	F1	normal	1	1	=PMT("0.05","10","1000","0","0")		{}
+w4-pmt-012	F1	normal	1	1	=PMT(TRUE,10,1000)		{}
+w4-pmt-013	F1	normal	1	1	=PMT(0.05,10,1000,0,2)		{}
+w4-pmt-014	F1	normal	1	1	=PMT(0.05,10,,0,0)		{}
+w4-pmt-015	F1	normal	1	1	=PMT(A1,A2,A3,A4,A5)	A1=f:=0.05/12;A2=f2:=360;A3=e:#N/A;A4=n:0;A5=n:0	{}
+w4-pmt-016	F1	normal	1	1	=PMT(A1,A2,A3)	A1=f:=0.05/12;A2=f2:=360;A3=n:200000	{}
+w4-pmt-017	F1	normal	1	1	=PMT(1,1000,1)		{}
+w4-ppmt-001	F1	normal	1	1	=PPMT(0.05/12,360,200000,1)		{}
+w4-ppmt-002	F1	normal	1	1	=PPMT(0.05/12,360,200000,12)		{}
+w4-ppmt-003	F1	normal	1	1	=PPMT(0.05/12,360,200000,360)		{}
+w4-ppmt-004	F1	normal	1	1	=PPMT(0.05/12,360,200000,1,0,1)		{}
+w4-ppmt-005	F1	normal	1	1	=PPMT(0,360,200000,1)		{}
+w4-ppmt-006	F1	normal	1	1	=PPMT(-0.05/12,360,200000,1)		{}
+w4-ppmt-007	F1	normal	1	1	=PPMT(0.05/12,360,200000,0)		{}
+w4-ppmt-008	F1	normal	1	1	=PPMT(0.05/12,360,200000,361)		{}
+w4-ppmt-009	F1	normal	1	1	=PPMT(0.05/12,360,200000,1,-10000,0)		{}
+w4-ppmt-010	F1	normal	1	1	=PPMT(0.05/12,360.9,200000,12.9)		{}
+w4-ppmt-011	F1	normal	1	1	=PPMT("0.05",360,200000,"12")		{}
+w4-ppmt-012	F1	normal	1	1	=PPMT(0.05/12,360,TRUE,1)		{}
+w4-ppmt-013	F1	normal	1	1	=PPMT(0.05/12,360,200000,1,0,2)		{}
+w4-ppmt-014	F1	normal	1	1	=PPMT(0.05/12,360,,1)		{}
+w4-ppmt-015	F1	normal	1	1	=PPMT(A1,A2,A3,A4,A5,A6)	A1=f:=0.05/12;A2=f2:=360;A3=e:#N/A;A4=n:1;A5=n:0;A6=n:0	{}
+w4-ppmt-016	F1	normal	1	1	=PPMT(A1,A2,A3,A4)	A1=f:=0.05/12;A2=f2:=360;A3=n:200000;A4=n:1	{}
+w4-ppmt-017	F1	normal	1	1	=PPMT(0.05/12,1,100,1)		{}
+w4-price-001	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,2,1)		{}
+w4-price-002	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,2)		{}
+w4-price-003	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,2,0)		{}
+w4-price-004	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,2,2)		{}
+w4-price-005	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,2,3)		{}
+w4-price-006	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,2,4)		{}
+w4-price-007	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,1,1)		{}
+w4-price-008	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,4,1)		{}
+w4-price-009	F1	normal	1	1	=PRICE(DATE(2018,1,1)+0.75,DATE(2028,1,1),0.05,0.06,100,2,1)		{}
+w4-price-010	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0,0.06,100,2,1)		{}
+w4-price-011	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0,100,2,1)		{}
+w4-price-012	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),-0.05,0.06,100,2,1)		{}
+w4-price-013	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,-0.06,100,2,1)		{}
+w4-price-014	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,3,1)		{}
+w4-price-015	F1	normal	1	1	=PRICE(DATE(2018,7,1),DATE(2028,1,1),0.05,0.06,100,2,5)		{}
+w4-price-016	F1	normal	1	1	=PRICE(DATE(2028,1,1),DATE(2028,1,1),0.05,0.06,100,2,1)		{}
+w4-price-017	F1	normal	1	1	=PRICE(A1,A2,A3,A4,A5,A6,A7)	A1=f:=DATE(2018,7,1);A2=f2:=DATE(2028,1,1);A3=e:#N/A;A4=n:0.06;A5=n:100;A6=n:2;A7=n:1	{}
+w4-pricedisc-001	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100)		{}
+w4-pricedisc-002	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100,0)		{}
+w4-pricedisc-003	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100,1)		{}
+w4-pricedisc-004	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100,2)		{}
+w4-pricedisc-005	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100,3)		{}
+w4-pricedisc-006	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100,4)		{}
+w4-pricedisc-007	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),100,100,1)		{}
+w4-pricedisc-008	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),105,100,1)		{}
+w4-pricedisc-009	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0,100,1)		{}
+w4-pricedisc-010	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,0,1)		{}
+w4-pricedisc-011	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),"0.05",100,1)		{}
+w4-pricedisc-012	F1	normal	1	1	=PRICEDISC("2011-01-25",DATE(2011,11,15),0.05,100,1)		{}
+w4-pricedisc-013	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.25,0.05,100,1.9)		{}
+w4-pricedisc-014	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100,-1)		{}
+w4-pricedisc-015	F1	normal	1	1	=PRICEDISC(DATE(2011,1,25),DATE(2011,11,15),0.05,100,5)		{}
+w4-pricedisc-016	F1	normal	1	1	=PRICEDISC(DATE(2011,11,15),DATE(2011,11,15),0.05,100,1)		{}
+w4-pricedisc-017	F1	normal	1	1	=PRICEDISC(A1,A2,A3,A4,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A;A4=n:100	{}
+w4-pricemat-001	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,1)		{}
+w4-pricemat-002	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06)		{}
+w4-pricemat-003	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,0)		{}
+w4-pricemat-004	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,2)		{}
+w4-pricemat-005	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,3)		{}
+w4-pricemat-006	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,4)		{}
+w4-pricemat-007	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2011,1,25),0.05,0.06,1)		{}
+w4-pricemat-008	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0,0.06,1)		{}
+w4-pricemat-009	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0,1)		{}
+w4-pricemat-010	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),-0.05,0.06,1)		{}
+w4-pricemat-011	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,-0.06,1)		{}
+w4-pricemat-012	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,-1)		{}
+w4-pricemat-013	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,5)		{}
+w4-pricemat-014	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2011,2,1),0.05,0.06,1)		{}
+w4-pricemat-015	F1	normal	1	1	=PRICEMAT(DATE(2011,11,15),DATE(2011,11,15),DATE(2010,11,15),0.05,0.06,1)		{}
+w4-pricemat-016	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),"0.05","0.06",1)		{}
+w4-pricemat-017	F1	normal	1	1	=PRICEMAT(DATE(2011,1,25)+0.9,DATE(2011,11,15)+0.1,DATE(2010,11,15)+0.5,0.05,0.06,1.9)		{}
+w4-pricemat-018	F1	normal	1	1	=PRICEMAT(A1,A2,A3,A4,A5,A6)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A;A4=n:0.05;A5=n:0.06;A6=n:1	{}
+w4-pv-001	F1	normal	1	1	=PV(0.05/12,360,-200000)		{}
+w4-pv-002	F1	normal	1	1	=PV(0.05/12,360,-200000,0,0)		{}
+w4-pv-003	F1	normal	1	1	=PV(0.05/12,360,-200000,0,1)		{}
+w4-pv-004	F1	normal	1	1	=PV(0,10,-1000)		{}
+w4-pv-005	F1	normal	1	1	=PV(0.05,10,1000)		{}
+w4-pv-006	F1	normal	1	1	=PV(-0.05,10,-1000)		{}
+w4-pv-007	F1	normal	1	1	=PV(0.05,0,-1000)		{}
+w4-pv-008	F1	normal	1	1	=PV(0.05,10,0,-1000)		{}
+w4-pv-009	F1	normal	1	1	=PV(0.05,10,-1000,-500)		{}
+w4-pv-010	F1	normal	1	1	=PV(0.05,10.9,-1000)		{}
+w4-pv-011	F1	normal	1	1	=PV("0.05","10","-1000","0","0")		{}
+w4-pv-012	F1	normal	1	1	=PV(TRUE,10,-1000)		{}
+w4-pv-013	F1	normal	1	1	=PV(0.05,10,-1000,0,2)		{}
+w4-pv-014	F1	normal	1	1	=PV(0.05,10,,-1000,0)		{}
+w4-pv-015	F1	normal	1	1	=PV(A1,A2,A3,A4,A5)	A1=f:=0.05/12;A2=f2:=360;A3=e:#N/A;A4=n:0;A5=n:0	{}
+w4-pv-016	F1	normal	1	1	=PV(A1,A2,A3)	A1=f:=0.05/12;A2=f2:=360;A3=n:-200000	{}
+w4-pv-017	F1	normal	1	1	=PV(1,1000,-1)		{}
+w4-rate-001	F1	normal	1	1	=RATE(360,-200000,2000000)		{}
+w4-rate-002	F1	normal	1	1	=RATE(360,-200000,2000000,0,0,0.1)		{}
+w4-rate-003	F1	normal	1	1	=RATE(360,-200000,2000000,0,1,0.1)		{}
+w4-rate-004	F1	normal	1	1	=RATE(10,-100,1000,0,0,0)		{}
+w4-rate-005	F1	normal	1	1	=RATE(10,-100,1000,0,0,0.5)		{}
+w4-rate-006	F1	normal	1	1	=RATE(10,-100,1000,0,0,-0.5)		{}
+w4-rate-007	F1	normal	1	1	=RATE(10,0,0,1000)		{}
+w4-rate-008	F1	normal	1	1	=RATE(10,-10,0,1000)		{}
+w4-rate-009	F1	normal	1	1	=RATE(10,-100,1000,-500)		{}
+w4-rate-010	F1	normal	1	1	=RATE(-0.01,-100,1000)		{}
+w4-rate-011	F1	normal	1	1	=RATE("10","-100","1000","0","0","0.1")		{}
+w4-rate-012	F1	normal	1	1	=RATE(10,-100,TRUE)		{}
+w4-rate-013	F1	normal	1	1	=RATE(10.9,-100.9,1000.9)		{}
+w4-rate-014	F1	normal	1	1	=RATE(10,-100,1000,0,2)		{}
+w4-rate-015	F1	normal	1	1	=RATE(1,0,100,0)		{}
+w4-rate-016	F1	normal	1	1	=RATE(A1,A2,A3,A4,A5,A6)	A1=f:=10;A2=f2:=-100;A3=e:#N/A;A4=n:0;A5=n:0;A6=n:0.1	{}
+w4-rate-017	F1	normal	1	1	=RATE(A1,A2,A3)	A1=f:=10;A2=f2:=-100;A3=n:1000	{}
+w4-received-001	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100)		{}
+w4-received-002	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100,0)		{}
+w4-received-003	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100,1)		{}
+w4-received-004	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100,2)		{}
+w4-received-005	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100,3)		{}
+w4-received-006	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100,4)		{}
+w4-received-007	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),100,100,1)		{}
+w4-received-008	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),105,100,1)		{}
+w4-received-009	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0,100,1)		{}
+w4-received-010	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,0,1)		{}
+w4-received-011	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),"0.05",100,1)		{}
+w4-received-012	F1	normal	1	1	=RECEIVED("2011-01-25",DATE(2011,11,15),0.05,100,1)		{}
+w4-received-013	F1	normal	1	1	=RECEIVED(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.25,0.05,100,1.9)		{}
+w4-received-014	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100,-1)		{}
+w4-received-015	F1	normal	1	1	=RECEIVED(DATE(2011,1,25),DATE(2011,11,15),0.05,100,5)		{}
+w4-received-016	F1	normal	1	1	=RECEIVED(DATE(2011,11,15),DATE(2011,11,15),0.05,100,1)		{}
+w4-received-017	F1	normal	1	1	=RECEIVED(A1,A2,A3,A4,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A;A4=n:100	{}
+w4-rri-001	F1	normal	1	1	=RRI(10,1000,2000)		{}
+w4-rri-002	F1	normal	1	1	=RRI(1,1000,2000)		{}
+w4-rri-003	F1	normal	1	1	=RRI(0,1000,2000)		{}
+w4-rri-004	F1	normal	1	1	=RRI(10,1000,1000)		{}
+w4-rri-005	F1	normal	1	1	=RRI(10,1000,500)		{}
+w4-rri-006	F1	normal	1	1	=RRI(10.9,1000.9,2000.1)		{}
+w4-rri-007	F1	normal	1	1	=RRI("10","1000","2000")		{}
+w4-rri-008	F1	normal	1	1	=RRI(TRUE,1000,2000)		{}
+w4-rri-009	F1	normal	1	1	=RRI(10,0,2000)		{}
+w4-rri-010	F1	normal	1	1	=RRI(10,1000,0)		{}
+w4-rri-011	F1	normal	1	1	=RRI(-1,1000,2000)		{}
+w4-rri-012	F1	normal	1	1	=RRI(10,-1000,-2000)		{}
+w4-rri-013	F1	normal	1	1	=RRI(1000000,1,2)		{}
+w4-rri-014	F1	normal	1	1	=RRI(A1,A2,A3)	A1=f:=10;A2=f2:=1000;A3=e:#N/A	{}
+w4-rri-015	F1	normal	1	1	=RRI(A1,A2,A3)	A1=f:=10;A2=f2:=1000;A3=n:2000	{}
+w4-rri-016	F1	normal	1	1	=RRI(10,,2000)		{}
+w4-rri-017	F1	normal	1	1	=RRI(10,1000,-2000)		{}
+w4-second-001	F1	normal	1	1	=SECOND(0)		{}
+w4-second-002	F1	normal	1	1	=SECOND(0.5)		{}
+w4-second-003	F1	normal	1	1	=SECOND(TIME(13,45,30))		{}
+w4-second-004	F1	normal	1	1	=SECOND(DATE(2024,2,29)+TIME(23,59,59))		{}
+w4-second-005	F1	normal	1	1	=SECOND(TIME(13,45,59)+0.5/86400)		{}
+w4-second-006	F1	normal	1	1	=SECOND(TIME(13,45,59)+0.999/86400)		{}
+w4-second-007	F1	normal	1	1	=SECOND(-0.5)		{}
+w4-second-008	F1	normal	1	1	=SECOND("0.5")		{}
+w4-second-009	F1	normal	1	1	=SECOND("13:45:30")		{}
+w4-second-010	F1	normal	1	1	=SECOND(TRUE)		{}
+w4-second-011	F1	normal	1	1	=SECOND(A1)	A1=blank	{}
+w4-second-012	F1	normal	1	1	=SECOND(A1)	A1=e:#N/A	{}
+w4-second-013	F1	normal	1	1	=SECOND(2958465)		{}
+w4-second-014	F1	normal	1	1	=SECOND(DATE(2024,2,29)+0.99999)		{}
+w4-second-015	F1	normal	1	1	=SECOND(A1)	A1=f:=TIME(7,8,9)	{}
+w4-second-016	F1	normal	1	1	=SECOND(A1)	A1=f2:=TIME(17,18,19)	{}
+w4-second-017	F1	normal	1	1	=SECOND(A1+A2)	A1=f:=DATE(2024,2,29);A2=f2:=TIME(6,7,8)	{}
+w4-sln-001	F1	normal	1	1	=SLN(24000,3000,10)		{}
+w4-sln-002	F1	normal	1	1	=SLN(24000,0,10)		{}
+w4-sln-003	F1	normal	1	1	=SLN(3000,3000,10)		{}
+w4-sln-004	F1	normal	1	1	=SLN(0,0,10)		{}
+w4-sln-005	F1	normal	1	1	=SLN(24000,3000,1)		{}
+w4-sln-006	F1	normal	1	1	=SLN(24000,3000,10.9)		{}
+w4-sln-007	F1	normal	1	1	=SLN("24000","3000","10")		{}
+w4-sln-008	F1	normal	1	1	=SLN(TRUE,3000,10)		{}
+w4-sln-009	F1	normal	1	1	=SLN(24000,TRUE,10)		{}
+w4-sln-010	F1	normal	1	1	=SLN(24000,3000,0)		{}
+w4-sln-011	F1	normal	1	1	=SLN(24000,3000,-1)		{}
+w4-sln-012	F1	normal	1	1	=SLN(-24000,3000,10)		{}
+w4-sln-013	F1	normal	1	1	=SLN(24000,-3000,10)		{}
+w4-sln-014	F1	normal	1	1	=SLN(1000000000,1,3)		{}
+w4-sln-015	F1	normal	1	1	=SLN(A1,A2,A3)	A1=f:=24000;A2=f2:=3000;A3=e:#N/A	{}
+w4-sln-016	F1	normal	1	1	=SLN(A1,A2,A3)	A1=f:=24000;A2=f2:=3000;A3=n:10	{}
+w4-sln-017	F1	normal	1	1	=SLN(24000,,10)		{}
+w4-syd-001	F1	normal	1	1	=SYD(24000,3000,10,1)		{}
+w4-syd-002	F1	normal	1	1	=SYD(24000,3000,10,2)		{}
+w4-syd-003	F1	normal	1	1	=SYD(24000,3000,10,10)		{}
+w4-syd-004	F1	normal	1	1	=SYD(24000,3000,1,1)		{}
+w4-syd-005	F1	normal	1	1	=SYD(24000,0,10,5)		{}
+w4-syd-006	F1	normal	1	1	=SYD(3000,3000,10,1)		{}
+w4-syd-007	F1	normal	1	1	=SYD(24000,3000,10.9,5.9)		{}
+w4-syd-008	F1	normal	1	1	=SYD("24000","3000","10","1")		{}
+w4-syd-009	F1	normal	1	1	=SYD(TRUE,3000,10,1)		{}
+w4-syd-010	F1	normal	1	1	=SYD(24000,3000,0,1)		{}
+w4-syd-011	F1	normal	1	1	=SYD(24000,3000,10,0)		{}
+w4-syd-012	F1	normal	1	1	=SYD(24000,3000,10,11)		{}
+w4-syd-013	F1	normal	1	1	=SYD(-24000,3000,10,1)		{}
+w4-syd-014	F1	normal	1	1	=SYD(A1,A2,A3,A4)	A1=f:=24000;A2=f2:=3000;A3=e:#N/A;A4=n:1	{}
+w4-syd-015	F1	normal	1	1	=SYD(A1,A2,A3,A4)	A1=f:=24000;A2=f2:=3000;A3=n:10;A4=n:1	{}
+w4-syd-016	F1	normal	1	1	=SYD(1000000000,1,3,2)		{}
+w4-syd-017	F1	normal	1	1	=SYD(24000,,10,1)		{}
+w4-tbilleq-001	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),0.0914)		{}
+w4-tbilleq-002	F1	normal	1	1	=TBILLEQ(DATE(2024,1,2),DATE(2024,1,3),0.05)		{}
+w4-tbilleq-003	F1	normal	1	1	=TBILLEQ(DATE(2024,1,1),DATE(2024,1,31),0.05)		{}
+w4-tbilleq-004	F1	normal	1	1	=TBILLEQ(DATE(2024,1,1),DATE(2024,3,31),0.06)		{}
+w4-tbilleq-005	F1	normal	1	1	=TBILLEQ(DATE(2024,1,1),DATE(2024,12,31),0.07)		{}
+w4-tbilleq-006	F1	normal	1	1	=TBILLEQ(DATE(2023,1,1),DATE(2024,1,1),0.08)		{}
+w4-tbilleq-007	F1	normal	1	1	=TBILLEQ(DATE(2023,1,1),DATE(2024,1,2),0.09)		{}
+w4-tbilleq-008	F1	normal	1	1	=TBILLEQ(DATE(2008,6,1),DATE(2008,3,31),0.0914)		{}
+w4-tbilleq-009	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,3,31),0.0914)		{}
+w4-tbilleq-010	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),0)		{}
+w4-tbilleq-011	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),-0.05)		{}
+w4-tbilleq-012	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),1)		{}
+w4-tbilleq-013	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),0.1)		{}
+w4-tbilleq-014	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),0.2)		{}
+w4-tbilleq-015	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31),DATE(2008,6,1),"0.0914")		{}
+w4-tbilleq-016	F1	normal	1	1	=TBILLEQ("DATE(2008,3,31)",DATE(2008,6,1),0.0914)		{}
+w4-tbilleq-017	F1	normal	1	1	=TBILLEQ(DATE(2008,3,31)+0.75,DATE(2008,6,1)+0.25,0.0914)		{}
+w4-tbilleq-018	F1	normal	1	1	=TBILLEQ(A1,A2,A3)	A1=f:=DATE(2008,3,31);A2=f2:=DATE(2008,6,1);A3=e:#N/A	{}
+w4-tbillprice-001	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),0.0914)		{}
+w4-tbillprice-002	F1	normal	1	1	=TBILLPRICE(DATE(2024,1,2),DATE(2024,1,3),0.05)		{}
+w4-tbillprice-003	F1	normal	1	1	=TBILLPRICE(DATE(2024,1,1),DATE(2024,1,31),0.05)		{}
+w4-tbillprice-004	F1	normal	1	1	=TBILLPRICE(DATE(2024,1,1),DATE(2024,3,31),0.06)		{}
+w4-tbillprice-005	F1	normal	1	1	=TBILLPRICE(DATE(2024,1,1),DATE(2024,12,31),0.07)		{}
+w4-tbillprice-006	F1	normal	1	1	=TBILLPRICE(DATE(2023,1,1),DATE(2024,1,1),0.08)		{}
+w4-tbillprice-007	F1	normal	1	1	=TBILLPRICE(DATE(2023,1,1),DATE(2024,1,2),0.09)		{}
+w4-tbillprice-008	F1	normal	1	1	=TBILLPRICE(DATE(2008,6,1),DATE(2008,3,31),0.0914)		{}
+w4-tbillprice-009	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,3,31),0.0914)		{}
+w4-tbillprice-010	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),0)		{}
+w4-tbillprice-011	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),-0.05)		{}
+w4-tbillprice-012	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),1)		{}
+w4-tbillprice-013	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),0.1)		{}
+w4-tbillprice-014	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),0.2)		{}
+w4-tbillprice-015	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31),DATE(2008,6,1),"0.0914")		{}
+w4-tbillprice-016	F1	normal	1	1	=TBILLPRICE("DATE(2008,3,31)",DATE(2008,6,1),0.0914)		{}
+w4-tbillprice-017	F1	normal	1	1	=TBILLPRICE(DATE(2008,3,31)+0.75,DATE(2008,6,1)+0.25,0.0914)		{}
+w4-tbillprice-018	F1	normal	1	1	=TBILLPRICE(A1,A2,A3)	A1=f:=DATE(2008,3,31);A2=f2:=DATE(2008,6,1);A3=e:#N/A	{}
+w4-tbillyield-001	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),98.45)		{}
+w4-tbillyield-002	F1	normal	1	1	=TBILLYIELD(DATE(2024,1,2),DATE(2024,1,3),99.9)		{}
+w4-tbillyield-003	F1	normal	1	1	=TBILLYIELD(DATE(2024,1,1),DATE(2024,1,31),99)		{}
+w4-tbillyield-004	F1	normal	1	1	=TBILLYIELD(DATE(2024,1,1),DATE(2024,3,31),98)		{}
+w4-tbillyield-005	F1	normal	1	1	=TBILLYIELD(DATE(2024,1,1),DATE(2024,12,31),97)		{}
+w4-tbillyield-006	F1	normal	1	1	=TBILLYIELD(DATE(2023,1,1),DATE(2024,1,1),96)		{}
+w4-tbillyield-007	F1	normal	1	1	=TBILLYIELD(DATE(2023,1,1),DATE(2024,1,2),95)		{}
+w4-tbillyield-008	F1	normal	1	1	=TBILLYIELD(DATE(2008,6,1),DATE(2008,3,31),98.45)		{}
+w4-tbillyield-009	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,3,31),98.45)		{}
+w4-tbillyield-010	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),0)		{}
+w4-tbillyield-011	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),-0.1)		{}
+w4-tbillyield-012	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),1)		{}
+w4-tbillyield-013	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),100)		{}
+w4-tbillyield-014	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),101)		{}
+w4-tbillyield-015	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31),DATE(2008,6,1),"98.45")		{}
+w4-tbillyield-016	F1	normal	1	1	=TBILLYIELD("DATE(2008,3,31)",DATE(2008,6,1),98.45)		{}
+w4-tbillyield-017	F1	normal	1	1	=TBILLYIELD(DATE(2008,3,31)+0.75,DATE(2008,6,1)+0.25,98.45)		{}
+w4-tbillyield-018	F1	normal	1	1	=TBILLYIELD(A1,A2,A3)	A1=f:=DATE(2008,3,31);A2=f2:=DATE(2008,6,1);A3=e:#N/A	{}
+w4-time-001	F1	normal	1	1	=TIME(0,0,0)		{}
+w4-time-002	F1	normal	1	1	=TIME(12,0,0)		{}
+w4-time-003	F1	normal	1	1	=TIME(23,59,59)		{}
+w4-time-004	F1	normal	1	1	=TIME(24,0,0)		{}
+w4-time-005	F1	normal	1	1	=TIME(0,60,0)		{}
+w4-time-006	F1	normal	1	1	=TIME(0,0,60)		{}
+w4-time-007	F1	normal	1	1	=TIME(-1,0,0)		{}
+w4-time-008	F1	normal	1	1	=TIME(0,-1,0)		{}
+w4-time-009	F1	normal	1	1	=TIME(0,0,-1)		{}
+w4-time-010	F1	normal	1	1	=TIME(12,30,30.9)		{}
+w4-time-011	F1	normal	1	1	=TIME("12","30","30")		{}
+w4-time-012	F1	normal	1	1	=TIME(TRUE,FALSE,TRUE)		{}
+w4-time-013	F1	normal	1	1	=TIME(,,)		{}
+w4-time-014	F1	normal	1	1	=TIME(1000000000,0,0)		{}
+w4-time-015	F1	normal	1	1	=TIME(A1,A2,A3)	A1=f:=12;A2=f2:=30;A3=e:#N/A	{}
+w4-time-016	F1	normal	1	1	=TIME(A1,A2,A3)	A1=f:=12;A2=f2:=30;A3=n:30	{}
+w4-time-017	F1	normal	1	1	=TIME(23,59,59.999999)		{}
+w4-timevalue-001	F1	normal	1	1	=TIMEVALUE("12:00:00")		{}
+w4-timevalue-002	F1	normal	1	1	=TIMEVALUE("12:00 PM")		{}
+w4-timevalue-003	F1	normal	1	1	=TIMEVALUE("12:00 AM")		{}
+w4-timevalue-004	F1	normal	1	1	=TIMEVALUE("0:00")		{}
+w4-timevalue-005	F1	normal	1	1	=TIMEVALUE("23:59:59")		{}
+w4-timevalue-006	F1	normal	1	1	=TIMEVALUE("13:45:30.9")		{}
+w4-timevalue-007	F1	normal	1	1	=TIMEVALUE("  13:45:30  ")		{}
+w4-timevalue-008	F1	normal	1	1	=TIMEVALUE(0.5)		{}
+w4-timevalue-009	F1	normal	1	1	=TIMEVALUE("0.5")		{}
+w4-timevalue-010	F1	normal	1	1	=TIMEVALUE("24:00:00")		{}
+w4-timevalue-011	F1	normal	1	1	=TIMEVALUE("not a time")		{}
+w4-timevalue-012	F1	normal	1	1	=TIMEVALUE("2024-02-29 13:45:30")		{}
+w4-timevalue-013	F1	normal	1	1	=TIMEVALUE(TRUE)		{}
+w4-timevalue-014	F1	normal	1	1	=TIMEVALUE(A1)	A1=blank	{}
+w4-timevalue-015	F1	normal	1	1	=TIMEVALUE(A1)	A1=e:#N/A	{}
+w4-timevalue-016	F1	normal	1	1	=TIMEVALUE(A1)	A1=f:=TIME(13,45,30)	{}
+w4-timevalue-017	F1	normal	1	1	=TIMEVALUE(A1)	A1=f2:=TEXT(TIME(13,45,30),"hh:mm:ss")	{}
+w4-vdb-001	F1	normal	1	1	=VDB(24000,3000,10,1,2)		{}
+w4-vdb-002	F1	normal	1	1	=VDB(24000,3000,10,1,10)		{}
+w4-vdb-003	F1	normal	1	1	=VDB(24000,3000,10,1.5,2.5)		{}
+w4-vdb-004	F1	normal	1	1	=VDB(24000,3000,10,1,5,1.5)		{}
+w4-vdb-005	F1	normal	1	1	=VDB(24000,3000,10,1,5,2,FALSE)		{}
+w4-vdb-006	F1	normal	1	1	=VDB(24000,3000,10,1,5,2,TRUE)		{}
+w4-vdb-007	F1	normal	1	1	=VDB(24000,3000,10.9,1,5.9)		{}
+w4-vdb-008	F1	normal	1	1	=VDB(24000,0,10,1,5)		{}
+w4-vdb-009	F1	normal	1	1	=VDB(3000,3000,10,1,5)		{}
+w4-vdb-010	F1	normal	1	1	=VDB(0,0,10,1,5)		{}
+w4-vdb-011	F1	normal	1	1	=VDB(24000,3000,0,1,5)		{}
+w4-vdb-012	F1	normal	1	1	=VDB(24000,3000,10,0,5)		{}
+w4-vdb-013	F1	normal	1	1	=VDB(24000,3000,10,5,1)		{}
+w4-vdb-014	F1	normal	1	1	=VDB("24000","3000","10","1","5","2",FALSE)		{}
+w4-vdb-015	F1	normal	1	1	=VDB(24000,3000,10,1,5,0)		{}
+w4-vdb-016	F1	normal	1	1	=VDB(A1,A2,A3,A4,A5,A6,A7)	A1=f:=24000;A2=f2:=3000;A3=e:#N/A;A4=n:1;A5=n:5;A6=n:2;A7=b:0	{}
+w4-vdb-017	F1	normal	1	1	=VDB(A1,A2,A3,A4,A5)	A1=f:=24000;A2=f2:=3000;A3=n:10;A4=n:1;A5=n:5	{}
+w4-weekday-001	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7))		{}
+w4-weekday-002	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),1)		{}
+w4-weekday-003	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),2)		{}
+w4-weekday-004	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),3)		{}
+w4-weekday-005	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),11)		{}
+w4-weekday-006	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),12)		{}
+w4-weekday-007	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),13)		{}
+w4-weekday-008	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),14)		{}
+w4-weekday-009	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),15)		{}
+w4-weekday-010	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),16)		{}
+w4-weekday-011	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),17)		{}
+w4-weekday-012	F1	normal	1	1	=WEEKDAY(DATE(2024,2,29),2)		{}
+w4-weekday-013	F1	normal	1	1	=WEEKDAY(DATE(1900,1,1),2)		{}
+w4-weekday-014	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7)+0.9,2.9)		{}
+w4-weekday-015	F1	normal	1	1	=WEEKDAY(45292,2)		{}
+w4-weekday-016	F1	normal	1	1	=WEEKDAY("45292",2)		{}
+w4-weekday-017	F1	normal	1	1	=WEEKDAY("2024-01-07",2)		{}
+w4-weekday-018	F1	normal	1	1	=WEEKDAY(TRUE,2)		{}
+w4-weekday-019	F1	normal	1	1	=WEEKDAY(A1,A2)	A1=e:#N/A;A2=n:2	{}
+w4-weekday-020	F1	normal	1	1	=WEEKDAY(DATE(2024,1,7),0)		{}
+w4-weeknum-001	F1	normal	1	1	=WEEKNUM(DATE(2024,1,1))		{}
+w4-weeknum-002	F1	normal	1	1	=WEEKNUM(DATE(2024,1,1),1)		{}
+w4-weeknum-003	F1	normal	1	1	=WEEKNUM(DATE(2024,1,1),2)		{}
+w4-weeknum-004	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),11)		{}
+w4-weeknum-005	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),12)		{}
+w4-weeknum-006	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),13)		{}
+w4-weeknum-007	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),14)		{}
+w4-weeknum-008	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),15)		{}
+w4-weeknum-009	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),16)		{}
+w4-weeknum-010	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),17)		{}
+w4-weeknum-011	F1	normal	1	1	=WEEKNUM(DATE(2023,1,1),21)		{}
+w4-weeknum-012	F1	normal	1	1	=WEEKNUM(DATE(2024,12,30),21)		{}
+w4-weeknum-013	F1	normal	1	1	=WEEKNUM(DATE(2024,2,29),2)		{}
+w4-weeknum-014	F1	normal	1	1	=WEEKNUM(DATE(1900,1,1),1)		{}
+w4-weeknum-015	F1	normal	1	1	=WEEKNUM(DATE(2024,1,1)+0.9,1.9)		{}
+w4-weeknum-016	F1	normal	1	1	=WEEKNUM(45292,2)		{}
+w4-weeknum-017	F1	normal	1	1	=WEEKNUM("45292",2)		{}
+w4-weeknum-018	F1	normal	1	1	=WEEKNUM(A1,A2)	A1=e:#N/A;A2=n:2	{}
+w4-weeknum-019	F1	normal	1	1	=WEEKNUM(DATE(2024,1,1),0)		{}
+w4-workday-001	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),5)		{}
+w4-workday-002	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),-5)		{}
+w4-workday-003	F1	normal	1	1	=WORKDAY(DATE(2024,1,6),1)		{}
+w4-workday-004	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),0)		{}
+w4-workday-005	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),5.9)		{}
+w4-workday-006	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),"5")		{}
+w4-workday-007	F1	normal	1	1	=WORKDAY(A1,A2,A3:A4)	A1=f:=DATE(2024,1,1);A2=f2:=5;A3=n:45292;A4=n:45293	{}
+w4-workday-008	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),5,{45292,45293})		{}
+w4-workday-009	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),5,A1:A2)	A1=n:45292;A2=n:45292	{}
+w4-workday-010	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),5,A1)	A1=n:1	{}
+w4-workday-011	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),5,A1:A2)	A1=n:45292;A2=blank	{}
+w4-workday-012	F1	normal	1	1	=WORKDAY(DATE(2024,1,1),5,A1)	A1=e:#N/A	{}
+w4-workday-013	F1	normal	1	1	=WORKDAY("2024-01-01",5)		{}
+w4-workday-014	F1	normal	1	1	=WORKDAY(DATE(1900,1,1),1)		{}
+w4-workday-015	F1	normal	1	1	=WORKDAY(DATE(9999,12,31),1)		{}
+w4-workday-016	F1	normal	1	1	=WORKDAY(A1,A2)	A1=f:=DATE(2024,1,1)+0.9;A2=f2:=5.9	{}
+w4-workday-017	F1	normal	1	1	=WORKDAY(A1,A2)	A1=e:#N/A;A2=n:5	{}
+w4-workday.intl-001	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5)		{}
+w4-workday.intl-002	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),-5)		{}
+w4-workday.intl-003	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,6),1)		{}
+w4-workday.intl-004	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),0)		{}
+w4-workday.intl-005	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5.9)		{}
+w4-workday.intl-006	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,2)		{}
+w4-workday.intl-007	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,7)		{}
+w4-workday.intl-008	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,11)		{}
+w4-workday.intl-009	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,17)		{}
+w4-workday.intl-010	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,"0000011")		{}
+w4-workday.intl-011	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,"0010001")		{}
+w4-workday.intl-012	F1	normal	1	1	=WORKDAY.INTL(A1,A2,1,A3:A4)	A1=f:=DATE(2024,1,1);A2=f2:=5;A3=n:45292;A4=n:45293	{}
+w4-workday.intl-013	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,1,{45292,45293})		{}
+w4-workday.intl-014	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,"000001")		{}
+w4-workday.intl-015	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,"00000x1")		{}
+w4-workday.intl-016	F1	normal	1	1	=WORKDAY.INTL(DATE(2024,1,1),5,0)		{}
+w4-workday.intl-017	F1	normal	1	1	=WORKDAY.INTL(A1,A2,1)	A1=f:=DATE(2024,1,1)+0.9;A2=f2:=5.9	{}
+w4-xirr-001	F1	normal	1	1	=XIRR(A1:A5,B1:B5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xirr-002	F1	normal	1	1	=XIRR(A1:A5,B1:B5,0)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xirr-003	F1	normal	1	1	=XIRR(A1:A5,B1:B5,0.5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xirr-004	F1	normal	1	1	=XIRR(A1:A5,B1:B5,-0.5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xirr-005	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2022,1,1)	{}
+w4-xirr-006	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xirr-007	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:43831;B2=n:44562;B3=n:44197	{}
+w4-xirr-008	F1	normal	1	1	=XIRR(A1:A3,B1:B4)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xirr-009	F1	normal	1	1	=XIRR(A1:A5,B1:B5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=n:43831;B2=n:43830;B3=n:44197;B4=n:44562;B5=n:44927	{}
+w4-xirr-010	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=t:2020-01-01;B2=t:2021-01-01;B3=t:2022-01-01	{}
+w4-xirr-011	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=t:abc;A3=n:60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xirr-012	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:100;A2=n:50;A3=n:60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xirr-013	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=n:-50;A3=n:-60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xirr-014	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=e:#N/A;A3=n:60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xirr-015	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:0;B2=n:44197;B3=n:44562	{}
+w4-xirr-016	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:43831;B2=n:43831;B3=n:43831	{}
+w4-xirr-017	F1	normal	1	1	=XIRR(A1:A3,B1:B3)	A1=f:=-100;A2=f2:=50;A3=f:=60;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2022,1,1)	{}
+w4-xnpv-001	F1	normal	1	1	=XNPV(0.1,A1:A5,B1:B5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xnpv-002	F1	normal	1	1	=XNPV(0,A1:A5,B1:B5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xnpv-003	F1	normal	1	1	=XNPV(-0.1,A1:A5,B1:B5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xnpv-004	F1	normal	1	1	=XNPV(A1,A2:A4,B2:B4)	A1=f:=0.1;A2=f2:=-100;A3=f:=50;A4=f:=60;B2=f2:=DATE(2020,1,1);B3=f:=DATE(2021,1,1);B4=f:=DATE(2022,1,1)	{}
+w4-xnpv-005	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xnpv-006	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:43831;B2=n:44562;B3=n:44197	{}
+w4-xnpv-007	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B4)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xnpv-008	F1	normal	1	1	=XNPV(0.1,A1:A5,B1:B5)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=n:43831;B2=n:43830;B3=n:44197;B4=n:44562;B5=n:44927	{}
+w4-xnpv-009	F1	normal	1	1	=XNPV(0.1,A1:A4,B1:B4)	A1=n:-100;A2=t:abc;A3=n:50;A4=n:60;B1=n:43831;B2=n:44197;B3=n:44228;B4=n:44562	{}
+w4-xnpv-010	F1	normal	1	1	=XNPV(0.1,A1:A4,B1:B4)	A1=n:-100;A2=blank;A3=n:50;A4=n:60;B1=n:43831;B2=n:44197;B3=n:44228;B4=n:44562	{}
+w4-xnpv-011	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B3)	A1=n:-100;A2=e:#N/A;A3=n:60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xnpv-012	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:0;B2=n:44197;B3=n:44562	{}
+w4-xnpv-013	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B3)	A1=n:-100;A2=n:50;A3=n:60;B1=n:43831.9;B2=n:44197.1;B3=n:44562.9	{}
+w4-xnpv-014	F1	normal	1	1	=XNPV("0.1",A1:A3,B1:B3)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xnpv-015	F1	normal	1	1	=XNPV(TRUE,A1:A3,B1:B3)	A1=n:-1000;A2=n:300;A3=n:400;A4=n:500;A5=n:600;B1=f:=DATE(2020,1,1);B2=f2:=DATE(2021,1,1);B3=f:=DATE(2021,7,1);B4=f2:=DATE(2022,1,1);B5=f:=DATE(2022,7,1)	{}
+w4-xnpv-016	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B3)	A1=n:0;A2=n:0;A3=n:0;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-xnpv-017	F1	normal	1	1	=XNPV(0.1,A1:A3,B1:B3)	A1=n:100;A2=n:50;A3=n:60;B1=n:43831;B2=n:44197;B3=n:44562	{}
+w4-yearfrac-001	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30))		{}
+w4-yearfrac-002	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),0)		{}
+w4-yearfrac-003	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),1)		{}
+w4-yearfrac-004	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),2)		{}
+w4-yearfrac-005	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),3)		{}
+w4-yearfrac-006	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),4)		{}
+w4-yearfrac-007	F1	normal	1	1	=YEARFRAC(DATE(2024,2,29),DATE(2024,2,29),1)		{}
+w4-yearfrac-008	F1	normal	1	1	=YEARFRAC(DATE(2024,3,1),DATE(2024,2,29),1)		{}
+w4-yearfrac-009	F1	normal	1	1	=YEARFRAC(DATE(2020,1,1),DATE(2024,1,1),1)		{}
+w4-yearfrac-010	F1	normal	1	1	=YEARFRAC(DATE(2024,2,29),DATE(2024,3,31),0)		{}
+w4-yearfrac-011	F1	normal	1	1	=YEARFRAC(DATE(2024,2,29),DATE(2024,3,31),4)		{}
+w4-yearfrac-012	F1	normal	1	1	=YEARFRAC(DATE(2024,1,31),DATE(2024,3,31),0)		{}
+w4-yearfrac-013	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1)+0.9,DATE(2012,7,30)+0.1,1.9)		{}
+w4-yearfrac-014	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),"1")		{}
+w4-yearfrac-015	F1	normal	1	1	=YEARFRAC("2012-01-01",DATE(2012,7,30),1)		{}
+w4-yearfrac-016	F1	normal	1	1	=YEARFRAC(TRUE,FALSE,1)		{}
+w4-yearfrac-017	F1	normal	1	1	=YEARFRAC(A1,A2,A3)	A1=f:=DATE(2012,1,1);A2=f2:=DATE(2012,7,30);A3=e:#N/A	{}
+w4-yearfrac-018	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),-1)		{}
+w4-yearfrac-019	F1	normal	1	1	=YEARFRAC(DATE(2012,1,1),DATE(2012,7,30),5)		{}
+w4-yearfrac-020	F1	normal	1	1	=YEARFRAC(DATE(1900,1,1),DATE(9999,12,31),3)		{}
+w4-yield-001	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,1)		{}
+w4-yield-002	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2)		{}
+w4-yield-003	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,0)		{}
+w4-yield-004	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,2)		{}
+w4-yield-005	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,3)		{}
+w4-yield-006	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,4)		{}
+w4-yield-007	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,1,1)		{}
+w4-yield-008	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,4,1)		{}
+w4-yield-009	F1	normal	1	1	=YIELD(DATE(2018,1,1)+0.75,DATE(2028,1,1),0.05,95,100,2,1)		{}
+w4-yield-010	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0,95,100,2,1)		{}
+w4-yield-011	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,100,100,2,1)		{}
+w4-yield-012	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),-0.05,95,100,2,1)		{}
+w4-yield-013	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,0,100,2,1)		{}
+w4-yield-014	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,3,1)		{}
+w4-yield-015	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,5)		{}
+w4-yield-016	F1	normal	1	1	=YIELD(DATE(2028,1,1),DATE(2028,1,1),0.05,95,100,2,1)		{}
+w4-yield-017	F1	normal	1	1	=YIELD(A1,A2,A3,A4,A5,A6)	A1=f:=DATE(2018,7,1);A2=f2:=DATE(2028,1,1);A3=e:#N/A;A4=n:95;A5=n:100;A6=n:2;A7=n:1	{}
+w4-yielddisc-001	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100)		{}
+w4-yielddisc-002	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,0)		{}
+w4-yielddisc-003	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,1)		{}
+w4-yielddisc-004	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,2)		{}
+w4-yielddisc-005	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,3)		{}
+w4-yielddisc-006	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,4)		{}
+w4-yielddisc-007	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),100,100,1)		{}
+w4-yielddisc-008	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),105,100,1)		{}
+w4-yielddisc-009	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),0,100,1)		{}
+w4-yielddisc-010	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,0,1)		{}
+w4-yielddisc-011	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),"97.5",100,1)		{}
+w4-yielddisc-012	F1	normal	1	1	=YIELDDISC("2011-01-25",DATE(2011,11,15),97.5,100,1)		{}
+w4-yielddisc-013	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25)+0.75,DATE(2011,11,15)+0.25,97.5,100,1.9)		{}
+w4-yielddisc-014	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,-1)		{}
+w4-yielddisc-015	F1	normal	1	1	=YIELDDISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,5)		{}
+w4-yielddisc-016	F1	normal	1	1	=YIELDDISC(DATE(2011,11,15),DATE(2011,11,15),97.5,100,1)		{}
+w4-yielddisc-017	F1	normal	1	1	=YIELDDISC(A1,A2,A3,A4,1)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A;A4=n:100	{}
+w4-yieldmat-001	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,1)		{}
+w4-yieldmat-002	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5)		{}
+w4-yieldmat-003	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,0)		{}
+w4-yieldmat-004	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,2)		{}
+w4-yieldmat-005	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,3)		{}
+w4-yieldmat-006	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,4)		{}
+w4-yieldmat-007	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2011,1,25),0.05,99.5,1)		{}
+w4-yieldmat-008	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0,99.5,1)		{}
+w4-yieldmat-009	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,100,1)		{}
+w4-yieldmat-010	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),-0.05,99.5,1)		{}
+w4-yieldmat-011	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,0,1)		{}
+w4-yieldmat-012	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,-1)		{}
+w4-yieldmat-013	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,5)		{}
+w4-yieldmat-014	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2011,2,1),0.05,99.5,1)		{}
+w4-yieldmat-015	F1	normal	1	1	=YIELDMAT(DATE(2011,11,15),DATE(2011,11,15),DATE(2010,11,15),0.05,99.5,1)		{}
+w4-yieldmat-016	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25),DATE(2011,11,15),DATE(2010,11,15),"0.05","99.5",1)		{}
+w4-yieldmat-017	F1	normal	1	1	=YIELDMAT(DATE(2011,1,25)+0.9,DATE(2011,11,15)+0.1,DATE(2010,11,15)+0.5,0.05,99.5,1.9)		{}
+w4-yieldmat-018	F1	normal	1	1	=YIELDMAT(A1,A2,A3,A4,A5,A6)	A1=f:=DATE(2011,1,25);A2=f2:=DATE(2011,11,15);A3=e:#N/A;A4=n:0.05;A5=n:99.5;A6=n:1	{}

@@ -1,0 +1,17 @@
+{
+    "mode":  "normal",
+    "options":  {
+
+                },
+    "id":  "w3-erf.precise-020",
+    "hasArray":  false,
+    "setup":  "",
+    "value":  {
+                  "v":  0.52049987781304652,
+                  "t":  "number"
+              },
+    "formula":  "=ERF.PRECISE(0.5)",
+    "hasSpill":  false,
+    "anchor":  "F1",
+    "entered":  "=ERF.PRECISE(0.5)"
+}

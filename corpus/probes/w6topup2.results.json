@@ -1,0 +1,36 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w6-filterxml-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "x",
+                      "t":  "text"
+                  },
+        "formula":  "=FILTERXML(\"\u003cr\u003e\u003ca\u003ex\u003c/a\u003e\u003c/r\u003e\",\"/r/a\")",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=FILTERXML(\"\u003cr\u003e\u003ca\u003ex\u003c/a\u003e\u003c/r\u003e\",\"/r/a\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w6-filterxml-021",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=FILTERXML(\"\u003cr\u003e\u003ca\u003e1\u003c/a\u003e\u003ca\u003e2\u003c/a\u003e\u003c/r\u003e\",\"/r/a[1]\")",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=FILTERXML(\"\u003cr\u003e\u003ca\u003e1\u003c/a\u003e\u003ca\u003e2\u003c/a\u003e\u003c/r\u003e\",\"/r/a[1]\")"
+    }
+]

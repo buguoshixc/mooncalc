@@ -1,0 +1,14 @@
+w3-erf.precise-006	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-007	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-008	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-009	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-010	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-012	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-013	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-021	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-022	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-erf.precise-023	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-subtotal-033	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-subtotal-039	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w3-w3-rand-013	random IF branch sample is not stable; range predicates are covered by other RAND properties
+w3-w3-randbetween-022	blank upper endpoint produced an unexplained sample; dedicated boundary probes required
