@@ -214,6 +214,7 @@ _build/native/debug/build/buguoshixc/mooncalc/cmd/main/main.exe bench --corpus c
 - [ADR 0009：完整符合性终点——Excel 2024 公式语言](docs/adr/0009-full-conformance-endpoint.md)
 - [ADR 0010：答案键目标版本重钉到 Excel 2611](docs/adr/0010-excel-2611-version-repin.md)
 - [ADR 0011：随机函数性质断言桶](docs/adr/0011-random-property-assertions.md)
+- [Excel 函数目录与 M10 分母](docs/function-catalog.md)
 - [工具链实测记录](docs/toolchain.md)
 - [重算性能基准](docs/performance.md)
 - [一致性验收套件（conformance kit）](docs/conformance-kit.md)
