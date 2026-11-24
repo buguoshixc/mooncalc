@@ -167,3 +167,4 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - 初始三分：421 纯计算、2 随机性质、17 降级候选；目录与波次见 `corpus/spec/catalog.tsv` 与 `docs/function-catalog.md`。
 - 官方来源：<https://support.microsoft.com/en-us/excel/excel-functions-alphabetical>。
 - 探针 520 条，版本指纹 2611 / Build 20625 / 16.0.20625.20108；SHA-256 见目录文档。
+- W0 检查点本地提交：`2628a38`（`docs(corpus): pin Excel 2611 function catalog`）。
