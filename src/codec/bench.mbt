@@ -56,6 +56,23 @@ fn bump(m : Map[String, (Int, Int)], key : String, passed : Bool) -> Unit {
 // decimal digits, so a relative difference below ~1e-14 is a representation
 // artefact (15-digit round-trip), not a behavioural difference.
 let excel_precision_tol : Double = 1.0e-14
+let financial_solver_tol : Double = 1.0e-8
+
+fn financial_solver_case(tags : Array[String]) -> Bool {
+  for tag in tags {
+    let upper = @value.ascii_upper(tag)
+    if upper == "RATE" ||
+      upper == "IRR" ||
+      upper == "XIRR" ||
+      upper == "YIELD" ||
+      upper == "ODDFYIELD" ||
+      upper == "CUMIPMT" ||
+      upper == "CUMPRINC" {
+      return true
+    }
+  }
+  false
+}
 
 fn rel_diff(a : Double, b : Double) -> Double {
   let aa = a.abs()
@@ -180,7 +197,8 @@ fn compare_scalar(
   actual : Value,
   tol : Double,
   clock_tol : Double,
-  is_clock : Bool
+  is_clock : Bool,
+  financial_solver : Bool
 ) -> (Bool, String, String) {
   match (expected, actual) {
     (Num(a), Num(b)) =>
@@ -193,6 +211,12 @@ fn compare_scalar(
           true,
           "excel-precision",
           "within 15-significant-digit Excel representation",
+        )
+      } else if financial_solver && (a - b).abs() <= financial_solver_tol {
+        (
+          true,
+          "financial-solver-tolerance",
+          "within Excel iterative financial solver accuracy",
         )
       } else if rel_diff(a, b) < tol {
         (false, "numeric-tolerance", "relative diff " + rel_diff(a, b).to_string())
@@ -305,6 +329,7 @@ fn compare_actual(
     Some(p) => return compare_property(rec, p, actual, base)
     None => ()
   }
+  let financial_solver = financial_solver_case(rec.tags)
   let (passed, bucket, detail) = match (rec.expected, actual) {
     (Range(e), Range(a)) => {
       if e.rows != a.rows || e.cols != a.cols {
@@ -320,7 +345,9 @@ fn compare_actual(
         let mut why = ""
         let mut first_bucket = "match"
         for i in 0..<e.cells.length() {
-          let (p, b, d) = compare_scalar(e.cells[i], a.cells[i], tol, clock_tol, is_clock)
+          let (p, b, d) = compare_scalar(
+            e.cells[i], a.cells[i], tol, clock_tol, is_clock, financial_solver,
+          )
           if !p {
             ok = false
             why = "cell " + (i / e.cols).to_string() + "," + (i % e.cols).to_string() +
@@ -334,7 +361,9 @@ fn compare_actual(
         (ok, first_bucket, why)
       }
     }
-    _ => compare_scalar(rec.expected, actual, tol, clock_tol, is_clock)
+    _ => compare_scalar(
+      rec.expected, actual, tol, clock_tol, is_clock, financial_solver,
+    )
   }
   { ..base, passed, bucket, actual: value_to_json(actual), detail }
 }

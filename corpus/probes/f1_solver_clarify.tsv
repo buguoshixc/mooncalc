@@ -1,0 +1,17 @@
+# F1 solver behavior; Excel 2024 / 2611 / Build 20625 only.
+f1-xirr-simple-010	F1	normal	1	1	=XIRR({-100,110},DATE(2020,1,1),DATE(2021,1,1))		{}
+f1-xirr-simple-000	F1	normal	1	1	=XIRR({-100,110},{DATE(2020,1,1),DATE(2021,1,1)},0)		{}
+f1-xirr-simple-050	F1	normal	1	1	=XIRR({-100,110},{DATE(2020,1,1),DATE(2021,1,1)},0.5)		{}
+f1-xirr-simple-020	F1	normal	1	1	=XIRR({-100,110},{DATE(2020,1,1),DATE(2021,1,1)},0.2)		{}
+f1-xirr-005-000	F1	normal	1	1	=XIRR({-100,50,60},{43831,44197,44562},0)		{}
+f1-xirr-005-050	F1	normal	1	1	=XIRR({-100,50,60},{43831,44197,44562},0.5)		{}
+f1-xirr-005-020	F1	normal	1	1	=XIRR({-100,50,60},{43831,44197,44562},0.2)		{}
+f1-xirr-001-000	F1	normal	1	1	=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0)		{}
+f1-xirr-001-050	F1	normal	1	1	=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0.5)		{}
+f1-irr-simple-010	F1	normal	1	1	=IRR({-100,110},0.1)		{}
+f1-irr-simple-000	F1	normal	1	1	=IRR({-100,110},0)		{}
+f1-irr-simple-050	F1	normal	1	1	=IRR({-100,110},0.5)		{}
+f1-irr-zero	F1	normal	1	1	=IRR({-1,0,1},0.1)		{}
+f1-yield-simple	F1	normal	1	1	=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,1)		{}
+f1-rate-simple	F1	normal	1	1	=RATE(2,-110,100)		{}
+f1-rate-zero	F1	normal	1	1	=RATE(10,-100,1000)		{}

@@ -1,0 +1,262 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-simple-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=XIRR({-100,110},DATE(2020,1,1),DATE(2021,1,1))",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,110},DATE(2020,1,1),DATE(2021,1,1))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-simple-000",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XIRR({-100,110},{DATE(2020,1,1),DATE(2021,1,1)},0)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-simple-050",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XIRR({-100,110},{DATE(2020,1,1),DATE(2021,1,1)},0.5)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-simple-020",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=XIRR({-100,110},{DATE(2020,1,1),DATE(2021,1,1)},0.2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-005-000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.063823168945312508,
+                      "t":  "number"
+                  },
+        "formula":  "=XIRR({-100,50,60},{43831,44197,44562},0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{43831,44197,44562},0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-005-050",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.0638231672346592,
+                      "t":  "number"
+                  },
+        "formula":  "=XIRR({-100,50,60},{43831,44197,44562},0.5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{43831,44197,44562},0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-005-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.0638231724500656,
+                      "t":  "number"
+                  },
+        "formula":  "=XIRR({-100,50,60},{43831,44197,44562},0.2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{43831,44197,44562},0.2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-001-000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.37590394042968767,
+                      "t":  "number"
+                  },
+        "formula":  "=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-001-050",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.37590394169092178,
+                      "t":  "number"
+                  },
+        "formula":  "=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0.5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-irr-simple-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.10000000000000009,
+                      "t":  "number"
+                  },
+        "formula":  "=IRR({-100,110},0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IRR({-100,110},0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-irr-simple-000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.10000000000000009,
+                      "t":  "number"
+                  },
+        "formula":  "=IRR({-100,110},0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IRR({-100,110},0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-irr-simple-050",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.099999999999999867,
+                      "t":  "number"
+                  },
+        "formula":  "=IRR({-100,110},0.5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IRR({-100,110},0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-irr-zero",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=IRR({-1,0,1},0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IRR({-1,0,1},0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-yield-simple",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.056885503561158741,
+                      "t":  "number"
+                  },
+        "formula":  "=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=YIELD(DATE(2018,7,1),DATE(2028,1,1),0.05,95,100,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-simple",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.73427192823270437,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(2,-110,100)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(2,-110,100)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-zero",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.9633517072925619E-10,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-100,1000)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000)"
+    }
+]

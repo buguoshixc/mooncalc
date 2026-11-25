@@ -1,0 +1,640 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-090",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,0.05)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,0.05)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.9633517072925619E-10,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,0.2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,0.2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-050",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.7291650632818369E-09,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,0.5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-100",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.224454885822458E-09,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-n05",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,-0.5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,-0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-g-n09",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,0,-0.9)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,0,-0.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-due-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.4879976339731739E-09,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,1,0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,1,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-due-050",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.728594849728632E-09,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-100,1000,0,1,0.5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-100,1000,0,1,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-nonconv",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=RATE(360,-200000,2000000,0,1,0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(360,-200000,2000000,0,1,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-text",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.9633517072925619E-10,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(\"10\",\"-100\",\"1000\",\"0\",\"0\",\"0.1\")",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(\"10\",\"-100\",\"1000\",\"0\",\"0\",\"0.1\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-tiny",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3.0620897159571124E-08,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(2,-1,2,0,0,0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(2,-1,2,0,0,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-rate-positive",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.0814416564643794,
+                      "t":  "number"
+                  },
+        "formula":  "=RATE(10,-150,1000,0,0,0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=RATE(10,-150,1000,0,0,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-n05",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=XIRR({-100,50,60},{43831,44562,44197},-0.5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{43831,44562,44197},-0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-n09",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=XIRR({-100,50,60},{43831,44562,44197},-0.9)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{43831,44562,44197},-0.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-n10",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=XIRR({-100,50,60},{43831,44562,44197},-1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{43831,44562,44197},-1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-zero",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.0679807666015625,
+                      "t":  "number"
+                  },
+        "formula":  "=XIRR({-100,50,60},{43831,44562,44197},0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{43831,44562,44197},0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-xirr-small",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.00078389346599578875,
+                      "t":  "number"
+                  },
+        "formula":  "=XIRR({-100,50,60},{0,44197,44562},0.1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=XIRR({-100,50,60},{0,44197,44562},0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-time-frac",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.043090277777777776,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(1.9,2.9,3.9)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TIME(1.9,2.9,3.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-time-big-h",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(100000000,0,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TIME(100000000,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-time-big-m",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(0,100000000,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TIME(0,100000000,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-time-big-s",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(0,0,100000000)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,100000000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-time-wrap",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(48,0,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TIME(48,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupdays-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  180,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupdays-b3",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  182.5,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupdaysnc-b2",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPDAYSNC(DATE(2020,1,15),DATE(2023,10,15),DATE(2020,10,15),2,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupdaysnc-b3",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=COUPDAYSNC(DATE(2020,1,15),DATE(2023,10,15),DATE(2020,10,15),2,3)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-ipmt-per0",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=IPMT(0.05/12,0,360,200000)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IPMT(0.05/12,0,360,200000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-ppmt-per0",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=PPMT(0.05/12,0,360,200000)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=PPMT(0.05/12,0,360,200000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-ipmt-negative",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  833.33333333333337,
+                      "t":  "number"
+                  },
+        "formula":  "=IPMT(-0.05/12,1,360,200000)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IPMT(-0.05/12,1,360,200000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-timevalue-date",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.12783564814890269,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"2024-01-02 03:04:05\")",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"2024-01-02 03:04:05\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-ipmt-due-1",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=IPMT(0.05/12,1,360,200000,0,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IPMT(0.05/12,1,360,200000,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-ipmt-due-2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -828.87838210501707,
+                      "t":  "number"
+                  },
+        "formula":  "=IPMT(0.05/12,2,360,200000,0,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IPMT(0.05/12,2,360,200000,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-ppmt-due-1",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1069.1882947959616,
+                      "t":  "number"
+                  },
+        "formula":  "=PPMT(0.05/12,1,360,200000,0,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=PPMT(0.05/12,1,360,200000,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-cumipmt-due-1",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=CUMIPMT(0.05/12,360,200000,1,1,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=CUMIPMT(0.05/12,360,200000,1,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-cumipmt-due-2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -828.878382105017,
+                      "t":  "number"
+                  },
+        "formula":  "=CUMIPMT(0.05/12,360,200000,1,2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=CUMIPMT(0.05/12,360,200000,1,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-cumprinc-due-1",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1069.1882947959616,
+                      "t":  "number"
+                  },
+        "formula":  "=CUMPRINC(0.05/12,360,200000,1,1,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=CUMPRINC(0.05/12,360,200000,1,1,1)"
+    }
+]

@@ -1,0 +1,478 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupdays-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  180,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYS(DATE(2020,3,15),DATE(2023,10,15),2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYS(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupdaysnc-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  31,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupdaybs-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  152,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYBS(DATE(2020,3,15),DATE(2023,10,15),2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYBS(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-dfc-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  270,
+                      "t":  "number"
+                  },
+        "formula":  "=DAYS360(DATE(2020,1,15),DATE(2020,10,15))",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=DAYS360(DATE(2020,1,15),DATE(2020,10,15))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-dfc-actual-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  274,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2020,10,15)-DATE(2020,1,15)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=DATE(2020,10,15)-DATE(2020,1,15)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-dsc-actual-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  214,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2020,10,15)-DATE(2020,3,15)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=DATE(2020,10,15)-DATE(2020,3,15)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-yfrac-issue-first-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.76111111111111107,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-yfrac-prev-first-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.76111111111111107,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-yfrac-settle-first-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.59444444444444444,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2020,3,15),DATE(2020,10,15),2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2020,3,15),DATE(2020,10,15),2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  96.780414191789518,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-b2-zero",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  80.896283832581858,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0,0.06,100,2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0,0.06,100,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-b2-zero-y",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  117.93055555555556,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-coupncd-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  43936,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPNCD(DATE(2020,3,15),DATE(2023,10,15),2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPNCD(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-couppcd-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  43753,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPPCD(DATE(2020,3,15),DATE(2023,10,15),2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPPCD(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-duration-ncd",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45443,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPNCD(DATE(2024,2,29),DATE(2029,2,28),4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPNCD(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-duration-pcd",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPPCD(DATE(2024,2,29),DATE(2029,2,28),4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPPCD(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-duration-days",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  90,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYS(DATE(2024,2,29),DATE(2029,2,28),4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYS(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-duration-nc",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  92,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYSNC(DATE(2024,2,29),DATE(2029,2,28),4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYSNC(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-duration-bs",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUPDAYBS(DATE(2024,2,29),DATE(2029,2,28),4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUPDAYBS(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-zero-y-b0",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  117.91666666666667,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-zero-y-b1",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  117.92349726775956,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-zero-y-b2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  117.93055555555556,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-zero-y-b3",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  117.92465753424656,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-zero-y-b4",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  117.91666666666667,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,4)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,4)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-007-zero-c",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  77.685729898561291,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0,0.06,100,1,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0,0.06,100,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-007-zero-y",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  121.66666666666666,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0.05,0,100,1,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0.05,0,100,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-008-zero-c",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  79.580497270521,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0,0.06,100,4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0,0.06,100,4,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "f1-oddfprice-008-zero-y",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  119.17582417582418,
+                      "t":  "number"
+                  },
+        "formula":  "=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0.05,0,100,4,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0.05,0,100,4,1)"
+    }
+]

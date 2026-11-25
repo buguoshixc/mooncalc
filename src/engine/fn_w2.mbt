@@ -1463,7 +1463,20 @@ fn fn_time(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(d) => d
     Err(e) => return Value::Err(e)
   }
-  let total = (h * 3600.0 + m * 60.0 + s) / 86400.0
+  if h < 0.0 || m < 0.0 || s < 0.0 ||
+    !h.is_finite() ||
+    !m.is_finite() ||
+    !s.is_finite() {
+    return Value::Err(XlError::Num)
+  }
+  let hours = h.trunc()
+  let minutes = m.trunc()
+  let seconds = s.trunc()
+  let total_seconds = hours * 3600.0 + minutes * 60.0 + seconds
+  if total_seconds > 2147483647.0 {
+    return Value::Err(XlError::Num)
+  }
+  let total = total_seconds / 86400.0
   Value::Num(total - total.floor())
 }
 

@@ -1,0 +1,15 @@
+{
+    "runner":  "run_probes3.ps1 v5.1",
+    "generated_at_utc":  "2026-11-25T13:43:05Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20108",
+    "excel_product_version":  "16.0.20625.20108",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "C:\\mooncalc_work11\\f1_finance_clarify.tsv",
+    "spec_sha256":  "0bc4f8ac39f793e14f74570ef8708cd6887504a714005fca3b5c4b3f5817b43e",
+    "results_file":  "C:\\mooncalc_work11\\f1_finance_clarify.results.json",
+    "results_sha256":  "913a1834e77eeee3e3f3e2336def7302a4a1178e050d075c42e11398af56df8b",
+    "probes":  38
+}

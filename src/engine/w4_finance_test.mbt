@@ -142,4 +142,85 @@ test "W4 TIME rejects negative components and truncates fractional seconds" {
     w4_finance_eval("=TIME(23,59,59.999999)", grid),
     @value.Value::Num(0.999988425925926),
   )
+  assert_eq(
+    w4_finance_eval("=TIME(1.9,2.9,3.9)", grid),
+    @value.Value::Num(0.043090277777777776),
+  )
+  assert_eq(
+    w4_finance_eval("=TIME(100000000,0,0)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+}
+
+///|
+test "W4 amortization validates periods and annuity-due timing" {
+  let grid = @engine.new_grid()
+  assert_eq(
+    w4_finance_eval("=IPMT(0.05/12,0,360,200000)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=IPMT(-0.05/12,1,360,200000)", grid),
+    @value.Value::Num(833.3333333333334),
+  )
+  assert_eq(
+    w4_finance_eval("=IPMT(0.05/12,1,360,200000,0,1)", grid),
+    @value.Value::Num(0.0),
+  )
+  w4_finance_close(
+    w4_finance_eval("=IPMT(0.05/12,2,360,200000,0,1)", grid),
+    -828.8783821050171,
+    1.0e-9,
+  )
+  w4_finance_close(
+    w4_finance_eval("=CUMIPMT(0.05/12,360,200000,1.9,12.9,0)", grid),
+    -9099.654927823045,
+    1.0e-8,
+  )
+}
+
+///|
+test "W4 solver rejects invalid guesses and boolean present values" {
+  let grid = @engine.new_grid()
+  assert_eq(
+    w4_finance_eval("=RATE(10,-100,TRUE)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(10,-100,1000,0,0,-0.5)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(360,-200000,2000000,0,1,0.1)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=XIRR({-100,50,60},{43831,44197,44562},-0.5)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  w4_finance_close(
+    w4_finance_eval("=XIRR({-100,50,60},{0,44197,44562})", grid),
+    0.0007838934659957887,
+    1.0e-8,
+  )
+}
+
+///|
+test "W4 long odd first coupon uses actual coupon schedule" {
+  let grid = @engine.new_grid()
+  w4_finance_close(
+    w4_finance_eval(
+      "=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0.05,0.06,100,4,1)",
+      grid,
+    ),
+    96.48654201125667,
+    1.0e-10,
+  )
+  w4_finance_close(
+    w4_finance_eval(
+      "=DURATION(DATE(2024,2,29),DATE(2029,2,28),0.04,0.05,4,1)", grid,
+    ),
+    4.543789013753539,
+    1.0e-10,
+  )
 }
