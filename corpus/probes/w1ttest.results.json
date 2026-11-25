@@ -1,0 +1,197 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-020",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-021",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-022",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,3)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-023",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,\"2\")",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-024",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=_xlfn.T.TEST({1,2,3},{4,5,6},2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-025",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,0)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-026",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,4)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-027",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,\"bad\")",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-028",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=blank",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-029",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=t:6",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-030",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=b:1",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-031",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=e:#N/A",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-032",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:2;B3=n:2;B4=n:2;B5=n:2",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-033",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;B1=n:2",
+        "formula":  "=_xlfn.T.TEST(A1,B1,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-034",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=blank;A2=blank;A3=blank;A4=blank;B1=n:1;B2=n:2;B3=n:3;B4=n:4;B5=n:5",
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B5,2)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    }
+]

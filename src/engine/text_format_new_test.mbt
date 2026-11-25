@@ -2,6 +2,7 @@
 // Scientific notation / elapsed time / conditional sections are adjudicated by
 // the authoritative corpus afterwards (probe rows in corpus/spec/text.tsv).
 
+///|
 test "TEXT scientific notation E+ / E-" {
   assert_text(ev("=TEXT(12345,\"0.00E+00\")"), "1.23E+04")
   assert_text(ev("=TEXT(0.000123,\"0.00E+00\")"), "1.23E-04")
@@ -17,6 +18,7 @@ test "TEXT scientific notation E+ / E-" {
   assert_err(ev("=TEXT(1,\"0.0E+00.0\")"), @value.XlError::Value)
 }
 
+///|
 test "TEXT elapsed time [h] [m] [s]" {
   assert_text(ev("=TEXT(1.5,\"[h]:mm\")"), "36:00")
   assert_text(ev("=TEXT(1.5,\"[hh]:mm\")"), "36:00")
@@ -28,11 +30,18 @@ test "TEXT elapsed time [h] [m] [s]" {
   assert_text(ev("=TEXT(0.5,\"[h]\")"), "12")
 }
 
+///|
 test "TEXT conditional sections [>100]" {
   assert_text(ev("=TEXT(150,\"[>100]0\")"), "150")
   assert_text(ev("=TEXT(50,\"[>100]\"\"big\"\";\"\"small\"\"\")"), "small")
-  assert_text(ev("=TEXT(150,\"[>100]\"\"big\"\";[<=100]\"\"small\"\"\")"), "big")
-  assert_text(ev("=TEXT(50,\"[>100]\"\"big\"\";[<=100]\"\"small\"\"\")"), "small")
+  assert_text(
+    ev("=TEXT(150,\"[>100]\"\"big\"\";[<=100]\"\"small\"\"\")"),
+    "big",
+  )
+  assert_text(
+    ev("=TEXT(50,\"[>100]\"\"big\"\";[<=100]\"\"small\"\"\")"),
+    "small",
+  )
   assert_text(ev("=TEXT(-5,\"[<0]-0;[>=0]0\")"), "-5")
   assert_text(ev("=TEXT(5,\"[<0]-0;[>=0]0\")"), "5")
   // Conditional formats suppress the automatic negative sign.
@@ -44,6 +53,7 @@ test "TEXT conditional sections [>100]" {
   assert_err(ev("=TEXT(1,\"[$-409]0\")"), @value.XlError::Value)
 }
 
+///|
 test "TEXT existing subset regression" {
   assert_text(ev("=TEXT(1234.5,\"#,##0.00\")"), "1,234.50")
   assert_text(ev("=TEXT(2.675,\"0.00\")"), "2.68")
@@ -51,7 +61,10 @@ test "TEXT existing subset regression" {
   assert_text(ev("=TEXT(0.125,\"0.0%\")"), "12.5%")
   assert_text(ev("=TEXT(5,\"yyyy\")"), "1900")
   assert_text(ev("=TEXT(60,\"yyyy-mm-dd\")"), "1900-02-29")
-  assert_text(ev("=TEXT(46340.5,\"yyyy-mm-dd hh:mm:ss\")"), "2026-11-14 12:00:00")
+  assert_text(
+    ev("=TEXT(46340.5,\"yyyy-mm-dd hh:mm:ss\")"),
+    "2026-11-14 12:00:00",
+  )
   assert_err(ev("=TEXT(123,\"General\")"), @value.XlError::Value)
   // Date/time sections are adjudicated by the corpus (text-text-0141):
   // a positive value uses the first section.

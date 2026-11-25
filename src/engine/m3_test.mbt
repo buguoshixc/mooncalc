@@ -1,5 +1,6 @@
 // Provisional expectations for text / lookup / date families (source: manual).
 
+///|
 test "LEFT RIGHT MID LEN" {
   assert_text(ev("=LEFT(\"hello\",2)"), "he")
   assert_text(ev("=LEFT(\"hello\")"), "h")
@@ -16,6 +17,7 @@ test "LEFT RIGHT MID LEN" {
   assert_text(ev("=LEFT(12345,2)"), "12")
 }
 
+///|
 test "TRIM UPPER LOWER CONCAT" {
   assert_text(ev("=TRIM(\"  a  b  \")"), "a b")
   assert_text(ev("=UPPER(\"aBc\")"), "ABC")
@@ -25,6 +27,7 @@ test "TRIM UPPER LOWER CONCAT" {
   assert_text(evg("=CONCAT(A1:A2,\"z\")", g), "xyz")
 }
 
+///|
 test "VALUE and FIND" {
   assert_num(ev("=VALUE(\"12%\")"), 0.12)
   assert_num(ev("=VALUE(\" 2.5 \")"), 2.5)
@@ -37,6 +40,7 @@ test "VALUE and FIND" {
   assert_num(ev("=FIND(\"\",\"abc\")"), 1.0)
 }
 
+///|
 test "SUBSTITUTE" {
   assert_text(ev("=SUBSTITUTE(\"aaa\",\"a\",\"b\")"), "bbb")
   assert_text(ev("=SUBSTITUTE(\"aaa\",\"a\",\"b\",2)"), "aba")
@@ -45,6 +49,7 @@ test "SUBSTITUTE" {
   assert_text(ev("=SUBSTITUTE(\"aAa\",\"A\",\"b\")"), "aba")
 }
 
+///|
 test "TEXT numeric subset" {
   assert_text(ev("=TEXT(1234.567,\"#,##0.00\")"), "1,234.57")
   assert_text(ev("=TEXT(0.5,\"0%\")"), "50%")
@@ -62,6 +67,7 @@ test "TEXT numeric subset" {
   assert_err(ev("=TEXT(5,\"0;0;0;0\")"), @value.XlError::Value)
 }
 
+///|
 test "DATE normalization and Lotus bug" {
   assert_num(ev("=DATE(1900,1,1)"), 1.0)
   assert_num(ev("=DATE(1900,2,28)"), 59.0)
@@ -77,6 +83,7 @@ test "DATE normalization and Lotus bug" {
   assert_err(ev("=DATE(10000,1,1)"), @value.XlError::Num)
 }
 
+///|
 fn ev_num(formula : String) -> Double {
   match ev(formula) {
     @value.Value::Num(d) => d
@@ -84,6 +91,7 @@ fn ev_num(formula : String) -> Double {
   }
 }
 
+///|
 test "YEAR MONTH DAY including serial 0 and 60" {
   assert_num(ev("=YEAR(60)"), 1900.0)
   assert_num(ev("=MONTH(60)"), 2.0)
@@ -105,13 +113,14 @@ test "YEAR MONTH DAY including serial 0 and 60" {
   assert_num(ev("=DAY(DATE(2026,11,14))"), 14.0)
 }
 
+///|
 test "TODAY NOW require injected clock" {
   let g = @engine.new_grid()
-  match @engine.eval_formula("=TODAY()", g, { now: Some(45000.75) }) {
+  match @engine.eval_formula("=TODAY()", g, { now: Some(45000.75), }) {
     Ok(out) => assert_num(out.value, 45000.0)
     Err(_) => panic()
   }
-  match @engine.eval_formula("=NOW()", g, { now: Some(45000.75) }) {
+  match @engine.eval_formula("=NOW()", g, { now: Some(45000.75), }) {
     Ok(out) => assert_num(out.value, 45000.75)
     Err(_) => panic()
   }
@@ -119,11 +128,15 @@ test "TODAY NOW require injected clock" {
   assert_err(ev("=NOW()"), @value.XlError::Num)
 }
 
+///|
 test "VLOOKUP exact and approximate" {
   let g = grid([
-    ("A1", lit(1.0)), ("B1", txt("a")),
-    ("A2", lit(2.0)), ("B2", txt("b")),
-    ("A3", lit(3.0)), ("B3", txt("c")),
+    ("A1", lit(1.0)),
+    ("B1", txt("a")),
+    ("A2", lit(2.0)),
+    ("B2", txt("b")),
+    ("A3", lit(3.0)),
+    ("B3", txt("c")),
   ])
   assert_text(evg("=VLOOKUP(2,A1:B3,2,FALSE)", g), "b")
   assert_text(evg("=VLOOKUP(2.5,A1:B3,2,TRUE)", g), "b")
@@ -138,20 +151,28 @@ test "VLOOKUP exact and approximate" {
   assert_num(evg("=VLOOKUP(1,A1:B1,2,FALSE)", blank_ret), 0.0)
 }
 
+///|
 test "HLOOKUP" {
   let g = grid([
-    ("A1", lit(1.0)), ("B1", lit(2.0)), ("C1", lit(3.0)),
-    ("A2", txt("a")), ("B2", txt("b")), ("C2", txt("c")),
+    ("A1", lit(1.0)),
+    ("B1", lit(2.0)),
+    ("C1", lit(3.0)),
+    ("A2", txt("a")),
+    ("B2", txt("b")),
+    ("C2", txt("c")),
   ])
   assert_text(evg("=HLOOKUP(2,A1:C2,2,FALSE)", g), "b")
   assert_text(evg("=HLOOKUP(2.5,A1:C2,2,TRUE)", g), "b")
   assert_err(evg("=HLOOKUP(2,A1:C2,3,FALSE)", g), @value.XlError::Ref)
 }
 
+///|
 test "INDEX cells rows columns" {
   let g = grid([
-    ("A1", lit(1.0)), ("B1", lit(2.0)),
-    ("A2", lit(3.0)), ("B2", lit(4.0)),
+    ("A1", lit(1.0)),
+    ("B1", lit(2.0)),
+    ("A2", lit(3.0)),
+    ("B2", lit(4.0)),
   ])
   assert_num(evg("=INDEX(A1:B2,2,2)", g), 4.0)
   assert_num(evg("=SUM(INDEX(A1:B2,0,1))", g), 4.0)
@@ -162,9 +183,12 @@ test "INDEX cells rows columns" {
   assert_num(evg("=INDEX(A1:C1,2)", row), 8.0)
 }
 
+///|
 test "MATCH exact wildcard approximate descending" {
   let g = grid([
-    ("A1", txt("apple")), ("A2", txt("apricot")), ("A3", txt("banana")),
+    ("A1", txt("apple")),
+    ("A2", txt("apricot")),
+    ("A3", txt("banana")),
   ])
   assert_num(evg("=MATCH(\"banana\",A1:A3,0)", g), 3.0)
   assert_num(evg("=MATCH(\"ap*\",A1:A3,0)", g), 1.0)

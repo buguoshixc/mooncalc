@@ -5,6 +5,7 @@
 // Anything else (colors, locale tags, fractions, locale names) fails loudly
 // #VALUE!.
 
+///|
 enum FmtTok {
   Zero
   Hash
@@ -16,6 +17,7 @@ enum FmtTok {
   Lit(String)
 }
 
+///|
 fn is_digit_tok(t : FmtTok) -> Bool {
   match t {
     Zero | Hash | Quest => true
@@ -23,6 +25,7 @@ fn is_digit_tok(t : FmtTok) -> Bool {
   }
 }
 
+///|
 fn split_sections(fmt : String) -> Array[String] {
   let sections : Array[String] = []
   let mut cur = ""
@@ -55,6 +58,7 @@ fn split_sections(fmt : String) -> Array[String] {
   sections
 }
 
+///|
 fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
   let chars = Array::from_iter(s.iter())
   let toks : Array[FmtTok] = []
@@ -106,8 +110,11 @@ fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
       }
       toks.push(Lit(if c == '_' { " " } else { chars[i + 1].to_string() }))
       i += 2
-    } else if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '*' ||
-      c == '[' || c == ']' {
+    } else if (c >= 'a' && c <= 'z') ||
+      (c >= 'A' && c <= 'Z') ||
+      c == '*' ||
+      c == '[' ||
+      c == ']' {
       return Err(XlError::Value)
     } else {
       toks.push(Lit(c.to_string()))
@@ -117,12 +124,13 @@ fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
   Ok(toks)
 }
 
+///|
 fn render_int(
   int_str : String,
-  int_zeros : Int,
-  int_digits : Int,
+  int_zeros : Int32,
+  int_digits : Int32,
   has_quest : Bool,
-  grouping : Bool
+  grouping : Bool,
 ) -> String {
   let mut s = int_str
   if s == "0" && int_zeros == 0 {
@@ -157,6 +165,7 @@ fn render_int(
   s
 }
 
+///|
 fn render_frac(frac_str : String, placeholders : Array[FmtTok]) -> String {
   let fc = Array::from_iter(frac_str.iter())
   let mut last_nonzero = -1
@@ -188,23 +197,26 @@ fn render_frac(frac_str : String, placeholders : Array[FmtTok]) -> String {
 // Colors / locale tags ([Red], [$-409]) reach the same prefix parser, fail its
 // numeric-operand check, and stay loudly #VALUE!.
 
+///|
 struct FmtCond {
   op : String
   operand : Double
 }
 
+///|
 struct FmtSection {
   cond : FmtCond?
   body : String
 }
 
+///|
 enum SectionChoice {
   // No conditional tags: section chosen by sign/zero.
-  Pick(Int)
+  Pick(Int32)
   // A conditional tag matched; carries that condition.
-  CondPick(Int, FmtCond)
+  CondPick(Int32, FmtCond)
   // No condition matched; this condition-less section is the default.
-  FallbackPick(Int)
+  FallbackPick(Int32)
   // Single conditional section, no match and no default: Excel falls back to
   // its General number text.
   GeneralPick(FmtCond)
@@ -213,6 +225,8 @@ enum SectionChoice {
 // A condition is a "sign marker" when it is a comparison with zero
 // ([>0], [>=0], [<0], [<=0]). Those sections render the absolute value and
 // suppress Excel's automatic minus (corpus text-text-0131, probes w25).
+
+///|
 fn is_sign_marker(c : FmtCond) -> Bool {
   c.operand == 0.0 &&
   (c.op == ">" || c.op == ">=" || c.op == "<" || c.op == "<=")
@@ -223,10 +237,13 @@ fn is_sign_marker(c : FmtCond) -> Bool {
 // such conditions (probes: TEXT(-50,"[>0]0.0") = "50" and
 // TEXT(-50,"[>-10]0.0") = "50", but TEXT(-50,"[>1]0.0") = "-50" and
 // TEXT(-50,"[=0]0.0") = "-50").
+
+///|
 fn cond_can_match_negative(c : FmtCond) -> Bool {
   c.operand < 0.0 || (c.operand == 0.0 && c.op != "=")
 }
 
+///|
 fn is_format_condition(inner : String) -> Bool {
   let chars = Array::from_iter(inner.iter())
   if chars.length() == 0 {
@@ -240,10 +257,12 @@ fn is_format_condition(inner : String) -> Bool {
 // or a colour tag ([Red]). Only conditional tags are stripped here; elapsed
 // tokens stay in the body for the date/time renderer and colour tags fail
 // loudly in the tokenizer (outside the declared subset).
+
+///|
 fn parse_section_prefix(section : String) -> Result[FmtSection, XlError] {
   let chars = Array::from_iter(section.iter())
   if chars.length() == 0 || chars[0] != '[' {
-    return Ok({ cond: None, body: section })
+    return Ok({ cond: None, body: section, })
   }
   let mut close = 1
   while close < chars.length() && chars[close] != ']' {
@@ -254,18 +273,20 @@ fn parse_section_prefix(section : String) -> Result[FmtSection, XlError] {
   }
   let inner = section.substring(start=1, end=close)
   if !is_format_condition(inner) {
-    return Ok({ cond: None, body: section })
+    return Ok({ cond: None, body: section, })
   }
   let crit = parse_criteria(Value::Text(inner))
   match crit.operand {
-    Num(target) => Ok({
-      cond: Some({ op: crit.op, operand: target }),
-      body: section.substring(start=close + 1),
-    })
+    Num(target) =>
+      Ok({
+        cond: Some({ op: crit.op, operand: target, }),
+        body: section.substring(start=close + 1),
+      })
     _ => Err(XlError::Value)
   }
 }
 
+///|
 fn section_has_cond(sections : Array[FmtSection]) -> Bool {
   for s in sections {
     if s.cond is Some(_) {
@@ -283,16 +304,22 @@ fn section_has_cond(sections : Array[FmtSection]) -> Bool {
 //   section is the default when no condition matches; if every section is
 //   conditional and none matches, a single-section format falls back to
 //   General text (TEXT(50,"[>100]0.00") = "50"), otherwise #VALUE!.
+
+///|
 fn select_section(
   sections : Array[FmtSection],
-  d : Double
+  d : Double,
 ) -> Result[SectionChoice, XlError] {
   let n = sections.length()
   if !section_has_cond(sections) {
     let idx = if d > 0.0 {
       0
     } else if d < 0.0 {
-      if n >= 2 { 1 } else { 0 }
+      if n >= 2 {
+        1
+      } else {
+        0
+      }
     } else if n == 3 {
       2
     } else {
@@ -304,12 +331,13 @@ fn select_section(
   for i in 0..<n {
     match sections[i].cond {
       Some(c) =>
-        if criteria_match(Value::Num(d), { op: c.op, operand: Value::Num(c.operand) }) {
+        if criteria_match(Value::Num(d), {
+            op: c.op,
+            operand: Value::Num(c.operand),
+          }) {
           return Ok(CondPick(i, c))
         }
-      None => if fallback < 0 {
-        fallback = i
-      }
+      None => if fallback < 0 { fallback = i }
     }
   }
   if fallback >= 0 {
@@ -328,6 +356,8 @@ fn select_section(
 // outside quoted literals. Excel does not prepend its automatic minus to a
 // literal-only section (corpus text-text-0135: "[<-100]"small"" renders
 // "small"), but does for an empty fallback section (probe y05: "-").
+
+///|
 fn body_has_digit_placeholder(body : String) -> Bool {
   let chars = Array::from_iter(body.iter())
   let n = chars.length()
@@ -354,6 +384,8 @@ fn body_has_digit_placeholder(body : String) -> Bool {
 // True when a condition-stripped date/time section body consists only of
 // elapsed tokens and literal separators: "[h]" and "[m]" -> true, but
 // "[h]:mm" -> false because the plain mm is a minute/month date token.
+
+///|
 fn body_is_elapsed_only(body : String) -> Bool {
   let chars = Array::from_iter(body.iter())
   let n = chars.length()
@@ -389,6 +421,7 @@ fn body_is_elapsed_only(body : String) -> Bool {
   true
 }
 
+///|
 fn body_single_elapsed_token(body : String) -> Bool {
   let chars = Array::from_iter(body.iter())
   let n = chars.length()
@@ -407,12 +440,14 @@ fn body_single_elapsed_token(body : String) -> Bool {
 // with zeros); the exponent carries the overflow from rounding (9.99 with
 // "0.0E+00" -> 1.0E+01). `exp_width` is the number of exponent placeholders;
 // wider actual exponents grow instead of being truncated.
+
+///|
 fn render_scientific(
   toks : Array[FmtTok],
-  exp_pos : Int,
+  exp_pos : Int32,
   v : Double,
-  frac_digits : Int,
-  exp_width : Int
+  frac_digits : Int32,
+  exp_width : Int32,
 ) -> String {
   let keep = 1 + frac_digits
   let dec = if v == 0.0 {
@@ -423,12 +458,13 @@ fn render_scientific(
   let mut mant = dec.digits.substring(start=0, end=1)
   if frac_digits > 0 {
     let mut f = ""
-    for k in 1..=frac_digits {
-      f = f + (if k < dec.digits.length() {
-        dec.digits.substring(start=k, end=k + 1)
-      } else {
-        "0"
-      })
+    for k in 1..<=frac_digits {
+      f = f +
+        (if k < dec.digits.length() {
+          dec.digits.substring(start=k, end=k + 1)
+        } else {
+          "0"
+        })
     }
     mant = mant + "." + f
   }
@@ -437,13 +473,7 @@ fn render_scientific(
     Exp(c) => c
     _ => '+'
   }
-  let sign = if exp_val < 0 {
-    "-"
-  } else if sign_char == '+' {
-    "+"
-  } else {
-    ""
-  }
+  let sign = if exp_val < 0 { "-" } else if sign_char == '+' { "+" } else { "" }
   let ea = if exp_val < 0 { -exp_val } else { exp_val }
   let exp_str = sign + pad_num(ea, exp_width)
   let mut out = ""
@@ -465,15 +495,17 @@ fn render_scientific(
       Comma => ()
       Percent => if i < exp_pos { out = out + "%" }
       Lit(s) => out = out + s
-      Exp(_) => if !placed_exp {
-        out = out + "E" + exp_str
-        placed_exp = true
-      }
+      Exp(_) =>
+        if !placed_exp {
+          out = out + "E" + exp_str
+          placed_exp = true
+        }
     }
   }
   out
 }
 
+///|
 /// Excel TEXT()：按格式码把数字格式化为文本。支持数字段（0/#/?/千分位/百分号/
 /// 科学计数）、日期时间段（含 [h]/[m]/[s] 累计时长）、条件分段（如 `[>100]`）与
 /// 正;负;零;文本四节。子集外格式返回 `#VALUE!`（含 `"General"` 关键字，zh-CN Excel
@@ -523,11 +555,13 @@ pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
       if d.abs() >= 1.0e11 {
         return Err(XlError::Value)
       }
-      return Ok(if cond_can_match_negative(c) {
-        number_to_text(d.abs())
-      } else {
-        number_to_text(d)
-      })
+      return Ok(
+        if cond_can_match_negative(c) {
+          number_to_text(d.abs())
+        } else {
+          number_to_text(d)
+        },
+      )
     }
     Err(e) => return Err(e)
   }
@@ -575,7 +609,7 @@ pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
   let frac_toks : Array[FmtTok] = []
   for i in 0..<mantissa_end {
     match toks[i] {
-      Zero | Hash | Quest => {
+      Zero | Hash | Quest =>
         if dot_pos < 0 {
           int_digits += 1
           if toks[i] is Zero {
@@ -588,7 +622,6 @@ pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
           frac_digits += 1
           frac_toks.push(toks[i])
         }
-      }
       Dot => {
         if dot_pos >= 0 {
           return Err(XlError::Value)
@@ -642,7 +675,9 @@ pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
       frac_str = frac_str + "0"
     }
   }
-  let int_rendered = render_int(int_str, int_zeros, int_digits, int_quest, grouping)
+  let int_rendered = render_int(
+    int_str, int_zeros, int_digits, int_quest, grouping,
+  )
   let frac_rendered = if frac_digits > 0 {
     render_frac(frac_str, frac_toks)
   } else {
@@ -693,32 +728,49 @@ pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
 // cumulative duration (days × 24 hours etc., not modulo a day). Date formats
 // with sections (;) are rejected loudly.
 
+///|
 let month_abbr : Array[String] = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",
-  "Dec",
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ]
 
+///|
 let month_full : Array[String] = [
-  "January", "February", "March", "April", "May", "June", "July", "August",
-  "September", "October", "November", "December",
+  "January", "February", "March", "April", "May", "June", "July", "August", "September",
+  "October", "November", "December",
 ]
 
+///|
 let day_abbr : Array[String] = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"]
 
+///|
 let day_full : Array[String] = [
   "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
 ]
 
+///|
 fn is_fmt_letter(c : Char) -> Bool {
-  c == 'y' || c == 'Y' || c == 'm' || c == 'M' || c == 'd' || c == 'D' ||
-  c == 'h' || c == 'H' || c == 's' || c == 'S' || c == 'a' || c == 'A'
+  c == 'y' ||
+  c == 'Y' ||
+  c == 'm' ||
+  c == 'M' ||
+  c == 'd' ||
+  c == 'D' ||
+  c == 'h' ||
+  c == 'H' ||
+  c == 's' ||
+  c == 'S' ||
+  c == 'a' ||
+  c == 'A'
 }
 
+///|
 fn is_elapsed_char(c : Char) -> Bool {
   c == 'h' || c == 'H' || c == 'm' || c == 'M' || c == 's' || c == 'S'
 }
 
 // Elapsed token contents: one or more repeats of the same h/m/s letter.
+
+///|
 fn is_elapsed_token(inner : String) -> Bool {
   let chars = Array::from_iter(inner.iter())
   if chars.length() == 0 {
@@ -729,7 +781,8 @@ fn is_elapsed_token(inner : String) -> Bool {
     return false
   }
   for c in chars {
-    if c.to_int() != unit.to_int() && c.to_int() != unit.to_int() - 32 &&
+    if c.to_int() != unit.to_int() &&
+      c.to_int() != unit.to_int() - 32 &&
       c.to_int() - 32 != unit.to_int() {
       return false
     }
@@ -737,6 +790,7 @@ fn is_elapsed_token(inner : String) -> Bool {
   true
 }
 
+///|
 fn is_date_time_format(fmt : String) -> Bool {
   let chars = Array::from_iter(fmt.iter())
   let n = chars.length()
@@ -780,7 +834,8 @@ fn is_date_time_format(fmt : String) -> Bool {
   false
 }
 
-fn pad_num(v : Int, width : Int) -> String {
+///|
+fn pad_num(v : Int32, width : Int32) -> String {
   let mut s = v.to_string()
   while s.length() < width {
     s = "0" + s
@@ -788,6 +843,7 @@ fn pad_num(v : Int, width : Int) -> String {
   s
 }
 
+///|
 fn has_ampm(fmt : String) -> Bool {
   let n = fmt.length()
   let mut i = 0
@@ -809,6 +865,7 @@ fn has_ampm(fmt : String) -> Bool {
   false
 }
 
+///|
 fn ampm_lower(fmt : String) -> Bool {
   let chars = Array::from_iter(fmt.iter())
   let n = chars.length()
@@ -822,7 +879,8 @@ fn ampm_lower(fmt : String) -> Bool {
   false
 }
 
-fn run_length(chars : Array[Char], start : Int, target : Char) -> Int {
+///|
+fn run_length(chars : Array[Char], start : Int32, target : Char) -> Int32 {
   let n = chars.length()
   let want = target.to_int()
   let mut i = start
@@ -832,7 +890,8 @@ fn run_length(chars : Array[Char], start : Int, target : Char) -> Int {
   i - start
 }
 
-fn is_ampm_at(chars : Array[Char], i : Int) -> Int {
+///|
+fn is_ampm_at(chars : Array[Char], i : Int32) -> Int32 {
   // returns token length at i (0 if none) for AM/PM (5) or A/P (3)
   let n = chars.length()
   if i + 5 <= n {
@@ -850,12 +909,13 @@ fn is_ampm_at(chars : Array[Char], i : Int) -> Int {
   0
 }
 
+///|
 fn render_elapsed(
   chars : Array[Char],
-  start : Int,
+  start : Int32,
   whole : Double,
-  total_secs : Int
-) -> Result[(String, Char, Int), XlError] {
+  total_secs : Int32,
+) -> Result[(String, Char, Int32), XlError] {
   // chars[start] == '['; find the closing bracket and render the cumulative
   // value (days are NOT wrapped modulo 24 hours / 60 minutes / 60 seconds).
   let n = chars.length()
@@ -889,9 +949,11 @@ fn render_elapsed(
 // values may only be rendered by elapsed-only formats (probe text-text-0122/
 // 0123: TEXT(-0.5,"[h]") = "-12" but TEXT(-1.5,"[h]:mm") = #VALUE!), with the
 // automatic minus suppressed when a conditional tag selected the section.
+
+///|
 fn text_format_date_time(
   d : Double,
-  raw_sections : Array[String]
+  raw_sections : Array[String],
 ) -> Result[String, XlError] {
   if raw_sections.length() > 3 {
     return Err(XlError::Value)
@@ -922,11 +984,13 @@ fn text_format_date_time(
       if d.abs() >= 1.0e11 {
         return Err(XlError::Value)
       }
-      return Ok(if cond_can_match_negative(c) {
-        number_to_text(d.abs())
-      } else {
-        number_to_text(d)
-      })
+      return Ok(
+        if cond_can_match_negative(c) {
+          number_to_text(d.abs())
+        } else {
+          number_to_text(d)
+        },
+      )
     }
     Err(e) => return Err(e)
   }
@@ -961,6 +1025,7 @@ fn text_format_date_time(
   render_date_time(d, body)
 }
 
+///|
 fn render_date_time(d : Double, fmt : String) -> Result[String, XlError] {
   let chars = Array::from_iter(fmt.iter())
   let n = chars.length()
@@ -983,13 +1048,13 @@ fn render_date_time(d : Double, fmt : String) -> Result[String, XlError] {
   }
   let (year, month, day) = ymd
   let hour24 = total_secs / 3600
-  let minute = (total_secs % 3600) / 60
+  let minute = total_secs % 3600 / 60
   let second = total_secs % 60
   let hour12 = if hour24 % 12 == 0 { 12 } else { hour24 % 12 }
   let use_ampm = has_ampm(fmt)
   let lower_ampm = ampm_lower(fmt)
   let hour = if use_ampm { hour12 } else { hour24 }
-  let wd = ((whole.to_int() % 7) + 7) % 7
+  let wd = (whole.to_int() % 7 + 7) % 7
   let mut out = ""
   let mut i = 0
   let mut seen_time = false
@@ -1045,11 +1110,13 @@ fn render_date_time(d : Double, fmt : String) -> Result[String, XlError] {
         // as ":" "." "/" " " are skipped): "mm:ss", "m:ss".
         let mut j = i + run
         while j < n &&
-          (chars[j] == ':' ||
-            chars[j] == '.' ||
-            chars[j] == '/' ||
-            chars[j] == ' ' ||
-            chars[j] == '-') {
+              (
+                chars[j] == ':' ||
+                chars[j] == '.' ||
+                chars[j] == '/' ||
+                chars[j] == ' ' ||
+                chars[j] == '-'
+              ) {
           j += 1
         }
         if j < n && (chars[j] == 's' || chars[j] == 'S') {
@@ -1112,11 +1179,12 @@ fn render_date_time(d : Double, fmt : String) -> Result[String, XlError] {
   Ok(out)
 }
 
+///|
 fn lower_text(s : String) -> String {
   let mut out = ""
   for c in s.iter() {
     if c >= 'A' && c <= 'Z' {
-      out = out + ((c.to_int() + 32).unsafe_to_char()).to_string()
+      out = out + (c.to_int() + 32).unsafe_to_char().to_string()
     } else {
       out = out + c.to_string()
     }

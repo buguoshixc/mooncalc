@@ -1,3 +1,4 @@
+///|
 fn eager(thunks : Array[Thunk]) -> Array[Value] {
   let vals : Array[Value] = []
   for t in thunks {
@@ -6,6 +7,7 @@ fn eager(thunks : Array[Thunk]) -> Array[Value] {
   vals
 }
 
+///|
 /// 聚合/条件函数不接受并集引用（Excel 对这些函数返回 #VALUE!）。
 fn reject_union(v : Value) -> Bool {
   match v {
@@ -14,6 +16,7 @@ fn reject_union(v : Value) -> Bool {
   }
 }
 
+///|
 fn first_error(vals : Array[Value]) -> XlError? {
   for v in vals {
     match scalarize(v) {
@@ -27,6 +30,8 @@ fn first_error(vals : Array[Value]) -> XlError? {
 // Output boundary: unwrap 1x1 refs, >1-cell ranges are #VALUE! (no spill).
 // Excel formulas never return a true blank: a blank result displays as 0
 // (ISBLANK on a formula cell is always FALSE).
+
+///|
 fn scalar_output(v : Value) -> Value {
   match scalarize(v) {
     // A multi-cell result at the top level behaves like the top-left cell of
@@ -35,19 +40,27 @@ fn scalar_output(v : Value) -> Value {
     // because implicit intersection at the formula's column is out of range.
     Range(r) =>
       if r.is_union() {
-        if r.three_d { Value::Err(XlError::Ref) } else { Value::Err(XlError::Value) }
+        if r.three_d {
+          Value::Err(XlError::Ref)
+        } else {
+          Value::Err(XlError::Value)
+        }
       } else if r.cols == 1 {
         r.cells[0]
       } else {
         Value::Err(XlError::Value)
       }
     Blank => Value::Num(0.0)
+    Omitted => Value::Err(XlError::Value)
+    Callable(_) => Value::Err(XlError::Calc)
     s => s
   }
 }
 
 // Literal/computed error arguments propagate; reference errors stay in the
 // range channel (refs arrive wrapped as 1x1 ranges, never as bare Err).
+
+///|
 fn direct_error(vals : Array[Value]) -> XlError? {
   for v in vals {
     match v {
@@ -58,10 +71,12 @@ fn direct_error(vals : Array[Value]) -> XlError? {
   None
 }
 
-fn arg_number(vals : Array[Value], i : Int) -> Result[Double, XlError] {
+///|
+fn arg_number(vals : Array[Value], i : Int32) -> Result[Double, XlError] {
   to_number(scalarize(vals[i]))
 }
 
+///|
 fn as_range(v : Value) -> RangeValue {
   match v {
     Range(r) => r
@@ -72,9 +87,11 @@ fn as_range(v : Value) -> RangeValue {
 // Aggregate channel: range cells contribute only numbers (text/bool/blank
 // ignored, errors propagate); direct scalar args coerce via to_number.
 // skip_blank: AVERAGE/MEDIAN ignore a direct blank reference, SUM counts it 0.
+
+///|
 fn collect_numbers(
   vals : Array[Value],
-  skip_blank : Bool
+  skip_blank : Bool,
 ) -> Result[Array[Double], XlError] {
   let out : Array[Double] = []
   for v in vals {
@@ -99,7 +116,9 @@ fn collect_numbers(
 }
 
 // mode 0 = COUNT (numbers only), mode 1 = COUNTA (anything non-blank).
-fn count_channel(vals : Array[Value], mode : Int) -> Int {
+
+///|
+fn count_channel(vals : Array[Value], mode : Int32) -> Int32 {
   let mut n = 0
   for v in vals {
     match v {

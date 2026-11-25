@@ -1,6 +1,7 @@
 // Single entry point for Excel coercion rules. Locale invariant: decimal
 // point is '.', thousands separators / currency / date text are #VALUE!.
 
+///|
 /// 标量化：1×1 区域取其唯一单元格，其余值原样返回。
 pub fn scalarize(v : Value) -> Value {
   match v {
@@ -9,11 +10,17 @@ pub fn scalarize(v : Value) -> Value {
   }
 }
 
+///|
 fn is_digit(c : Char) -> Bool {
   c >= '0' && c <= '9'
 }
 
-fn read_int_at(chars : Array[Char], start : Int, stop : Int) -> (Int, Int) {
+///|
+fn read_int_at(
+  chars : Array[Char],
+  start : Int32,
+  stop : Int32,
+) -> (Int32, Int32) {
   let mut i = start
   let mut v = 0
   while i < stop && is_digit(chars[i]) {
@@ -23,7 +30,8 @@ fn read_int_at(chars : Array[Char], start : Int, stop : Int) -> (Int, Int) {
   (v, i)
 }
 
-fn digits_text(chars : Array[Char], start : Int, stop : Int) -> String {
+///|
+fn digits_text(chars : Array[Char], start : Int32, stop : Int32) -> String {
   let mut out = ""
   for i in start..<stop {
     out = out + chars[i].to_string()
@@ -34,6 +42,8 @@ fn digits_text(chars : Array[Char], start : Int, stop : Int) -> String {
 // Numeric literal: optional sign, integer digits with optional strict
 // thousands grouping (first group 1-3 digits, every following group exactly
 // 3), optional decimal fraction, optional exponent, optional percent sign.
+
+///|
 fn parse_plain_number(s : String) -> Result[Double, XlError] {
   let chars = Array::from_iter(s.iter())
   let n = chars.length()
@@ -103,16 +113,19 @@ fn parse_plain_number(s : String) -> Result[Double, XlError] {
   if i != n {
     return Err(XlError::Value)
   }
-  let d = @string.parse_double(clean[:]) catch { _ => return Err(XlError::Value) }
+  let d = @string.parse_double(clean[:]) catch {
+    _ => return Err(XlError::Value)
+  }
   let d = @value.excel_precision(d)
   Ok(if percent { d / 100.0 } else { d })
 }
 
+///|
 fn parse_ymd_text(
   chars : Array[Char],
-  start : Int,
-  stop : Int
-) -> Option[(Int, Int, Int)] {
+  start : Int32,
+  stop : Int32,
+) -> (Int32, Int32, Int32)? {
   let (y, i1) = read_int_at(chars, start, stop)
   if i1 - start != 4 || i1 >= stop {
     return None
@@ -138,7 +151,8 @@ fn parse_ymd_text(
   Some((y, m, d))
 }
 
-fn parse_hms_text(chars : Array[Char], start : Int, stop : Int) -> Option[Double] {
+///|
+fn parse_hms_text(chars : Array[Char], start : Int32, stop : Int32) -> Double? {
   let (h, i1) = read_int_at(chars, start, stop)
   if i1 == start || i1 - start > 2 || i1 >= stop {
     return None
@@ -173,7 +187,9 @@ fn parse_hms_text(chars : Array[Char], start : Int, stop : Int) -> Option[Double
 // YYYY/M/D, optionally followed by " HH:MM[:SS]". The date must round-trip
 // through the Excel serial calendar (so 1900-02-29 is accepted, 2026-02-30
 // is not; US-order dates are rejected). Returns an Excel serial.
-fn parse_date_text(s : String) -> Option[Double] {
+
+///|
+fn parse_date_text(s : String) -> Double? {
   let chars = Array::from_iter(s.iter())
   let n = chars.length()
   let mut sp = -1
@@ -212,6 +228,7 @@ fn parse_date_text(s : String) -> Option[Double] {
   }
 }
 
+///|
 fn parse_excel_number(text : String) -> Result[Double, XlError] {
   let s = text.trim().to_string()
   if s.length() == 0 {
@@ -227,16 +244,18 @@ fn parse_excel_number(text : String) -> Result[Double, XlError] {
   }
 }
 
+///|
 /// Excel 数值强制转换（算术运算、数值参数）：数字原样；空白→0；布尔→1/0；
 /// 文本按 Excel 数字文法解析（含千分位/百分号/科学计数，locale 不变）；错误传播；
 /// 多格区域→`#VALUE!`。
 pub fn to_number(v : Value) -> Result[Double, XlError] {
   match v {
     Num(d) => Ok(d)
-    Blank => Ok(0.0)
+    Blank | Omitted => Ok(0.0)
     Bool(b) => Ok(if b { 1.0 } else { 0.0 })
     Text(s) => parse_excel_number(s)
     Err(e) => Err(e)
+    Callable(_) => Err(XlError::Value)
     Range(r) =>
       if r.cells.length() == 1 {
         to_number(r.cells[0])
@@ -246,15 +265,22 @@ pub fn to_number(v : Value) -> Result[Double, XlError] {
   }
 }
 
+///|
 /// Excel 文本强制转换（`&`、文本参数）：数字按 General 格式（15 位有效数字）；
 /// 布尔→`"TRUE"`/`"FALSE"`；空白→`""`；错误传播；多格区域→`#VALUE!`。
 pub fn to_text(v : Value) -> Result[String, XlError] {
   match v {
-    Num(d) => if d.is_finite() { Ok(number_to_text(d)) } else { Err(XlError::Num) }
+    Num(d) =>
+      if d.is_finite() {
+        Ok(number_to_text(d))
+      } else {
+        Err(XlError::Num)
+      }
     Text(s) => Ok(s)
     Bool(b) => Ok(if b { "TRUE" } else { "FALSE" })
-    Blank => Ok("")
+    Blank | Omitted => Ok("")
     Err(e) => Err(e)
+    Callable(_) => Err(XlError::Value)
     Range(r) =>
       if r.cells.length() == 1 {
         to_text(r.cells[0])
@@ -264,13 +290,14 @@ pub fn to_text(v : Value) -> Result[String, XlError] {
   }
 }
 
+///|
 /// Excel 布尔强制转换（逻辑参数）：布尔原样；数字≠0→TRUE；空白→FALSE；
 /// 文本仅接受大小写不敏感的 `"TRUE"`/`"FALSE"`，其余→`#VALUE!`；错误传播。
 pub fn to_bool(v : Value) -> Result[Bool, XlError] {
   match v {
     Bool(b) => Ok(b)
     Num(d) => Ok(d != 0.0)
-    Blank => Ok(false)
+    Blank | Omitted => Ok(false)
     Text(s) =>
       if s.compare_ignore_ascii_case("TRUE") == 0 {
         Ok(true)
@@ -280,6 +307,7 @@ pub fn to_bool(v : Value) -> Result[Bool, XlError] {
         Err(XlError::Value)
       }
     Err(e) => Err(e)
+    Callable(_) => Err(XlError::Value)
     Range(r) =>
       if r.cells.length() == 1 {
         to_bool(r.cells[0])
@@ -289,9 +317,10 @@ pub fn to_bool(v : Value) -> Result[Bool, XlError] {
   }
 }
 
+///|
 fn blank_as(v : Value, other : Value) -> Value {
   match v {
-    Blank =>
+    Blank | Omitted =>
       match other {
         Num(_) => Value::Num(0.0)
         Text(_) => Value::Text("")
@@ -302,9 +331,10 @@ fn blank_as(v : Value, other : Value) -> Value {
   }
 }
 
-fn type_rank(v : Value) -> Int {
+///|
+fn type_rank(v : Value) -> Int32 {
   match v {
-    Num(_) | Blank => 0
+    Num(_) | Blank | Omitted => 0
     Text(_) => 1
     Bool(_) => 2
     _ => -1
@@ -313,7 +343,9 @@ fn type_rank(v : Value) -> Int {
 
 // MoonBit's String::compare is length-first; Excel text comparison is pure
 // lexicographic, so compare code point by code point.
-fn lex_compare(a : String, b : String) -> Int {
+
+///|
+fn lex_compare(a : String, b : String) -> Int32 {
   let ca = Array::from_iter(a.iter())
   let cb = Array::from_iter(b.iter())
   let n = if ca.length() < cb.length() { ca.length() } else { cb.length() }
@@ -333,19 +365,20 @@ fn lex_compare(a : String, b : String) -> Int {
   }
 }
 
+///|
 /// Excel 比较排序（`=` `<` 等）：**不跨类型强制转换**，类型序 number < text < boolean，
 /// 文本大小写不敏感，故 `"1" = 1` 为 FALSE。返回 -1/0/1；错误值传播。
-pub fn compare_values(a : Value, b : Value) -> Result[Int, XlError] {
+pub fn compare_values(a : Value, b : Value) -> Result[Int32, XlError] {
   let a = scalarize(a)
   let b = scalarize(b)
   match a {
     Err(e) => return Err(e)
-    Range(_) => return Err(XlError::Value)
+    Range(_) | Callable(_) => return Err(XlError::Value)
     _ => ()
   }
   match b {
     Err(e) => return Err(e)
-    Range(_) => return Err(XlError::Value)
+    Range(_) | Callable(_) => return Err(XlError::Value)
     _ => ()
   }
   let a = blank_as(a, b)
@@ -357,7 +390,8 @@ pub fn compare_values(a : Value, b : Value) -> Result[Int, XlError] {
   }
   match (a, b) {
     (Num(x), Num(y)) => Ok(if x < y { -1 } else if x > y { 1 } else { 0 })
-    (Text(x), Text(y)) => Ok(lex_compare(@value.unicode_lower(x), @value.unicode_lower(y)))
+    (Text(x), Text(y)) =>
+      Ok(lex_compare(@value.unicode_lower(x), @value.unicode_lower(y)))
     (Bool(x), Bool(y)) => Ok(if x == y { 0 } else if !x { -1 } else { 1 })
     (Blank, Blank) => Ok(0)
     _ => Ok(0)

@@ -1,3 +1,4 @@
+///|
 fn fn_average(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   match collect_numbers(vals, true) {
@@ -15,6 +16,7 @@ fn fn_average(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_count(_ctx : Ctx, args : Array[Thunk]) -> Value {
   // Excel COUNT ignores error arguments (COUNT(#N/A) = 0); only numbers in
   // references or coercible numeric literals are counted.
@@ -22,12 +24,14 @@ fn fn_count(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Num(count_channel(vals, 0).to_double())
 }
 
+///|
 fn fn_counta(_ctx : Ctx, args : Array[Thunk]) -> Value {
   // COUNTA counts error arguments as non-empty (COUNTA(#N/A) = 1).
   let vals = eager(args)
   Value::Num(count_channel(vals, 1).to_double())
 }
 
+///|
 fn fn_countif(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   for v in vals {
@@ -48,6 +52,7 @@ fn fn_countif(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Num(n.to_double())
 }
 
+///|
 fn min_max(args : Array[Thunk], want_min : Bool) -> Value {
   let vals = eager(args)
   match collect_numbers(vals, true) {
@@ -71,14 +76,17 @@ fn min_max(args : Array[Thunk], want_min : Bool) -> Value {
   }
 }
 
+///|
 fn fn_min(_ctx : Ctx, args : Array[Thunk]) -> Value {
   min_max(args, true)
 }
 
+///|
 fn fn_max(_ctx : Ctx, args : Array[Thunk]) -> Value {
   min_max(args, false)
 }
 
+///|
 fn fn_median(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   match collect_numbers(vals, true) {

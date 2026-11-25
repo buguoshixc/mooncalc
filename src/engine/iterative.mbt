@@ -3,22 +3,26 @@
 // Semantics here are provisional (source: manual) until the real-Excel iter
 // corpus adjudicates fenceposts, iteration order and convergence details.
 
+///|
 /// 迭代计算选项（对应 Excel「启用迭代计算」）。默认 100 次 / 最大变化 0.001。
+#derive(Show, Debug)
 pub(all) struct IterOptions {
   /// 最大迭代次数（Excel 默认 100，上限 32767）。
-  max_iterations : Int
+  max_iterations : Int32
   /// 收敛阈值：一轮内所有格的最大绝对变化小于它即停（Excel 默认 0.001）。
   max_change : Double
-} derive(Show, Debug)
-
-/// 创建迭代选项；缺省即 Excel 默认（100 次、0.001）。
-pub fn new_iter_options(
-  max_iterations~ : Int = 100,
-  max_change~ : Double = 0.001
-) -> IterOptions {
-  { max_iterations, max_change }
 }
 
+///|
+/// 创建迭代选项；缺省即 Excel 默认（100 次、0.001）。
+pub fn new_iter_options(
+  max_iterations~ : Int32 = 100,
+  max_change~ : Double = 0.001,
+) -> IterOptions {
+  { max_iterations, max_change, }
+}
+
+///|
 fn value_delta(a : Value, b : Value) -> Double {
   // Raw values may be 1x1 Range wrappers (references); unwrap before compare.
   // Excel adjudication (iter-text-cycle-0007): non-numeric changes do not
@@ -31,6 +35,7 @@ fn value_delta(a : Value, b : Value) -> Double {
   }
 }
 
+///|
 /// 启用迭代计算重算整个网格：环上格从 0 起按 grid 插入序就地迭代（Gauss-Seidel），
 /// 直到最大变化 < `max_change` 或达到 `max_iterations`。
 ///
@@ -39,7 +44,7 @@ fn value_delta(a : Value, b : Value) -> Double {
 pub fn recalc_iterative(
   grid : Grid,
   options : EvalOptions,
-  iter : IterOptions
+  iter : IterOptions,
 ) -> RecalcOutput {
   let cache = new_parse_cache()
   // Base pass gives static cycle membership and DFS-order parse_errors.
@@ -99,9 +104,10 @@ pub fn recalc_iterative(
       Literal(_) => ()
     }
   }
-  { cells: out, parse_errors: base.parse_errors }
+  { cells: out, parse_errors: base.parse_errors, }
 }
 
+///|
 /// 单公式迭代求值：公式挂到网格中一个确定不存在的键（从 ZZ1 探测）参与整网格迭代。
 ///
 /// 解析失败返回 `Err(ParseError)`；`circular` 表示网格中出现过任何环（与 `eval_formula` 一致）。
@@ -109,7 +115,7 @@ pub fn eval_formula_iterative(
   formula : String,
   grid : Grid,
   options : EvalOptions,
-  iter : IterOptions
+  iter : IterOptions,
 ) -> Result[EvalOutput, @syntax.ParseError] {
   let mut key = "ZZ1"
   let mut n = 1
@@ -118,12 +124,14 @@ pub fn eval_formula_iterative(
     key = "ZZ" + n.to_string()
   }
   let host = @value.parse_addr(key).unwrap()
-  let _ = try @syntax.parse_with_mode(
+  let _ = @syntax.parse_with_mode(
     formula,
     grid.reference_style,
     host.row,
     host.col,
-  ) catch { e => return Err(e) }
+  ) catch {
+    e => return Err(e)
+  }
   let g2 : Grid = {
     cells: grid.cells.copy(),
     names: grid.names.copy(),
@@ -143,7 +151,7 @@ pub fn eval_formula_iterative(
     found
   }
   match out.cells.get(key) {
-    Some(o) => Ok({ value: o.value, circular: any_cycle })
-    None => Ok({ value: Value::Blank, circular: any_cycle })
+    Some(o) => Ok({ value: o.value, circular: any_cycle, })
+    None => Ok({ value: Value::Blank, circular: any_cycle, })
   }
 }

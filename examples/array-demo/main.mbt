@@ -80,6 +80,7 @@ fn value_text(v : @value.Value) -> String {
     @value.Value::Err(e) => e.to_string()
     @value.Value::Blank => ""
     @value.Value::Range(r) => if r.rows * r.cols > 0 { value_text(r.cells[0]) } else { "" }
+    @value.Value::Callable(_) | @value.Value::Omitted => "#VALUE!"
   }
 }
 
@@ -96,6 +97,7 @@ fn literal_of(v : @value.Value) -> @xlsx.CellValue {
     } else {
       @xlsx.CellValue::String("")
     }
+    @value.Value::Callable(_) | @value.Value::Omitted => @xlsx.CellValue::Error("#VALUE!")
   }
 }
 

@@ -1,0 +1,257 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-040",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.030466291662171009,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-041",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.015233145831085504,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,1,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-042",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.13397459621556124,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,2,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-043",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.066987298107780618,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,1,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-044",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.15158050484530394,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,2,3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,2,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-045",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.075790252422651971,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,1,3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,1,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-046",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,0,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-047",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,2,0)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,2,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-048",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.030466291662171009,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST({1,2,3,4},{2,4,6,8},2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST({1,2,3,4},{2,4,6,8},2,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-049",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.066987298107780618,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST({1,2,3,4},{2,4,6,8},1,2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST({1,2,3,4},{2,4,6,8},1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-050",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.07417990022744847,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A3,B1:B3,2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A3,B1:B3,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-051",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B3,2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B3,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-052",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.030466291662171009,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,\"2\",1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,\"2\",1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-053",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.015233145831085504,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,TRUE,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,TRUE,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w1-t.test-054",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8",
+        "value":  {
+                      "v":  0.030466291662171009,
+                      "t":  "number"
+                  },
+        "formula":  "=_xlfn.T.TEST(A1:A4,B1:B4,2,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A4,B1:B4,2,1)"
+    }
+]

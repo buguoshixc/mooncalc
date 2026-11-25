@@ -1,8 +1,10 @@
+///|
 struct Criteria {
   op : String
   operand : Value
 }
 
+///|
 fn parse_criteria(v : Value) -> Criteria {
   let sv = scalarize(v)
   match sv {
@@ -15,18 +17,19 @@ fn parse_criteria(v : Value) -> Criteria {
             Ok(d) => Value::Num(d)
             Err(_) => Value::Text(rest)
           }
-          return { op, operand }
+          return { op, operand, }
         }
       }
       match parse_excel_number(s) {
-        Ok(d) => { op: "=", operand: Value::Num(d) }
-        Err(_) => { op: "=", operand: sv }
+        Ok(d) => { op: "=", operand: Value::Num(d), }
+        Err(_) => { op: "=", operand: sv, }
       }
     }
-    _ => { op: "=", operand: sv }
+    _ => { op: "=", operand: sv, }
   }
 }
 
+///|
 enum CritToken {
   Lit(Char)
   Any
@@ -35,6 +38,8 @@ enum CritToken {
 
 // Excel glob: * any run, ? one char, ~ escapes the next char.
 // Case-insensitive.
+
+///|
 fn wildcard_match(pattern : String, text : String) -> Bool {
   let pc = Array::from_iter(@value.ascii_lower(pattern).iter())
   let toks : Array[CritToken] = []
@@ -99,6 +104,7 @@ fn wildcard_match(pattern : String, text : String) -> Bool {
   true
 }
 
+///|
 fn criteria_match(cell : Value, crit : Criteria) -> Bool {
   let cell = scalarize(cell)
   match crit.operand {

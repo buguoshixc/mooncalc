@@ -1,13 +1,15 @@
 // IF / IFERROR are lazy; AND / OR are eager (AND(TRUE,1/0) is #DIV/0!).
 
-fn if_dims(v : Value) -> (Int, Int) {
+///|
+fn if_dims(v : Value) -> (Int32, Int32) {
   match v {
     Range(r) => (r.rows, r.cols)
     _ => (1, 1)
   }
 }
 
-fn if_cell(v : Value, row : Int, col : Int) -> Value {
+///|
+fn if_cell(v : Value, row : Int32, col : Int32) -> Value {
   match v {
     Range(r) =>
       if r.is_union() {
@@ -27,12 +29,33 @@ fn if_cell(v : Value, row : Int, col : Int) -> Value {
   }
 }
 
+///|
 fn fn_if_array(cond : Value, thenv : Value, elsev : Value) -> Value {
   let (cr, cc) = if_dims(cond)
   let (tr, tc) = if_dims(thenv)
   let (er, ec) = if_dims(elsev)
-  let rows = if cr > tr { if cr > er { cr } else { er } } else if tr > er { tr } else { er }
-  let cols = if cc > tc { if cc > ec { cc } else { ec } } else if tc > ec { tc } else { ec }
+  let rows = if cr > tr {
+    if cr > er {
+      cr
+    } else {
+      er
+    }
+  } else if tr > er {
+    tr
+  } else {
+    er
+  }
+  let cols = if cc > tc {
+    if cc > ec {
+      cc
+    } else {
+      ec
+    }
+  } else if tc > ec {
+    tc
+  } else {
+    ec
+  }
   let cells : Array[Value] = []
   for r in 0..<rows {
     for c in 0..<cols {
@@ -42,12 +65,7 @@ fn fn_if_array(cond : Value, thenv : Value, elsev : Value) -> Value {
         _ =>
           match to_bool(cv) {
             Err(e) => Value::Err(e)
-            Ok(b) =>
-              if b {
-                if_cell(thenv, r, c)
-              } else {
-                if_cell(elsev, r, c)
-              }
+            Ok(b) => if b { if_cell(thenv, r, c) } else { if_cell(elsev, r, c) }
           }
       }
       cells.push(out)
@@ -56,6 +74,7 @@ fn fn_if_array(cond : Value, thenv : Value, elsev : Value) -> Value {
   Value::Range(RangeValue::array(rows, cols, cells))
 }
 
+///|
 fn fn_if(ctx : Ctx, args : Array[Thunk]) -> Value {
   let cond = args[0]()
   let cond_is_array = match cond {
@@ -85,6 +104,8 @@ fn fn_if(ctx : Ctx, args : Array[Thunk]) -> Value {
 // * literals: numbers/booleans used, text "TRUE"/"FALSE" parsed and any
 //   other text ignored, errors propagate.
 // If no logical value is found at all the result is #VALUE!.
+
+///|
 fn and_or(args : Array[Thunk], want_all : Bool) -> Value {
   let vals = eager(args)
   let mut result = want_all
@@ -137,14 +158,17 @@ fn and_or(args : Array[Thunk], want_all : Bool) -> Value {
   Value::Bool(result)
 }
 
+///|
 fn fn_and(_ctx : Ctx, args : Array[Thunk]) -> Value {
   and_or(args, true)
 }
 
+///|
 fn fn_or(_ctx : Ctx, args : Array[Thunk]) -> Value {
   and_or(args, false)
 }
 
+///|
 fn fn_not(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match to_bool(scalarize(args[0]())) {
     Err(e) => Value::Err(e)
@@ -152,16 +176,38 @@ fn fn_not(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_iferror(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  let v = scalar_output(args[0]())
-  match v {
-    Err(_) => args[1]()
-    _ => v
+  let value = args[0]()
+  match value {
+    Range(r) =>
+      if r.is_union() {
+        scalar_output(value)
+      } else {
+        let cells : Array[Value] = []
+        for row in 0..<r.rows {
+          for col in 0..<r.cols {
+            let cell = r.cells[row * r.cols + col]
+            match cell {
+              Err(_) => cells.push(if_cell(args[1](), row, col))
+              _ => cells.push(cell)
+            }
+          }
+        }
+        Value::Range(RangeValue::array(r.rows, r.cols, cells))
+      }
+    _ =>
+      match scalarize(value) {
+        Err(_) => args[1]()
+        v => v
+      }
   }
 }
 // IFS(cond1, value1, cond2, value2, ...) — lazy: conditions are evaluated in
 // order and only the winning value is evaluated; no match -> #N/A; an odd
 // argument count is a shape error (#VALUE!).
+
+///|
 fn fn_ifs(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if args.length() % 2 != 0 {
     return Value::Err(XlError::Value)
@@ -185,6 +231,8 @@ fn fn_ifs(_ctx : Ctx, args : Array[Thunk]) -> Value {
 // SWITCH(expr, value1, result1, [value2, result2, ...], [default]) — expr is
 // evaluated once; comparison uses Excel "=" semantics (cell_eq, no wildcards);
 // the matching result (or the trailing default) is evaluated lazily.
+
+///|
 fn fn_switch(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let expr = match args[0]() {
     Err(e) => return Value::Err(e)

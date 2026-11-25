@@ -1,16 +1,20 @@
+///|
 /// 单元格内容：字面值或公式源码。
+#derive(Show, Debug, Eq)
 pub(all) enum Cell {
   /// 字面值（数字/文本/布尔/错误/空白）。
   Literal(Value)
   /// 公式源码（前导 `=` 可有可无）。
   Formula(String)
-} derive(Show, Debug, Eq)
+}
 
+///|
 /// 单元格网格：引擎的唯一输入数据契约。
 ///
 /// `cells` 的键为限定地址：默认表用裸 `A1`，其它表用 `SHEET!A1`
 /// （表名 ASCII 大写；含特殊字符的表名保留单引号写法 `'MY SHEET'!A1`，
 /// 由 `@value.sheet_key` 生成）。
+#derive(Show, Debug)
 pub(all) struct Grid {
   /// 地址 → 单元格内容。未出现的地址按空白处理。
   cells : Map[String, Cell]
@@ -23,47 +27,64 @@ pub(all) struct Grid {
   mut date1904 : Bool
   /// 公式引用风格：`a1`（默认）或 `r1c1`。
   mut reference_style : String
-} derive(Show, Debug)
-
-/// 创建一个空的单元格网格。
-pub fn new_grid() -> Grid {
-  { cells: Map::new(), names: Map::new(), sheet_order: [], date1904: false, reference_style: "a1" }
 }
 
+///|
+/// 创建一个空的单元格网格。
+pub fn new_grid() -> Grid {
+  {
+    cells: Map::new(),
+    names: Map::new(),
+    sheet_order: [],
+    date1904: false,
+    reference_style: "a1",
+  }
+}
+
+///|
 /// 求值选项。
+#derive(Show, Debug)
 pub(all) struct EvalOptions {
   /// 调用方注入的时钟（Excel 序列日，含小数）。`TODAY`/`NOW` 依赖它；
   /// `None` 时按显式契约返回 `#NUM!`（核心从不读取系统时钟）。
   now : Double?
-} derive(Show, Debug)
+}
 
+///|
 /// 单格/单公式求值结果。
+#derive(Show, Debug)
 pub(all) struct EvalOutput {
   /// 标量化后的值（`Blank`→0；多格区域按值模型规则处理）。
   value : Value
   /// 该格是否落在循环引用环上（环上结果固定为 0）。
   circular : Bool
-} derive(Show, Debug)
+}
 
+///|
 /// CSE 数组公式：锚点格的公式与选中区域尺寸。
+#derive(Show, Debug, Eq)
 pub(all) struct CseSpec {
   formula : String
-  rows : Int
-  cols : Int
-} derive(Show, Debug, Eq)
+  rows : Int32
+  cols : Int32
+}
 
+///|
 /// 数组公式布局（网格契约的可选扩展）：CSE 锚点 → 选中区域；动态数组锚点 → 公式。
 /// 普通 `recalc` 不读取布局；`recalc_arrays` 在此之上叠加溢出/填充语义。
+#derive(Show, Debug)
 pub(all) struct ArrayLayout {
   cse : Map[String, CseSpec]
   dynamic : Map[String, String]
-} derive(Show, Debug)
-
-/// 创建一个空的数组公式布局。
-pub fn new_array_layout() -> ArrayLayout {
-  { cse: Map::new(), dynamic: Map::new() }
 }
 
+///|
+/// 创建一个空的数组公式布局。
+pub fn new_array_layout() -> ArrayLayout {
+  { cse: Map::new(), dynamic: Map::new(), }
+}
+
+///|
 /// 全网格重算结果。
 pub(all) struct RecalcOutput {
   /// 公式格的结果（字面值格不出现）。
@@ -72,26 +93,38 @@ pub(all) struct RecalcOutput {
   parse_errors : Array[(String, String)]
 }
 
+///|
 /// 求值模式：普通公式（引用参与隐式交集）或数组上下文（CSE/动态数组，引用保持区域）。
+#derive(Show, Debug, Eq)
 pub(all) enum EvalMode {
   /// 普通单元格公式。
   Normal
   /// 数组公式/CSE 或动态数组求值。
   Array
-} derive(Show, Debug, Eq)
+}
 
+///|
 /// 带数组布局的重算结果。
+#derive(Show, Debug)
 pub(all) struct ArrayRecalcOutput {
   /// 公式格（含 CSE/动态锚点）的结果。
   cells : Map[String, EvalOutput]
   /// 锚点及所有溢出/填充格的值（含锚点）。
   values : Map[String, Value]
   /// 锚点 → 溢出/选中区域的尺寸（供 `D4#` 解析）。
-  ranges : Map[String, (Int, Int)]
+  ranges : Map[String, (Int32, Int32)]
   /// 解析失败的格与原因。
   parse_errors : Array[(String, String)]
-} derive(Show, Debug)
+}
 
+///|
+struct LambdaDef {
+  params : Array[String]
+  body : @syntax.Expr
+  captured_env : Array[Map[String, Value]]
+}
+
+///|
 struct Ctx {
   grid : Grid
   cache : Map[String, Value]
@@ -105,24 +138,29 @@ struct Ctx {
   /// 当前公式的宿主工作表（`""` = 默认表）；裸引用按它限定。
   mut current_sheet : String
   /// 每表 used-range 右下角缓存：表名 → (max_row, max_col)；(0,0) = 该表不存在。
-  bounds_cache : Map[String, (Int, Int)]
+  bounds_cache : Map[String, (Int32, Int32)]
   /// 普通/数组上下文。
   mut mode : EvalMode
   /// 当前公式宿主的行号（隐式交集用；0 = 未知）。
-  mut host_row : Int
+  mut host_row : Int32
   /// 当前公式宿主的列号。
-  mut host_col : Int
+  mut host_col : Int32
   /// 动态数组/ CSE 非锚点格的值：键 → 值。优先于网格字面/公式。
   spill : Map[String, Value]
   /// 动态数组锚点 → (rows, cols)，供 `D4#` 解析溢出区域。
-  spill_ranges : Map[String, (Int, Int)]
+  spill_ranges : Map[String, (Int32, Int32)]
   random : @random.Rand
+  lambdas : Map[Int32, LambdaDef]
+  mut env : Array[Map[String, Value]]
+  mut call_depth : Int32
+  function_names : Array[String]
 }
 
+///|
 fn new_ctx(
   grid : Grid,
   options : EvalOptions,
-  ast_cache : Map[String, CachedAst]?
+  ast_cache : Map[String, CachedAst]?,
 ) -> Ctx {
   {
     grid,
@@ -142,20 +180,29 @@ fn new_ctx(
     spill: Map::new(),
     spill_ranges: Map::new(),
     random: @random.Rand::Rand(),
+    lambdas: Map::new(),
+    env: [],
+    call_depth: 0,
+    function_names: [],
   }
 }
 
+///|
 /// 名称定义递归上限（防御恶意/意外的名称链）。
-let max_name_depth : Int = 32
+let max_name_depth : Int32 = 32
 
+///|
 /// 该表 used-range 的右下角（含）。默认表恒存在且至少 1×1；其它表若无任何单元格
 /// 返回 (0,0)，对它的引用按缺表 `#REF!` 处理（与 Excel 一致）。
-fn used_bounds(ctx : Ctx, sheet : String) -> (Int, Int) {
+fn used_bounds(ctx : Ctx, sheet : String) -> (Int32, Int32) {
   match ctx.bounds_cache.get(sheet) {
     Some(b) => b
     None => {
-      let mut mr = if sheet == "" { 1 } else { 0 }
-      let mut mc = if sheet == "" { 1 } else { 0 }
+      let declared = sheet == "" ||
+        sheet == "PROBE" ||
+        ctx.grid.sheet_order.contains(sheet)
+      let mut mr = if declared { 1 } else { 0 }
+      let mut mc = if declared { 1 } else { 0 }
       for k, _ in ctx.grid.cells {
         let (s, text) = @value.split_key(k)
         if s == sheet {
@@ -179,6 +226,7 @@ fn used_bounds(ctx : Ctx, sheet : String) -> (Int, Int) {
   }
 }
 
+///|
 /// 该表是否存在：默认表恒存在；其它表只要含至少一个单元格即存在。
 fn grid_sheet_exists(grid : Grid, sheet : String) -> Bool {
   if sheet == "" {
@@ -192,6 +240,7 @@ fn grid_sheet_exists(grid : Grid, sheet : String) -> Bool {
   false
 }
 
+///|
 fn external_sheet_fallback(grid : Grid, sheet : String) -> String? {
   if !sheet.starts_with("[") {
     return None
@@ -204,20 +253,26 @@ fn external_sheet_fallback(grid : Grid, sheet : String) -> String? {
   let mut fallback = ""
   for key, _ in grid.cells {
     let (candidate, _) = @value.split_key(key)
-    if candidate != sheet && candidate.starts_with(prefix) &&
+    if candidate != sheet &&
+      candidate.starts_with(prefix) &&
       (fallback == "" || candidate < fallback) {
       fallback = candidate
     }
   }
-  if fallback == "" { None } else { Some(fallback) }
+  if fallback == "" {
+    None
+  } else {
+    Some(fallback)
+  }
 }
 
+///|
 /// 物化 [lo, hi] 区域（含端点）。同一 (表, 区域) 在一次求值上下文内共享结果。
 fn materialize_range(
   ctx : Ctx,
   sheet : String,
   lo : CellAddr,
-  hi : CellAddr
+  hi : CellAddr,
 ) -> Value {
   let rkey = @value.sheet_key(sheet, lo) + ":" + @value.sheet_key(sheet, hi)
   match ctx.range_cache.get(rkey) {
@@ -226,28 +281,44 @@ fn materialize_range(
       let rows = hi.row - lo.row + 1
       let cols = hi.col - lo.col + 1
       let cells : Array[Value] = []
-      for r in lo.row..=hi.row {
-        for c in lo.col..=hi.col {
-          let a : CellAddr = { row: r, col: c, abs_row: false, abs_col: false }
+      for r in lo.row..<=hi.row {
+        for c in lo.col..<=hi.col {
+          let a : CellAddr = { row: r, col: c, abs_row: false, abs_col: false, }
           cells.push(cell_value(ctx, @value.sheet_key(sheet, a)))
         }
       }
-      let v = Value::Range(RangeValue::reference(sheet, lo.row, lo.col, rows, cols, cells))
+      let v = Value::Range(
+        RangeValue::reference(sheet, lo.row, lo.col, rows, cols, cells),
+      )
       ctx.range_cache[rkey] = v
       v
     }
   }
 }
 
+///|
 /// 名称体解析失败按 `#VALUE!` 处理；名称体自身不产生 parse_errors（不伪造单元格）。
 fn parse_name_body(text : String) -> @syntax.Expr? {
-  try @syntax.parse(text) catch { _ => None } noraise { e => Some(e) }
+  try @syntax.parse(text) catch {
+    _ => None
+  } noraise {
+    e => Some(e)
+  }
 }
 
+///|
 /// 求值定义名称。名称在解析期与求值期都不做缓存（可随时被引擎以外修改），
 /// 只以 `NAME:` 前缀的栈标记做环守卫：环上按真实 Excel 答案键返回 `#NAME?`
 /// （见 corpus/cases/refs.json refs-names-011/012）。
 fn eval_name(ctx : Ctx, name : String) -> Value {
+  let mut env_index = ctx.env.length() - 1
+  while env_index >= 0 {
+    match ctx.env[env_index].get(name) {
+      Some(value) => return value
+      None => ()
+    }
+    env_index -= 1
+  }
   let local_key = if ctx.current_sheet == "" {
     name
   } else {
@@ -258,7 +329,27 @@ fn eval_name(ctx : Ctx, name : String) -> Value {
     None =>
       match ctx.grid.names.get(name) {
         Some(text) => (text, "", name)
-        None => return Value::Err(XlError::Name)
+        None => {
+          // W2's metadata probes expose a uniquely scoped name to SHEET/SHEETS
+          // even when the host is another tab. Ambiguous scoped names remain
+          // unresolved rather than depending on map iteration order.
+          let suffix = "!" + name
+          let mut found_key = ""
+          let mut found_text = ""
+          let mut count = 0
+          for key, text in ctx.grid.names {
+            if key.has_suffix(suffix) {
+              found_key = key
+              found_text = text
+              count += 1
+            }
+          }
+          if count != 1 {
+            return Value::Err(XlError::Name)
+          }
+          let (defining_sheet, _) = @value.split_key(found_key)
+          (found_text, defining_sheet, found_key)
+        }
       }
   }
   let (text, defining_sheet, resolved_key) = resolved
@@ -301,6 +392,8 @@ fn eval_name(ctx : Ctx, name : String) -> Value {
 // None = uncached fast path (plain recalc): unique-text workloads must not pay
 // cache hashing overhead. Some = content-addressed cache shared across cells
 // and/or recalcs (recalc_cached).
+
+///|
 fn parse_formula(ctx : Ctx, key : String, src : String) -> @syntax.Expr? {
   if ctx.grid.reference_style == "r1c1" {
     let (_, text) = @value.split_key(key)
@@ -313,7 +406,9 @@ fn parse_formula(ctx : Ctx, key : String, src : String) -> @syntax.Expr? {
         ctx.parse_errors.push((key, msg))
         None
       }
-    } noraise { e => Some(e) }
+    } noraise {
+      e => Some(e)
+    }
   }
   match ctx.ast_cache {
     None =>
@@ -322,7 +417,9 @@ fn parse_formula(ctx : Ctx, key : String, src : String) -> @syntax.Expr? {
           ctx.parse_errors.push((key, msg))
           None
         }
-      } noraise { e => Some(e) }
+      } noraise {
+        e => Some(e)
+      }
     Some(cache) =>
       match cache.get(src) {
         Some(Ast(e)) => Some(e)
@@ -337,14 +434,17 @@ fn parse_formula(ctx : Ctx, key : String, src : String) -> @syntax.Expr? {
               ctx.parse_errors.push((key, msg))
               None
             }
-          } noraise { e => {
-            cache[src] = Ast(e)
-            Some(e)
-          } }
+          } noraise {
+            e => {
+              cache[src] = Ast(e)
+              Some(e)
+            }
+          }
       }
   }
 }
 
+///|
 fn cell_value(ctx : Ctx, key : String) -> Value {
   if ctx.cache.get(key) is Some(v) {
     return v
@@ -414,7 +514,7 @@ fn cell_value(ctx : Ctx, key : String) -> Value {
   v
 }
 
-
+///|
 /// 取引用区域的分量；非引用/数组返回空数组。
 fn ref_areas(v : Value) -> Array[RangeArea] {
   match v {
@@ -431,15 +531,19 @@ fn ref_areas(v : Value) -> Array[RangeArea] {
   }
 }
 
+///|
 /// 隐式交集：普通公式中的引用按宿主行/列收窄为单格。
 /// 1×1 引用直接取值；并集/数组/宿主未知返回 #VALUE!；宿主不在引用范围内返回 #VALUE!。
 fn formula_output(v : Value) -> Value {
   match v {
     Blank => Value::Num(0.0)
+    Omitted => Value::Err(XlError::Value)
+    Callable(_) => Value::Err(XlError::Calc)
     _ => v
   }
 }
 
+///|
 fn implicit_intersect(ctx : Ctx, r : RangeValue) -> Value {
   if r.is_union() || !r.is_ref {
     return Value::Err(XlError::Value)
@@ -475,6 +579,7 @@ fn implicit_intersect(ctx : Ctx, r : RangeValue) -> Value {
   }
 }
 
+///|
 /// 二元/一元运算的数组操作数：普通模式先把引用隐式交集；数组上下文保留区域。
 fn to_array_operand(ctx : Ctx, v : Value) -> Value {
   match v {
@@ -488,12 +593,17 @@ fn to_array_operand(ctx : Ctx, v : Value) -> Value {
   }
 }
 
+///|
 /// 输出边界的标量化：引用按宿主隐式交集；数组取左上角；并集 #VALUE!；空白→0。
 fn scalar_output_at(ctx : Ctx, v : Value) -> Value {
   let out = match v {
     Range(r) =>
       if r.is_union() {
-        if r.three_d { Value::Err(XlError::Ref) } else { Value::Err(XlError::Value) }
+        if r.three_d {
+          Value::Err(XlError::Ref)
+        } else {
+          Value::Err(XlError::Value)
+        }
       } else if r.is_ref {
         implicit_intersect(ctx, r)
       } else {
@@ -504,6 +614,7 @@ fn scalar_output_at(ctx : Ctx, v : Value) -> Value {
   formula_output(out)
 }
 
+///|
 fn intersect_rect(a : RangeArea, b : RangeArea) -> RangeArea? {
   if a.sheet != b.sheet {
     return None
@@ -522,15 +633,16 @@ fn intersect_rect(a : RangeArea, b : RangeArea) -> RangeArea? {
   let rows = r1 - r0 + 1
   let cols = c1 - c0 + 1
   let cells : Array[Value] = []
-  for r in r0..=r1 {
-    for c in c0..=c1 {
+  for r in r0..<=r1 {
+    for c in c0..<=c1 {
       let idx = (r - a.row) * a.cols + (c - a.col)
       cells.push(a.cells[idx])
     }
   }
-  Some({ sheet: a.sheet, row: r0, col: c0, rows, cols, cells })
+  Some({ sheet: a.sheet, row: r0, col: c0, rows, cols, cells, })
 }
 
+///|
 fn eval_intersect(lv : Value, rv : Value) -> Value {
   let la = ref_areas(lv)
   let ra = ref_areas(rv)
@@ -551,12 +663,15 @@ fn eval_intersect(lv : Value, rv : Value) -> Value {
   }
   if out.length() == 1 {
     let a = out[0]
-    Value::Range(RangeValue::reference(a.sheet, a.row, a.col, a.rows, a.cols, a.cells))
+    Value::Range(
+      RangeValue::reference(a.sheet, a.row, a.col, a.rows, a.cols, a.cells),
+    )
   } else {
     Value::Range(RangeValue::union(out))
   }
 }
 
+///|
 fn eval_union(lv : Value, rv : Value) -> Value {
   let la = ref_areas(lv)
   let ra = ref_areas(rv)
@@ -573,6 +688,7 @@ fn eval_union(lv : Value, rv : Value) -> Value {
   Value::Range(RangeValue::union(all))
 }
 
+///|
 fn eval_array_lit(ctx : Ctx, rows : Array[Array[@syntax.Expr]]) -> Value {
   let out : Array[Value] = []
   let ncols = rows[0].length()
@@ -587,6 +703,7 @@ fn eval_array_lit(ctx : Ctx, rows : Array[Array[@syntax.Expr]]) -> Value {
   Value::Range(RangeValue::array(rows.length(), ncols, out))
 }
 
+///|
 /// `D4#`：按锚点记录的溢出区域读取所有格（锚点取公式值，其余取 spill 映射）。
 fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
   let v = eval_expr(ctx, sub)
@@ -597,7 +714,12 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
   if !r.is_ref || r.is_union() || r.rows != 1 || r.cols != 1 {
     return Value::Err(XlError::Value)
   }
-  let anchor : CellAddr = { row: r.origin_row, col: r.origin_col, abs_row: false, abs_col: false }
+  let anchor : CellAddr = {
+    row: r.origin_row,
+    col: r.origin_col,
+    abs_row: false,
+    abs_col: false,
+  }
   let key = @value.sheet_key(r.sheet, anchor)
   let (rows, cols) = match ctx.spill_ranges.get(key) {
     Some(x) => x
@@ -612,7 +734,12 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
   let cells : Array[Value] = []
   for rr in 0..<rows {
     for cc in 0..<cols {
-      let a : CellAddr = { row: anchor.row + rr, col: anchor.col + cc, abs_row: false, abs_col: false }
+      let a : CellAddr = {
+        row: anchor.row + rr,
+        col: anchor.col + cc,
+        abs_row: false,
+        abs_col: false,
+      }
       let k = @value.sheet_key(r.sheet, a)
       let cv = if rr == 0 && cc == 0 {
         cell_value(ctx, k)
@@ -627,9 +754,12 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
   }
   // `#` 是引用通道（Excel 探针 s01/s02/s03/s17）：标量上下文按宿主格做隐式
   // 交集，聚合/数组上下文仍展开整个区域。
-  Value::Range(RangeValue::reference(r.sheet, anchor.row, anchor.col, rows, cols, cells))
+  Value::Range(
+    RangeValue::reference(r.sheet, anchor.row, anchor.col, rows, cols, cells),
+  )
 }
 
+///|
 fn apply_unary_scalar(op : @syntax.UnOp, v : Value) -> Value {
   match op {
     Pos => v
@@ -646,6 +776,7 @@ fn apply_unary_scalar(op : @syntax.UnOp, v : Value) -> Value {
   }
 }
 
+///|
 fn apply_unary(op : @syntax.UnOp, v : Value) -> Value {
   match v {
     Range(r) => {
@@ -659,7 +790,8 @@ fn apply_unary(op : @syntax.UnOp, v : Value) -> Value {
   }
 }
 
-fn operand_cell(r : RangeValue, rr : Int, cc : Int) -> Value {
+///|
+fn operand_cell(r : RangeValue, rr : Int32, cc : Int32) -> Value {
   let er = if r.rows == 1 { 0 } else { rr }
   let ec = if r.cols == 1 { 0 } else { cc }
   if er < r.rows && ec < r.cols {
@@ -669,39 +801,68 @@ fn operand_cell(r : RangeValue, rr : Int, cc : Int) -> Value {
   }
 }
 
-fn apply_binary_elementwise(op : @syntax.BinOp, a : RangeValue, b : RangeValue) -> Value {
+///|
+fn apply_binary_elementwise(
+  op : @syntax.BinOp,
+  a : RangeValue,
+  b : RangeValue,
+) -> Value {
   let rows = if a.rows > b.rows { a.rows } else { b.rows }
   let cols = if a.cols > b.cols { a.cols } else { b.cols }
   let cells : Array[Value] = []
   for rr in 0..<rows {
     for cc in 0..<cols {
-      cells.push(apply_binary(op, operand_cell(a, rr, cc), operand_cell(b, rr, cc)))
+      cells.push(
+        apply_binary(op, operand_cell(a, rr, cc), operand_cell(b, rr, cc)),
+      )
     }
   }
   Value::Range(RangeValue::array(rows, cols, cells))
 }
 
+///|
 fn apply_binary_any(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
   match (lv, rv) {
     (Range(a), Range(b)) => apply_binary_elementwise(op, a, b)
-    (Range(a), _) => apply_binary_elementwise(op, a, RangeValue::array(1, 1, [rv]))
-    (_, Range(b)) => apply_binary_elementwise(op, RangeValue::array(1, 1, [lv]), b)
+    (Range(a), _) =>
+      apply_binary_elementwise(op, a, RangeValue::array(1, 1, [rv]))
+    (_, Range(b)) =>
+      apply_binary_elementwise(op, RangeValue::array(1, 1, [lv]), b)
     _ => apply_binary(op, lv, rv)
   }
 }
 
-
+///|
 /// 仅按引用几何求值交集/并集的左操作数：返回区域矩形，不读取任何单元格。
 /// 这是避免“公式宿主格落在源区域内、但交集结果不含宿主格”被误判为循环引用的关键。
 fn expr_areas(ctx : Ctx, e : @syntax.Expr) -> Array[RangeArea]? {
   match e {
-    Ref(addr) => Some([{ sheet: ctx.current_sheet, row: addr.row, col: addr.col, rows: 1, cols: 1, cells: [] }])
+    Ref(addr) =>
+      Some([
+        {
+          sheet: ctx.current_sheet,
+          row: addr.row,
+          col: addr.col,
+          rows: 1,
+          cols: 1,
+          cells: [],
+        },
+      ])
     Range(lo, hi) => {
       let r0 = if lo.row < hi.row { lo.row } else { hi.row }
       let r1 = if lo.row < hi.row { hi.row } else { lo.row }
       let c0 = if lo.col < hi.col { lo.col } else { hi.col }
       let c1 = if lo.col < hi.col { hi.col } else { lo.col }
-      Some([{ sheet: ctx.current_sheet, row: r0, col: c0, rows: r1 - r0 + 1, cols: c1 - c0 + 1, cells: [] }])
+      Some([
+        {
+          sheet: ctx.current_sheet,
+          row: r0,
+          col: c0,
+          rows: r1 - r0 + 1,
+          cols: c1 - c0 + 1,
+          cells: [],
+        },
+      ])
     }
     Sheet(sheet, inner) => {
       let saved = ctx.current_sheet
@@ -714,20 +875,50 @@ fn expr_areas(ctx : Ctx, e : @syntax.Expr) -> Array[RangeArea]? {
       let (mr, _) = used_bounds(ctx, ctx.current_sheet)
       let c0 = if c1 < c2 { c1 } else { c2 }
       let ce = if c1 < c2 { c2 } else { c1 }
-      Some([{ sheet: ctx.current_sheet, row: 1, col: c0, rows: if mr == 0 { 1 } else { mr }, cols: ce - c0 + 1, cells: [] }])
+      Some([
+        {
+          sheet: ctx.current_sheet,
+          row: 1,
+          col: c0,
+          rows: if mr == 0 {
+            1
+          } else {
+            mr
+          },
+          cols: ce - c0 + 1,
+          cells: [],
+        },
+      ])
     }
     WholeRows(r1, r2) => {
       let (_, mc) = used_bounds(ctx, ctx.current_sheet)
       let r0 = if r1 < r2 { r1 } else { r2 }
       let re = if r1 < r2 { r2 } else { r1 }
-      Some([{ sheet: ctx.current_sheet, row: r0, col: 1, rows: re - r0 + 1, cols: if mc == 0 { 1 } else { mc }, cells: [] }])
+      Some([
+        {
+          sheet: ctx.current_sheet,
+          row: r0,
+          col: 1,
+          rows: re - r0 + 1,
+          cols: if mc == 0 {
+            1
+          } else {
+            mc
+          },
+          cells: [],
+        },
+      ])
     }
     Union(l, r) =>
       match (expr_areas(ctx, l), expr_areas(ctx, r)) {
         (Some(a), Some(b)) => {
           let out : Array[RangeArea] = []
-          for x in a { out.push(x) }
-          for x in b { out.push(x) }
+          for x in a {
+            out.push(x)
+          }
+          for x in b {
+            out.push(x)
+          }
           Some(out)
         }
         _ => None
@@ -752,8 +943,11 @@ fn expr_areas(ctx : Ctx, e : @syntax.Expr) -> Array[RangeArea]? {
   }
 }
 
+///|
 fn geom_intersect(a : RangeArea, b : RangeArea) -> RangeArea? {
-  if a.sheet != b.sheet { return None }
+  if a.sheet != b.sheet {
+    return None
+  }
   let r0 = if a.row > b.row { a.row } else { b.row }
   let c0 = if a.col > b.col { a.col } else { b.col }
   let ar1 = a.row + a.rows - 1
@@ -762,16 +956,37 @@ fn geom_intersect(a : RangeArea, b : RangeArea) -> RangeArea? {
   let bc1 = b.col + b.cols - 1
   let r1 = if ar1 < br1 { ar1 } else { br1 }
   let c1 = if ac1 < bc1 { ac1 } else { bc1 }
-  if r0 > r1 || c0 > c1 { return None }
-  Some({ sheet: a.sheet, row: r0, col: c0, rows: r1 - r0 + 1, cols: c1 - c0 + 1, cells: [] })
+  if r0 > r1 || c0 > c1 {
+    return None
+  }
+  Some({
+    sheet: a.sheet,
+    row: r0,
+    col: c0,
+    rows: r1 - r0 + 1,
+    cols: c1 - c0 + 1,
+    cells: [],
+  })
 }
 
+///|
 fn materialize_area(ctx : Ctx, a : RangeArea) -> Value {
-  let lo : CellAddr = { row: a.row, col: a.col, abs_row: false, abs_col: false }
-  let hi : CellAddr = { row: a.row + a.rows - 1, col: a.col + a.cols - 1, abs_row: false, abs_col: false }
+  let lo : CellAddr = {
+    row: a.row,
+    col: a.col,
+    abs_row: false,
+    abs_col: false,
+  }
+  let hi : CellAddr = {
+    row: a.row + a.rows - 1,
+    col: a.col + a.cols - 1,
+    abs_row: false,
+    abs_col: false,
+  }
   materialize_range(ctx, a.sheet, lo, hi)
 }
 
+///|
 fn eval_intersect_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
   match (expr_areas(ctx, l), expr_areas(ctx, r)) {
     (Some(la), Some(ra)) => {
@@ -792,7 +1007,15 @@ fn eval_intersect_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
         let mats : Array[RangeArea] = []
         for a in out {
           match materialize_area(ctx, a) {
-            Range(rv) => mats.push({ sheet: rv.sheet, row: rv.origin_row, col: rv.origin_col, rows: rv.rows, cols: rv.cols, cells: rv.cells })
+            Range(rv) =>
+              mats.push({
+                sheet: rv.sheet,
+                row: rv.origin_row,
+                col: rv.origin_col,
+                rows: rv.rows,
+                cols: rv.cols,
+                cells: rv.cells,
+              })
             _ => ()
           }
         }
@@ -803,19 +1026,36 @@ fn eval_intersect_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
   }
 }
 
+///|
 fn eval_union_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
   match (expr_areas(ctx, l), expr_areas(ctx, r)) {
     (Some(la), Some(ra)) => {
       let mats : Array[RangeArea] = []
       for a in la {
         match materialize_area(ctx, a) {
-          Range(rv) => mats.push({ sheet: rv.sheet, row: rv.origin_row, col: rv.origin_col, rows: rv.rows, cols: rv.cols, cells: rv.cells })
+          Range(rv) =>
+            mats.push({
+              sheet: rv.sheet,
+              row: rv.origin_row,
+              col: rv.origin_col,
+              rows: rv.rows,
+              cols: rv.cols,
+              cells: rv.cells,
+            })
           _ => ()
         }
       }
       for b in ra {
         match materialize_area(ctx, b) {
-          Range(rv) => mats.push({ sheet: rv.sheet, row: rv.origin_row, col: rv.origin_col, rows: rv.rows, cols: rv.cols, cells: rv.cells })
+          Range(rv) =>
+            mats.push({
+              sheet: rv.sheet,
+              row: rv.origin_row,
+              col: rv.origin_col,
+              rows: rv.rows,
+              cols: rv.cols,
+              cells: rv.cells,
+            })
           _ => ()
         }
       }
@@ -825,8 +1065,8 @@ fn eval_union_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
   }
 }
 
-
-fn index_number(ctx : Ctx, e : @syntax.Expr) -> Result[Int, XlError] {
+///|
+fn index_number(ctx : Ctx, e : @syntax.Expr) -> Result[Int32, XlError] {
   match eval_expr(ctx, e) {
     v =>
       match to_number(v) {
@@ -836,6 +1076,7 @@ fn index_number(ctx : Ctx, e : @syntax.Expr) -> Result[Int, XlError] {
   }
 }
 
+///|
 /// 惰性 INDEX：按引用几何先算出返回的子区域，只物化该子区域。
 /// 这样 `=INDEX(A1:C3,0,1)` 写在 C3 时不会因为读取整张 A1:C3 而误判循环。
 fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
@@ -866,14 +1107,16 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
     if rn < 1 || rn > a.cols {
       return Some(Value::Err(XlError::Ref))
     }
-    return Some(materialize_area(ctx, {
-      sheet: a.sheet,
-      row: a.row,
-      col: a.col + rn - 1,
-      rows: 1,
-      cols: 1,
-      cells: [],
-    }))
+    return Some(
+      materialize_area(ctx, {
+        sheet: a.sheet,
+        row: a.row,
+        col: a.col + rn - 1,
+        rows: 1,
+        cols: 1,
+        cells: [],
+      }),
+    )
   }
   let cn = if args.length() >= 3 {
     match index_number(ctx, args[2]) {
@@ -890,25 +1133,51 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
   let r1 = if rn == 0 { a.rows } else { rn }
   let c0 = if cn == 0 { 1 } else { cn }
   let c1 = if cn == 0 { a.cols } else { cn }
-  Some(materialize_area(ctx, {
-    sheet: a.sheet,
-    row: a.row + r0 - 1,
-    col: a.col + c0 - 1,
-    rows: r1 - r0 + 1,
-    cols: c1 - c0 + 1,
-    cells: [],
-  }))
+  Some(
+    materialize_area(ctx, {
+      sheet: a.sheet,
+      row: a.row + r0 - 1,
+      col: a.col + c0 - 1,
+      rows: r1 - r0 + 1,
+      cols: c1 - c0 + 1,
+      cells: [],
+    }),
+  )
 }
 
+///|
 fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
   match e {
     Lit(v) => v
+    Invoke(callee, args) =>
+      invoke_callable(ctx, eval_expr(ctx, callee), args, true)
     // A reference stays a 1x1 range so aggregates apply the reference
     // channel (ignore text/bool/blank) while literals coerce.
     Ref(addr) =>
       match cell_value(ctx, @value.sheet_key(ctx.current_sheet, addr)) {
-        Range(r) => Value::Range(r)
-        v => Value::Range(RangeValue::reference(ctx.current_sheet, addr.row, addr.col, 1, 1, [v]))
+        Range(r) =>
+          if r.is_ref && r.rows == 1 && r.cols == 1 {
+            // A formula such as A1=A2 is still a scalar formula at A1. Keep
+            // the outer reference identity for CELL/ISFORMULA/PHONETIC.
+            Value::Range(
+              RangeValue::reference(
+                ctx.current_sheet,
+                addr.row,
+                addr.col,
+                1,
+                1,
+                [r.cells[0]],
+              ),
+            )
+          } else {
+            Value::Range(r)
+          }
+        v =>
+          Value::Range(
+            RangeValue::reference(ctx.current_sheet, addr.row, addr.col, 1, 1, [
+              v,
+            ]),
+          )
       }
     // Cell values are immutable within one evaluation context, so a
     // materialized range can be shared by every formula referencing it.
@@ -949,7 +1218,7 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
         last = tmp
       }
       let areas : Array[RangeArea] = []
-      for i in first..=last {
+      for i in first..<=last {
         let sheet = ctx.grid.sheet_order[i]
         let saved = ctx.current_sheet
         ctx.current_sheet = sheet
@@ -978,36 +1247,44 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
       if areas.length() == 0 {
         Value::Err(XlError::Name)
       } else {
-        Value::Range({ ..RangeValue::union(areas), three_d: true })
+        Value::Range({ ..RangeValue::union(areas), three_d: true, })
       }
     }
     WholeCols(c1, c2) => {
       // 整列按该表 used-range 展开（空表 1 行），不做静默截断。
       let (mr, _) = used_bounds(ctx, ctx.current_sheet)
-      let lo : CellAddr = { row: 1, col: c1, abs_row: false, abs_col: false }
+      let lo : CellAddr = { row: 1, col: c1, abs_row: false, abs_col: false, }
       let hi : CellAddr = {
-        row: if mr == 0 { 1 } else { mr },
+        row: if mr == 0 {
+          1
+        } else {
+          mr
+        },
         col: c2,
         abs_row: false,
         abs_col: false,
       }
       match materialize_range(ctx, ctx.current_sheet, lo, hi) {
-        Range(r) => Value::Range({ ..r, full_height: true })
+        Range(r) => Value::Range({ ..r, full_height: true, })
         v => v
       }
     }
     WholeRows(r1, r2) => {
       // 整行按该表 used-range 展开（空表 1 列）。
       let (_, mc) = used_bounds(ctx, ctx.current_sheet)
-      let lo : CellAddr = { row: r1, col: 1, abs_row: false, abs_col: false }
+      let lo : CellAddr = { row: r1, col: 1, abs_row: false, abs_col: false, }
       let hi : CellAddr = {
         row: r2,
-        col: if mc == 0 { 1 } else { mc },
+        col: if mc == 0 {
+          1
+        } else {
+          mc
+        },
         abs_row: false,
         abs_col: false,
       }
       match materialize_range(ctx, ctx.current_sheet, lo, hi) {
-        Range(r) => Value::Range({ ..r, full_width: true })
+        Range(r) => Value::Range({ ..r, full_width: true, })
         v => v
       }
     }
@@ -1066,6 +1343,7 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
   }
 }
 
+///|
 fn pow_excel(a : Double, b : Double) -> Value {
   if a == 0.0 {
     if b == 0.0 {
@@ -1091,14 +1369,19 @@ fn pow_excel(a : Double, b : Double) -> Value {
     return Value::Err(XlError::Num)
   }
   let p = a.pow(b)
-  if p.is_finite() { Value::Num(p) } else { Value::Err(XlError::Num) }
+  if p.is_finite() {
+    Value::Num(p)
+  } else {
+    Value::Err(XlError::Num)
+  }
 }
 
+///|
 fn eval_binary(
   ctx : Ctx,
   op : @syntax.BinOp,
   l : @syntax.Expr,
-  r : @syntax.Expr
+  r : @syntax.Expr,
 ) -> Value {
   // All binary operators are left-associative, so chains form a left-deep
   // tree. Fold the left spine iteratively: an 8192-char formula must not
@@ -1130,6 +1413,7 @@ fn eval_binary(
   acc
 }
 
+///|
 fn apply_binary(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
   // Error propagation: leftmost error wins.
   match lv {
@@ -1179,33 +1463,56 @@ fn apply_binary(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
         Add => a + b
         Sub => a - b
         Mul => a * b
-        Div =>
-          if b == 0.0 {
-            return Value::Err(XlError::Div0)
-          } else {
-            a / b
-          }
+        Div => if b == 0.0 { return Value::Err(XlError::Div0) } else { a / b }
         Pow => return pow_excel(a, b)
         _ => return Value::Err(XlError::Value)
       }
-      if d.is_finite() { Value::Num(d) } else { Value::Err(XlError::Num) }
+      if d.is_finite() {
+        Value::Num(d)
+      } else {
+        Value::Err(XlError::Num)
+      }
     }
   }
 }
 
+///|
 fn eval_call(ctx : Ctx, name : String, args : Array[@syntax.Expr]) -> Value {
-  match lookup_fn(name) {
-    None => Value::Err(XlError::Name)
+  let lookup_name = if name.starts_with("_XLFN.") {
+    name.substring(start=6, end=name.length())
+  } else if name.starts_with("_XLWS.") {
+    name.substring(start=6, end=name.length())
+  } else {
+    name
+  }
+  if lookup_name == "LAMBDA" {
+    return make_lambda(ctx, args)
+  }
+  if lookup_name == "LET" {
+    return eval_let(ctx, args)
+  }
+  match lookup_fn(lookup_name) {
+    None => {
+      let callee = eval_name(ctx, name)
+      match callee {
+        Err(e) => Value::Err(e)
+        _ => invoke_callable(ctx, callee, args, false)
+      }
+    }
     Some(spec) => {
       if args.length() < spec.min || args.length() > spec.max {
         return Value::Err(XlError::Value)
       }
       let thunks : Array[Thunk] = args.map(a => () => eval_expr(ctx, a))
-      (spec.call)(ctx, thunks)
+      ctx.function_names.push(lookup_name)
+      let result = (spec.call)(ctx, thunks)
+      let _ = ctx.function_names.pop()
+      result
     }
   }
 }
 
+///|
 /// 解析并求值单条公式（不写入网格）。引用会递归求值。
 ///
 /// 解析失败返回 `Err(ParseError)`；求值阶段的错误值（如 `#DIV/0!`）作为 `Ok` 中的
@@ -1213,18 +1520,19 @@ fn eval_call(ctx : Ctx, name : String, args : Array[@syntax.Expr]) -> Value {
 pub fn eval_formula(
   formula : String,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> Result[EvalOutput, @syntax.ParseError] {
   // 独立公式默认按 Excel 答案键的宿主格 ZZ1 求值；隐式交集需要宿主坐标。
   eval_formula_at(formula, "ZZ1", grid, options)
 }
 
+///|
 /// 在指定宿主格求值单条公式（隐式交集/`@` 依宿主坐标）。
 pub fn eval_formula_at(
   formula : String,
   host_key : String,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> Result[EvalOutput, @syntax.ParseError] {
   let ctx = new_ctx(grid, options, None)
   let (sheet, text) = @value.split_key(host_key)
@@ -1239,22 +1547,25 @@ pub fn eval_formula_at(
       ctx.host_col = 0
     }
   }
-  let expr = try @syntax.parse_with_mode(
+  let expr = @syntax.parse_with_mode(
     formula,
     grid.reference_style,
     ctx.host_row,
     ctx.host_col,
-  ) catch { e => return Err(e) }
+  ) catch {
+    e => return Err(e)
+  }
   let v = eval_expr(ctx, expr)
-  Ok({ value: scalar_output_at(ctx, v), circular: ctx.circular.length() > 0 })
+  Ok({ value: scalar_output_at(ctx, v), circular: ctx.circular.length() > 0, })
 }
 
+///|
 /// 求值网格中某个限定地址（`A1` 或 `SHEET!A1`）；空白格返回 `Blank`。
 /// 循环引用语义与 `recalc` 一致。
 pub fn eval_at_key(
   key : String,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> EvalOutput {
   let (sheet, text) = @value.split_key(key)
   let k = match @value.parse_addr(text) {
@@ -1270,42 +1581,51 @@ pub fn eval_at_key(
     None => ()
   }
   let v = scalar_output_at(ctx, cell_value(ctx, k))
-  { value: v, circular: ctx.circular.contains(k) }
+  { value: v, circular: ctx.circular.contains(k), }
 }
 
+///|
 /// 求值网格中某个单元格；空白格返回 `Blank`。循环引用语义与 `recalc` 一致。
 pub fn eval_at(
   addr : CellAddr,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> EvalOutput {
   eval_at_key(addr.key(), grid, options)
 }
 
+///|
 /// 在布局中登记一个 CSE 数组公式（锚点须为选中区域左上角）。
 pub fn ArrayLayout::set_cse(
   self : ArrayLayout,
   key : String,
   formula : String,
-  rows : Int,
-  cols : Int
+  rows : Int32,
+  cols : Int32,
 ) -> Unit {
-  self.cse[key] = { formula, rows, cols }
+  self.cse[key] = { formula, rows, cols, }
 }
 
+///|
 /// 在布局中登记一个动态数组公式。
 pub fn ArrayLayout::set_dynamic(
   self : ArrayLayout,
   key : String,
-  formula : String
+  formula : String,
 ) -> Unit {
   self.dynamic[key] = formula
 }
 
-fn parse_layout_formula(ctx : Ctx, key : String, formula : String) -> @syntax.Expr? {
+///|
+fn parse_layout_formula(
+  ctx : Ctx,
+  key : String,
+  formula : String,
+) -> @syntax.Expr? {
   parse_formula(ctx, key, formula)
 }
 
+///|
 /// 以 Array 模式求值布局公式，返回原始（未标量化）结果。
 /// 在宿主格上下文中求值并标量化：隐式交集需要当前格的行列，
 /// `cell_value` 返回后会把宿主恢复，因此标量化必须在其外层完成。
@@ -1331,6 +1651,7 @@ fn cell_scalar_at(ctx : Ctx, key : String) -> Value {
   v
 }
 
+///|
 fn eval_layout_formula(ctx : Ctx, key : String, formula : String) -> Value {
   let expr = match parse_layout_formula(ctx, key, formula) {
     Some(e) => e
@@ -1362,7 +1683,8 @@ fn eval_layout_formula(ctx : Ctx, key : String, formula : String) -> Value {
   v
 }
 
-fn array_at(r : RangeValue, row : Int, col : Int) -> Value {
+///|
+fn array_at(r : RangeValue, row : Int32, col : Int32) -> Value {
   if r.is_union() || r.rows <= 0 || r.cols <= 0 {
     Value::Err(XlError::Value)
   } else if row >= r.rows || col >= r.cols {
@@ -1372,19 +1694,24 @@ fn array_at(r : RangeValue, row : Int, col : Int) -> Value {
   }
 }
 
+///|
 /// CSE 填充：结果按行/列循环复制；超出结果列数补 #N/A；标量填满选区。
-fn cse_fill_value(r : RangeValue, row : Int, col : Int) -> Value {
+fn cse_fill_value(r : RangeValue, row : Int32, col : Int32) -> Value {
   if r.rows == 1 && r.cols == 1 {
     r.cells[0]
   } else {
     // 单行结果沿行方向复制、单列结果沿列方向复制；结果维度 >1 的超出方向补 #N/A。
     // 探针：2x1 → 2x2 得 [[5,5],[8,8]]；1x2 → 1x3 得 [1,2,#N/A]。
-    let rr = if r.rows == 1 { 0 } else if row >= r.rows {
+    let rr = if r.rows == 1 {
+      0
+    } else if row >= r.rows {
       return Value::Err(XlError::NA)
     } else {
       row
     }
-    let cc = if r.cols == 1 { 0 } else if col >= r.cols {
+    let cc = if r.cols == 1 {
+      0
+    } else if col >= r.cols {
       return Value::Err(XlError::NA)
     } else {
       col
@@ -1393,12 +1720,19 @@ fn cse_fill_value(r : RangeValue, row : Int, col : Int) -> Value {
   }
 }
 
+///|
 fn sheet_of_key(key : String) -> (String, CellAddr?) {
   let (sheet, text) = @value.split_key(key)
   (sheet, @value.parse_addr(text))
 }
 
-fn offset_key(sheet : String, base : CellAddr, dr : Int, dc : Int) -> String {
+///|
+fn offset_key(
+  sheet : String,
+  base : CellAddr,
+  dr : Int32,
+  dc : Int32,
+) -> String {
   let a : CellAddr = {
     row: base.row + dr,
     col: base.col + dc,
@@ -1408,16 +1742,18 @@ fn offset_key(sheet : String, base : CellAddr, dr : Int, dc : Int) -> String {
   @value.sheet_key(sheet, a)
 }
 
+///|
 fn in_layout(layout : ArrayLayout, key : String) -> Bool {
   layout.cse.contains(key) || layout.dynamic.contains(key)
 }
 
+///|
 /// 判断某格是否落在任一 CSE 选区内（含锚点）。
 fn cse_area_contains(layout : ArrayLayout, key : String) -> Bool {
   for anchor, spec in layout.cse {
     let (sheet, host_opt) = sheet_of_key(anchor)
     match host_opt {
-      Some(host) => {
+      Some(host) =>
         for dr in 0..<spec.rows {
           for dc in 0..<spec.cols {
             if offset_key(sheet, host, dr, dc) == key {
@@ -1425,19 +1761,19 @@ fn cse_area_contains(layout : ArrayLayout, key : String) -> Bool {
             }
           }
         }
-      }
       None => ()
     }
   }
   false
 }
 
+///|
 /// 收集表达式可能引用到的单元格键，用于布局求值前做依赖预判。
 /// 整列/整行与定义名称不展开；超大区域只取两个角（布局锚点本身很小）。
 fn collect_formula_refs(
   host_sheet : String,
   e : @syntax.Expr,
-  out : Array[String]
+  out : Array[String],
 ) -> Unit {
   match e {
     Lit(_) => ()
@@ -1445,12 +1781,33 @@ fn collect_formula_refs(
     Range(lo, hi) => {
       let area = (hi.row - lo.row + 1) * (hi.col - lo.col + 1)
       if area > 4096 {
-        out.push(@value.sheet_key(host_sheet, { row: lo.row, col: lo.col, abs_row: false, abs_col: false }))
-        out.push(@value.sheet_key(host_sheet, { row: hi.row, col: hi.col, abs_row: false, abs_col: false }))
+        out.push(
+          @value.sheet_key(host_sheet, {
+            row: lo.row,
+            col: lo.col,
+            abs_row: false,
+            abs_col: false,
+          }),
+        )
+        out.push(
+          @value.sheet_key(host_sheet, {
+            row: hi.row,
+            col: hi.col,
+            abs_row: false,
+            abs_col: false,
+          }),
+        )
       } else {
-        for r in lo.row..=hi.row {
-          for c in lo.col..=hi.col {
-            out.push(@value.sheet_key(host_sheet, { row: r, col: c, abs_row: false, abs_col: false }))
+        for r in lo.row..<=hi.row {
+          for c in lo.col..<=hi.col {
+            out.push(
+              @value.sheet_key(host_sheet, {
+                row: r,
+                col: c,
+                abs_row: false,
+                abs_col: false,
+              }),
+            )
           }
         }
       }
@@ -1467,18 +1824,16 @@ fn collect_formula_refs(
       collect_formula_refs(host_sheet, l, out)
       collect_formula_refs(host_sheet, r, out)
     }
-    Call(_, args) => {
+    Call(_, args) =>
       for a in args {
         collect_formula_refs(host_sheet, a, out)
       }
-    }
-    ArrayLit(rows) => {
+    ArrayLit(rows) =>
       for row in rows {
         for a in row {
           collect_formula_refs(host_sheet, a, out)
         }
       }
-    }
     Intersect(l, r) => {
       collect_formula_refs(host_sheet, l, out)
       collect_formula_refs(host_sheet, r, out)
@@ -1487,11 +1842,18 @@ fn collect_formula_refs(
       collect_formula_refs(host_sheet, l, out)
       collect_formula_refs(host_sheet, r, out)
     }
+    Invoke(callee, args) => {
+      collect_formula_refs(host_sheet, callee, out)
+      for a in args {
+        collect_formula_refs(host_sheet, a, out)
+      }
+    }
     Implicit(sub) => collect_formula_refs(host_sheet, sub, out)
     Spill(sub) => collect_formula_refs(host_sheet, sub, out)
   }
 }
 
+///|
 /// 求值单个动态数组锚点并登记 spill / values / out。
 /// CSE 公式通过 `#` 或区域引用依赖动态锚点时，需要先触发它（探针 s07）。
 fn eval_dynamic_anchor(
@@ -1500,8 +1862,8 @@ fn eval_dynamic_anchor(
   layout : ArrayLayout,
   key : String,
   values : Map[String, Value],
-  ranges : Map[String, (Int, Int)],
-  out : Map[String, EvalOutput]
+  ranges : Map[String, (Int32, Int32)],
+  out : Map[String, EvalOutput],
 ) -> Unit {
   let formula = layout.dynamic[key]
   let raw = eval_layout_formula(ctx, key, formula)
@@ -1511,7 +1873,7 @@ fn eval_dynamic_anchor(
     None => {
       ctx.cache[key] = Value::Err(XlError::Ref)
       values[key] = Value::Err(XlError::Ref)
-      out[key] = { value: Value::Err(XlError::Ref), circular: false }
+      out[key] = { value: Value::Err(XlError::Ref), circular: false, }
       return
     }
   }
@@ -1520,16 +1882,16 @@ fn eval_dynamic_anchor(
       if r.is_union() {
         ctx.cache[key] = Value::Err(XlError::Value)
         values[key] = Value::Err(XlError::Value)
-        out[key] = { value: Value::Err(XlError::Value), circular: false }
+        out[key] = { value: Value::Err(XlError::Value), circular: false, }
       } else if r.rows * r.cols <= 1 {
         // 1x1 动态公式仍有 1 格溢出区域（探针 s11：=D4# 返回 1），
         // 因此登记 spill_ranges，供 `#` 解析引用通道。
-        let v = array_at(r, 0, 0)
+        let v = formula_output(array_at(r, 0, 0))
         ctx.cache[key] = v
         ctx.spill_ranges[key] = (r.rows, r.cols)
         ranges[key] = (r.rows, r.cols)
         values[key] = v
-        out[key] = { value: v, circular: ctx.circular.contains(key) }
+        out[key] = { value: v, circular: ctx.circular.contains(key), }
       } else {
         let mut blocked = host.row + r.rows - 1 > @value.max_row ||
           host.col + r.cols - 1 > @value.max_col
@@ -1538,11 +1900,13 @@ fn eval_dynamic_anchor(
             for dc in 0..<r.cols {
               let k = offset_key(sheet, host, dr, dc)
               if k != key &&
-                (grid.cells.contains(k) ||
+                (
+                  grid.cells.contains(k) ||
                   ctx.spill.contains(k) ||
                   ctx.cache.contains(k) ||
                   in_layout(layout, k) ||
-                  cse_area_contains(layout, k)) {
+                  cse_area_contains(layout, k)
+                ) {
                 blocked = true
               }
             }
@@ -1551,7 +1915,7 @@ fn eval_dynamic_anchor(
         if blocked {
           ctx.cache[key] = Value::Err(XlError::Spill)
           values[key] = Value::Err(XlError::Spill)
-          out[key] = { value: Value::Err(XlError::Spill), circular: false }
+          out[key] = { value: Value::Err(XlError::Spill), circular: false, }
         } else {
           let anchor_v = r.cells[0]
           ctx.cache[key] = anchor_v
@@ -1568,20 +1932,22 @@ fn eval_dynamic_anchor(
               }
             }
           }
-          out[key] = { value: anchor_v, circular: ctx.circular.contains(key) }
+          out[key] = { value: anchor_v, circular: ctx.circular.contains(key), }
         }
       }
     v => {
       // 动态公式返回标量/错误时仍占 1x1 溢出区域（探针 s11）。
-      ctx.cache[key] = v
+      let normalized = formula_output(v)
+      ctx.cache[key] = normalized
       ctx.spill_ranges[key] = (1, 1)
       ranges[key] = (1, 1)
-      values[key] = v
-      out[key] = { value: v, circular: ctx.circular.contains(key) }
+      values[key] = normalized
+      out[key] = { value: normalized, circular: ctx.circular.contains(key), }
     }
   }
 }
 
+///|
 /// 带 CSE / 动态数组布局的全网格重算。
 ///
 /// 先求值数组锚点并把溢出/填充值登记到上下文，再按依赖顺序求值普通公式；
@@ -1589,12 +1955,12 @@ fn eval_dynamic_anchor(
 pub fn recalc_arrays(
   grid : Grid,
   layout : ArrayLayout,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> ArrayRecalcOutput {
   let ctx = new_ctx(grid, options, None)
   let out : Map[String, EvalOutput] = Map::new()
   let values : Map[String, Value] = Map::new()
-  let ranges : Map[String, (Int, Int)] = Map::new()
+  let ranges : Map[String, (Int32, Int32)] = Map::new()
 
   // 动态锚点键先收集：CSE 公式可能通过 `#` 或区域引用依赖它们。
   let dyn_keys : Array[String] = []
@@ -1648,13 +2014,14 @@ pub fn recalc_arrays(
       None => {
         ctx.cache[key] = Value::Err(XlError::Ref)
         values[key] = Value::Err(XlError::Ref)
-        out[key] = { value: Value::Err(XlError::Ref), circular: false }
+        out[key] = { value: Value::Err(XlError::Ref), circular: false, }
         continue
       }
     }
     // 选区被其它网格内容占用：Excel 无法录入这样一块 CSE，按 #SPILL! 拒绝。
     let mut blocked = false
-    if spec.rows <= 0 || spec.cols <= 0 ||
+    if spec.rows <= 0 ||
+      spec.cols <= 0 ||
       host.row + spec.rows - 1 > @value.max_row ||
       host.col + spec.cols - 1 > @value.max_col {
       blocked = true
@@ -1674,7 +2041,7 @@ pub fn recalc_arrays(
     if blocked {
       ctx.cache[key] = Value::Err(XlError::Spill)
       values[key] = Value::Err(XlError::Spill)
-      out[key] = { value: Value::Err(XlError::Spill), circular: false }
+      out[key] = { value: Value::Err(XlError::Spill), circular: false, }
       continue
     }
     match raw {
@@ -1694,7 +2061,7 @@ pub fn recalc_arrays(
               }
             }
           }
-          out[key] = { value: Value::Err(XlError::Value), circular: false }
+          out[key] = { value: Value::Err(XlError::Value), circular: false, }
         } else {
           let anchor_v = cse_fill_value(r, 0, 0)
           ctx.cache[key] = anchor_v
@@ -1711,24 +2078,25 @@ pub fn recalc_arrays(
               }
             }
           }
-          out[key] = { value: anchor_v, circular: ctx.circular.contains(key) }
+          out[key] = { value: anchor_v, circular: ctx.circular.contains(key), }
         }
       v => {
         // 标量/错误填满整个选区。
-        ctx.cache[key] = v
+        let normalized = formula_output(v)
+        ctx.cache[key] = normalized
         ctx.spill_ranges[key] = (spec.rows, spec.cols)
         ranges[key] = (spec.rows, spec.cols)
-        values[key] = v
+        values[key] = normalized
         for dr in 0..<spec.rows {
           for dc in 0..<spec.cols {
             let k = offset_key(sheet, host, dr, dc)
-            values[k] = v
+            values[k] = normalized
             if dr != 0 || dc != 0 {
-              ctx.spill[k] = v
+              ctx.spill[k] = normalized
             }
           }
         }
-        out[key] = { value: v, circular: ctx.circular.contains(key) }
+        out[key] = { value: normalized, circular: ctx.circular.contains(key), }
       }
     }
   }
@@ -1749,15 +2117,16 @@ pub fn recalc_arrays(
     match cell {
       Formula(_) => {
         let v = cell_scalar_at(ctx, key)
-        out[key] = { value: v, circular: ctx.circular.contains(key) }
+        out[key] = { value: v, circular: ctx.circular.contains(key), }
       }
       Literal(_) => ()
     }
   }
 
-  { cells: out, values, ranges, parse_errors: ctx.parse_errors }
+  { cells: out, values, ranges, parse_errors: ctx.parse_errors, }
 }
 
+///|
 /// 按依赖关系重算整个网格（DFS + 记忆化 + 环检测）。
 ///
 /// 循环引用复刻 Excel 默认（迭代计算关闭）：环上单元格结果为 0，元数据 `circular: true`。

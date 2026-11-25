@@ -45,7 +45,7 @@ fn is_ident_start(c : Char) -> Bool {
 }
 
 fn is_ident_char(c : Char) -> Bool {
-  @value.is_ascii_letter(c) || @value.is_ascii_digit(c) || c == '$' || c == '_'
+  @value.is_ascii_letter(c) || @value.is_ascii_digit(c) || c == '$' || c == '_' || c == '.'
 }
 
 fn is_space(c : Char) -> Bool {
@@ -212,6 +212,7 @@ pub fn lex(input : String) -> Array[Token] raise ParseError {
         (@value.is_ascii_letter(chars[i]) ||
           @value.is_ascii_digit(chars[i]) ||
           chars[i] == '/' ||
+          chars[i] == '_' ||
           chars[i] == '!' ||
           chars[i] == '?') {
         i += 1
@@ -230,9 +231,14 @@ pub fn lex(input : String) -> Array[Token] raise ParseError {
       }
       let raw = String::from_array(chars[start:i])
       let up = @value.ascii_upper(raw)
-      if up == "TRUE" {
+      let mut next = i
+      while next < n && is_space(chars[next]) {
+        next += 1
+      }
+      let is_call = next < n && chars[next] == '('
+      if up == "TRUE" && !is_call {
         toks.push(BoolLit(true))
-      } else if up == "FALSE" {
+      } else if up == "FALSE" && !is_call {
         toks.push(BoolLit(false))
       } else {
         toks.push(Ident(raw))

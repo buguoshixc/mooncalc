@@ -2,7 +2,9 @@
 // error value (leftmost-wins aware) via contribution probes, reusing the DFS
 // engine and AST-level reference extraction.
 
+///|
 /// 错误传播路径上的一步。
+#derive(Show, Debug)
 pub(all) struct ExplainStep {
   /// 单元格地址。
   addr : String
@@ -14,9 +16,11 @@ pub(all) struct ExplainStep {
   is_source : Bool
   /// 直接前驱地址（AST 提取，区域展开、去重）。
   precedents : Array[String]
-} derive(Show, Debug)
+}
 
+///|
 /// 错误解释结果。
+#derive(Show, Debug)
 pub(all) struct ExplainOutput {
   /// 目标单元格地址。
   target : String
@@ -32,8 +36,9 @@ pub(all) struct ExplainOutput {
   parse_error : String?
   /// 依赖集合是否超出可枚举范围；此时 steps 为过近似。
   oversized : Bool
-} derive(Show, Debug)
+}
 
+///|
 /// 前驱提取结果；`ok=false` 表示依赖集合无法枚举（超大区域、整列/整行、
 /// 递归名称），explain 据此降级为 oversized 模式。
 struct PrecResult {
@@ -41,15 +46,16 @@ struct PrecResult {
   ok : Bool
 }
 
+///|
 fn r1c1_parse_error(src : String, key : String) -> String? {
   let (_, text) = @value.split_key(key)
   let host = match @value.parse_addr(text) {
     Some(a) => (a.row, a.col)
     None => (0, 0)
   }
-  let parsed : Result[@syntax.Expr, String] = try {
-    Ok(@syntax.parse_with_mode(src, "r1c1", host.0, host.1))
-  } catch {
+  let parsed : Result[@syntax.Expr, String] = Ok(
+    @syntax.parse_with_mode(src, "r1c1", host.0, host.1),
+  ) catch {
     @syntax.ParseError(msg) => Err(msg)
   }
   match parsed {
@@ -58,15 +64,12 @@ fn r1c1_parse_error(src : String, key : String) -> String? {
   }
 }
 
-fn cell_precedents(
-  grid : Grid,
-  key : String,
-  cache : ParseCache
-) -> PrecResult {
+///|
+fn cell_precedents(grid : Grid, key : String, cache : ParseCache) -> PrecResult {
   match grid.cells.get(key) {
     Some(Formula(src)) => {
       if grid.reference_style == "r1c1" {
-        return { refs: [], ok: false }
+        return { refs: [], ok: false, }
       }
       let refs : Array[String] = []
       let ok = match cache.parse(src) {
@@ -81,9 +84,9 @@ fn cell_precedents(
           uniq.push(r)
         }
       }
-      { refs: uniq, ok }
+      { refs: uniq, ok, }
     }
-    _ => { refs: [], ok: true }
+    _ => { refs: [], ok: true, }
   }
 }
 
@@ -91,13 +94,15 @@ fn cell_precedents(
 // changes, P contributes to it. This reproduces leftmost-wins (replacing the
 // right-hand error of A1+A2 leaves the result unchanged) and also handles
 // error-ignoring functions (COUNT) and lazy branches naturally.
+
+///|
 fn probe_contributes(
   grid : Grid,
   options : EvalOptions,
   raw : Map[String, Value],
   cache : ParseCache,
   c_key : String,
-  p_key : String
+  p_key : String,
 ) -> Bool {
   let original = scalar_output(raw[c_key])
   let ctx = new_ctx(grid, options, Some(cache.entries))
@@ -117,6 +122,7 @@ fn probe_contributes(
   probe != original
 }
 
+///|
 /// 解释单元格的错误来源：返回贡献性错误传播路径（源→目标）与错误源头。
 ///
 /// 目标非错误值或落在环上时 `steps` 为空。上游超过 256 格时降级为纯错误前驱链
@@ -124,16 +130,17 @@ fn probe_contributes(
 pub fn explain(
   addr : CellAddr,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> ExplainOutput {
   explain_at_key(addr.key(), grid, options)
 }
 
+///|
 /// 解释限定地址（`A1` 或 `SHEET!A1`）的错误来源；语义同 `explain`。
 pub fn explain_at_key(
   key_in : String,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> ExplainOutput {
   let (sheet, text) = @value.split_key(key_in)
   let key = match @value.parse_addr(text) {
@@ -149,7 +156,7 @@ pub fn explain_at_key(
         Some(Literal(lit)) => lit
         _ => Value::Blank
       }
-      { value: scalar_output(v), circular: false }
+      { value: scalar_output(v), circular: false, }
     }
   }
   let parse_error = match grid.cells.get(key) {
@@ -301,6 +308,5 @@ pub fn explain_at_key(
     }
   }
   sources.sort()
-  { ..base, steps, sources, oversized }
-
+  { ..base, steps, sources, oversized, }
 }

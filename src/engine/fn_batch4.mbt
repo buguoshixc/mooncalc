@@ -2,6 +2,7 @@
 // CEILING/FLOOR, CHOOSE, XOR. Provisional semantics (source: manual,
 // legacy Excel docs); the real-Excel corpus is the authoritative judge.
 
+///|
 fn stdev_var(args : Array[Thunk], want_sqrt : Bool) -> Value {
   let vals = eager(args)
   match collect_numbers(vals, true) {
@@ -27,14 +28,17 @@ fn stdev_var(args : Array[Thunk], want_sqrt : Bool) -> Value {
   }
 }
 
+///|
 fn fn_stdev(_ctx : Ctx, args : Array[Thunk]) -> Value {
   stdev_var(args, true)
 }
 
+///|
 fn fn_var(_ctx : Ctx, args : Array[Thunk]) -> Value {
   stdev_var(args, false)
 }
 
+///|
 fn fn_percentile(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -75,6 +79,8 @@ fn fn_percentile(_ctx : Ctx, args : Array[Thunk]) -> Value {
 
 // REPLACE counts UTF-16 code units (like MID/LEN); a split surrogate pair is
 // preserved as-is at this stage, corpus adjudicates Excel's exact behaviour.
+
+///|
 fn fn_replace(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -106,18 +112,21 @@ fn fn_replace(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   let take = if count < len - from { count } else { len - from }
   Value::Text(
-    s.substring(start=0, end=from) + new +
+    s.substring(start=0, end=from) +
+    new +
     s.substring(start=from + take, end=len),
   )
 }
 
 // Substring glob for SEARCH: pattern exhausted = hit (unlike the anchored
 // wildcard_match used by criteria). ~ escapes, * any run, ? one code unit.
+
+///|
 fn search_glob_at(
-  kinds : Array[Int],
+  kinds : Array[Int32],
   lits : Array[UInt16],
   hc : ArrayView[UInt16],
-  from : Int
+  from : Int32,
 ) -> Bool {
   let mut ti = from
   let mut pi = 0
@@ -159,6 +168,7 @@ fn search_glob_at(
   true
 }
 
+///|
 fn fn_search(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -189,7 +199,7 @@ fn fn_search(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if nc.length() == 0 {
     return Value::Num(start.to_double())
   }
-  let kinds : Array[Int] = []
+  let kinds : Array[Int32] = []
   let lits : Array[UInt16] = []
   let mut i = 0
   while i < nc.length() {
@@ -224,6 +234,8 @@ fn fn_search(_ctx : Ctx, args : Array[Thunk]) -> Value {
 // boundary = any non-letter. Letterhood = case-mapping OR ASCII letter OR the
 // identity-case letter set (ß etc., adjudicated by text-proper-0011: Excel
 // treats ß as a letter, so "ßeta" stays "ßeta"). BMP simple mappings.
+
+///|
 fn proper_letter(c : Char) -> Bool {
   if @value.is_ascii_letter(c) {
     return true
@@ -233,12 +245,22 @@ fn proper_letter(c : Char) -> Bool {
     return true
   }
   let v = c.to_int()
-  v == 0xDF || v == 0x149 || v == 0x1F0 || v == 0x390 || v == 0x3B0 ||
+  v == 0xDF ||
+  v == 0x149 ||
+  v == 0x1F0 ||
+  v == 0x390 ||
+  v == 0x3B0 ||
   (v >= 0x1E96 && v <= 0x1E9B) ||
-  v == 0x1F50 || v == 0x1F52 || v == 0x1F54 || v == 0x1F56 || v == 0x1F57 ||
-  (v >= 0xFB00 && v <= 0xFB06) || (v >= 0xFB13 && v <= 0xFB17)
+  v == 0x1F50 ||
+  v == 0x1F52 ||
+  v == 0x1F54 ||
+  v == 0x1F56 ||
+  v == 0x1F57 ||
+  (v >= 0xFB00 && v <= 0xFB06) ||
+  (v >= 0xFB13 && v <= 0xFB17)
 }
 
+///|
 fn fn_proper(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match text_arg(args[0]()) {
     Err(e) => Value::Err(e)
@@ -249,7 +271,11 @@ fn fn_proper(_ctx : Ctx, args : Array[Thunk]) -> Value {
         let cs = c.to_string()
         if proper_letter(c) {
           out = out +
-            (if word_start { @value.unicode_upper(cs) } else { @value.unicode_lower(cs) })
+            (if word_start {
+              @value.unicode_upper(cs)
+            } else {
+              @value.unicode_lower(cs)
+            })
           word_start = false
         } else {
           out = out + cs
@@ -263,6 +289,8 @@ fn fn_proper(_ctx : Ctx, args : Array[Thunk]) -> Value {
 
 // 15-significant-digit half-up normalization (same as round_excel's first
 // step): removes binary float tails before quotient ceil/floor.
+
+///|
 fn normalize15(d : Double) -> Double {
   if d == 0.0 {
     return 0.0
@@ -274,6 +302,8 @@ fn normalize15(d : Double) -> Double {
 // 15-digit-normalized quotient reproduces all sign combinations (away from
 // zero when both negative, toward zero for negative number / positive
 // significance). number>0 with sig<0 is #NUM!; sig=0 yields 0.
+
+///|
 fn ceiling_floor(args : Array[Thunk], up : Bool) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -300,18 +330,26 @@ fn ceiling_floor(args : Array[Thunk], up : Bool) -> Value {
   let q = normalize15(d / sig)
   let r = if up { q.ceil() } else { q.floor() }
   let result = normalize15(r * sig)
-  if result.is_finite() { Value::Num(result) } else { Value::Err(XlError::Num) }
+  if result.is_finite() {
+    Value::Num(result)
+  } else {
+    Value::Err(XlError::Num)
+  }
 }
 
+///|
 fn fn_ceiling(_ctx : Ctx, args : Array[Thunk]) -> Value {
   ceiling_floor(args, true)
 }
 
+///|
 fn fn_floor(_ctx : Ctx, args : Array[Thunk]) -> Value {
   ceiling_floor(args, false)
 }
 
 // CHOOSE: 1-based truncated index, lazy — only the selected value is evaluated.
+
+///|
 fn fn_choose(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let idx = match to_number(scalarize(args[0]())) {
     Err(e) => return Value::Err(e)
@@ -325,6 +363,8 @@ fn fn_choose(_ctx : Ctx, args : Array[Thunk]) -> Value {
 
 // XOR: parity of TRUE count; same eager channels as AND/OR (errors propagate,
 // references use numbers/booleans, literals parse "TRUE"/"FALSE").
+
+///|
 fn fn_xor(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   let mut count = 0

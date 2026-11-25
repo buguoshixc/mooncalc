@@ -4,6 +4,7 @@
 // order and parse_errors on DFS discovery order, neither of which is
 // reproducible incrementally (correctness first).
 
+///|
 /// 增量重算状态（调用方持有，单所有者）。由 `recalc_init` 创建，传给 `recalc_update`
 /// 复用依赖图、AST 缓存与上次求值结果。
 pub struct RecalcState {
@@ -21,10 +22,11 @@ pub struct RecalcState {
   priv mut reference_style : String
 }
 
+///|
 /// 全量重算并建立增量状态；输出与 `recalc` 完全一致。
 pub fn recalc_init(
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> (RecalcState, RecalcOutput) {
   let state : RecalcState = {
     precedents: Map::new(),
@@ -43,14 +45,17 @@ pub fn recalc_init(
   (state, out)
 }
 
+///|
 /// 增量重算元数据：本次实际重算了哪些公式格、是否回退全量。
+#derive(Show, Debug)
 pub(all) struct RecalcReport {
   /// 本次重新求值的公式格（地址升序）；全量回退时为全部公式格。
   recomputed : Array[String]
   /// 是否回退全量重算（状态带环 / 新引入环 / 解析错误 / 超大区域）。
   full_fallback : Bool
-} derive(Show, Debug)
+}
 
+///|
 /// 增量重算：只重算 `changed` 的下游闭包，输出与 `recalc(grid, options)` 逐字段一致。
 ///
 /// `changed` 必须列出相对上次调用网格内容发生变化的全部地址（含 Literal↔Formula
@@ -59,17 +64,18 @@ pub fn recalc_update(
   state : RecalcState,
   grid : Grid,
   changed : Array[String],
-  options : EvalOptions
+  options : EvalOptions,
 ) -> RecalcOutput {
   recalc_update_report(state, grid, changed, options).0
 }
 
+///|
 /// 同 `recalc_update`，另返回重算元数据（交互式场景展示「本次重算 N/M 格」用）。
 pub fn recalc_update_report(
   state : RecalcState,
   grid : Grid,
   changed : Array[String],
-  options : EvalOptions
+  options : EvalOptions,
 ) -> (RecalcOutput, RecalcReport) {
   if !same_names(state.names, grid.names) ||
     !same_sheet_order(state.sheet_order, grid.sheet_order) ||
@@ -149,7 +155,7 @@ pub fn recalc_update_report(
         let raw = ctx.cache.get(key).unwrap()
         state.raw[key] = raw
         state.circular.remove(key)
-        out[key] = { value: scalar_output(raw), circular: false }
+        out[key] = { value: scalar_output(raw), circular: false, }
       }
       Literal(_) => ()
     }
@@ -162,13 +168,14 @@ pub fn recalc_update_report(
     }
   }
   recomputed.sort()
-  ({ cells: out, parse_errors: [] }, { recomputed, full_fallback: false })
+  ({ cells: out, parse_errors: [], }, { recomputed, full_fallback: false, })
 }
 
+///|
 fn full_with_report(
   state : RecalcState,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> (RecalcOutput, RecalcReport) {
   let out = full_rebuild(state, grid, options)
   let keys : Array[String] = []
@@ -179,13 +186,14 @@ fn full_with_report(
     }
   }
   keys.sort()
-  (out, { recomputed: keys, full_fallback: true })
+  (out, { recomputed: keys, full_fallback: true, })
 }
 
+///|
 fn full_rebuild(
   state : RecalcState,
   grid : Grid,
-  options : EvalOptions
+  options : EvalOptions,
 ) -> RecalcOutput {
   let (out, raw) = recalc_impl(grid, options, Some(state.cache.entries))
   state.raw = raw
@@ -210,6 +218,7 @@ fn full_rebuild(
   out
 }
 
+///|
 /// 名称表是否与上次重算时一致（名称变化会让依赖图失效）。
 fn same_names(a : Map[String, String], b : Map[String, String]) -> Bool {
   if a.length() != b.length() {
@@ -217,15 +226,14 @@ fn same_names(a : Map[String, String], b : Map[String, String]) -> Bool {
   }
   for k, v in a {
     match b.get(k) {
-      Some(v2) => if v2 != v {
-        return false
-      }
+      Some(v2) => if v2 != v { return false }
       None => return false
     }
   }
   true
 }
 
+///|
 fn same_sheet_order(a : Array[String], b : Array[String]) -> Bool {
   if a.length() != b.length() {
     return false
@@ -238,11 +246,12 @@ fn same_sheet_order(a : Array[String], b : Array[String]) -> Bool {
   true
 }
 
+///|
 fn add_edges(
   state : RecalcState,
   grid : Grid,
   key : String,
-  cell : Cell
+  cell : Cell,
 ) -> Unit {
   match cell {
     Literal(_) => ()
@@ -279,6 +288,7 @@ fn add_edges(
   }
 }
 
+///|
 fn remove_edges(state : RecalcState, key : String) -> Unit {
   match state.precedents.get(key) {
     Some(refs) => {
@@ -301,24 +311,27 @@ fn remove_edges(state : RecalcState, key : String) -> Unit {
 // whole-column/row ranges, recursive or cyclic defined names): callers then
 // fall back to a full recalculation rather than risk a stale incremental graph.
 // `host_sheet` is the sheet of the enclosing formula; bare refs resolve there.
+
+///|
 fn expr_refs(
   grid : Grid,
   host_sheet : String,
   e : @syntax.Expr,
   out : Array[String],
-  cap : Int
+  cap : Int32,
 ) -> Bool {
   expr_refs_at(grid, host_sheet, e, out, cap, Map::new(), 0)
 }
 
+///|
 fn expr_refs_at(
   grid : Grid,
   host_sheet : String,
   e : @syntax.Expr,
   out : Array[String],
-  cap : Int,
+  cap : Int32,
   names_on_path : Map[String, Bool],
-  name_depth : Int
+  name_depth : Int32,
 ) -> Bool {
   match e {
     Lit(_) => true
@@ -327,9 +340,9 @@ fn expr_refs_at(
       out.length() <= cap
     }
     Range(lo, hi) => {
-      for r in lo.row..=hi.row {
-        for c in lo.col..=hi.col {
-          let a : CellAddr = { row: r, col: c, abs_row: false, abs_col: false }
+      for r in lo.row..<=hi.row {
+        for c in lo.col..<=hi.col {
+          let a : CellAddr = { row: r, col: c, abs_row: false, abs_col: false, }
           out.push(@value.sheet_key(host_sheet, a))
           if out.length() > cap {
             return false
@@ -368,8 +381,16 @@ fn expr_refs_at(
         first = last
         last = tmp
       }
-      for i in first..=last {
-        if !expr_refs_at(grid, grid.sheet_order[i], inner, out, cap, names_on_path, name_depth) {
+      for i in first..<=last {
+        if !expr_refs_at(
+            grid,
+            grid.sheet_order[i],
+            inner,
+            out,
+            cap,
+            names_on_path,
+            name_depth,
+          ) {
           return false
         }
       }
@@ -396,17 +417,38 @@ fn expr_refs_at(
         None => return true
       }
       names_on_path[resolved_key] = true
-      let ok = expr_refs_at(grid, defining_sheet, body, out, cap, names_on_path, name_depth + 1)
+      let ok = expr_refs_at(
+        grid,
+        defining_sheet,
+        body,
+        out,
+        cap,
+        names_on_path,
+        name_depth + 1,
+      )
       let _ = names_on_path.remove(resolved_key)
       ok
     }
-    Unary(_, sub) => expr_refs_at(grid, host_sheet, sub, out, cap, names_on_path, name_depth)
+    Unary(_, sub) =>
+      expr_refs_at(grid, host_sheet, sub, out, cap, names_on_path, name_depth)
     Binary(_, l, r) =>
       expr_refs_at(grid, host_sheet, l, out, cap, names_on_path, name_depth) &&
       expr_refs_at(grid, host_sheet, r, out, cap, names_on_path, name_depth)
-    Call(_, args) => {
+    Call(name, args) => {
+      if name == "LAMBDA" ||
+        name == "LET" ||
+        name == "MAP" ||
+        name == "REDUCE" ||
+        name == "SCAN" ||
+        name == "MAKEARRAY" ||
+        name == "BYROW" ||
+        name == "BYCOL" {
+        return false
+      }
       for a in args {
-        if !expr_refs_at(grid, host_sheet, a, out, cap, names_on_path, name_depth) {
+        if !expr_refs_at(
+            grid, host_sheet, a, out, cap, names_on_path, name_depth,
+          ) {
           return false
         }
       }
@@ -415,7 +457,9 @@ fn expr_refs_at(
     ArrayLit(rows) => {
       for row in rows {
         for item in row {
-          if !expr_refs_at(grid, host_sheet, item, out, cap, names_on_path, name_depth) {
+          if !expr_refs_at(
+              grid, host_sheet, item, out, cap, names_on_path, name_depth,
+            ) {
             return false
           }
         }
@@ -428,27 +472,32 @@ fn expr_refs_at(
     Union(l, r) =>
       expr_refs_at(grid, host_sheet, l, out, cap, names_on_path, name_depth) &&
       expr_refs_at(grid, host_sheet, r, out, cap, names_on_path, name_depth)
-    Implicit(sub) => expr_refs_at(grid, host_sheet, sub, out, cap, names_on_path, name_depth)
+    Implicit(sub) =>
+      expr_refs_at(grid, host_sheet, sub, out, cap, names_on_path, name_depth)
+    Invoke(_, _) => false
     // 溢出引用的范围在求值期才知道，保守地迫使全量重算。
     Spill(_) => false
   }
 }
 
+///|
 /// 网格依赖图（AST 级提取，区域展开、去重）：公式格 → 直接前驱 / 格 → 直接下游。
+#derive(Show, Debug)
 pub(all) struct DepGraph {
   /// 公式格 → 引用的单元格地址。
   precedents : Map[String, Array[String]]
   /// 单元格 → 直接引用它的公式格。
   dependents : Map[String, Array[String]]
-} derive(Show, Debug)
+}
 
+///|
 /// 提取整网格依赖图；任一区域超过 65536 格时返回 `None`（调用方降级）。
 pub fn dependency_graph(grid : Grid) -> DepGraph? {
   if grid.reference_style == "r1c1" {
     return None
   }
   let cache = new_parse_cache()
-  let g : DepGraph = { precedents: Map::new(), dependents: Map::new() }
+  let g : DepGraph = { precedents: Map::new(), dependents: Map::new(), }
   for key, cell in grid.cells {
     match cell {
       Formula(src) => {

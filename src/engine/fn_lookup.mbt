@@ -1,3 +1,4 @@
+///|
 fn cell_eq(a : Value, b : Value) -> Bool {
   match compare_values(a, b) {
     Ok(0) => true
@@ -10,6 +11,8 @@ fn cell_eq(a : Value, b : Value) -> Bool {
 // does not select blank cells for an empty-text lookup value: MATCH("",
 // {"abc", blank, ""}, 0) returns 3, not 2 (corpus lookup-match-0107; the
 // XLOOKUP("", ...) probes agree).
+
+///|
 fn lookup_value_matches(cell : Value, lookup : Value) -> Bool {
   match lookup {
     Text(s) =>
@@ -25,6 +28,7 @@ fn lookup_value_matches(cell : Value, lookup : Value) -> Bool {
   }
 }
 
+///|
 fn vlookup_generic(vals : Array[Value], horizontal : Bool) -> Value {
   let lookup = scalarize(vals[0])
   let table = match vals[1] {
@@ -51,28 +55,25 @@ fn vlookup_generic(vals : Array[Value], horizontal : Bool) -> Value {
   } else {
     true
   }
-  let key_cell = (line : Int) =>
+  let key_cell = (line : Int32) => {
     if horizontal {
       table.cells[line]
     } else {
       table.cells[line * table.cols]
     }
-  let result_cell = (line : Int) =>
+  }
+  let result_cell = (line : Int32) => {
     if horizontal {
       table.cells[(index - 1) * table.cols + line]
     } else {
       table.cells[line * table.cols + (index - 1)]
     }
+  }
   let mut found = -1
   if approx {
     for line in 0..<lines {
       match compare_values(key_cell(line), lookup) {
-        Ok(ord) =>
-          if ord <= 0 {
-            found = line
-          } else {
-            break
-          }
+        Ok(ord) => if ord <= 0 { found = line } else { break }
         Err(_) => ()
       }
     }
@@ -93,6 +94,7 @@ fn vlookup_generic(vals : Array[Value], horizontal : Bool) -> Value {
   }
 }
 
+///|
 fn fn_vlookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -101,6 +103,7 @@ fn fn_vlookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
   vlookup_generic(vals, false)
 }
 
+///|
 fn fn_hlookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -109,6 +112,7 @@ fn fn_hlookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
   vlookup_generic(vals, true)
 }
 
+///|
 fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -131,7 +135,14 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
       return Value::Err(XlError::Ref)
     }
     let a = range.areas[area_no - 1]
-    range = RangeValue::reference(a.sheet, a.row, a.col, a.rows, a.cols, a.cells)
+    range = RangeValue::reference(
+      a.sheet,
+      a.row,
+      a.col,
+      a.rows,
+      a.cols,
+      a.cells,
+    )
   } else if vals.length() == 4 {
     return Value::Err(XlError::Value)
   }
@@ -152,7 +163,20 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if rn < 1 || rn > range.cols {
       return Value::Err(XlError::Ref)
     }
-    return range.cells[rn - 1]
+    let cell = range.cells[rn - 1]
+    if range.is_ref {
+      return Value::Range(
+        RangeValue::reference(
+          range.sheet,
+          range.origin_row,
+          range.origin_col + rn - 1,
+          1,
+          1,
+          [cell],
+        ),
+      )
+    }
+    return cell
   }
   if rn < 0 || cn < 0 || rn > range.rows || cn > range.cols {
     return Value::Err(XlError::Ref)
@@ -165,32 +189,51 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
     for r in 0..<range.rows {
       cells.push(range.cells[r * range.cols + (cn - 1)])
     }
-    return Value::Range(RangeValue::reference(
-      range.sheet,
-      range.origin_row,
-      range.origin_col + (cn - 1),
-      range.rows,
-      1,
-      cells,
-    ))
+    return Value::Range(
+      RangeValue::reference(
+        range.sheet,
+        range.origin_row,
+        range.origin_col + (cn - 1),
+        range.rows,
+        1,
+        cells,
+      ),
+    )
   }
   if cn == 0 {
     let cells : Array[Value] = []
     for c in 0..<range.cols {
       cells.push(range.cells[(rn - 1) * range.cols + c])
     }
-    return Value::Range(RangeValue::reference(
-      range.sheet,
-      range.origin_row + (rn - 1),
-      range.origin_col,
-      1,
-      range.cols,
-      cells,
-    ))
+    return Value::Range(
+      RangeValue::reference(
+        range.sheet,
+        range.origin_row + (rn - 1),
+        range.origin_col,
+        1,
+        range.cols,
+        cells,
+      ),
+    )
   }
-  range.cells[(rn - 1) * range.cols + (cn - 1)]
+  let cell = range.cells[(rn - 1) * range.cols + (cn - 1)]
+  if range.is_ref {
+    Value::Range(
+      RangeValue::reference(
+        range.sheet,
+        range.origin_row + rn - 1,
+        range.origin_col + cn - 1,
+        1,
+        1,
+        [cell],
+      ),
+    )
+  } else {
+    cell
+  }
 }
 
+///|
 fn fn_match(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -216,7 +259,9 @@ fn fn_match(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if mt == 0 {
     let pat = match lookup {
       Text(s) =>
-        if s.find("*") is Some(_) || s.find("?") is Some(_) || s.find("~") is Some(_) {
+        if s.find("*") is Some(_) ||
+          s.find("?") is Some(_) ||
+          s.find("~") is Some(_) {
           Some(s)
         } else {
           None

@@ -11,6 +11,7 @@
 // duplicate nearest the small end of the descending order, which is what the
 // 2024 probe showed.
 
+///|
 fn xlookup_vector(v : Value) -> Result[Array[Value], XlError] {
   match v {
     Range(r) =>
@@ -24,7 +25,12 @@ fn xlookup_vector(v : Value) -> Result[Array[Value], XlError] {
   }
 }
 
-fn xlookup_mode_arg(args : Array[Thunk], i : Int, fallback : Int) -> Result[Int, XlError] {
+///|
+fn xlookup_mode_arg(
+  args : Array[Thunk],
+  i : Int32,
+  fallback : Int32,
+) -> Result[Int32, XlError] {
   if i >= args.length() {
     return Ok(fallback)
   }
@@ -45,12 +51,13 @@ fn xlookup_mode_arg(args : Array[Thunk], i : Int, fallback : Int) -> Result[Int,
   }
 }
 
+///|
 fn xlookup_exact(
   cells : Array[Value],
   lookup : Value,
   forward : Bool,
-  wildcard : Bool
-) -> Int {
+  wildcard : Bool,
+) -> Int32 {
   let n = cells.length()
   let pattern = match lookup {
     Text(s) => Some(s)
@@ -84,12 +91,14 @@ fn xlookup_exact(
 // Approximate modes scan linearly and pick the closest comparable candidate:
 // mode -1 keeps the largest value <= lookup, mode 1 the smallest >= lookup.
 // An exact hit wins immediately in the requested search direction.
+
+///|
 fn xlookup_approx(
   cells : Array[Value],
   lookup : Value,
   want_smaller : Bool,
-  forward : Bool
-) -> Int {
+  forward : Bool,
+) -> Int32 {
   let n = cells.length()
   let exact = xlookup_exact(cells, lookup, forward, false)
   if exact >= 0 {
@@ -132,17 +141,19 @@ fn xlookup_approx(
 // lower_bound logic identical for both directions and reproduces the duplicate
 // position observed in the 2024 probe (descending duplicate keys resolve to
 // the last appearance in the original array).
+
+///|
 fn xlookup_binary(
   cells : Array[Value],
   lookup : Value,
-  match_mode : Int,
-  ascending : Bool
-) -> Result[Int, XlError] {
+  match_mode : Int32,
+  ascending : Bool,
+) -> Result[Int32, XlError] {
   let n = cells.length()
   if n == 0 {
     return Ok(-1)
   }
-  let at = (i : Int) => if ascending { cells[i] } else { cells[n - 1 - i] }
+  let at = (i : Int32) => if ascending { cells[i] } else { cells[n - 1 - i] }
   let mut lo = 0
   let mut hi = n
   while lo < hi {
@@ -190,6 +201,7 @@ fn xlookup_binary(
   Ok(if ascending { view_idx } else { n - 1 - view_idx })
 }
 
+///|
 fn fn_xlookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
   // 1. lookup_value (scalar; >1-cell range has no implicit intersection here).
   let lookup = match args[0]() {
@@ -245,7 +257,7 @@ fn fn_xlookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
         Err(e) => return Value::Err(e)
       }
     }
-    None => {
+    None =>
       if match_mode == 0 {
         xlookup_exact(lookup_cells, lookup, forward, false)
       } else if match_mode == 2 {
@@ -255,7 +267,6 @@ fn fn_xlookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
       } else {
         xlookup_approx(lookup_cells, lookup, false, forward)
       }
-    }
   }
   if found < 0 {
     // 4. if_not_found is only evaluated on a miss.

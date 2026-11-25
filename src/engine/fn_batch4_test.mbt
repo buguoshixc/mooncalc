@@ -2,10 +2,16 @@
 // The real-Excel corpus (stat/text/math/lookup/logic.tsv) is the authoritative
 // judge; adjudication-pending semantics are noted inline.
 
+///|
 test "stdev: sample standard deviation" {
   assert_num(ev("=STDEV(2,4,4,4,5,5,7,9)"), 2.138089935299395)
   assert_num(ev("=STDEV(1,2,3,4)"), 1.2909944487358056)
-  let g = grid([("A1", lit(1.0)), ("A2", lit(2.0)), ("A3", lit(3.0)), ("A4", lit(4.0))])
+  let g = grid([
+    ("A1", lit(1.0)),
+    ("A2", lit(2.0)),
+    ("A3", lit(3.0)),
+    ("A4", lit(4.0)),
+  ])
   assert_num(evg("=STDEV(A1:A4)", g), 1.2909944487358056)
   assert_err(ev("=STDEV(1)"), @value.XlError::Div0)
   assert_err(ev("=STDEV()"), @value.XlError::Value)
@@ -18,12 +24,18 @@ test "stdev: sample standard deviation" {
     ("A4", lit(3.0)),
   ])
   assert_num(evg("=STDEV(A1:A4)", g2), 1.4142135623730951)
-  let g3 = grid([("A1", @engine.Cell::Literal(@value.Value::Err(@value.XlError::NA)))])
+  let g3 = grid([
+    ("A1", @engine.Cell::Literal(@value.Value::Err(@value.XlError::NA))),
+  ])
   assert_err(evg("=STDEV(A1,1)", g3), @value.XlError::NA)
-  let g4 = grid([("A1", txt("x")), ("A2", @engine.Cell::Literal(@value.Value::Blank))])
+  let g4 = grid([
+    ("A1", txt("x")),
+    ("A2", @engine.Cell::Literal(@value.Value::Blank)),
+  ])
   assert_err(evg("=STDEV(A1:A2)", g4), @value.XlError::Div0)
 }
 
+///|
 test "var: sample variance" {
   assert_num(ev("=VAR(1,2,3,4)"), 1.6666666666666667)
   assert_num(ev("=VAR(2,4,4,4,5,5,7,9)"), 4.571428571428571)
@@ -31,8 +43,14 @@ test "var: sample variance" {
   assert_err(ev("=VAR()"), @value.XlError::Value)
 }
 
+///|
 test "percentile: inclusive interpolation" {
-  let g = grid([("A1", lit(1.0)), ("A2", lit(2.0)), ("A3", lit(3.0)), ("A4", lit(4.0))])
+  let g = grid([
+    ("A1", lit(1.0)),
+    ("A2", lit(2.0)),
+    ("A3", lit(3.0)),
+    ("A4", lit(4.0)),
+  ])
   assert_num(evg("=PERCENTILE(A1:A4,0.5)", g), 2.5)
   assert_num(evg("=PERCENTILE(A1:A4,0)", g), 1.0)
   assert_num(evg("=PERCENTILE(A1:A4,1)", g), 4.0)
@@ -45,6 +63,7 @@ test "percentile: inclusive interpolation" {
   assert_err(evg("=PERCENTILE(A1:A1,0.5)", empty), @value.XlError::Num)
 }
 
+///|
 test "replace: code-unit surgery" {
   assert_text(ev("=REPLACE(\"abcdef\",2,3,\"X\")"), "aXef")
   assert_text(ev("=REPLACE(\"abc\",1,0,\"X\")"), "Xabc")
@@ -55,6 +74,7 @@ test "replace: code-unit surgery" {
   assert_err(ev("=REPLACE(\"abc\",1,-1,\"X\")"), @value.XlError::Value)
 }
 
+///|
 test "search: case-insensitive with wildcards" {
   assert_num(ev("=SEARCH(\"b\",\"ABC\")"), 2.0)
   assert_num(ev("=SEARCH(\"B\",\"abc\")"), 2.0)
@@ -70,6 +90,7 @@ test "search: case-insensitive with wildcards" {
   assert_err(ev("=SEARCH(\"a\",\"abc\",5)"), @value.XlError::Value)
 }
 
+///|
 test "proper: word boundaries are non-letters" {
   assert_text(ev("=PROPER(\"hello world\")"), "Hello World")
   assert_text(ev("=PROPER(\"they're\")"), "They'Re")
@@ -81,6 +102,7 @@ test "proper: word boundaries are non-letters" {
   assert_text(ev("=PROPER(\"ßETA\")"), "ßeta")
 }
 
+///|
 test "ceiling: legacy sign combinations" {
   assert_num(ev("=CEILING(2.5,2)"), 4.0)
   assert_num(ev("=CEILING(-2.5,-2)"), -4.0)
@@ -91,6 +113,7 @@ test "ceiling: legacy sign combinations" {
   assert_num(ev("=CEILING(-5,0)"), 0.0)
 }
 
+///|
 test "floor: legacy sign combinations" {
   assert_num(ev("=FLOOR(2.5,2)"), 2.0)
   assert_num(ev("=FLOOR(-2.5,-2)"), -2.0)
@@ -102,6 +125,7 @@ test "floor: legacy sign combinations" {
   assert_err(ev("=FLOOR(-5,0)"), @value.XlError::Div0)
 }
 
+///|
 test "choose: lazy 1-based selection" {
   assert_text(ev("=CHOOSE(2,\"a\",\"b\",\"c\")"), "b")
   assert_num(ev("=CHOOSE(1,10,20)"), 10.0)
@@ -113,6 +137,7 @@ test "choose: lazy 1-based selection" {
   assert_err(ev("=CHOOSE(1/0,1,2)"), @value.XlError::Div0)
 }
 
+///|
 test "xor: parity with eager channels" {
   assert_bool(ev("=XOR(TRUE,FALSE)"), true)
   assert_bool(ev("=XOR(TRUE,TRUE)"), false)

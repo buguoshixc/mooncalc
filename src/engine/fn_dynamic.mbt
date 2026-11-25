@@ -1,15 +1,17 @@
 // 动态数组函数。SEQUENCE 的语义由 2026-11-21 真实 Excel
 // (16.0.20527, zh-CN) 的 corpus/probes/sequence.tsv 75 条探针裁定。
 
+///|
 /// 单次 SEQUENCE 的单元格资源护栏（生成 cells 前检查）。Excel 对同尺寸
 /// 只受可用内存限制，探针未覆盖超大数组；这是引擎容量护栏，不是 Excel 语义。
-let sequence_max_cells : Int = 16777216
+let sequence_max_cells : Int32 = 16777216
 
+///|
 /// 读取第 i 个数值实参：缺省或省略实参（Lit(Blank)）取 default。
 /// 空白单元格引用是 Range(Blank)，不在此走默认，而按 to_number → 0 处理。
 fn sequence_number_arg(
   vals : Array[Value],
-  i : Int,
+  i : Int32,
   default : Double,
 ) -> Result[Double, XlError] {
   if i >= vals.length() {
@@ -21,14 +23,15 @@ fn sequence_number_arg(
   }
 }
 
+///|
 /// rows/columns 维度转换：负值（含 -0.5）→ #VALUE!；非负截断；0 → #CALC!。
 /// `limit` 为 0 表示不按该维度设上限（columns 不受 16384 预检）。
 fn sequence_dim(
   vals : Array[Value],
-  i : Int,
+  i : Int32,
   default : Double,
-  limit : Int,
-) -> Result[Int, XlError] {
+  limit : Int32,
+) -> Result[Int32, XlError] {
   let d = match sequence_number_arg(vals, i, default) {
     Ok(x) => x
     Err(e) => return Err(e)
@@ -52,6 +55,7 @@ fn sequence_dim(
   Ok(n.to_int())
 }
 
+///|
 /// `SEQUENCE(rows, [columns], [start], [step])`
 ///
 /// 结果按行主序填充：`start + (r * columns + c) * step`。
@@ -96,28 +100,38 @@ fn fn_sequence(_ctx : Ctx, args : Array[Thunk]) -> Value {
   dynamic_array(rows, cols, cells)
 }
 
-fn dynamic_array(rows : Int, cols : Int, cells : Array[Value]) -> Value {
-  let normalized : Array[Value] = []
-  for v in cells {
-    normalized.push(match v {
-      Blank => Value::Num(0.0)
-      _ => v
-    })
+///|
+fn dynamic_cell(v : Value) -> Value {
+  match v {
+    Range(r) => if r.rows == 1 && r.cols == 1 { dynamic_cell(r.cells[0]) } else { v }
+    Blank => Value::Num(0.0)
+    _ => v
   }
+}
+
+fn dynamic_array(rows : Int32, cols : Int32, cells : Array[Value]) -> Value {
+  let normalized = cells.map(dynamic_cell)
   Value::Range(RangeValue::array(rows, cols, normalized))
 }
 
-fn dynamic_bool_arg(vals : Array[Value], i : Int, default : Bool) -> Result[Bool, XlError] {
+///|
+fn dynamic_bool_arg(
+  vals : Array[Value],
+  i : Int32,
+  default : Bool,
+) -> Result[Bool, XlError] {
   if i >= vals.length() || vals[i] == Blank {
     return Ok(default)
   }
   to_bool(scalarize(vals[i]))
 }
 
+///|
 fn include_value(v : Value) -> Result[Bool, XlError] {
   to_bool(scalarize(v))
 }
 
+///|
 fn fn_filter(ctx : Ctx, args : Array[Thunk]) -> Value {
   let saved_mode = ctx.mode
   ctx.mode = Array
@@ -140,7 +154,7 @@ fn fn_filter(ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     return Value::Err(XlError::Value)
   }
-  let selected : Array[Int] = []
+  let selected : Array[Int32] = []
   let lines = if by_row { array.rows } else { array.cols }
   for i in 0..<lines {
     let cell = if include.rows == 1 && include.cols == 1 {
@@ -175,7 +189,8 @@ fn fn_filter(ctx : Ctx, args : Array[Thunk]) -> Value {
   dynamic_array(rows, cols, cells)
 }
 
-fn sort_type_rank(v : Value) -> Int {
+///|
+fn sort_type_rank(v : Value) -> Int32 {
   match v {
     Num(_) => 0
     Text(_) => 1
@@ -192,36 +207,54 @@ fn sort_type_rank(v : Value) -> Int {
         Value => 10
         Calc => 11
         Spill => 12
+        GettingData => 13
+        Blocked => 14
       }
     Range(_) => 13
+    Callable(_) => 14
+    Omitted => 15
   }
 }
 
-fn sort_cell_compare(a : Value, b : Value, descending : Bool) -> Int {
+///|
+fn sort_cell_compare(a : Value, b : Value, descending : Bool) -> Int32 {
   let ra = sort_type_rank(a)
   let rb = sort_type_rank(b)
   let ord = if ra != rb {
-    if ra < rb { -1 } else { 1 }
+    if ra < rb {
+      -1
+    } else {
+      1
+    }
   } else {
     match (a, b) {
       (Num(x), Num(y)) => if x < y { -1 } else if x > y { 1 } else { 0 }
-      (Text(x), Text(y)) => lex_compare(@value.unicode_lower(x), @value.unicode_lower(y))
+      (Text(x), Text(y)) =>
+        lex_compare(@value.unicode_lower(x), @value.unicode_lower(y))
       (Bool(x), Bool(y)) => if x == y { 0 } else if !x { -1 } else { 1 }
       (Err(x), Err(y)) => if x == y { 0 } else { -1 }
       _ => 0
     }
   }
-  if descending { -ord } else { ord }
+  if descending {
+    -ord
+  } else {
+    ord
+  }
 }
 
-fn stable_sort_indices(n : Int, compare : (Int, Int) -> Int) -> Array[Int] {
-  let mut src : Array[Int] = []
+///|
+fn stable_sort_indices(
+  n : Int32,
+  compare : (Int32, Int32) -> Int32,
+) -> Array[Int32] {
+  let mut src : Array[Int32] = []
   for i in 0..<n {
     src.push(i)
   }
   let mut width = 1
   while width < n {
-    let dst : Array[Int] = []
+    let dst : Array[Int32] = []
     for _ in 0..<n {
       dst.push(0)
     }
@@ -250,6 +283,7 @@ fn stable_sort_indices(n : Int, compare : (Int, Int) -> Int) -> Array[Int] {
   src
 }
 
+///|
 fn fn_sort(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   let array = as_range(vals[0])
@@ -282,13 +316,16 @@ fn fn_sort(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if order != 1 && order != -1 {
     return Value::Err(XlError::Value)
   }
-  let key = (line : Int) =>
+  let key = (line : Int32) => {
     if by_col {
       array.cells[(index - 1) * array.cols + line]
     } else {
       array.cells[line * array.cols + (index - 1)]
     }
-  let indices = stable_sort_indices(lines, (a, b) => sort_cell_compare(key(a), key(b), order < 0))
+  }
+  let indices = stable_sort_indices(lines, (a, b) => {
+    sort_cell_compare(key(a), key(b), order < 0)
+  })
   let cells : Array[Value] = []
   for r in 0..<array.rows {
     for c in 0..<array.cols {
@@ -300,6 +337,7 @@ fn fn_sort(_ctx : Ctx, args : Array[Thunk]) -> Value {
   dynamic_array(array.rows, array.cols, cells)
 }
 
+///|
 fn fn_sortby(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   let array = as_range(vals[0])
@@ -307,7 +345,7 @@ fn fn_sortby(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Err(XlError::Value)
   }
   let keys : Array[RangeValue] = []
-  let orders : Array[Int] = []
+  let orders : Array[Int32] = []
   let mut i = 1
   while i < vals.length() {
     let key = as_range(vals[i])
@@ -329,9 +367,13 @@ fn fn_sortby(_ctx : Ctx, args : Array[Thunk]) -> Value {
     orders.push(order)
     i += 2
   }
-  let compare = (a : Int, b : Int) => {
+  let compare = (a : Int32, b : Int32) => {
     for k in 0..<keys.length() {
-      let ord = sort_cell_compare(keys[k].cells[a], keys[k].cells[b], orders[k] < 0)
+      let ord = sort_cell_compare(
+        keys[k].cells[a],
+        keys[k].cells[b],
+        orders[k] < 0,
+      )
       if ord != 0 {
         return ord
       }
@@ -348,6 +390,7 @@ fn fn_sortby(_ctx : Ctx, args : Array[Thunk]) -> Value {
   dynamic_array(array.rows, array.cols, cells)
 }
 
+///|
 fn unique_cell_key(v : Value) -> String {
   let (tag, payload) = match v {
     Num(d) => ("n", if d == 0.0 { "0" } else { d.to_string() })
@@ -360,7 +403,13 @@ fn unique_cell_key(v : Value) -> String {
   tag + payload.length().to_string() + ":" + payload
 }
 
-fn unique_line_key(array : RangeValue, by_col : Bool, line : Int, width : Int) -> String {
+///|
+fn unique_line_key(
+  array : RangeValue,
+  by_col : Bool,
+  line : Int32,
+  width : Int32,
+) -> String {
   let mut key = ""
   for k in 0..<width {
     let v = if by_col {
@@ -373,6 +422,7 @@ fn unique_line_key(array : RangeValue, by_col : Bool, line : Int, width : Int) -
   key
 }
 
+///|
 fn fn_unique(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   let array = as_range(vals[0])
@@ -390,7 +440,7 @@ fn fn_unique(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let lines = if by_col { array.cols } else { array.rows }
   let width = if by_col { array.rows } else { array.cols }
   let keys : Array[String] = []
-  let entries : Map[String, (Int, Int)] = Map::new()
+  let entries : Map[String, (Int32, Int32)] = Map::new()
   for i in 0..<lines {
     let key = unique_line_key(array, by_col, i, width)
     keys.push(key)
@@ -399,7 +449,7 @@ fn fn_unique(_ctx : Ctx, args : Array[Thunk]) -> Value {
       None => entries[key] = (i, 1)
     }
   }
-  let selected : Array[Int] = []
+  let selected : Array[Int32] = []
   for i in 0..<lines {
     let (first, count) = entries[keys[i]]
     if (exactly_once && count == 1) || (!exactly_once && first == i) {
@@ -422,6 +472,7 @@ fn fn_unique(_ctx : Ctx, args : Array[Thunk]) -> Value {
   dynamic_array(rows, cols, cells)
 }
 
+///|
 fn fn_randarray(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   let rows = match sequence_dim(vals, 0, 1.0, @value.max_row) {
@@ -479,7 +530,7 @@ fn fn_randarray(ctx : Ctx, args : Array[Thunk]) -> Value {
         }
         span + ctx.random.int(limit=width.to_int()).to_double()
       } else {
-        ctx.random.double(min=span, max=max)
+        ctx.random.double(min=span, max~)
       }
       if !v.is_finite() {
         return Value::Err(XlError::Num)
@@ -490,6 +541,7 @@ fn fn_randarray(ctx : Ctx, args : Array[Thunk]) -> Value {
   dynamic_array(rows, cols, cells)
 }
 
+///|
 fn fn_rows(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   match scalarize(vals[0]) {
@@ -498,12 +550,15 @@ fn fn_rows(_ctx : Ctx, args : Array[Thunk]) -> Value {
       if r.is_union() {
         Value::Err(XlError::Ref)
       } else {
-        Value::Num((if r.full_height { @value.max_row } else { r.rows }).to_double())
+        Value::Num(
+          (if r.full_height { @value.max_row } else { r.rows }).to_double(),
+        )
       }
     _ => Value::Num(1.0)
   }
 }
 
+///|
 fn fn_columns(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   match scalarize(vals[0]) {
@@ -512,7 +567,9 @@ fn fn_columns(_ctx : Ctx, args : Array[Thunk]) -> Value {
       if r.is_union() {
         Value::Err(XlError::Ref)
       } else {
-        Value::Num((if r.full_width { @value.max_col } else { r.cols }).to_double())
+        Value::Num(
+          (if r.full_width { @value.max_col } else { r.cols }).to_double(),
+        )
       }
     _ => Value::Num(1.0)
   }

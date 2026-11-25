@@ -1,0 +1,87 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tn01",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TRANSPOSE(A1:B2)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TRANSPOSE(A1:B2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tn02",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=TRANSPOSE(A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=TRANSPOSE(A1:A3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tn03",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(TRANSPOSE(A1:A3))",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(TRANSPOSE(A1:A3))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tn04",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROWS(TRANSPOSE(A1:C1))",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROWS(TRANSPOSE(A1:C1))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tn05",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:5;B3=n:6",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(TRANSPOSE(A1:B3),1,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=INDEX(TRANSPOSE(A1:B3),1,1)"
+    }
+]

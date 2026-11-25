@@ -1,11 +1,11 @@
 import {
-  "buguoshixc/mooncalc/src/value" @value,
-  "buguoshixc/mooncalc/src/syntax" @syntax,
-  "moonbitlang/core/string" @string,
-  "moonbitlang/core/random" @random,
+  "buguoshixc/mooncalc/src/value",
+  "buguoshixc/mooncalc/src/syntax",
+  "moonbitlang/core/string",
+  "moonbitlang/core/random",
 }
 
 import {
-  "buguoshixc/mooncalc/src/value" @value,
-  "buguoshixc/mooncalc/src/syntax" @syntax,
+  "buguoshixc/mooncalc/src/value",
+  "buguoshixc/mooncalc/src/syntax",
 } for "test"

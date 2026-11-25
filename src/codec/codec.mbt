@@ -78,6 +78,16 @@ pub fn value_to_json(v : Value) -> Json {
         ("value", Json::string(e.to_string())),
       ])
     Blank => obj([("type", Json::string("blank")), ("value", Json::null())])
+    Omitted =>
+      obj([
+        ("type", Json::string("error")),
+        ("value", Json::string("#VALUE!")),
+      ])
+    Callable(_) =>
+      obj([
+        ("type", Json::string("error")),
+        ("value", Json::string("#CALC!")),
+      ])
     Range(r) =>
       obj([
         ("type", Json::string("range")),

@@ -1,4 +1,5 @@
-fn round_family(args : Array[Thunk], mode : Int) -> Value {
+///|
+fn round_family(args : Array[Thunk], mode : Int32) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
     return Value::Err(e)
@@ -24,18 +25,22 @@ fn round_family(args : Array[Thunk], mode : Int) -> Value {
   Value::Num(round_excel(d, digits, mode))
 }
 
+///|
 fn fn_round(_ctx : Ctx, args : Array[Thunk]) -> Value {
   round_family(args, 0)
 }
 
+///|
 fn fn_roundup(_ctx : Ctx, args : Array[Thunk]) -> Value {
   round_family(args, 1)
 }
 
+///|
 fn fn_rounddown(_ctx : Ctx, args : Array[Thunk]) -> Value {
   round_family(args, 2)
 }
 
+///|
 fn fn_abs(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match to_number(scalarize(args[0]())) {
     Err(e) => Value::Err(e)
@@ -43,16 +48,22 @@ fn fn_abs(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_int(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match to_number(scalarize(args[0]())) {
     Err(e) => Value::Err(e)
     Ok(d) => {
       let f = d.floor()
-      if f.is_finite() { Value::Num(f) } else { Value::Err(XlError::Num) }
+      if f.is_finite() {
+        Value::Num(f)
+      } else {
+        Value::Err(XlError::Num)
+      }
     }
   }
 }
 
+///|
 fn fn_mod(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -71,9 +82,14 @@ fn fn_mod(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   // Excel MOD: result sign follows the divisor.
   let r = a - b * (a / b).floor()
-  if r.is_finite() { Value::Num(r) } else { Value::Err(XlError::Num) }
+  if r.is_finite() {
+    Value::Num(r)
+  } else {
+    Value::Err(XlError::Num)
+  }
 }
 
+///|
 fn fn_power(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -90,6 +106,7 @@ fn fn_power(_ctx : Ctx, args : Array[Thunk]) -> Value {
   pow_excel(a, b)
 }
 
+///|
 fn fn_sqrt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match to_number(scalarize(args[0]())) {
     Err(e) => Value::Err(e)
@@ -102,6 +119,7 @@ fn fn_sqrt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_sum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   match collect_numbers(vals, false) {
@@ -116,6 +134,7 @@ fn fn_sum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_product(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   match collect_numbers(vals, false) {
@@ -133,6 +152,7 @@ fn fn_product(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_sumif(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   for v in vals {
@@ -144,13 +164,22 @@ fn fn_sumif(_ctx : Ctx, args : Array[Thunk]) -> Value {
   // same value, and sum-range errors propagate per matched cell below.
   let range = as_range(vals[0])
   let crit = parse_criteria(vals[1])
-  let sum_range = if vals.length() == 3 { Some(as_range(vals[2])) } else { None }
+  let sum_range = if vals.length() == 3 {
+    Some(as_range(vals[2]))
+  } else {
+    None
+  }
   let mut total = 0.0
   for i in 0..<range.cells.length() {
     if criteria_match(range.cells[i], crit) {
       let sv = match sum_range {
         None => range.cells[i]
-        Some(sr) => if i < sr.cells.length() { sr.cells[i] } else { Value::Blank }
+        Some(sr) =>
+          if i < sr.cells.length() {
+            sr.cells[i]
+          } else {
+            Value::Blank
+          }
       }
       match sv {
         Num(d) => total += d
@@ -162,6 +191,7 @@ fn fn_sumif(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Num(total)
 }
 
+///|
 fn fn_sumproduct(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {

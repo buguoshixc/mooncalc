@@ -422,28 +422,39 @@ fn actual_with_setup_arrays(rec : CaseRecord) -> Value raise CodecError {
   }
   match rec.array {
     Some(spec) => {
-      let (sheet, text) = @value.split_key(spec.anchor)
-      let host = match @value.parse_addr(text) {
-        Some(a) => a
-        None => raise CodecError("invalid array anchor: " + spec.anchor)
+      let expected_range = match rec.expected {
+        Range(_) => true
+        _ => false
       }
-      let cells : Array[Value] = []
-      for dr in 0..<spec.rows {
-        for dc in 0..<spec.cols {
-          let a : @value.CellAddr = {
-            row: host.row + dr,
-            col: host.col + dc,
-            abs_row: false,
-            abs_col: false,
+      if expected_range || rec.property is Some(_) {
+        let (sheet, text) = @value.split_key(spec.anchor)
+        let host = match @value.parse_addr(text) {
+          Some(a) => a
+          None => raise CodecError("invalid array anchor: " + spec.anchor)
+        }
+        let cells : Array[Value] = []
+        for dr in 0..<spec.rows {
+          for dc in 0..<spec.cols {
+            let a : @value.CellAddr = {
+              row: host.row + dr,
+              col: host.col + dc,
+              abs_row: false,
+              abs_col: false,
+            }
+            let key = @value.sheet_key(sheet, a)
+            cells.push(match out.values.get(key) {
+              Some(v) => v
+              None => Value::Blank
+            })
           }
-          let key = @value.sheet_key(sheet, a)
-          cells.push(match out.values.get(key) {
-            Some(v) => v
-            None => Value::Blank
-          })
+        }
+        Value::Range(@value.RangeValue::array(spec.rows, spec.cols, cells))
+      } else {
+        match out.cells.get(spec.anchor) {
+          Some(o) => o.value
+          None => Value::Blank
         }
       }
-      Value::Range(@value.RangeValue::array(spec.rows, spec.cols, cells))
     }
     None =>
       match rec.anchor {

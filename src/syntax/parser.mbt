@@ -290,6 +290,31 @@ fn combine_range(lhs : Expr, rhs : Expr) -> Expr raise ParseError {
   }
 }
 
+fn parse_invocation_args(p : Parser) -> Array[Expr] raise ParseError {
+  enter_nested(p)
+  let saved_union = p.allow_union
+  p.allow_union = false
+  let args : Array[Expr] = []
+  if peek(p) != Some(RParen) {
+    while true {
+      if peek(p) == Some(Comma) || peek(p) == Some(RParen) {
+        args.push(Lit(@value.Value::Blank))
+      } else {
+        args.push(parse_expr(p, 0))
+      }
+      if peek(p) == Some(Comma) {
+        p.pos += 1
+      } else {
+        break
+      }
+    }
+  }
+  p.allow_union = saved_union
+  expect(p, RParen, "')'")
+  p.depth -= 1
+  args
+}
+
 fn parse_prefix(p : Parser) -> Expr raise ParseError {
   let t = match peek(p) {
     Some(t) => t
@@ -437,6 +462,13 @@ fn parse_expr(p : Parser, min_bp : Int) -> Expr raise ParseError {
       None => break
     }
     match t {
+      LParen => {
+        if 100 < min_bp {
+          break
+        }
+        p.pos += 1
+        lhs = Invoke(lhs, parse_invocation_args(p))
+      }
       Percent => {
         if 70 < min_bp {
           break

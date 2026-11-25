@@ -9,7 +9,7 @@
 - **公式结果永不为真空白**：输出边界把 Blank 归一为 `Num(0)`（Excel 中 `=A1` 引用空白格得 0，公式格的 ISBLANK 恒为 FALSE）；`""` 是空文本不是空白。Blank 只作为网格输入状态存在。
 - `Range` 行主序保留形状（rows×cols），并区分**引用通道**与**数组通道**：引用结果（`is_ref=true`）携带表名与左上角坐标，可参与交集/并集/隐式交集；数组结果（数组字面量、逐元素运算、CSE/动态数组）`is_ref=false`，没有可寻址的宿主矩形。并集用 `RangeValue.areas` 保留多区域与重复格。
 - **标量上下文**（公式输出、二元/一元运算的操作数）按以下规则取值：引用 → 隐式交集；数组 → 左上角；并集 → `#VALUE!`；空白 → 0（仅输出边界）。隐式交集规则见「数组与交集/并集语义」。
-- **9 种错误值**：`#DIV/0! #N/A #NAME? #NULL! #NUM! #REF! #VALUE! #SPILL! #CALC!`；`#NULL!` 由空交集产生，`#SPILL!` 由动态 spill 阻塞产生，`#CALC!` 由动态数组空结果等计算错误产生。
+- **11 种错误值**：`#DIV/0! #N/A #NAME? #NULL! #NUM! #REF! #VALUE! #SPILL! #CALC! #GETTING_DATA #BLOCKED!`；后两种用于宿主数据获取与资源策略阻断（ADR 0012）。
 - 地址上限 XFD（16384 列）/ 1048576 行；`$` 绝对标记解析保真（v1 无复制填充场景）。
 - **解析失败走独立通道**：`eval_formula` 返回 `Result[_, ParseError]`；网格重算把失败格记入 `parse_errors` 并使该格值为 `#VALUE!`，不混入正常结果。
 
@@ -33,7 +33,7 @@ Excel 优先级（高→低）：
 
 - 字面量：数字/科学计数、字符串（`""` 转义）、TRUE/FALSE（大小写不敏感）、7 种错误字面量。
 - **数字字面量按 Excel 录入精度存储**：最多 15 位有效十进制数字，超出部分直接置零（不四舍五入），如 `123456789012345678` 存为 `123456789012345000`。
-- 形如引用但后随 `(` 的记号按函数名处理（如 `LOG10(` 不是单元格）。
+- 形如引用但后随 `(` 的记号按函数名处理（如 `LOG10(` 不是单元格）；支持带点号的现代函数名与 `_xlfn.`/`_xlws.` 内部前缀归一。
 - 前导 `=` 可有可无。
 - **M8 起支持**：跨表引用 `Sheet1!A1`、带引号表名 `'My Sheet'!A1`（`''` 转义单引号）、工作簿级定义名称（`=Rate*2`）、整列/整行 `A:A`、`2:2` 及其组合 `Sheet1!A:B`。
 - **M12 起支持**：数组字面量 `{1,2;3,4}`、空格交集、括号内逗号并集、`@` 显式交集、`#` 溢出运算符；`FILTER`/`SORT`/`SORTBY`/`UNIQUE`/`RANDARRAY` 与 `SEQUENCE` 支持省略/尾随实参。
@@ -194,6 +194,17 @@ IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（
   RANDARRAY 22、ROWS 15、COLUMNS 15），其中 14 条随机性质记录。5 条 Excel 拒录、
   5 条 Formula2 内联数组常量非稳态探针、2 条 TRANSPOSE 普通模式交互（留 M10 W5）
   记入 `dynamic.skipped.txt`，不静默丢弃。
+
+### LAMBDA 与回调数组（M10 W5）
+
+- `LAMBDA` 创建内部闭包，支持后置调用；`LET` 顺序绑定并支持递归闭包。闭包与环境只存在
+  于求值上下文，不作为公开值序列化；裸闭包输出为 `#CALC!`。
+- `MAP` 按数组形状广播/补 `#N/A` 后逐格调用；`REDUCE`/`SCAN` 按行主序归约；
+  `MAKEARRAY` 接收 1 基行列号；`BYROW`/`BYCOL` 向回调传行/列数组。
+- `ISOMITTED` 只识别直接 LAMBDA 调用中的省略尾参；命名 LAMBDA 的省略参数按 Excel 返回
+  `#VALUE!`。回调参数不足返回 `#N/A`，回调返回多格数组时 MAP/MAKEARRAY/BYROW/BYCOL
+  返回 `#CALC!`。
+- 增量依赖图对 LAMBDA/LET/回调族保守全量回退，避免闭包环境造成陈旧依赖。
 
 ### 统计（7）
 AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双通道；COUNTIF 同 SUMIF criteria（含空条件/错误条件规则，语料 `stat-countif-0118/0119/0121/0125`）；MEDIAN 偶数个取中点均值。

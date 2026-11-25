@@ -20,6 +20,10 @@ pub(all) enum XlError {
   /// `#SPILL!`：动态数组结果被占用单元格阻挡（Excel 365 动态数组）。
   /// 由 corpus/probes 真实 Excel 探针裁定（16.0.20527，错误码 -2146826243）。
   Spill
+  /// `#GETTING_DATA`：宿主数据仍在获取或不可用。
+  GettingData
+  /// `#BLOCKED!`：宿主策略阻止对所需资源的访问。
+  Blocked
 } derive(Show, Debug, Eq)
 
 /// 错误值的 Excel 文本表示，如 `Div0` → `"#DIV/0!"`。
@@ -34,6 +38,8 @@ pub fn XlError::to_string(self : XlError) -> String {
     Value => "#VALUE!"
     Calc => "#CALC!"
     Spill => "#SPILL!"
+    GettingData => "#GETTING_DATA"
+    Blocked => "#BLOCKED!"
   }
 }
 
@@ -49,6 +55,8 @@ pub fn XlError::parse(s : String) -> XlError? {
     "#VALUE!" => Some(Value)
     "#CALC!" => Some(Calc)
     "#SPILL!" => Some(Spill)
+    "#GETTING_DATA" => Some(GettingData)
+    "#BLOCKED!" => Some(Blocked)
     _ => None
   }
 }
@@ -180,6 +188,10 @@ pub(all) enum Value {
   Blank
   /// 区域值（多格引用或数组运算结果）。
   Range(RangeValue)
+  /// 内部 LAMBDA 闭包；不出现在公开序列化边界。
+  Callable(Int)
+  /// 内部省略实参标记；仅用于 LAMBDA 参数绑定。
+  Omitted
 } derive(Show, Debug, Eq)
 
 /// 值的类型名（`"number"`/`"text"`/`"bool"`/`"error"`/`"blank"`/`"range"`），用于错误消息与调试。
@@ -191,6 +203,8 @@ pub fn Value::type_name(self : Value) -> String {
     Err(_) => "error"
     Blank => "blank"
     Range(_) => "range"
+    Callable(_) => "callable"
+    Omitted => "omitted"
   }
 }
 

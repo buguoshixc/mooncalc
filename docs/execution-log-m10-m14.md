@@ -128,7 +128,7 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 
 - `moon test` 191/191（native + wasm-gc）；新增 8 个引擎回归测试与 1 个性质桶 codec 测试。
 - `examples/array-demo` formulas=17、checks=56、failures=0；`examples/xlsx-demo` 65/65。
-- playground 已成功构建 wasm；headless smoke 因现有 Chromium 缺少 `libnspr4/libnss3/libasound` 运行库未能启动（`node` 也不在默认 PATH，已用现有 v24 可执行文件绕过）。M12 不依赖浏览器行为，M14 前需补齐该环境或改用可用浏览器。
+- playground 已成功构建 wasm；headless smoke 起初因现有 Chromium 缺少 `libnspr4/libnss3/libasound` 运行库未能启动。已将 `libnspr4`、`libnss3`、`libasound2t64` 解压到本地 `_build/chrome-libs` 并通过 `LD_LIBRARY_PATH` 加载，39 项 smoke 全部通过；未修改系统配置。
 - 探针/结果/转换器/运行器/答案键 SHA-256 与版本指纹见 `corpus/cases/PROVENANCE.md` 的 M12 节。
 - 历史 `corpus/cases/*.json` 字节未改；未 push、未发布、未改 CI。
 - M12 检查点本地提交：`4aa6e9f`（`feat(engine): complete M12 dynamic array functions`）。
@@ -171,8 +171,8 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 
 ### W1–W6 实机采集
 
-- 六波共 7,570 条探针（W1 1,705、W2 736、W3 2,628、W4 1,261、W5 440、W6 800），串行在 Excel 2611 上运行，未并发启动 Excel。
-- 转答案键 7,491 条（W1 1,681、W2 728、W3 2,614、W4 1,261、W5 438、W6 769）；拒录/排除 79 条，逐条保留在 `wN.skipped.txt`。
+- 六波共 7,600 条探针（W1 1,735、W2 736、W3 2,628、W4 1,261、W5 440、W6 800），串行在 Excel 2611 上运行，未并发启动 Excel。
+- 转答案键 7,506 条（W1 1,696、W2 728、W3 2,614、W4 1,261、W5 438、W6 769）；拒录/排除 94 条，逐条保留在 `wN.skipped.txt`。
 - W1 修正 160 条 CSV 引号包裹的公式；W3 因体量分两批运行并合并指纹；W1/W2/W3/W6 的不足 15 条函数已补足。
 - W3 的 19 条随机记录改用 ADR 0011 性质断言，2 条非稳态随机分支/空白端点案例转入 skipped。
 - TINV 补充探针显示有效形式 `=TINV` 返回 `#NAME?`，目录修正为未注册，M10 分母由 440 调整为 **439**。

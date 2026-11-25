@@ -1,14 +1,17 @@
+///|
 fn text_arg(v : Value) -> Result[String, XlError] {
   to_text(scalarize(v))
 }
 
-fn int_arg(vals : Array[Value], i : Int) -> Result[Int, XlError] {
+///|
+fn int_arg(vals : Array[Value], i : Int32) -> Result[Int32, XlError] {
   match arg_number(vals, i) {
     Ok(d) => Ok(d.trunc().to_int())
     Err(e) => Err(e)
   }
 }
 
+///|
 fn fn_left(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -36,6 +39,7 @@ fn fn_left(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Text(String::from_array(chars[:take]))
 }
 
+///|
 fn fn_right(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -61,6 +65,7 @@ fn fn_right(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Text(String::from_array(chars[chars.length() - take:]))
 }
 
+///|
 fn fn_mid(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -90,6 +95,7 @@ fn fn_mid(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Text(s.substring(start=from, end=from + take))
 }
 
+///|
 fn fn_len(_ctx : Ctx, args : Array[Thunk]) -> Value {
   // Excel LEN counts UTF-16 code units: LEN("😀") = 2.
   match text_arg(args[0]()) {
@@ -99,6 +105,8 @@ fn fn_len(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 // Excel TRIM only touches ASCII spaces: strip ends, collapse inner runs.
+
+///|
 fn excel_trim(s : String) -> String {
   let mut out = ""
   let mut pending = false
@@ -120,6 +128,7 @@ fn excel_trim(s : String) -> String {
   out
 }
 
+///|
 fn fn_trim(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match text_arg(args[0]()) {
     Err(e) => Value::Err(e)
@@ -127,6 +136,7 @@ fn fn_trim(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_upper(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match text_arg(args[0]()) {
     Err(e) => Value::Err(e)
@@ -134,6 +144,7 @@ fn fn_upper(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_lower(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match text_arg(args[0]()) {
     Err(e) => Value::Err(e)
@@ -141,6 +152,7 @@ fn fn_lower(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_concat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   let mut out = ""
@@ -163,6 +175,7 @@ fn fn_concat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Text(out)
 }
 
+///|
 fn fn_value(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let v = scalarize(args[0]())
   match v {
@@ -178,6 +191,7 @@ fn fn_value(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_find(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -226,6 +240,7 @@ fn fn_find(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Err(XlError::Value)
 }
 
+///|
 fn fn_substitute(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -284,6 +299,7 @@ fn fn_substitute(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Text(out)
 }
 
+///|
 fn fn_text(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -310,6 +326,8 @@ fn fn_text(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 // One TEXTJOIN piece: Blank -> empty text (skipped when ignore_empty is TRUE);
 // text conversion errors propagate. `None` means "do not contribute a part".
+
+///|
 fn textjoin_piece(v : Value, ignore_empty : Bool) -> Result[String?, XlError] {
   match v {
     Blank => Ok(if ignore_empty { None } else { Some("") })
@@ -324,6 +342,8 @@ fn textjoin_piece(v : Value, ignore_empty : Bool) -> Result[String?, XlError] {
 // TEXTJOIN(delimiter, ignore_empty, text1, [text2], ...): joins text pieces in
 // argument/row-major order; errors propagate; result > 32767 chars -> #CALC!
 // (adjudicated by corpus text-textjoin-0021 against Excel 2024).
+
+///|
 fn fn_textjoin(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let delim = match text_arg(args[0]()) {
     Ok(s) => s

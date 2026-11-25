@@ -1,4 +1,5 @@
-fn date_arg(v : Value) -> Result[Int, XlError] {
+///|
+fn date_arg(v : Value) -> Result[Int32, XlError] {
   match to_number(scalarize(v)) {
     Err(e) => Err(e)
     Ok(d) =>
@@ -10,6 +11,7 @@ fn date_arg(v : Value) -> Result[Int, XlError] {
   }
 }
 
+///|
 fn fn_date(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
@@ -33,7 +35,8 @@ fn fn_date(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
-fn ymd_part(args : Array[Thunk], part : Int) -> Value {
+///|
+fn ymd_part(args : Array[Thunk], part : Int32) -> Value {
   match to_number(scalarize(args[0]())) {
     Err(e) => Value::Err(e)
     Ok(d) =>
@@ -51,19 +54,24 @@ fn ymd_part(args : Array[Thunk], part : Int) -> Value {
   }
 }
 
+///|
 fn fn_year(_ctx : Ctx, args : Array[Thunk]) -> Value {
   ymd_part(args, 0)
 }
 
+///|
 fn fn_month(_ctx : Ctx, args : Array[Thunk]) -> Value {
   ymd_part(args, 1)
 }
 
+///|
 fn fn_day(_ctx : Ctx, args : Array[Thunk]) -> Value {
   ymd_part(args, 2)
 }
 
 // Clock is injected, never read: un-injected NOW/TODAY is #NUM! by contract.
+
+///|
 fn fn_today(ctx : Ctx, _args : Array[Thunk]) -> Value {
   match ctx.now {
     Some(n) =>
@@ -76,9 +84,15 @@ fn fn_today(ctx : Ctx, _args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_now(ctx : Ctx, _args : Array[Thunk]) -> Value {
   match ctx.now {
-    Some(n) => if n.is_finite() { Value::Num(n) } else { Value::Err(XlError::Num) }
+    Some(n) =>
+      if n.is_finite() {
+        Value::Num(n)
+      } else {
+        Value::Err(XlError::Num)
+      }
     None => Value::Err(XlError::Num)
   }
 }
@@ -87,6 +101,8 @@ fn fn_now(ctx : Ctx, _args : Array[Thunk]) -> Value {
 // (truncation, |d| > 1e7 -> #NUM!). Month normalization and the 1900/Lotus
 // calendar follow date_serial; serial 0 / phantom-day edges are adjudicated by
 // the corpus (probe rows in corpus/spec/date.tsv).
+
+///|
 fn fn_eomonth(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {

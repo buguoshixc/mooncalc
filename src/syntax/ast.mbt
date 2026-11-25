@@ -61,6 +61,8 @@ pub(all) enum Expr {
   Binary(BinOp, Expr, Expr)
   /// 函数调用（函数名已 ASCII 大写归一化）。
   Call(String, Array[Expr])
+  /// 可调用表达式（如 LAMBDA(...)(...)）的后续调用。
+  Invoke(Expr, Array[Expr])
   /// 数组字面量 `{1,2;3,4}`：外层行、内层列。
   ArrayLit(Array[Array[Expr]])
   /// 交集运算符（空格）：`A1:A3 B1:B3`。
