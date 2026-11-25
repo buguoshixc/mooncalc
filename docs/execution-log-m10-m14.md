@@ -240,3 +240,12 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - `docs/semantics.md` 将“其余 locale 一律 #VALUE!”改为钉死 zh-CN 口径，并披露 1904
   支持与财务求解容差桶；`corpus/schema.md` 同步比较策略。
 - 验证：locale_zhcn **29/29**、numbervalue_clarify **20/20**；全量 **9,598/9,598**。
+
+## 2026-11-25 F4：PROVENANCE 证据登记补全
+
+- 补齐 date1904/tinv/webservice_offline/getpivotdata_offline/host_evaluate/host_variants
+  与 date1904/iter_volatile/locale_zhcn/nonbmp_case/numbervalue_clarify 共 11 个漏登文件。
+- F1 三组探针的 spec/results/meta 共 9 个文件一并登记；结果 JSON 与 meta 文件模式从
+  Windows 复制带入的 755 归一为 644。
+- tinv/host_variants 的 v5 sidecar 与当前 v5.1 字节歧义就地披露，不冒充历史生成字节。
+- `python3 scripts/audit-corpus.py`：登记 SHA 全部实测匹配，meta 指纹无错误，coverage_gaps 为空。

@@ -420,3 +420,34 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `w6_clarify.results.json` | `e059563d1793b6538e7d892df9309068307f6a844f6aa7c50ab8a4aa21d8e9c8` |
 | `tinv_clarify.results.json` | `44af5f67b6ab35546067dbd658f3cf4da553fec81bcff563b30b15949a268da9` |
 | `product_topup.results.json` | `11b88cc1ee76fde6532204852bf148b4f176d40452cf5dd771c7249bc094bb3c` |
+
+### F4 漏登证据补全（2026-11-25）
+
+- M11/M13/R3/R4 的 11 个漏登文件补齐如下；F1 新探针一并登记，全部 SHA-256 由
+  `sha256sum`/Python `hashlib.sha256` 对当前磁盘字节实测。
+- `tinv.results.json` 与 `host_variants.results.json` 的 sidecar 仍标 runner v5；生成后
+  v5.1 运行器字节已覆盖旧 v5，且结果文件在后续批次中重写，故只能登记当前字节与 meta，
+  不能从当前磁盘反推历史精确生成字节。该歧义与上文 v5/v5.1 说明一致。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `probes/date1904.results.json` | `ac76c0792cd9b425ee8413ac1b694c1733db6dfd52774593147a9436dc088d2c` |
+| `probes/tinv.results.json` | `3b5e85ba341a3e6b474ee1156cf524fcae553290e42af31c73ddd3b8c2a75e3e` |
+| `probes/webservice_offline.results.json` | `7ab73d2f0045488c56150c47f2837845bbb8110bec434d8520bc5da804e6cdf7` |
+| `probes/getpivotdata_offline.results.json` | `ac5f8a32ccc392252290e07f41e6645605deb43f8720c93d7f992f75d64199ca` |
+| `probes/host_evaluate.results.json` | `09a9f66d7b32aa31ffbce316f4bd31f82a2755d806d686728265fd84793e127b` |
+| `probes/host_variants.results.json` | `a4ad2c0f207998c708bf2a4dfe2dca55d767d5ce82405e5cd5f12941aee94331` |
+| `cases/date1904.json` | `59d96b12de1e525df1276b74ce5abc6f8aa1780e973fa295e82a33e6fa4c094f` |
+| `cases/iter_volatile.json` | `3f733c72814eed528c53795634d54f71d269c56a12099276f4689c025f3d1844` |
+| `cases/locale_zhcn.json` | `7ad6115883083219a764a4f88c001a4833b5a27f1b9db8123e10613984695fdc` |
+| `cases/nonbmp_case.json` | `c44708310694fb0f93b94514079613ed8338e0f60e0fb230b4bf86a3e18dc3dd` |
+| `cases/numbervalue_clarify.json` | `2d54d6120d6db3c775df430c7623e4cc6bcfe4aee8318c9d9a010e511ef161f6` |
+| `probes/f1_bond_components.results.json` | `f7c0f63404186a39ef7d01af1b55f23469dab97923e67c61a5ac67a9c379022c` |
+| `probes/f1_bond_components.results.json.meta.json` | `d7ae8c9211717209b7ae8a2be399091a2ae6f03ddb986b967063ae37502c40e2` |
+| `probes/f1_bond_components.tsv` | `0e9df9b33e361cb2bf8626c485e4382149694c0a6ec6240f868cce4b515f5184` |
+| `probes/f1_finance_clarify.results.json` | `913a1834e77eeee3e3f3e2336def7302a4a1178e050d075c42e11398af56df8b` |
+| `probes/f1_finance_clarify.results.json.meta.json` | `6704aa092ec90f5a5d47ba4d92b8a21155150b1a62ba30662e4fd0da3a853f14` |
+| `probes/f1_finance_clarify.tsv` | `0bc4f8ac39f793e14f74570ef8708cd6887504a714005fca3b5c4b3f5817b43e` |
+| `probes/f1_solver_clarify.results.json` | `b1c464345d87672e5452837021609660fe49ca75cb5458127abd71925ef717d3` |
+| `probes/f1_solver_clarify.results.json.meta.json` | `fe3b1cad4c3382cd03812aed245bf1f962dbef68710278e286f63ec112a5f10a` |
+| `probes/f1_solver_clarify.tsv` | `4962a5687e8c69ef9686f2af338391dbf1744db1015b359c194f80e90a134315` |
