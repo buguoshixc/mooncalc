@@ -27,6 +27,8 @@ pub(all) struct Grid {
   mut date1904 : Bool
   /// 公式引用风格：`a1`（默认）或 `r1c1`。
   mut reference_style : String
+  /// 宿主注入的网络文本响应与透视缓存；核心不访问网络/COM。
+  mut host_services : HostServices?
 }
 
 ///|
@@ -38,6 +40,7 @@ pub fn new_grid() -> Grid {
     sheet_order: [],
     date1904: false,
     reference_style: "a1",
+    host_services: None,
   }
 }
 
@@ -149,11 +152,15 @@ struct Ctx {
   spill : Map[String, Value]
   /// 动态数组锚点 → (rows, cols)，供 `D4#` 解析溢出区域。
   spill_ranges : Map[String, (Int32, Int32)]
+  /// 当前数组布局中的锚点公式源码，供 FORMULATEXT 读取。
+  array_formulas : Map[String, String]
   random : @random.Rand
   lambdas : Map[Int32, LambdaDef]
   mut env : Array[Map[String, Value]]
   mut call_depth : Int32
   function_names : Array[String]
+  /// Reference-metadata functions must not read or allocate their range cells.
+  mut reference_only : Bool
 }
 
 ///|
@@ -179,11 +186,13 @@ fn new_ctx(
     host_col: 0,
     spill: Map::new(),
     spill_ranges: Map::new(),
+    array_formulas: Map::new(),
     random: @random.Rand::Rand(),
     lambdas: Map::new(),
     env: [],
     call_depth: 0,
     function_names: [],
+    reference_only: false,
   }
 }
 
@@ -280,6 +289,25 @@ fn materialize_range(
     None => {
       let rows = hi.row - lo.row + 1
       let cols = hi.col - lo.col + 1
+      if rows <= 0 || cols <= 0 {
+        return Value::Err(XlError::Ref)
+      }
+      if ctx.reference_only {
+        // Metadata consumers (AREAS/ROWS/COLUMNS/ISREF/SHEET/SHEETS) need
+        // geometry only. A single cell is still bounded and preserves scalar
+        // arguments used by reference-producing functions such as OFFSET.
+        let cells = if rows == 1 && cols == 1 {
+          [cell_value(ctx, @value.sheet_key(sheet, lo))]
+        } else {
+          []
+        }
+        return Value::Range(
+          RangeValue::reference(sheet, lo.row, lo.col, rows, cols, cells),
+        )
+      }
+      if rows > sequence_max_cells / cols {
+        return Value::Err(XlError::Value)
+      }
       let cells : Array[Value] = []
       for r in lo.row..<=hi.row {
         for c in lo.col..<=hi.col {
@@ -464,9 +492,15 @@ fn cell_value(ctx : Ctx, key : String) -> Value {
     }
     return Value::Num(0.0)
   }
-  let v = match ctx.grid.cells.get(key) {
+  let lookup_key = if key.has_prefix("PROBE!") && !ctx.grid.cells.contains(key) {
+    key.substring(start=6, end=key.length())
+  } else {
+    key
+  }
+  let v = match ctx.grid.cells.get(lookup_key) {
     None => Value::Blank
     Some(Literal(lit)) => lit
+    Some(Formula(_)) if ctx.reference_only => return Value::Blank
     Some(Formula(src)) => {
       let expr = parse_formula(ctx, key, src)
       match expr {
@@ -541,6 +575,23 @@ fn formula_output(v : Value) -> Value {
     Callable(_) => Value::Err(XlError::Calc)
     _ => v
   }
+}
+
+///|
+fn reference_union_value(ctx : Ctx, areas : Array[RangeArea]) -> Value {
+  if ctx.reference_only {
+    let mut cell_count = 0
+    for a in areas {
+      cell_count += a.cells.length()
+    }
+    if cell_count == 0 && areas.length() > 0 {
+      // Keep metadata unions non-scalar for ROWS/COLUMNS. One placeholder per
+      // area is bounded by formula complexity, never by worksheet dimensions.
+      let metadata_areas = areas.map(a => { ..a, cells: [Value::Blank], })
+      return Value::Range(RangeValue::union(metadata_areas))
+    }
+  }
+  Value::Range(RangeValue::union(areas))
 }
 
 ///|
@@ -633,17 +684,20 @@ fn intersect_rect(a : RangeArea, b : RangeArea) -> RangeArea? {
   let rows = r1 - r0 + 1
   let cols = c1 - c0 + 1
   let cells : Array[Value] = []
-  for r in r0..<=r1 {
-    for c in c0..<=c1 {
-      let idx = (r - a.row) * a.cols + (c - a.col)
-      cells.push(a.cells[idx])
+  // Reference-only ranges intentionally carry dimensions without cell grids.
+  if a.cells.length() == a.rows * a.cols {
+    for r in r0..<=r1 {
+      for c in c0..<=c1 {
+        let idx = (r - a.row) * a.cols + (c - a.col)
+        cells.push(a.cells[idx])
+      }
     }
   }
   Some({ sheet: a.sheet, row: r0, col: c0, rows, cols, cells, })
 }
 
 ///|
-fn eval_intersect(lv : Value, rv : Value) -> Value {
+fn eval_intersect(ctx : Ctx, lv : Value, rv : Value) -> Value {
   let la = ref_areas(lv)
   let ra = ref_areas(rv)
   if la.length() == 0 || ra.length() == 0 {
@@ -667,12 +721,12 @@ fn eval_intersect(lv : Value, rv : Value) -> Value {
       RangeValue::reference(a.sheet, a.row, a.col, a.rows, a.cols, a.cells),
     )
   } else {
-    Value::Range(RangeValue::union(out))
+    reference_union_value(ctx, out)
   }
 }
 
 ///|
-fn eval_union(lv : Value, rv : Value) -> Value {
+fn eval_union(ctx : Ctx, lv : Value, rv : Value) -> Value {
   let la = ref_areas(lv)
   let ra = ref_areas(rv)
   if la.length() == 0 || ra.length() == 0 {
@@ -685,7 +739,7 @@ fn eval_union(lv : Value, rv : Value) -> Value {
   for b in ra {
     all.push(b)
   }
-  Value::Range(RangeValue::union(all))
+  reference_union_value(ctx, all)
 }
 
 ///|
@@ -706,6 +760,27 @@ fn eval_array_lit(ctx : Ctx, rows : Array[Array[@syntax.Expr]]) -> Value {
 ///|
 /// `D4#`：按锚点记录的溢出区域读取所有格（锚点取公式值，其余取 spill 映射）。
 fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
+  if ctx.reference_only {
+    match sub {
+      Ref(addr) => {
+        let key = @value.sheet_key(ctx.current_sheet, addr)
+        let (rows, cols) = match ctx.spill_ranges.get(key) {
+          Some(size) => size
+          None => (1, 1)
+        }
+        return Value::Range(RangeValue::reference(ctx.current_sheet, addr.row, addr.col, rows, cols, []))
+      }
+      Sheet(sheet, Ref(addr)) => {
+        let key = @value.sheet_key(sheet, addr)
+        let (rows, cols) = match ctx.spill_ranges.get(key) {
+          Some(size) => size
+          None => (1, 1)
+        }
+        return Value::Range(RangeValue::reference(sheet, addr.row, addr.col, rows, cols, []))
+      }
+      _ => ()
+    }
+  }
   let v = eval_expr(ctx, sub)
   let r = match v {
     Range(x) => x
@@ -880,7 +955,9 @@ fn expr_areas(ctx : Ctx, e : @syntax.Expr) -> Array[RangeArea]? {
           sheet: ctx.current_sheet,
           row: 1,
           col: c0,
-          rows: if mr == 0 {
+          rows: if ctx.reference_only {
+            @value.max_row
+          } else if mr == 0 {
             1
           } else {
             mr
@@ -900,7 +977,9 @@ fn expr_areas(ctx : Ctx, e : @syntax.Expr) -> Array[RangeArea]? {
           row: r0,
           col: 1,
           rows: re - r0 + 1,
-          cols: if mc == 0 {
+          cols: if ctx.reference_only {
+            @value.max_col
+          } else if mc == 0 {
             1
           } else {
             mc
@@ -1019,10 +1098,10 @@ fn eval_intersect_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
             _ => ()
           }
         }
-        Value::Range(RangeValue::union(mats))
+        reference_union_value(ctx, mats)
       }
     }
-    _ => eval_intersect(eval_expr(ctx, l), eval_expr(ctx, r))
+    _ => eval_intersect(ctx, eval_expr(ctx, l), eval_expr(ctx, r))
   }
 }
 
@@ -1059,15 +1138,15 @@ fn eval_union_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
           _ => ()
         }
       }
-      Value::Range(RangeValue::union(mats))
+      reference_union_value(ctx, mats)
     }
-    _ => eval_union(eval_expr(ctx, l), eval_expr(ctx, r))
+    _ => eval_union(ctx, eval_expr(ctx, l), eval_expr(ctx, r))
   }
 }
 
 ///|
 fn index_number(ctx : Ctx, e : @syntax.Expr) -> Result[Int32, XlError] {
-  match eval_expr(ctx, e) {
+  match eval_value_expr(ctx, e) {
     v =>
       match to_number(v) {
         Ok(d) => Ok(d.trunc().to_int())
@@ -1143,6 +1222,15 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
       cells: [],
     }),
   )
+}
+
+///|
+fn eval_value_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
+  let saved_reference_only = ctx.reference_only
+  ctx.reference_only = false
+  let result = eval_expr(ctx, e)
+  ctx.reference_only = saved_reference_only
+  result
 }
 
 ///|
@@ -1247,7 +1335,10 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
       if areas.length() == 0 {
         Value::Err(XlError::Name)
       } else {
-        Value::Range({ ..RangeValue::union(areas), three_d: true, })
+        match reference_union_value(ctx, areas) {
+          Range(r) => Value::Range({ ..r, three_d: true, })
+          v => v
+        }
       }
     }
     WholeCols(c1, c2) => {
@@ -1293,7 +1384,7 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
     Intersect(l, r) => eval_intersect_expr(ctx, l, r)
     Union(l, r) => eval_union_expr(ctx, l, r)
     Implicit(sub) =>
-      match eval_expr(ctx, sub) {
+      match eval_value_expr(ctx, sub) {
         Range(r) =>
           if r.is_union() {
             Value::Err(XlError::Value)
@@ -1320,7 +1411,7 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
           _ => break
         }
       }
-      let mut v = to_array_operand(ctx, eval_expr(ctx, cur))
+      let mut v = to_array_operand(ctx, eval_value_expr(ctx, cur))
       let mut i = ops.length() - 1
       while i >= 0 {
         // Excel unary plus is an identity operator: +"3" stays text "3" and
@@ -1330,7 +1421,13 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
       }
       v
     }
-    Binary(op, l, r) => eval_binary(ctx, op, l, r)
+    Binary(op, l, r) => {
+      let saved_reference_only = ctx.reference_only
+      ctx.reference_only = false
+      let result = eval_binary(ctx, op, l, r)
+      ctx.reference_only = saved_reference_only
+      result
+    }
     Call(name, args) =>
       if name == "INDEX" {
         match eval_index_ref(ctx, args) {
@@ -1477,6 +1574,49 @@ fn apply_binary(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
 }
 
 ///|
+fn reference_metadata_call(name : String) -> Bool {
+  match name {
+    "AREAS" | "ROWS" | "COLUMNS" | "ROW" | "COLUMN" | "ISREF" | "SHEET" | "SHEETS" => true
+    _ => false
+  }
+}
+
+///|
+fn reference_producing_call(name : String) -> Bool {
+  match name {
+    "INDEX"
+    | "OFFSET"
+    | "INDIRECT"
+    | "CHOOSE"
+    | "IF"
+    | "IFS"
+    | "SWITCH"
+    | "IFERROR"
+    | "IFNA" => true
+    _ => false
+  }
+}
+
+///|
+fn reference_argument(name : String, index : Int32, arg_count : Int32) -> Bool {
+  if reference_metadata_call(name) {
+    return true
+  }
+  match name {
+    "OFFSET" => index == 0
+    "INDIRECT" => false
+    "CHOOSE" | "IF" => index > 0
+    "IFS" => index % 2 == 1
+    "SWITCH" =>
+      index > 0 &&
+      (index % 2 == 0 || (arg_count % 2 == 0 && index == arg_count - 1))
+    "INDEX" => index == 0
+    "IFERROR" | "IFNA" => true
+    _ => false
+  }
+}
+
+///|
 fn eval_call(ctx : Ctx, name : String, args : Array[@syntax.Expr]) -> Value {
   let lookup_name = if name.starts_with("_XLFN.") {
     name.substring(start=6, end=name.length())
@@ -1503,9 +1643,30 @@ fn eval_call(ctx : Ctx, name : String, args : Array[@syntax.Expr]) -> Value {
       if args.length() < spec.min || args.length() > spec.max {
         return Value::Err(XlError::Value)
       }
-      let thunks : Array[Thunk] = args.map(a => () => eval_expr(ctx, a))
       ctx.function_names.push(lookup_name)
+      let saved_reference_only = ctx.reference_only
+      ctx.reference_only = if saved_reference_only {
+        reference_metadata_call(lookup_name) ||
+        reference_producing_call(lookup_name)
+      } else {
+        reference_metadata_call(lookup_name)
+      }
+      let thunks : Array[Thunk] = []
+      let mut index = 0
+      for a in args {
+        let argument_reference_only = ctx.reference_only &&
+          reference_argument(lookup_name, index, args.length())
+        thunks.push(() => {
+          let saved_argument_mode = ctx.reference_only
+          ctx.reference_only = argument_reference_only
+          let value = eval_expr(ctx, a)
+          ctx.reference_only = saved_argument_mode
+          value
+        })
+        index += 1
+      }
       let result = (spec.call)(ctx, thunks)
+      ctx.reference_only = saved_reference_only
       let _ = ctx.function_names.pop()
       result
     }
@@ -1685,7 +1846,7 @@ fn eval_layout_formula(ctx : Ctx, key : String, formula : String) -> Value {
 
 ///|
 fn array_at(r : RangeValue, row : Int32, col : Int32) -> Value {
-  if r.is_union() || r.rows <= 0 || r.cols <= 0 {
+  if r.is_union() || r.rows <= 0 || r.cols <= 0 || r.cells.length() != r.rows * r.cols {
     Value::Err(XlError::Value)
   } else if row >= r.rows || col >= r.cols {
     Value::Err(XlError::NA)
@@ -1698,7 +1859,7 @@ fn array_at(r : RangeValue, row : Int32, col : Int32) -> Value {
 /// CSE 填充：结果按行/列循环复制；超出结果列数补 #N/A；标量填满选区。
 fn cse_fill_value(r : RangeValue, row : Int32, col : Int32) -> Value {
   if r.rows == 1 && r.cols == 1 {
-    r.cells[0]
+    if r.cells.length() == 1 { r.cells[0] } else { Value::Err(XlError::Value) }
   } else {
     // 单行结果沿行方向复制、单列结果沿列方向复制；结果维度 >1 的超出方向补 #N/A。
     // 探针：2x1 → 2x2 得 [[5,5],[8,8]]；1x2 → 1x3 得 [1,2,#N/A]。
@@ -1958,6 +2119,12 @@ pub fn recalc_arrays(
   options : EvalOptions,
 ) -> ArrayRecalcOutput {
   let ctx = new_ctx(grid, options, None)
+  for key, formula in layout.dynamic {
+    ctx.array_formulas[key] = formula
+  }
+  for key, spec in layout.cse {
+    ctx.array_formulas[key] = spec.formula
+  }
   let out : Map[String, EvalOutput] = Map::new()
   let values : Map[String, Value] = Map::new()
   let ranges : Map[String, (Int32, Int32)] = Map::new()

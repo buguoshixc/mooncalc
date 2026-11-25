@@ -138,6 +138,7 @@ pub fn eval_formula_iterative(
     sheet_order: grid.sheet_order.copy(),
     date1904: grid.date1904,
     reference_style: grid.reference_style,
+    host_services: grid.host_services,
   }
   g2.cells[key] = Formula(formula)
   let out = recalc_iterative(g2, options, iter)

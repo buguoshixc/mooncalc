@@ -466,6 +466,11 @@ fn parse_expr(p : Parser, min_bp : Int) -> Expr raise ParseError {
         if 100 < min_bp {
           break
         }
+        match lhs {
+          Sheet(_, _) | Sheet3D(_, _, _) =>
+            raise ParseError("unexpected trailing tokens in formula")
+          _ => ()
+        }
         p.pos += 1
         lhs = Invoke(lhs, parse_invocation_args(p))
       }

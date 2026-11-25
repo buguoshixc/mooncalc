@@ -10,6 +10,8 @@ import {
 // Values
 pub fn compare_values(@value.Value, @value.Value) -> Result[Int32, @value.XlError]
 
+pub fn copy_host_services(HostServices?) -> HostServices?
+
 pub fn date_serial(Int32, Int32, Int32) -> Result[Int32, @value.XlError]
 
 pub fn days_in_month(Int32, Int32) -> Int32
@@ -33,6 +35,8 @@ pub fn explain_at_key(String, Grid, EvalOptions) -> ExplainOutput
 pub fn new_array_layout() -> ArrayLayout
 
 pub fn new_grid() -> Grid
+
+pub fn new_host_services() -> HostServices
 
 pub fn new_iter_options(max_iterations? : Int32, max_change? : Double) -> IterOptions
 
@@ -67,6 +71,8 @@ pub fn to_bool(@value.Value) -> Result[Bool, @value.XlError]
 pub fn to_number(@value.Value) -> Result[Double, @value.XlError]
 
 pub fn to_text(@value.Value) -> Result[String, @value.XlError]
+
+pub fn w1_test_call(String, Array[@value.Value], Grid) -> @value.Value
 
 // Errors
 
@@ -115,6 +121,20 @@ pub(all) struct DepGraph {
   precedents : Map[String, Array[String]]
   dependents : Map[String, Array[String]]
 }
+
+type EtsCandidate
+
+type EtsComplex
+
+type EtsFit
+
+type EtsLagRange
+
+type EtsPeak
+
+type EtsPeriodogram
+
+type EtsSeries
 
 #derive(Eq, Show, @debug.Debug)
 pub(all) enum EvalMode {
@@ -165,9 +185,16 @@ type FnSpec
 pub(all) struct Grid {
   cells : Map[String, Cell]
   names : Map[String, String]
-  sheet_order : Array[String]
+  mut sheet_order : Array[String]
   mut date1904 : Bool
   mut reference_style : String
+  mut host_services : HostServices?
+}
+
+#derive(Eq, Show, @debug.Debug)
+pub(all) struct HostServices {
+  web_responses : Map[String, String]
+  pivot_caches : Array[PivotCacheDef]
 }
 
 #derive(Show, @debug.Debug)
@@ -176,10 +203,31 @@ pub(all) struct IterOptions {
   max_change : Double
 }
 
+type LambdaDef
+
 pub struct ParseCache {
   // private fields
 }
 pub fn ParseCache::clear(Self) -> Unit
+
+#derive(Eq, Show, @debug.Debug)
+pub(all) struct PivotCacheDef {
+  sheet : String
+  anchor : @value.CellAddr
+  rows : Int32
+  cols : Int32
+  source : Array[Array[@value.Value]]
+  fields : Array[PivotFieldDef]
+  data_field : String
+  caption : String
+  aggregation : String
+}
+
+#derive(Eq, Show, @debug.Debug)
+pub(all) struct PivotFieldDef {
+  name : String
+  role : String
+}
 
 type PrecResult
 
@@ -199,6 +247,14 @@ pub struct RecalcState {
 }
 
 type SectionChoice
+
+type W3Complex
+
+type W3Matrix
+
+type W4Bond
+
+type W6XmlNode
 
 // Type aliases
 

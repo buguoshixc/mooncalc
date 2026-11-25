@@ -25,6 +25,15 @@ pub type Cell = @engine.Cell
 /// 单元格网格：`Map[String, Cell]`，键为 `A1` 形式的大写地址。引擎的唯一输入数据契约。
 pub type Grid = @engine.Grid
 
+/// 宿主注入的确定性服务：网络文本响应与透视缓存，核心不执行 IO。
+pub type HostServices = @engine.HostServices
+
+/// 透视缓存字段定义。
+pub type PivotFieldDef = @engine.PivotFieldDef
+
+/// 透视缓存定义。
+pub type PivotCacheDef = @engine.PivotCacheDef
+
 /// 求值选项。`now` 是调用方注入的时钟（Excel 序列日，含小数）：`TODAY`/`NOW` 依赖它，
 /// 未注入时按显式契约返回 `#NUM!`（核心从不读取系统时钟）。
 pub type EvalOptions = @engine.EvalOptions
@@ -47,6 +56,11 @@ pub type ArrayRecalcOutput = @engine.ArrayRecalcOutput
 /// 创建一个空的单元格网格。
 pub fn new_grid() -> Grid {
   @engine.new_grid()
+}
+
+/// 创建空的宿主服务注入容器。
+pub fn new_host_services() -> HostServices {
+  @engine.new_host_services()
 }
 
 /// 创建一个空的数组公式布局。

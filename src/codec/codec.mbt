@@ -167,6 +167,100 @@ fn decode_names(j : Json) -> Map[String, String] raise CodecError {
   out
 }
 
+fn host_services(grid : Grid) -> @facade.HostServices {
+  match grid.host_services {
+    Some(services) => services
+    None => {
+      let services = @facade.new_host_services()
+      grid.host_services = Some(services)
+      services
+    }
+  }
+}
+
+fn decode_host_value(j : Json) -> Value raise CodecError {
+  match j {
+    Null => Value::Blank
+    True => Value::Bool(true)
+    False => Value::Bool(false)
+    String(s) => Value::Text(s)
+    Number(d) => Value::Num(d)
+    Object(_) =>
+      match j.value("error") {
+        Some(error) =>
+          match @value.XlError::parse(jstr(error)) {
+            Some(e) => Value::Err(e)
+            None => raise CodecError("unknown error in pivot source")
+          }
+        None => raise CodecError("pivot source objects must be error values")
+      }
+    _ => raise CodecError("unsupported pivot source value")
+  }
+}
+
+fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
+  let (sheet, anchor) = match @value.parse_qualified_addr(jstr(jfield(j, "anchor"))) {
+    Some(x) => x
+    None => raise CodecError("invalid pivot cache anchor")
+  }
+  let rows = match jfield(j, "rows").as_number() {
+    Some(d) if d.is_finite() && d > 0.0 && d <= 1_048_576.0 => d.to_int()
+    _ => raise CodecError("pivot rows must be a positive integer")
+  }
+  let cols = match jfield(j, "cols").as_number() {
+    Some(d) if d.is_finite() && d > 0.0 && d <= 16_384.0 => d.to_int()
+    _ => raise CodecError("pivot cols must be a positive integer")
+  }
+  let source_json = match jfield(j, "source").as_array() {
+    Some(a) => a
+    None => raise CodecError("pivot source must be an array")
+  }
+  if source_json.length() < 2 {
+    raise CodecError("pivot source needs a header and data row")
+  }
+  let source : Array[Array[Value]] = []
+  let mut width = -1
+  for row in source_json {
+    let values = match row.as_array() {
+      Some(a) => a
+      None => raise CodecError("pivot source rows must be arrays")
+    }
+    if width < 0 {
+      width = values.length()
+    }
+    if width < 1 || values.length() != width {
+      raise CodecError("pivot source must be a nonempty rectangle")
+    }
+    source.push(values.map(decode_host_value))
+  }
+  let fields_json = match jfield(j, "fields").as_array() {
+    Some(a) => a
+    None => raise CodecError("pivot fields must be an array")
+  }
+  let fields : Array[@facade.PivotFieldDef] = []
+  for field in fields_json {
+    let name = jstr(jfield(field, "name"))
+    let role = jstr(jfield(field, "role"))
+    if name == "" || !["row", "column", "page", "source", "data"].contains(role) {
+      raise CodecError("invalid pivot field definition")
+    }
+    fields.push({ name, role, })
+  }
+  if fields.length() != width {
+    raise CodecError("pivot fields must match source width")
+  }
+  let data_field = jstr(jfield(j, "data_field"))
+  let caption = match j.value("caption") {
+    Some(value) => jstr(value)
+    None => data_field
+  }
+  let aggregation = jstr(jfield(j, "aggregation"))
+  if data_field == "" || !["sum", "count", "average", "min", "max"].contains(aggregation) {
+    raise CodecError("invalid pivot data field or aggregation")
+  }
+  { sheet, anchor, rows, cols, source, fields, data_field, caption, aggregation, }
+}
+
 fn decode_grid(j : Json) -> Grid raise CodecError {
   let m = match j.as_object() {
     Some(m) => m
@@ -201,6 +295,28 @@ fn decode_grid(j : Json) -> Grid raise CodecError {
         }
         seen[sheet] = true
         g.sheet_order.push(sheet)
+      }
+      continue
+    }
+    if addr == "webResponses" {
+      let responses = match cj.as_object() {
+        Some(m) => m
+        None => raise CodecError("webResponses must be an object")
+      }
+      let services = host_services(g)
+      for url, response in responses {
+        services.web_responses[url] = jstr(response)
+      }
+      continue
+    }
+    if addr == "pivotCaches" {
+      let caches = match cj.as_array() {
+        Some(a) => a
+        None => raise CodecError("pivotCaches must be an array")
+      }
+      let services = host_services(g)
+      for cache in caches {
+        services.pivot_caches.push(decode_pivot_cache(cache))
       }
       continue
     }

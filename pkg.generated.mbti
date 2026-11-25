@@ -30,6 +30,8 @@ pub fn new_array_layout() -> @engine.ArrayLayout
 
 pub fn new_grid() -> @engine.Grid
 
+pub fn new_host_services() -> @engine.HostServices
+
 pub fn new_iter_options(max_iterations? : Int32, max_change? : Double) -> @engine.IterOptions
 
 pub fn new_parse_cache() -> @engine.ParseCache
@@ -95,11 +97,17 @@ pub using @engine {type ExplainStep}
 
 pub using @engine {type Grid}
 
+pub using @engine {type HostServices}
+
 pub using @engine {type IterOptions}
 
 pub using @engine {type ParseCache}
 
 pub using @syntax {type ParseError}
+
+pub using @engine {type PivotCacheDef}
+
+pub using @engine {type PivotFieldDef}
 
 pub using @value {type RangeValue}
 

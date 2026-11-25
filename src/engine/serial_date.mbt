@@ -13,6 +13,26 @@ fn fdiv(a : Int32, b : Int32) -> Int32 {
 
 // Howard Hinnant's civil-calendar algorithms (proleptic Gregorian).
 
+/// Proleptic day offset, including pre-epoch serials used by ISO-week arithmetic.
+
+///|
+fn serial_to_days(serial : Int32) -> Int32 {
+  if serial <= 59 {
+    serial - 25568
+  } else {
+    serial - 25569
+  }
+}
+
+/// Inverse calendar offset; callers validate the resulting Excel serial bounds.
+
+///|
+fn days_to_serial(days : Int32) -> Int32 {
+  let (year, month, _) = civil_from_days(days)
+  let epoch = if year == 1900 && month <= 2 { 25568 } else { 25569 }
+  days + epoch
+}
+
 ///|
 fn days_from_civil(y0 : Int32, m : Int32, d : Int32) -> Int32 {
   let y = if m <= 2 { y0 - 1 } else { y0 }
@@ -45,18 +65,18 @@ pub fn serial_to_ymd(serial : Double) -> Result[(Int32, Int32, Int32), XlError] 
   if !serial.is_finite() {
     return Err(XlError::Num)
   }
-  let s = serial.trunc().to_int()
-  if s < 0 || s > 2958465 {
+  let whole = serial.trunc()
+  if serial < 0.0 || whole > 2958465.0 {
     return Err(XlError::Num)
   }
+  let s = whole.to_int()
   if s == 0 {
     return Ok((1900, 1, 0))
   }
   if s == 60 {
     return Ok((1900, 2, 29))
   }
-  let days = if s <= 59 { s - 25568 } else { s - 25569 }
-  Ok(civil_from_days(days))
+  Ok(civil_from_days(serial_to_days(s)))
 }
 
 ///|
@@ -76,11 +96,7 @@ pub fn date_serial(
     return Err(XlError::Num)
   }
   let first_days = days_from_civil(y, m, 1)
-  let first_serial = if y == 1900 && m <= 2 {
-    first_days + 25568
-  } else {
-    first_days + 25569
-  }
+  let first_serial = days_to_serial(first_days)
   let serial = first_serial + (d0 - 1)
   if serial < 0 || serial > 2958465 {
     return Err(XlError::Num)

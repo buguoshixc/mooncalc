@@ -52,6 +52,7 @@ pub(all) enum Expr {
   Unary(UnOp, Expr)
   Binary(BinOp, Expr, Expr)
   Call(String, Array[Expr])
+  Invoke(Expr, Array[Expr])
   ArrayLit(Array[Array[Expr]])
   Intersect(Expr, Expr)
   Union(Expr, Expr)

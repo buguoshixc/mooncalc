@@ -103,12 +103,18 @@ fn fn_sequence(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn dynamic_cell(v : Value) -> Value {
   match v {
-    Range(r) => if r.rows == 1 && r.cols == 1 { dynamic_cell(r.cells[0]) } else { v }
+    Range(r) =>
+      if r.rows == 1 && r.cols == 1 {
+        dynamic_cell(r.cells[0])
+      } else {
+        v
+      }
     Blank => Value::Num(0.0)
     _ => v
   }
 }
 
+///|
 fn dynamic_array(rows : Int32, cols : Int32, cells : Array[Value]) -> Value {
   let normalized = cells.map(dynamic_cell)
   Value::Range(RangeValue::array(rows, cols, normalized))
@@ -544,7 +550,7 @@ fn fn_randarray(ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_rows(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  match scalarize(vals[0]) {
+  match vals[0] {
     Err(e) => Value::Err(e)
     Range(r) =>
       if r.is_union() {
@@ -561,7 +567,7 @@ fn fn_rows(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_columns(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  match scalarize(vals[0]) {
+  match vals[0] {
     Err(e) => Value::Err(e)
     Range(r) =>
       if r.is_union() {

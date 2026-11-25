@@ -93,6 +93,8 @@ pub(all) enum Value {
   Err(XlError)
   Blank
   Range(RangeValue)
+  Callable(Int32)
+  Omitted
 }
 pub fn Value::type_name(Self) -> String
 
@@ -107,6 +109,8 @@ pub(all) enum XlError {
   Value
   Calc
   Spill
+  GettingData
+  Blocked
 }
 pub fn XlError::parse(String) -> Self?
 pub fn XlError::to_string(Self) -> String

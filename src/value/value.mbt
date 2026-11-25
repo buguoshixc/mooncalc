@@ -349,7 +349,16 @@ pub fn ascii_lower(s : String) -> String {
 pub fn unicode_lower(s : String) -> String {
   let mut out = ""
   for c in s.iter() {
-    out = out + @unicode.to_lowercase(c).to_string()
+    let cp = c.to_int()
+    if cp > 0xFFFF {
+      out = out + c.to_string()
+    } else if cp == 0x130 {
+      out = out + "i"
+    } else if cp == 0x212A {
+      out = out + c.to_string()
+    } else {
+      out = out + @unicode.to_lowercase(c).to_string()
+    }
   }
   out
 }

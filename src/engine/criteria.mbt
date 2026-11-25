@@ -106,6 +106,15 @@ fn wildcard_match(pattern : String, text : String) -> Bool {
 
 ///|
 fn criteria_match(cell : Value, crit : Criteria) -> Bool {
+  criteria_match_typed(cell, crit, true)
+}
+
+///|
+fn criteria_match_typed(
+  cell : Value,
+  crit : Criteria,
+  numeric_text : Bool,
+) -> Bool {
   let cell = scalarize(cell)
   match crit.operand {
     Text(t) => {
@@ -151,9 +160,13 @@ fn criteria_match(cell : Value, crit : Criteria) -> Bool {
       let cn = match cell {
         Num(d) => Some(d)
         Text(s) =>
-          match parse_excel_number(s) {
-            Ok(d) => Some(d)
-            Err(_) => None
+          if numeric_text {
+            match parse_excel_number(s) {
+              Ok(d) => Some(d)
+              Err(_) => None
+            }
+          } else {
+            None
           }
         _ => None
       }

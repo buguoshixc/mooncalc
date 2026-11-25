@@ -1156,9 +1156,28 @@ fn fn_numbervalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if group != "" && group == decimal {
     return Value::Err(XlError::Value)
   }
+  let mut source = text
+  let mut negative = false
+  if source.starts_with("(") && source.ends_with(")") {
+    negative = true
+    source = source.substring(start=1, end=source.length() - 1)
+  }
+  if source.length() > 1 &&
+    (source.starts_with("+") || source.starts_with("-")) &&
+    (source.substring(start=1, end=2) == "¥" ||
+      source.substring(start=1, end=2) == "$" ||
+      source.substring(start=1, end=2) == "€" ||
+      source.substring(start=1, end=2) == "£") {
+    source = source.substring(start=0, end=1) + source.substring(start=2)
+  } else if source.starts_with("¥") ||
+    source.starts_with("$") ||
+    source.starts_with("€") ||
+    source.starts_with("£") {
+    source = source.substring(start=1)
+  }
   let mut clean = ""
   let mut percent = 0
-  for c in text.iter() {
+  for c in source.iter() {
     if c == '%' {
       percent += 1
     } else if c == ' ' {
@@ -1189,19 +1208,15 @@ fn fn_numbervalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
     }
   }
   if group != "" {
-    let parts = Array::from_iter(integer.split(group)).map(x => x.to_string())
-    if !valid_groups(parts) {
-      return Value::Err(XlError::Value)
-    }
-    integer = ""
-    for p in parts {
-      integer = integer + p
-    }
+    integer = integer.replace_all(old=group, new="")
   }
   clean = integer + (if fraction == "" { "" } else { "." + fraction })
   match parse_excel_number(clean) {
     Ok(d) => {
       let mut answer = d
+      if negative {
+        answer = -answer
+      }
       for _ in 0..<percent {
         answer = answer / 100.0
       }
@@ -1287,14 +1302,39 @@ fn fn_phonetic(ctx : Ctx, args : Array[Thunk]) -> Value {
 
 // Reference-producing dependencies used by the W2 information probes.
 
+fn indirect_reference(expr : @syntax.Expr) -> Bool {
+  match expr {
+    Ref(_) | Range(_, _) | WholeCols(_, _) | WholeRows(_, _) | Name(_) => true
+    Sheet(_, inner) | Sheet3D(_, _, inner) => indirect_reference(inner)
+    Union(left, right) => indirect_reference(left) && indirect_reference(right)
+    _ => false
+  }
+}
+
 ///|
 fn fn_indirect(ctx : Ctx, args : Array[Thunk]) -> Value {
   let text = match w2_text_arg(args[0]()) {
     Ok(s) => s
     Err(e) => return Value::Err(e)
   }
-  let expr = @syntax.parse(text) catch { _ => return Value::Err(XlError::Ref) }
-  eval_expr(ctx, expr)
+  let mode = if args.length() >= 2 {
+    match to_bool(scalarize(args[1]())) {
+      Ok(a1) => if a1 { "a1" } else { "r1c1" }
+      Err(e) => return Value::Err(e)
+    }
+  } else {
+    "a1"
+  }
+  let expr = @syntax.parse_with_mode(text, mode, ctx.host_row, ctx.host_col) catch {
+    _ => return Value::Err(XlError::Ref)
+  }
+  if !indirect_reference(expr) {
+    return Value::Err(XlError::Ref)
+  }
+  match eval_expr(ctx, expr) {
+    Err(XlError::Name) => Value::Err(XlError::Ref)
+    value => value
+  }
 }
 
 ///|
@@ -1367,7 +1407,9 @@ fn fn_row(ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   match args[0]() {
     Range(r) =>
-      if r.rows == 1 {
+      if r.is_union() {
+        Value::Err(XlError::Ref)
+      } else if r.rows == 1 || ctx.mode == Normal {
         Value::Num(r.origin_row.to_double())
       } else {
         let cells : Array[Value] = []
@@ -1388,7 +1430,9 @@ fn fn_column(ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   match args[0]() {
     Range(r) =>
-      if r.cols == 1 {
+      if r.is_union() {
+        Value::Err(XlError::Ref)
+      } else if r.cols == 1 || ctx.mode == Normal {
         Value::Num(r.origin_col.to_double())
       } else {
         let cells : Array[Value] = []

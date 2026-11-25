@@ -5,6 +5,7 @@ _build/
 playground/web.wasm
 
 # Editor / OS
+.qoder/
 .DS_Store
 Thumbs.db
 .idea/

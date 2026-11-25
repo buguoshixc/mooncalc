@@ -51,12 +51,17 @@ fn w5_assert_spill(
   let layout = @engine.new_array_layout()
   layout.set_dynamic("D4", formula)
   let out = @engine.recalc_arrays(grid, layout, { now: None, })
-  assert_eq(out.ranges["D4"], (rows, cols))
+  assert_eq(out.ranges.get("D4"), Some((rows, cols)))
   let columns = w5_columns()
   for row in 0..<rows {
     for col in 0..<cols {
-      let key = "\{columns[col]}\{row + 4}"
-      assert_eq(out.values[key], vals[row * cols + col])
+      let key = "\{columns[col + 3]}\{row + 4}"
+      let actual = out.values.get(key)
+      assert_eq(
+        actual,
+        Some(vals[row * cols + col]),
+        msg="\{formula} at \{key}: \{actual}",
+      )
     }
   }
 }
@@ -163,6 +168,33 @@ test "W5 CHOOSECOLS and CHOOSEROWS flatten indices and resolve negatives" {
   w5_assert_err("=CHOOSECOLS(A1:C2,0)", grid, @value.XlError::Value)
   w5_assert_err("=CHOOSEROWS(A1:C2,3)", grid, @value.XlError::Value)
   w5_assert_err("=CHOOSECOLS(A1:C2,\"x\")", grid, @value.XlError::Value)
+}
+
+///|
+test "W5 CHOOSE guards negative boundaries and extreme indices" {
+  let grid = w5_grid(2, 3, w5_nums([1.0, 2.0, 3.0, 4.0, 5.0, 6.0]))
+  w5_assert_spill("=CHOOSECOLS(A1:C2,-3)", grid, 2, 1, [
+    @value.Value::Num(1.0),
+    @value.Value::Num(4.0),
+  ])
+  w5_assert_spill("=CHOOSECOLS(A1:C2,-1.9)", grid, 2, 1, [
+    @value.Value::Num(3.0),
+    @value.Value::Num(6.0),
+  ])
+  w5_assert_spill("=CHOOSEROWS(A1:C2,{-1,1})", grid, 2, 3, [
+    @value.Value::Num(4.0),
+    @value.Value::Num(5.0),
+    @value.Value::Num(6.0),
+    @value.Value::Num(1.0),
+    @value.Value::Num(2.0),
+    @value.Value::Num(3.0),
+  ])
+  w5_assert_err("=CHOOSECOLS(A1:C2,-4)", grid, @value.XlError::Value)
+  w5_assert_err("=CHOOSEROWS(A1:C2,-3)", grid, @value.XlError::Value)
+  w5_assert_err("=CHOOSECOLS(A1:C2,-1E308)", grid, @value.XlError::Value)
+  w5_assert_err("=CHOOSEROWS(A1:C2,-1E308)", grid, @value.XlError::Value)
+  w5_assert_err("=CHOOSECOLS(A1:C2,1E308)", grid, @value.XlError::Value)
+  w5_assert_err("=CHOOSEROWS(A1:C2,1E308)", grid, @value.XlError::Value)
 }
 
 ///|
@@ -299,7 +331,8 @@ test "W5 TOCOL and TOROW support scan order and all ignore modes" {
     @value.Value::Err(@value.XlError::NA),
     @value.Value::Num(4.0),
   ])
-  w5_assert_spill("=TOROW(A1:B2,2,TRUE)", grid, 1, 2, [
+  w5_assert_spill("=TOROW(A1:B2,2,TRUE)", grid, 1, 3, [
+    @value.Value::Num(1.0),
     @value.Value::Num(0.0),
     @value.Value::Num(4.0),
   ])

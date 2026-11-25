@@ -2,6 +2,7 @@
 // bond and yield functions.  Expectations are pinned by corpus/cases/w4.json.
 // No clock, locale, filesystem or host state is read here.
 
+///|
 fn w4_args(args : Array[Thunk]) -> Result[Array[Value], XlError] {
   let vals = eager(args)
   match first_error(vals) {
@@ -10,6 +11,7 @@ fn w4_args(args : Array[Thunk]) -> Result[Array[Value], XlError] {
   }
 }
 
+///|
 fn w4_number(v : Value) -> Result[Double, XlError] {
   match scalarize(v) {
     Bool(_) => Err(XlError::Value)
@@ -17,11 +19,13 @@ fn w4_number(v : Value) -> Result[Double, XlError] {
   }
 }
 
+///|
 fn w4_number_any(v : Value) -> Result[Double, XlError] {
   to_number(scalarize(v))
 }
 
-fn w4_int(v : Value) -> Result[Int, XlError] {
+///|
+fn w4_int(v : Value) -> Result[Int32, XlError] {
   match w4_number(v) {
     Ok(d) =>
       if d.is_finite() && d.abs() < 1.0e15 {
@@ -33,8 +37,9 @@ fn w4_int(v : Value) -> Result[Int, XlError] {
   }
 }
 
-fn w4_date(v : Value) -> Result[Int, XlError] {
-  match w4_number(v) {
+///|
+fn w4_date(v : Value) -> Result[Int32, XlError] {
+  match w4_number_any(v) {
     Ok(d) =>
       if !d.is_finite() || d < 0.0 || d > 2958465.0 {
         Err(XlError::Num)
@@ -48,9 +53,10 @@ fn w4_date(v : Value) -> Result[Int, XlError] {
   }
 }
 
+///|
 fn w4_opt_number(
   vals : Array[Value],
-  i : Int,
+  i : Int32,
   default : Double,
   strict : Bool,
 ) -> Result[Double, XlError] {
@@ -63,46 +69,78 @@ fn w4_opt_number(
   }
 }
 
-fn w4_basis(v : Value) -> Result[Int, XlError] {
+///|
+fn w4_basis(v : Value) -> Result[Int32, XlError] {
   match w4_int(v) {
     Ok(b) => if b >= 0 && b <= 4 { Ok(b) } else { Err(XlError::Num) }
     Err(e) => Err(e)
   }
 }
 
-fn w4_frequency(v : Value) -> Result[Int, XlError] {
+///|
+fn w4_frequency(v : Value) -> Result[Int32, XlError] {
   match w4_int(v) {
     Ok(f) => if f == 1 || f == 2 || f == 4 { Ok(f) } else { Err(XlError::Num) }
     Err(e) => Err(e)
   }
 }
 
+///|
 fn w4_out(d : Double) -> Value {
-  if d.is_finite() { Value::Num(d) } else { Value::Err(XlError::Num) }
+  if d.is_finite() {
+    Value::Num(d)
+  } else {
+    Value::Err(XlError::Num)
+  }
 }
 
+///|
 fn w4_err(e : XlError) -> Value {
   Value::Err(e)
 }
 
-fn w4_is_leap(y : Int) -> Bool {
+///|
+fn w4_is_leap(y : Int32) -> Bool {
   (y % 4 == 0 && y % 100 != 0) || y % 400 == 0
 }
 
-fn w4_year_days(y : Int) -> Int {
-  if w4_is_leap(y) { 366 } else { 365 }
+///|
+fn w4_year_days(y : Int32) -> Int32 {
+  if w4_is_leap(y) {
+    366
+  } else {
+    365
+  }
 }
 
-fn w4_mod(a : Int, b : Int) -> Int {
+///|
+fn w4_mod(a : Int32, b : Int32) -> Int32 {
   let r = a % b
-  if r < 0 { r + b } else { r }
+  if r < 0 {
+    r + b
+  } else {
+    r
+  }
 }
 
-fn w4_weekday_mon0(serial : Int) -> Int {
-  w4_mod(serial - 1, 7)
+///|
+fn w4_weekday_mon0(serial : Int32) -> Int32 {
+  // Serial 60 is Excel's phantom leap day. From serial 61 onward the
+  // proleptic weekday must be shifted back one day to match Excel.
+  if serial == 1 {
+    // Excel's WEEKDAY/business-day functions retain the Lotus epoch Sunday.
+    6
+  } else if serial == 60 {
+    3
+  } else if serial >= 61 {
+    w4_mod(serial - 2, 7)
+  } else {
+    w4_mod(serial - 1, 7)
+  }
 }
 
-fn w4_add_months(serial : Int, months : Int) -> Result[Int, XlError] {
+///|
+fn w4_add_months(serial : Int32, months : Int32) -> Result[Int32, XlError] {
   let (y, m, d) = match serial_to_ymd(serial.to_double()) {
     Ok(v) => v
     Err(e) => return Err(e)
@@ -119,7 +157,9 @@ fn w4_add_months(serial : Int, months : Int) -> Result[Int, XlError] {
 
 // Excel's two 30/360 variants.  The US variant preserves the Lotus-era
 // last-day-of-February adjustment used by DAYS360 (including 29-Feb -> -1).
-fn w4_days360(a : Int, b : Int, european : Bool) -> Int {
+
+///|
+fn w4_days360(a : Int32, b : Int32, european : Bool) -> Int32 {
   let (y1, m1, day1) = match serial_to_ymd(a.to_double()) {
     Ok(v) => v
     Err(_) => return 0
@@ -130,21 +170,27 @@ fn w4_days360(a : Int, b : Int, european : Bool) -> Int {
   }
   let mut d1 = day1
   let mut d2 = day2
-  if d1 > 30 {
+  // Excel's pre-March-1900 keys retain the real February length. Only the
+  // start date receives the NASD February adjustment; leaving the end date
+  // intact preserves both 29-Feb -> -1 and 1-Jan -> 58.
+  let start_feb_end = y1 == 1900 && m1 == 2 && day1 == 28
+  if !start_feb_end && m1 == 2 && day1 == days_in_month(y1, 2) {
+    d1 = 30
+  } else if d1 == 31 {
     d1 = 30
   }
-  if european || d1 == 30 {
-    if d2 > 30 {
+  if european {
+    if d2 == 31 {
       d2 = 30
     }
-  } else if !european && (d1 == 28 || d1 == 29) &&
-    m1 == 2 && d1 == days_in_month(y1, m1) {
-    d1 = 30
+  } else if d2 == 31 && d1 == 30 {
+    d2 = 30
   }
   360 * (y2 - y1) + 30 * (m2 - m1) + (d2 - d1)
 }
 
-fn w4_day_count(a : Int, b : Int, basis : Int) -> Double {
+///|
+fn w4_day_count(a : Int32, b : Int32, basis : Int32) -> Double {
   match basis {
     0 => w4_days360(a, b, false).to_double()
     4 => w4_days360(a, b, true).to_double()
@@ -152,36 +198,91 @@ fn w4_day_count(a : Int, b : Int, basis : Int) -> Double {
   }
 }
 
-fn w4_basis_year_days(a : Int, b : Int, basis : Int) -> Double {
+///|
+fn w4_basis_year_days(a : Int32, b : Int32, basis : Int32) -> Double {
   match basis {
     0 | 2 | 4 => 360.0
     3 => 365.0
     _ => {
-      let (y1, _, _) = serial_to_ymd(a.to_double()).unwrap()
-      let (y2, _, _) = serial_to_ymd(b.to_double()).unwrap()
-      let lo = if y1 < y2 { y1 } else { y2 }
-      let hi = if y1 > y2 { y1 } else { y2 }
-      let mut leap = 0
-      for y in lo..<(hi + 2) {
-        if w4_is_leap(y) {
-          leap += 1
-        }
+      let (y1, _, _) = match serial_to_ymd(a.to_double()) {
+        Ok(v) => v
+        Err(_) => return 365.0
       }
-      365.0 + leap.to_double() / (hi - lo + 1).to_double()
+      let (y2, _, _) = match serial_to_ymd(b.to_double()) {
+        Ok(v) => v
+        Err(_) => return 365.0
+      }
+      if y1 == y2 {
+        365.0
+      } else {
+        let lo = if y1 < y2 { y1 } else { y2 }
+        let hi = if y1 > y2 { y1 } else { y2 }
+        let mut leap = 0
+        for y in lo..<(hi + 2) {
+          if w4_is_leap(y) {
+            leap += 1
+          }
+        }
+        365.0 + leap.to_double() / (hi - lo + 1).to_double()
+      }
     }
   }
 }
 
-fn w4_yearfrac(a : Int, b : Int, basis : Int) -> Double {
+///|
+fn w4_yearfrac(a : Int32, b : Int32, basis : Int32) -> Double {
   let lo = if a <= b { a } else { b }
-  let hi = if a >= b { b } else { a }
+  let hi = if a >= b { a } else { b }
+  if basis == 1 {
+    let (y1, m1, d1) = serial_to_ymd(lo.to_double()).unwrap()
+    let (y2, m2, d2) = serial_to_ymd(hi.to_double()).unwrap()
+    if y1 == y2 {
+      return (hi - lo).to_double() / w4_year_days(y1).to_double()
+    }
+    if y2 == y1 + 1 && (m2 < m1 || (m2 == m1 && d2 <= d1)) {
+      let feb29_start = w4_is_leap(y1) &&
+        (match date_serial(y1, 2, 29) {
+          Ok(v) => lo <= v
+          Err(_) => false
+        })
+      let feb29_end = w4_is_leap(y2) &&
+        (match date_serial(y2, 2, 29) {
+          Ok(v) => hi >= v
+          Err(_) => false
+        })
+      let denominator = if feb29_start || feb29_end { 366.0 } else { 365.0 }
+      return (hi - lo).to_double() / denominator
+    }
+    let mut days = 0
+    for y in y1..=(y2) {
+      days += w4_year_days(y)
+    }
+    return (hi - lo).to_double() * (y2 - y1 + 1).to_double() / days.to_double()
+  }
   // Excel's YEARFRAC basis 4 follows the NASD February adjustment in the
   // adjudicated cases, unlike the strictly European DAYS360 basis 4.
-  let count_basis = if basis == 4 { 0 } else { basis }
-  w4_day_count(lo, hi, count_basis) / w4_basis_year_days(lo, hi, count_basis)
+  if basis == 0 || basis == 4 {
+    let (y1, m1, day1) = serial_to_ymd(lo.to_double()).unwrap()
+    let (y2, m2, day2) = serial_to_ymd(hi.to_double()).unwrap()
+    let start_feb_end = y1 == 1900 && m1 == 2 && day1 == 28
+    let mut d1 = day1
+    let mut d2 = day2
+    if !start_feb_end && m1 == 2 && day1 == days_in_month(y1, 2) {
+      d1 = 30
+    } else if d1 == 31 {
+      d1 = 30
+    }
+    if d2 == 31 && day1 >= 30 {
+      d2 = 30
+    }
+    let count = 360 * (y2 - y1) + 30 * (m2 - m1) + (d2 - d1)
+    return count.to_double() / 360.0
+  }
+  w4_day_count(lo, hi, basis) / w4_basis_year_days(lo, hi, basis)
 }
 
-fn w4_parse_uint(s : String) -> Int? {
+///|
+fn w4_parse_uint(s : String) -> Int32? {
   let chars = Array::from_iter(s.iter())
   if chars.length() == 0 {
     return None
@@ -199,15 +300,16 @@ fn w4_parse_uint(s : String) -> Int? {
   Some(n)
 }
 
-fn w4_month_number(s : String) -> Int? {
+///|
+fn w4_month_number(s : String) -> Int32? {
   let t = @value.unicode_lower(s.trim().to_string())
   let names = [
-    "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct",
-    "nov", "dec",
+    "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov",
+    "dec",
   ]
   let mut i = 0
   while i < 12 {
-    if t.starts_with(names[i]) && t.length() <= names[i].length() + 3 {
+    if t.starts_with(names[i]) && t.length() <= 9 {
       return Some(i + 1)
     }
     i += 1
@@ -215,21 +317,28 @@ fn w4_month_number(s : String) -> Int? {
   w4_parse_uint(t)
 }
 
-fn w4_valid_date(y : Int, m : Int, d : Int) -> Int? {
+///|
+fn w4_valid_date(y : Int32, m : Int32, d : Int32) -> Int32? {
   if y < 1900 || y > 9999 || m < 1 || m > 12 || d < 1 || d > days_in_month(y, m) {
     return None
   }
   match date_serial(y, m, d) {
     Ok(s) =>
       match serial_to_ymd(s.to_double()) {
-        Ok((yy, mm, dd)) => if yy == y && mm == m && dd == d { Some(s) } else { None }
+        Ok((yy, mm, dd)) =>
+          if yy == y && mm == m && dd == d {
+            Some(s)
+          } else {
+            None
+          }
         Err(_) => None
       }
     Err(_) => None
   }
 }
 
-fn w4_parse_named_date(s : String) -> Int? {
+///|
+fn w4_parse_named_date(s : String) -> Int32? {
   let clean = s.trim().to_string().replace_all(old=",", new=" ")
   let parts = Array::from_iter(clean.split(" ")).filter(x => x.length() > 0)
   if parts.length() == 3 {
@@ -246,9 +355,15 @@ fn w4_parse_named_date(s : String) -> Int? {
       }
     }
     if c.length() == 4 {
+      let y = w4_parse_uint(c)
       let d = w4_parse_uint(a)
       let m = w4_month_number(b)
-      let y = w4_parse_uint(c)
+      match (y, m, d) {
+        (Some(y), Some(m), Some(d)) => return w4_valid_date(y, m, d)
+        _ => ()
+      }
+      let d = w4_parse_uint(b)
+      let m = w4_month_number(a)
       match (y, m, d) {
         (Some(y), Some(m), Some(d)) => return w4_valid_date(y, m, d)
         _ => return None
@@ -270,13 +385,16 @@ fn w4_parse_named_date(s : String) -> Int? {
   None
 }
 
-fn w4_date_text(s : String) -> Int? {
+///|
+fn w4_date_text(s : String) -> Int32? {
   let t = s.trim().to_string()
   if t.length() == 0 {
     return None
   }
   // Numeric-looking strings are not dates for DATEVALUE.
-  if !t.contains("-") && !t.contains("/") && !t.contains(",") &&
+  if !t.contains("-") &&
+    !t.contains("/") &&
+    !t.contains(",") &&
     !@value.unicode_lower(t).contains("jan") &&
     !@value.unicode_lower(t).contains("feb") &&
     !@value.unicode_lower(t).contains("mar") &&
@@ -305,6 +423,7 @@ fn w4_date_text(s : String) -> Int? {
   }
 }
 
+///|
 fn w4_parse_decimal(s : String) -> Double? {
   let t = s.trim().to_string()
   if t.length() == 0 {
@@ -313,6 +432,7 @@ fn w4_parse_decimal(s : String) -> Double? {
   Some(@string.parse_double(t[:]) catch { _ => return None })
 }
 
+///|
 fn w4_time_text(s : String, with_date : Bool) -> Double? {
   let raw = s.trim().to_string()
   if raw.length() == 0 {
@@ -387,18 +507,28 @@ fn w4_time_text(s : String, with_date : Bool) -> Double? {
   let frac = (hh * 3600.0 + m.trunc() * 60.0 + sec) / 86400.0
   let frac = if frac >= 1.0 { frac - 1.0 } else { frac }
   if with_date && date_serial > 0 {
-    Some((date_serial.to_double() + frac) - date_serial.to_double())
+    Some(date_serial.to_double() + frac - date_serial.to_double())
   } else {
     Some(frac)
   }
 }
 
+///|
 fn w4_clock(v : Value) -> Result[Double, XlError] {
   match scalarize(v) {
     Text(s) =>
       match w4_time_text(s, false) {
         Some(d) => Ok(d)
-        None => Err(XlError::Value)
+        None =>
+          match w4_parse_decimal(s) {
+            Some(d) =>
+              if d.is_finite() && d >= 0.0 && d <= 2958465.999999999 {
+                Ok(d)
+              } else {
+                Err(XlError::Num)
+              }
+            None => Err(XlError::Value)
+          }
       }
     _ =>
       match w4_number_any(v) {
@@ -413,6 +543,7 @@ fn w4_clock(v : Value) -> Result[Double, XlError] {
   }
 }
 
+///|
 fn fn_datevalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -429,6 +560,7 @@ fn fn_datevalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_timevalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -445,7 +577,8 @@ fn fn_timevalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
-fn w4_clock_part(v : Value, part : Int) -> Value {
+///|
+fn w4_clock_part(v : Value, part : Int32) -> Value {
   let d = match w4_clock(v) {
     Ok(v) => v
     Err(e) => return Value::Err(e)
@@ -456,23 +589,31 @@ fn w4_clock_part(v : Value, part : Int) -> Value {
   } else if part == 1 {
     (frac * 1440.0).floor().to_int() % 60
   } else {
-    w4_mod(round_excel(frac * 86400.0, 0, 0).trunc().to_int(), 60)
+    let seconds = frac * 86400.0
+    let whole = (seconds + 1.0e-7).floor().to_int()
+    let fraction = seconds - whole.to_double()
+    let rounded = if fraction > 0.5 { whole + 1 } else { whole }
+    w4_mod(rounded, 60)
   }
   Value::Num(n.to_double())
 }
 
+///|
 fn fn_hour(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_clock_part(args[0](), 0)
 }
 
+///|
 fn fn_minute(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_clock_part(args[0](), 1)
 }
 
+///|
 fn fn_second(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_clock_part(args[0](), 2)
 }
 
+///|
 fn fn_days(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -499,6 +640,7 @@ fn fn_days(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Num((end - start).to_double())
 }
 
+///|
 fn fn_days360(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -523,6 +665,7 @@ fn fn_days360(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Num(w4_days360(a, b, european).to_double())
 }
 
+///|
 fn fn_edate(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -542,6 +685,7 @@ fn fn_edate(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_datedif(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -602,6 +746,7 @@ fn fn_datedif(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Num(n.to_double())
 }
 
+///|
 fn fn_weekday(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -621,27 +766,33 @@ fn fn_weekday(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   let wd = w4_weekday_mon0(d)
   let n = match typ {
-    1 => wd + 1
-    2 => if wd == 0 { 7 } else { wd }
+    1 => w4_mod(wd + 1, 7) + 1
+    2 => wd + 1
     3 => wd
-    11..=17 => w4_mod(wd - (typ - 11), 7) + 1
+    11..<=17 => w4_mod(wd - (typ - 11), 7) + 1
     _ => return Value::Err(XlError::Num)
   }
   Value::Num(n.to_double())
 }
 
-fn w4_iso_week(serial : Int) -> Int {
+///|
+fn w4_iso_week(serial : Int32) -> Int32 {
+  // Excel retains the pre-epoch week for the first representable date.
+  if serial == 1 {
+    return 52
+  }
   let wd = w4_weekday_mon0(serial)
   let thursday = serial + (3 - wd)
-  let (iso_year, _, _) = serial_to_ymd(thursday.to_double()).unwrap()
-  let jan4 = match date_serial(iso_year, 1, 4) {
-    Ok(v) => v
-    Err(_) => return 1
-  }
+  // The Thursday of serial 0 is in 1899. Use the underlying proleptic
+  // calendar for ISO-year arithmetic instead of rejecting that intermediate
+  // serial through the Excel-facing [0, 2958465] date bounds.
+  let (iso_year, _, _) = civil_from_days(serial_to_days(thursday))
+  let jan4 = days_to_serial(days_from_civil(iso_year, 1, 4))
   let week1 = jan4 - w4_weekday_mon0(jan4)
   (thursday - week1) / 7 + 1
 }
 
+///|
 fn fn_isoweeknum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -653,6 +804,7 @@ fn fn_isoweeknum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_weeknum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -692,10 +844,14 @@ fn fn_weeknum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   Value::Num(week.to_double())
 }
 
+///|
 fn fn_yearfrac(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
+  }
+  if scalarize(vals[0]) is Bool(_) || scalarize(vals[1]) is Bool(_) {
+    return Value::Err(XlError::Value)
   }
   let a = match w4_date(vals[0]) {
     Ok(v) => v
@@ -716,6 +872,7 @@ fn fn_yearfrac(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(w4_yearfrac(a, b, basis))
 }
 
+///|
 fn w4_weekend_mask(v : Value, intl : Bool) -> Result[Array[Bool], XlError] {
   let mask : Array[Bool] = []
   match scalarize(v) {
@@ -760,8 +917,9 @@ fn w4_weekend_mask(v : Value, intl : Bool) -> Result[Array[Bool], XlError] {
   }
 }
 
-fn w4_holidays(v : Value) -> Result[Map[Int, Bool], XlError] {
-  let out : Map[Int, Bool] = Map::new()
+///|
+fn w4_holidays(v : Value) -> Result[Map[Int32, Bool], XlError] {
+  let out : Map[Int32, Bool] = Map::new()
   let cells = match v {
     Range(r) => r.cells
     _ => [scalarize(v)]
@@ -795,37 +953,43 @@ fn w4_holidays(v : Value) -> Result[Map[Int, Bool], XlError] {
   Ok(out)
 }
 
+///|
 fn w4_networkdays_count(
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   mask : Array[Bool],
-  holidays : Map[Int, Bool],
-) -> Int {
+  holidays : Map[Int32, Bool],
+) -> Int32 {
   if start == end {
-    return if mask[w4_weekday_mon0(start)] || holidays.contains(start) { 0 } else { 1 }
+    return if mask[w4_weekday_mon0(start)] || holidays.contains(start) {
+      0
+    } else {
+      1
+    }
   }
   let sign = if start < end { 1 } else { -1 }
   let lo = if start < end { start } else { end }
-  let hi = if start > end { end } else { start }
+  let hi = if start > end { start } else { end }
   let mut count = 0
-  let mut d = lo
-  while d <= hi {
+  for d in lo..<(hi + 1) {
     if !mask[w4_weekday_mon0(d)] && !holidays.contains(d) {
       count += 1
     }
-    d += 1
   }
   sign * count
 }
 
+///|
 fn fn_networkdays(_ctx : Ctx, args : Array[Thunk]) -> Value {
   fn_networkdays_impl(args, false)
 }
 
+///|
 fn fn_networkdays_intl(_ctx : Ctx, args : Array[Thunk]) -> Value {
   fn_networkdays_impl(args, true)
 }
 
+///|
 fn fn_networkdays_impl(args : Array[Thunk], intl : Bool) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -859,14 +1023,17 @@ fn fn_networkdays_impl(args : Array[Thunk], intl : Bool) -> Value {
   Value::Num(w4_networkdays_count(start, end, mask, holidays).to_double())
 }
 
+///|
 fn fn_workday(_ctx : Ctx, args : Array[Thunk]) -> Value {
   fn_workday_impl(args, false)
 }
 
+///|
 fn fn_workday_intl(_ctx : Ctx, args : Array[Thunk]) -> Value {
   fn_workday_impl(args, true)
 }
 
+///|
 fn fn_workday_impl(args : Array[Thunk], intl : Bool) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -917,56 +1084,81 @@ fn fn_workday_impl(args : Array[Thunk], intl : Bool) -> Value {
   Value::Num(d.to_double())
 }
 
+///|
 fn w4_coupon_pair(
-  settlement : Int,
-  maturity : Int,
-  frequency : Int,
-) -> (Int, Int)? {
+  settlement : Int32,
+  maturity : Int32,
+  frequency : Int32,
+) -> (Int32, Int32)? {
   if maturity <= settlement {
     return None
   }
   let step = 12 / frequency
-  let mut prev = maturity
-  let mut next = maturity
-  let mut steps = 0
-  while prev > settlement {
-    next = prev
-    prev = match w4_add_months(prev, -step) {
-      Ok(v) => v
-      Err(_) => return None
-    }
-    steps += 1
-    if steps > 100000 {
-      return None
-    }
+  let (sy, sm, sd) = match serial_to_ymd(settlement.to_double()) {
+    Ok(v) => v
+    Err(_) => return None
+  }
+  let (my, mm, _) = match serial_to_ymd(maturity.to_double()) {
+    Ok(v) => v
+    Err(_) => return None
+  }
+  let mut months = (my - sy) * 12 + (mm - sm)
+  let maturity_day = match serial_to_ymd(maturity.to_double()) {
+    Ok((_, _, d)) => d
+    Err(_) => return None
+  }
+  if sd > maturity_day {
+    months += 1
+  }
+  let n = fdiv(months + step - 1, step)
+  if n <= 0 {
+    return None
+  }
+  let prev = match w4_add_months(maturity, -n * step) {
+    Ok(v) => v
+    Err(_) => return None
+  }
+  let next = match w4_add_months(maturity, -(n - 1) * step) {
+    Ok(v) => v
+    Err(_) => return None
   }
   Some((prev, next))
 }
 
+///|
 fn w4_coupon_count(
-  settlement : Int,
-  maturity : Int,
-  frequency : Int,
-) -> Int? {
+  settlement : Int32,
+  maturity : Int32,
+  frequency : Int32,
+) -> Int32? {
   match w4_coupon_pair(settlement, maturity, frequency) {
     None => None
-    Some((_, next)) => {
+    Some((pcd, _)) => {
       let step = 12 / frequency
-      let mut n = 1
-      let mut d = next
-      while d < maturity {
+      let mut n = 0
+      let mut d = pcd
+      while d <= maturity {
+        n += 1
+        if d == maturity {
+          break
+        }
         d = match w4_add_months(d, step) {
           Ok(v) => v
           Err(_) => return None
         }
-        n += 1
       }
       Some(n)
     }
   }
 }
 
-fn w4_coupon_days(pcd : Int, ncd : Int, frequency : Int, basis : Int) -> Double {
+///|
+fn w4_coupon_days(
+  pcd : Int32,
+  ncd : Int32,
+  frequency : Int32,
+  basis : Int32,
+) -> Double {
   if basis == 1 {
     (ncd - pcd).to_double()
   } else if basis == 3 {
@@ -976,7 +1168,10 @@ fn w4_coupon_days(pcd : Int, ncd : Int, frequency : Int, basis : Int) -> Double 
   }
 }
 
-fn w4_coupon_args(vals : Array[Value]) -> Result[(Int, Int, Int, Int), XlError] {
+///|
+fn w4_coupon_args(
+  vals : Array[Value],
+) -> Result[(Int32, Int32, Int32, Int32), XlError] {
   let s = match w4_date(vals[0]) {
     Ok(v) => v
     Err(e) => return Err(e)
@@ -1003,12 +1198,13 @@ fn w4_coupon_args(vals : Array[Value]) -> Result[(Int, Int, Int, Int), XlError] 
   Ok((s, m, f, b))
 }
 
+///|
 fn w4_coupon_values(
-  s : Int,
-  m : Int,
-  f : Int,
-  b : Int,
-) -> Result[(Int, Int, Int, Double, Double, Double), XlError] {
+  s : Int32,
+  m : Int32,
+  f : Int32,
+  b : Int32,
+) -> Result[(Int32, Int32, Int32, Double, Double, Double), XlError] {
   let (pcd, ncd) = match w4_coupon_pair(s, m, f) {
     Some(v) => v
     None => return Err(XlError::Num)
@@ -1026,6 +1222,7 @@ fn w4_coupon_values(
   Ok((pcd, ncd, n, e, dsc, a))
 }
 
+///|
 fn fn_coupdaybs(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1036,11 +1233,17 @@ fn fn_coupdaybs(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Err(e) => return w4_err(e)
   }
   match w4_coupon_values(s, m, f, b) {
-    Ok((pcd, _, _, e, dsc, _)) => w4_out(e - dsc)
+    Ok((pcd, _, _, e, dsc, _)) =>
+      w4_out(if b == 1 || b == 2 || b == 3 {
+        (s - pcd).to_double()
+      } else {
+        e - dsc
+      })
     Err(e) => w4_err(e)
   }
 }
 
+///|
 fn fn_coupdays(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1056,6 +1259,7 @@ fn fn_coupdays(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_coupdaysnc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1067,11 +1271,18 @@ fn fn_coupdaysnc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   match w4_coupon_values(s, m, f, b) {
     Ok((_, ncd, _, _, _, _)) =>
-      w4_out(if b == 1 { (ncd - s).to_double() } else { w4_days360(s, ncd, true).to_double() })
+      w4_out(
+        if b == 1 {
+          (ncd - s).to_double()
+        } else {
+          w4_days360(s, ncd, true).to_double()
+        },
+      )
     Err(e) => w4_err(e)
   }
 }
 
+///|
 fn fn_coupncd(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1087,6 +1298,7 @@ fn fn_coupncd(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_couppcd(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1102,6 +1314,7 @@ fn fn_couppcd(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_coupnum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1117,6 +1330,7 @@ fn fn_coupnum(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_accrint(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1154,7 +1368,7 @@ fn fn_accrint(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     0
   }
-  if rate <= 0.0 || par <= 0.0 || first <= issue || settle < issue {
+  if rate <= 0.0 || par <= 0.0 || first <= issue || settle <= issue {
     return Value::Err(XlError::Num)
   }
   let prev = match w4_add_months(first, -(12 / f)) {
@@ -1162,10 +1376,11 @@ fn fn_accrint(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Err(e) => return w4_err(e)
   }
   let e = w4_coupon_days(prev, first, f, b)
-  let a = (settle - issue).to_double()
+  let a = w4_day_count(issue, settle, b)
   w4_out(par * rate / f.to_double() * a / e)
 }
 
+///|
 fn fn_accrintm(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1198,15 +1413,18 @@ fn fn_accrintm(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if settle < issue || rate <= 0.0 || par <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  let denom = if b == 0 || b == 2 || b == 4 {
-    360.0
-  } else {
-    365.0
-  }
-  w4_out(par * rate * (settle - issue).to_double() / denom)
+  let denom = w4_basis_year_days(issue, settle, b)
+  w4_out(par * rate * w4_day_count(issue, settle, b) / denom)
 }
 
-fn w4_pmt(rate : Double, nper : Double, pv : Double, fv : Double, typ : Int) -> Double? {
+///|
+fn w4_pmt(
+  rate : Double,
+  nper : Double,
+  pv : Double,
+  fv : Double,
+  typ : Int32,
+) -> Double? {
   if nper == 0.0 {
     return None
   }
@@ -1217,11 +1435,22 @@ fn w4_pmt(rate : Double, nper : Double, pv : Double, fv : Double, typ : Int) -> 
     if q <= 0.0 {
       return None
     }
-    Some((fv + pv * q.pow(nper)) * rate / ((if typ == 1 { q } else { 1.0 }) * (1.0 - q.pow(nper))))
+    Some(
+      (fv + pv * q.pow(nper)) *
+      rate /
+      ((if typ == 1 { q } else { 1.0 }) * (1.0 - q.pow(nper))),
+    )
   }
 }
 
-fn w4_fv(rate : Double, nper : Double, pmt : Double, pv : Double, typ : Int) -> Double? {
+///|
+fn w4_fv(
+  rate : Double,
+  nper : Double,
+  pmt : Double,
+  pv : Double,
+  typ : Int32,
+) -> Double? {
   if rate == 0.0 {
     Some(-(pv + nper * pmt))
   } else {
@@ -1229,11 +1458,21 @@ fn w4_fv(rate : Double, nper : Double, pmt : Double, pv : Double, typ : Int) -> 
     if q <= 0.0 {
       return None
     }
-    Some((1.0 - q.pow(nper)) * (if typ == 1 { q } else { 1.0 }) * pmt / rate - pv * q.pow(nper))
+    Some(
+      -w3_expm1(nper * w3_log1p(rate)) * (if typ == 1 { q } else { 1.0 }) * pmt / rate -
+      pv * q.pow(nper),
+    )
   }
 }
 
-fn w4_pv(rate : Double, nper : Double, pmt : Double, fv : Double, typ : Int) -> Double? {
+///|
+fn w4_pv(
+  rate : Double,
+  nper : Double,
+  pmt : Double,
+  fv : Double,
+  typ : Int32,
+) -> Double? {
   if rate == 0.0 {
     Some(-(nper * pmt + fv))
   } else {
@@ -1241,17 +1480,26 @@ fn w4_pv(rate : Double, nper : Double, pmt : Double, fv : Double, typ : Int) -> 
     if q <= 0.0 {
       return None
     }
-    Some(((1.0 - q.pow(nper)) / rate) * (if typ == 1 { q } else { 1.0 }) * pmt / q.pow(nper) - fv / q.pow(nper))
+    Some(
+      (1.0 - q.pow(nper)) /
+      rate *
+      (if typ == 1 { q } else { 1.0 }) *
+      pmt /
+      q.pow(nper) -
+      fv / q.pow(nper),
+    )
   }
 }
 
-fn w4_payment_type(v : Value) -> Result[Int, XlError] {
+///|
+fn w4_payment_type(v : Value) -> Result[Int32, XlError] {
   match w4_number_any(v) {
     Ok(d) => Ok(if d.trunc() == 0.0 { 0 } else { 1 })
     Err(e) => Err(e)
   }
 }
 
+///|
 fn fn_pmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1287,6 +1535,7 @@ fn fn_pmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_fv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1322,6 +1571,7 @@ fn fn_fv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_pv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1357,6 +1607,7 @@ fn fn_pv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_nper(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1402,9 +1653,10 @@ fn fn_nper(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if a <= 0.0 || b <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  w4_out((w3_ln(a) - w3_ln(b)) / w3_ln(q))
+  w4_out(w3_ln(a / b) / w3_ln(q))
 }
 
+///|
 fn w4_newton(
   f : (Double) -> Double,
   guess : Double,
@@ -1444,17 +1696,20 @@ fn w4_newton(
   }
 }
 
-fn w4_bisect(
-  f : (Double) -> Double,
-  lo : Double,
-  hi : Double,
-) -> Double? {
+///|
+fn w4_bisect(f : (Double) -> Double, lo : Double, hi : Double) -> Double? {
   let mut lo = lo
   let mut hi = hi
   let mut flo = f(lo)
   let mut fhi = f(hi)
   if !flo.is_finite() || !fhi.is_finite() || flo == 0.0 || fhi == 0.0 {
-    return if flo == 0.0 { Some(lo) } else if fhi == 0.0 { Some(hi) } else { None }
+    return if flo == 0.0 {
+      Some(lo)
+    } else if fhi == 0.0 {
+      Some(hi)
+    } else {
+      None
+    }
   }
   if (flo > 0.0) == (fhi > 0.0) {
     return None
@@ -1479,11 +1734,8 @@ fn w4_bisect(
   Some((lo + hi) / 2.0)
 }
 
-fn w4_solve(
-  f : (Double) -> Double,
-  guess : Double,
-  lower : Double,
-) -> Double? {
+///|
+fn w4_solve(f : (Double) -> Double, guess : Double, lower : Double) -> Double? {
   match w4_newton(f, guess, lower, 1.0e12) {
     Some(v) => Some(v)
     None => {
@@ -1501,6 +1753,7 @@ fn w4_solve(
   }
 }
 
+///|
 fn fn_rate(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1542,7 +1795,9 @@ fn fn_rate(_ctx : Ctx, args : Array[Thunk]) -> Value {
       pv + n * p + fv
     } else {
       let q = 1.0 + r
-      pv * q.pow(n) + p * (if typ == 1 { q } else { 1.0 }) * (q.pow(n) - 1.0) / r + fv
+      pv * q.pow(n) +
+      p * (if typ == 1 { q } else { 1.0 }) * (q.pow(n) - 1.0) / r +
+      fv
     }
   }
   match w4_solve(f, guess, -0.999999999) {
@@ -1551,7 +1806,14 @@ fn fn_rate(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
-fn w4_balance(rate : Double, nper : Double, pv : Double, pmt : Double, k : Double) -> Double {
+///|
+fn w4_balance(
+  rate : Double,
+  nper : Double,
+  pv : Double,
+  pmt : Double,
+  k : Double,
+) -> Double {
   if rate == 0.0 {
     pv + pmt * k
   } else {
@@ -1560,15 +1822,18 @@ fn w4_balance(rate : Double, nper : Double, pv : Double, pmt : Double, k : Doubl
   }
 }
 
+///|
 fn fn_ipmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_amort(args, 0)
 }
 
+///|
 fn fn_ppmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_amort(args, 1)
 }
 
-fn w4_amort(args : Array[Thunk], principal : Int) -> Value {
+///|
+fn w4_amort(args : Array[Thunk], principal : Int32) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
@@ -1620,13 +1885,14 @@ fn w4_amort(args : Array[Thunk], principal : Int) -> Value {
   let k = per - 1.0
   let interest = -w4_balance(r, n, pv, pmt, k) * r
   let prin = pmt - interest
-  if (prin.abs() < 1.0e-10 * (1.0 + pmt.abs())) {
+  if prin.abs() < 1.0e-10 * (1.0 + pmt.abs()) {
     Value::Num(0.0)
   } else {
     w4_out(if principal == 1 { prin } else { interest })
   }
 }
 
+///|
 fn fn_ispmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1654,15 +1920,18 @@ fn fn_ispmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(-pv * r * (1.0 - per / n))
 }
 
+///|
 fn fn_cumipmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_cumulative(args, 0)
 }
 
+///|
 fn fn_cumprinc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_cumulative(args, 1)
 }
 
-fn w4_cumulative(args : Array[Thunk], want_principal : Int) -> Value {
+///|
+fn w4_cumulative(args : Array[Thunk], want_principal : Int32) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
@@ -1699,7 +1968,13 @@ fn w4_cumulative(args : Array[Thunk], want_principal : Int) -> Value {
   } else {
     0
   }
-  if r <= 0.0 || pv <= 0.0 || n <= 0.0 || start < 1 || end < start || end > n.trunc().to_int() || (typ != 0 && typ != 1) {
+  if r <= 0.0 ||
+    pv <= 0.0 ||
+    n <= 0.0 ||
+    start < 1 ||
+    end < start ||
+    end > n.trunc().to_int() ||
+    (typ != 0 && typ != 1) {
     return Value::Err(XlError::Num)
   }
   let pmt = match w4_pmt(r, n, pv, 0.0, typ) {
@@ -1713,7 +1988,11 @@ fn w4_cumulative(args : Array[Thunk], want_principal : Int) -> Value {
   w4_out(if want_principal == 1 { principal_paid } else { interest_paid })
 }
 
-fn w4_cashflow_cells(v : Value, ignore_text : Bool) -> Result[Array[Double], XlError] {
+///|
+fn w4_cashflow_cells(
+  v : Value,
+  ignore_text : Bool,
+) -> Result[Array[Double], XlError] {
   let out : Array[Double] = []
   let cells = match v {
     Range(r) => r.cells
@@ -1722,9 +2001,9 @@ fn w4_cashflow_cells(v : Value, ignore_text : Bool) -> Result[Array[Double], XlE
   for c in cells {
     match c {
       Num(d) => out.push(d)
-      Blank => out.push(0.0)
+      Blank => if v is Range(_) { () } else { out.push(0.0) }
       Bool(_) | Text(_) =>
-        if ignore_text && v is Range(_) {
+        if v is Range(_) && (ignore_text || c is Bool(_)) {
           ()
         } else {
           match to_number(c) {
@@ -1739,13 +2018,21 @@ fn w4_cashflow_cells(v : Value, ignore_text : Bool) -> Result[Array[Double], XlE
   Ok(out)
 }
 
-fn w4_cashflows(vals : Array[Value], from : Int, ignore_text : Bool) -> Result[Array[Double], XlError] {
+///|
+fn w4_cashflows(
+  vals : Array[Value],
+  from : Int32,
+  ignore_text : Bool,
+) -> Result[Array[Double], XlError] {
   let out : Array[Double] = []
   for i in from..<vals.length() {
     match vals[i] {
       Range(_) =>
         match w4_cashflow_cells(vals[i], ignore_text) {
-          Ok(xs) => for x in xs { out.push(x) }
+          Ok(xs) =>
+            for x in xs {
+              out.push(x)
+            }
           Err(e) => return Err(e)
         }
       Blank => out.push(0.0)
@@ -1759,6 +2046,7 @@ fn w4_cashflows(vals : Array[Value], from : Int, ignore_text : Bool) -> Result[A
   Ok(out)
 }
 
+///|
 fn fn_npv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1784,6 +2072,7 @@ fn fn_npv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(total)
 }
 
+///|
 fn w4_npv_rate(values : Array[Double], rate : Double) -> Double {
   let mut q = 1.0 + rate
   let mut total = 0.0
@@ -1794,6 +2083,7 @@ fn w4_npv_rate(values : Array[Double], rate : Double) -> Double {
   total
 }
 
+///|
 fn fn_irr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1817,8 +2107,12 @@ fn fn_irr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut pos = false
   let mut neg = false
   for c in cash {
-    if c > 0.0 { pos = true }
-    if c < 0.0 { neg = true }
+    if c > 0.0 {
+      pos = true
+    }
+    if c < 0.0 {
+      neg = true
+    }
   }
   if !pos || !neg {
     return Value::Err(XlError::Num)
@@ -1830,6 +2124,7 @@ fn fn_irr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_mirr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1870,11 +2165,12 @@ fn fn_mirr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(ratio.pow(1.0 / (n - 1).to_double()) - 1.0)
 }
 
+///|
 fn w4_x_cashflows(
   values : Value,
   dates : Value,
   text_error : XlError,
-) -> Result[(Array[Double], Array[Int]), XlError] {
+) -> Result[(Array[Double], Array[Int32]), XlError] {
   let vc = match values {
     Range(r) => r.cells
     _ => [scalarize(values)]
@@ -1887,7 +2183,7 @@ fn w4_x_cashflows(
     return Err(XlError::Num)
   }
   let amounts : Array[Double] = []
-  let serials : Array[Int] = []
+  let serials : Array[Int32] = []
   for i in 0..<vc.length() {
     let amount = match vc[i] {
       Num(d) => Ok(d)
@@ -1916,6 +2212,7 @@ fn w4_x_cashflows(
   Ok((amounts, serials))
 }
 
+///|
 fn fn_xnpv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1935,7 +2232,7 @@ fn fn_xnpv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let d0 = dates[0]
   let mut total = 0.0
   for i in 0..<cash.length() {
-    if dates[i] <= 0 {
+    if dates[i] <= 0 || dates[i] < d0 {
       return Value::Err(XlError::Num)
     }
     total += cash[i] / (1.0 + rate).pow((dates[i] - d0).to_double() / 365.0)
@@ -1943,6 +2240,7 @@ fn fn_xnpv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(total)
 }
 
+///|
 fn fn_xirr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1964,9 +2262,15 @@ fn fn_xirr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut neg = false
   let mut span = false
   for i in 0..<cash.length() {
-    if cash[i] > 0.0 { pos = true }
-    if cash[i] < 0.0 { neg = true }
-    if i > 0 && dates[i] != dates[0] { span = true }
+    if cash[i] > 0.0 {
+      pos = true
+    }
+    if cash[i] < 0.0 {
+      neg = true
+    }
+    if i > 0 && dates[i] != dates[0] {
+      span = true
+    }
   }
   if !pos || !neg || !span {
     return Value::Err(XlError::Num)
@@ -1985,6 +2289,7 @@ fn fn_xirr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_fvschedule(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -1993,6 +2298,16 @@ fn fn_fvschedule(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let principal = match w4_number_any(vals[0]) {
     Ok(v) => v
     Err(e) => return w4_err(e)
+  }
+  if vals[1] is Range(r) {
+    for c in r.cells {
+      if c is Bool(_) {
+        return Value::Err(XlError::Value)
+      }
+      if c is Err(e) {
+        return Value::Err(e)
+      }
+    }
   }
   let rates = match w4_cashflow_cells(vals[1], false) {
     Ok(v) => v
@@ -2005,6 +2320,7 @@ fn fn_fvschedule(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(total)
 }
 
+///|
 fn fn_effect(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2021,9 +2337,10 @@ fn fn_effect(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if r <= 0.0 || n < 1 {
     return Value::Err(XlError::Num)
   }
-  w4_out((1.0 + r / n.to_double()).pow(n.to_double()) - 1.0)
+  w4_out(w3_expm1(n.to_double() * w3_log1p(r / n.to_double())))
 }
 
+///|
 fn fn_nominal(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2043,6 +2360,7 @@ fn fn_nominal(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(n.to_double() * ((1.0 + r).pow(1.0 / n.to_double()) - 1.0))
 }
 
+///|
 fn fn_pduration(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2066,6 +2384,7 @@ fn fn_pduration(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(w3_ln(fv / pv) / w3_ln(1.0 + r))
 }
 
+///|
 fn fn_rri(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2092,14 +2411,17 @@ fn fn_rri(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out((fv / pv).pow(1.0 / n) - 1.0)
 }
 
+///|
 fn fn_dollarde(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_dollar_conversion(args, false)
 }
 
+///|
 fn fn_dollarfr(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_dollar_conversion(args, true)
 }
 
+///|
 fn w4_dollar_conversion(args : Array[Thunk], fractional : Bool) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2123,19 +2445,26 @@ fn w4_dollar_conversion(args : Array[Thunk], fractional : Bool) -> Value {
   let a = d.abs()
   let whole = a.trunc()
   let frac = a - whole
-  let units = if fractional {
-    round_excel(frac * f.to_double(), 0, 0)
-  } else {
-    (frac * f.to_double()).floor()
+  let mut digits = if f == 1 { 0 } else { 1 }
+  let mut place = 10
+  while place <= f {
+    digits += 1
+    place *= 10
   }
-  let result = whole + units / f.to_double()
-  if units == f.to_double() {
-    w4_out(sign * result)
+  let scale = 10.0.pow(digits.to_double())
+  let result = if fractional {
+    // The numerator is encoded in the decimal positions afforded by the
+    // denominator (for example 4/32 is written as the digits ".04").
+    whole + frac * f.to_double() / scale
   } else {
-    w4_out(sign * result)
+    // Decimal fractional digits are already an exact count of 1/f units;
+    // rounding the scaled fraction would double-round values such as .125/32.
+    whole + frac * scale / f.to_double()
   }
+  w4_out(sign * result)
 }
 
+///|
 fn fn_sln(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2159,6 +2488,7 @@ fn fn_sln(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out((cost - salvage) / life)
 }
 
+///|
 fn fn_syd(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2186,6 +2516,7 @@ fn fn_syd(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out((cost - salvage) * (life - per + 1.0) / (life * (life + 1.0) / 2.0))
 }
 
+///|
 fn fn_ddb(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2215,10 +2546,12 @@ fn fn_ddb(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Err(XlError::Num)
   }
   let rate = factor / life
+  let book = cost * (1.0 - rate).pow(per - 1.0)
   let dep = cost * rate * (1.0 - rate).pow(per - 1.0)
-  w4_out(if dep > cost - salvage { cost - salvage } else { dep })
+  w4_out(if dep > book - salvage { book - salvage } else { dep })
 }
 
+///|
 fn fn_db(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2244,57 +2577,44 @@ fn fn_db(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  if cost < 0.0 || salvage < 0.0 || life <= 0.0 || per < 1.0 || per > life || month <= 0.0 || month > 12.0 {
+  if cost < 0.0 ||
+    salvage < 0.0 ||
+    life <= 0.0 ||
+    per < 1.0 ||
+    per > life ||
+    month <= 0.0 ||
+    month > 12.0 {
     return Value::Err(XlError::Num)
   }
   if cost == 0.0 {
     return Value::Num(0.0)
   }
+  if salvage == 0.0 {
+    return Value::Num(if per.trunc() == 1.0 { cost } else { 0.0 })
+  }
   let rate = round_excel(1.0 - (salvage / cost).pow(1.0 / life), 3, 0)
-  let mut total = 0.0
-  let first = cost * rate * month / 12.0
-  if first > cost - salvage {
-    total = cost - salvage
-  } else {
-    total = first
-  }
-  let mut i = 1.0
-  while i < per {
-    let dep = (cost - total) * rate
-    if dep > cost - salvage - total {
-      total = cost - salvage
-    } else {
-      total += dep
+  let period = per.trunc()
+  let months = month.trunc()
+  let cap = cost - salvage
+  fn accumulate(upto : Double) -> Double {
+    let mut total = 0.0
+    if upto >= 1.0 {
+      total = cost * rate * months / 12.0
+      if total > cap {
+        total = cap
+      }
+      let mut i = 1
+      while i < upto.to_int() && total < cap {
+        total += (cost - total) * rate
+        i += 1
+      }
     }
-    i += 1.0
+    total
   }
-  w4_out(if per == 1.0 { first } else { total - (if per > 1.5 { w4_db_previous(cost, salvage, life, per - 1.0, month, rate) } else { first }) })
+  w4_out(accumulate(period) - accumulate(period - 1.0))
 }
 
-fn w4_db_previous(
-  cost : Double,
-  salvage : Double,
-  life : Double,
-  per : Double,
-  month : Double,
-  rate : Double,
-) -> Double {
-  let mut total = cost * rate * month / 12.0
-  if total > cost - salvage {
-    return cost - salvage
-  }
-  let mut i = 1.0
-  while i < per - 1.0 {
-    let dep = (cost - total) * rate
-    if dep > cost - salvage - total {
-      return cost - salvage
-    }
-    total += dep
-    i += 1.0
-  }
-  total
-}
-
+///|
 fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2332,11 +2652,20 @@ fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     false
   }
-  if cost < 0.0 || salvage < 0.0 || salvage > cost || life <= 0.0 || start < 0.0 || end < start || end > life {
+  if cost < 0.0 ||
+    salvage < 0.0 ||
+    salvage > cost ||
+    life <= 0.0 ||
+    start < 0.0 ||
+    end < start ||
+    end > life {
     return Value::Err(XlError::Num)
   }
   if cost == 0.0 {
     return Value::Num(0.0)
+  }
+  if factor == 0.0 {
+    return w4_out((cost - salvage) * (end - start) / life)
   }
   let rate = factor / life
   let mut book = cost
@@ -2344,7 +2673,11 @@ fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut switched = false
   while t < start - 1.0e-12 {
     let dt = if t + 1.0 < start { 1.0 } else { start - t }
-    let dep = if book * rate * dt > book - salvage { book - salvage } else { book * rate * dt }
+    let dep = if book * rate * dt > book - salvage {
+      book - salvage
+    } else {
+      book * rate * dt
+    }
     book -= dep
     t += dt
   }
@@ -2355,7 +2688,11 @@ fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
     let sl = (book - salvage) / (life - t) * dt
     let dep = if !no_switch && !switched && sl >= ddb {
       switched = true
-      if sl > book - salvage { book - salvage } else { sl }
+      if sl > book - salvage {
+        book - salvage
+      } else {
+        sl
+      }
     } else if ddb > book - salvage {
       book - salvage
     } else {
@@ -2367,6 +2704,7 @@ fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(initial - book)
 }
 
+///|
 fn fn_amorlinc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2404,17 +2742,28 @@ fn fn_amorlinc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     0
   }
-  if cost <= 0.0 || salvage < 0.0 || salvage > cost || first < purchased || per < 0 || rate <= 0.0 || (basis != 0 && basis != 1 && basis != 3 && basis != 4) {
+  if cost <= 0.0 ||
+    salvage < 0.0 ||
+    salvage > cost ||
+    first < purchased ||
+    per < 0 ||
+    rate <= 0.0 ||
+    (basis != 0 && basis != 1 && basis != 3 && basis != 4) {
     return Value::Err(XlError::Num)
   }
   if per == 0 {
-    let frac = if first == purchased { 1.0 } else { w4_yearfrac(purchased, first, basis) }
+    let frac = if first == purchased {
+      1.0
+    } else {
+      w4_yearfrac(purchased, first, basis)
+    }
     return w4_out(cost * rate * frac)
   }
   let dep = cost * rate
   w4_out(if dep > cost - salvage { cost - salvage } else { dep })
 }
 
+///|
 fn fn_amordegrc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2452,7 +2801,12 @@ fn fn_amordegrc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     0
   }
-  if cost < salvage || salvage < 0.0 || first < purchased || per < 0 || rate <= 0.0 || (basis != 0 && basis != 1 && basis != 3 && basis != 4) {
+  if cost < salvage ||
+    salvage < 0.0 ||
+    first < purchased ||
+    per < 0 ||
+    rate <= 0.0 ||
+    (basis != 0 && basis != 1 && basis != 3 && basis != 4) {
     return Value::Err(XlError::Num)
   }
   if cost == salvage {
@@ -2463,9 +2817,21 @@ fn fn_amordegrc(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Num(0.0)
   }
   let coeff = if life <= 4 { 1.5 } else if life <= 6 { 2.0 } else { 2.5 }
-  let frac = if first == purchased { 1.0 } else { w4_yearfrac(purchased, first, basis) }
+  let frac = if first == purchased {
+    1.0
+  } else {
+    w4_yearfrac(purchased, first, basis)
+  }
   let cap = cost - salvage
-  let mut dep = round_excel(if frac * coeff * cost * rate < cap { frac * coeff * cost * rate } else { cap }, 0, 0)
+  let mut dep = round_excel(
+    if frac * coeff * cost * rate < cap {
+      frac * coeff * cost * rate
+    } else {
+      cap
+    },
+    0,
+    0,
+  )
   let mut total = 0.0
   if per == 0 {
     return w4_out(dep)
@@ -2484,28 +2850,38 @@ fn fn_amordegrc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(round_excel(dep, 0, 0))
 }
 
+///|
 struct W4Bond {
-  pcd : Int
-  ncd : Int
-  n : Int
+  pcd : Int32
+  ncd : Int32
+  n : Int32
   e : Double
   dsc : Double
   accrued_days : Double
 }
 
+///|
 fn w4_bond_context(
-  s : Int,
-  m : Int,
-  f : Int,
-  b : Int,
+  s : Int32,
+  m : Int32,
+  f : Int32,
+  b : Int32,
 ) -> Result[W4Bond, XlError] {
   match w4_coupon_values(s, m, f, b) {
-    Ok((pcd, ncd, n, e, dsc, a)) => Ok({ pcd, ncd, n, e, dsc, accrued_days: a })
+    Ok((pcd, ncd, n, e, dsc, a)) =>
+      Ok({ pcd, ncd, n, e, dsc, accrued_days: a, })
     Err(e) => Err(e)
   }
 }
 
-fn w4_bond_price(bond : W4Bond, coupon : Double, yld : Double, redemption : Double, frequency : Int) -> Double {
+///|
+fn w4_bond_price(
+  bond : W4Bond,
+  coupon : Double,
+  yld : Double,
+  redemption : Double,
+  frequency : Int32,
+) -> Double {
   let q = 1.0 + yld / frequency.to_double()
   let c = 100.0 * coupon / frequency.to_double()
   let y = bond.dsc / bond.e
@@ -2517,12 +2893,13 @@ fn w4_bond_price(bond : W4Bond, coupon : Double, yld : Double, redemption : Doub
   price
 }
 
+///|
 fn w4_bond_duration(
   bond : W4Bond,
   coupon : Double,
   yld : Double,
   redemption : Double,
-  frequency : Int,
+  frequency : Int32,
   modified : Bool,
 ) -> Double {
   let q = 1.0 + yld / frequency.to_double()
@@ -2538,12 +2915,17 @@ fn w4_bond_duration(
     weighted += exponent / frequency.to_double() * pv
   }
   let d = weighted / dirty
-  if modified { d / q } else { d }
+  if modified {
+    d / q
+  } else {
+    d
+  }
 }
 
+///|
 fn w4_bond_args(
   vals : Array[Value],
-) -> Result[(Int, Int, Double, Double, Double, Int, Int), XlError] {
+) -> Result[(Int32, Int32, Double, Double, Double, Int32, Int32), XlError] {
   let s = match w4_date(vals[0]) {
     Ok(v) => v
     Err(e) => return Err(e)
@@ -2590,6 +2972,7 @@ fn w4_bond_args(
   Ok((s, m, coupon, yld, red, f, b))
 }
 
+///|
 fn fn_price(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2606,6 +2989,7 @@ fn fn_price(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(w4_bond_price(bond, c, y, red, f))
 }
 
+///|
 fn fn_yield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2657,14 +3041,17 @@ fn fn_yield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_duration(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_duration(args, false)
 }
 
+///|
 fn fn_mduration(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_duration(args, true)
 }
 
+///|
 fn w4_duration(args : Array[Thunk], modified : Bool) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2681,7 +3068,12 @@ fn w4_duration(args : Array[Thunk], modified : Bool) -> Value {
   w4_out(w4_bond_duration(bond, c, y, red, f, modified))
 }
 
-fn w4_forward_coupon_count(first : Int, maturity : Int, frequency : Int) -> Int? {
+///|
+fn w4_forward_coupon_count(
+  first : Int32,
+  maturity : Int32,
+  frequency : Int32,
+) -> Int32? {
   let step = 12 / frequency
   let mut d = first
   let mut n = 1
@@ -2700,19 +3092,24 @@ fn w4_forward_coupon_count(first : Int, maturity : Int, frequency : Int) -> Int?
       return None
     }
   }
-  if d == maturity { Some(n) } else { None }
+  if d == maturity {
+    Some(n)
+  } else {
+    None
+  }
 }
 
+///|
 fn w4_oddf_price(
-  s : Int,
-  m : Int,
-  issue : Int,
-  first : Int,
+  s : Int32,
+  m : Int32,
+  issue : Int32,
+  first : Int32,
   coupon : Double,
   yld : Double,
   redemption : Double,
-  f : Int,
-  b : Int,
+  f : Int32,
+  b : Int32,
 ) -> Double? {
   let prev = match w4_add_months(first, -(12 / f)) {
     Ok(v) => v
@@ -2747,7 +3144,11 @@ fn w4_oddf_price(
         Err(_) => return None
       }
       let nl = if b == 1 { w4_day_count(start, end, b) } else { e }
-      let dci = if start <= issue && issue < end { w4_day_count(issue, end, b) } else { nl }
+      let dci = if start <= issue && issue < end {
+        w4_day_count(issue, end, b)
+      } else {
+        nl
+      }
       let lo = if start > issue { start } else { issue }
       let hi = if end < s { end } else { s }
       let ai = if hi > lo { w4_day_count(lo, hi, b) } else { 0.0 }
@@ -2755,7 +3156,9 @@ fn w4_oddf_price(
       anl += ai / nl
       end = start
       steps += 1
-      if steps > 100000 { return None }
+      if steps > 100000 {
+        return None
+      }
     }
     let (pcd, ncd) = match w4_coupon_pair(s, first, f) {
       Some(v) => v
@@ -2786,6 +3189,7 @@ fn w4_oddf_price(
   }
 }
 
+///|
 fn fn_oddfprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2831,7 +3235,10 @@ fn fn_oddfprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     0
   }
-  if !(m > first && first > s && s > issue) || coupon < 0.0 || yld < 0.0 || red <= 0.0 {
+  if !(m > first && first > s && s > issue) ||
+    coupon < 0.0 ||
+    yld < 0.0 ||
+    red <= 0.0 {
     return Value::Err(XlError::Num)
   }
   match w4_oddf_price(s, m, issue, first, coupon, yld, red, f, b) {
@@ -2840,6 +3247,7 @@ fn fn_oddfprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn fn_oddfyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2885,7 +3293,10 @@ fn fn_oddfyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     0
   }
-  if !(m > first && first > s && s > issue) || coupon < 0.0 || price <= 0.0 || red <= 0.0 {
+  if !(m > first && first > s && s > issue) ||
+    coupon < 0.0 ||
+    price <= 0.0 ||
+    red <= 0.0 {
     return Value::Err(XlError::Num)
   }
   let func = y => {
@@ -2900,11 +3311,12 @@ fn fn_oddfyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
+///|
 fn w4_oddl_components(
-  s : Int,
-  m : Int,
-  last : Int,
-  b : Int,
+  s : Int32,
+  m : Int32,
+  last : Int32,
+  b : Int32,
 ) -> (Double, Double, Double)? {
   if !(m > s && s > last) {
     return None
@@ -2915,6 +3327,7 @@ fn w4_oddl_components(
   Some((dc, ds, ai))
 }
 
+///|
 fn fn_oddlprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2966,6 +3379,7 @@ fn fn_oddlprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out((red + 100.0 * dc * coupon) / (ds * yld + 1.0) - 100.0 * ai * coupon)
 }
 
+///|
 fn fn_oddlyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3021,9 +3435,10 @@ fn fn_oddlyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(((red + 100.0 * dc * coupon) / denom - 1.0) / ds)
 }
 
+///|
 fn w4_discount_args(
   vals : Array[Value],
-) -> Result[(Int, Int, Double, Double, Int), XlError] {
+) -> Result[(Int32, Int32, Double, Double, Int32), XlError] {
   let s = match w4_date(vals[0]) {
     Ok(v) => v
     Err(e) => return Err(e)
@@ -3054,6 +3469,7 @@ fn w4_discount_args(
   Ok((s, m, x, red, b))
 }
 
+///|
 fn fn_pricedisc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3066,9 +3482,12 @@ fn fn_pricedisc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if rate <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  w4_out(red * (1.0 - rate * w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)))
+  w4_out(
+    red * (1.0 - rate * w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)),
+  )
 }
 
+///|
 fn fn_disc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3081,9 +3500,12 @@ fn fn_disc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if price <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  w4_out((red - price) / red / (w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)))
+  w4_out(
+    (red - price) / red / (w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)),
+  )
 }
 
+///|
 fn fn_yielddisc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3096,9 +3518,12 @@ fn fn_yielddisc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if price <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  w4_out((red / price - 1.0) / w4_day_count(s, m, b) * w4_basis_year_days(s, m, b))
+  w4_out(
+    (red / price - 1.0) / w4_day_count(s, m, b) * w4_basis_year_days(s, m, b),
+  )
 }
 
+///|
 fn fn_intrate(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3111,31 +3536,38 @@ fn fn_intrate(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if investment <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  w4_out((redemption - investment) / investment / (w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)))
+  w4_out(
+    (redemption - investment) /
+    investment /
+    (w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)),
+  )
 }
 
+///|
 fn fn_received(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let (s, m, discount, investment, b) = match w4_discount_args(vals) {
+  let (s, m, investment, discount, b) = match w4_discount_args(vals) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
   if discount <= 0.0 || investment <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  let denom = 1.0 - discount * w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)
+  let denom = 1.0 -
+    discount * w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)
   if denom <= 0.0 {
     return Value::Err(XlError::Num)
   }
   w4_out(investment / denom)
 }
 
+///|
 fn w4_mat_args(
   vals : Array[Value],
-) -> Result[(Int, Int, Int, Double, Double, Int), XlError] {
+) -> Result[(Int32, Int32, Int32, Double, Double, Int32), XlError] {
   let s = match w4_date(vals[0]) {
     Ok(v) => v
     Err(e) => return Err(e)
@@ -3170,6 +3602,7 @@ fn w4_mat_args(
   Ok((s, m, issue, rate, yld, b))
 }
 
+///|
 fn fn_pricemat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3187,6 +3620,7 @@ fn fn_pricemat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(price - a / denom * rate * 100.0)
 }
 
+///|
 fn fn_yieldmat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3233,7 +3667,10 @@ fn fn_yieldmat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out(((1.0 + rate * yim) / denom - 1.0) / ysm)
 }
 
-fn w4_tbill_args(vals : Array[Value]) -> Result[(Int, Int, Double), XlError] {
+///|
+fn w4_tbill_args(
+  vals : Array[Value],
+) -> Result[(Int32, Int32, Double), XlError] {
   let s = match w4_date(vals[0]) {
     Ok(v) => v
     Err(e) => return Err(e)
@@ -3253,6 +3690,7 @@ fn w4_tbill_args(vals : Array[Value]) -> Result[(Int, Int, Double), XlError] {
   Ok((s, m, x))
 }
 
+///|
 fn fn_tbillprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3266,9 +3704,14 @@ fn fn_tbillprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Err(XlError::Num)
   }
   let price = 100.0 * (1.0 - rate * (m - s).to_double() / 360.0)
-  if price <= 0.0 { Value::Err(XlError::Num) } else { w4_out(price) }
+  if price <= 0.0 {
+    Value::Err(XlError::Num)
+  } else {
+    w4_out(price)
+  }
 }
 
+///|
 fn fn_tbillyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3284,6 +3727,7 @@ fn fn_tbillyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_out((100.0 - price) / price * 360.0 / (m - s).to_double())
 }
 
+///|
 fn fn_tbilleq(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -3305,7 +3749,12 @@ fn fn_tbilleq(_ctx : Ctx, args : Array[Thunk]) -> Value {
       return Value::Err(XlError::Num)
     }
     let v = days / 365.0
-    let root = ((v * v - (2.0 * v - 1.0) * (1.0 - 100.0 / price)).sqrt() - v) / (v - 0.5)
-    if root < 0.0 { Value::Err(XlError::Num) } else { w4_out(root) }
+    let root = ((v * v - (2.0 * v - 1.0) * (1.0 - 100.0 / price)).sqrt() - v) /
+      (v - 0.5)
+    if root < 0.0 {
+      Value::Err(XlError::Num)
+    } else {
+      w4_out(root)
+    }
   }
 }

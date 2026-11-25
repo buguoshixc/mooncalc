@@ -161,6 +161,7 @@ fn callback_inputs(ctx : Ctx, args : Array[Thunk]) -> (Value, Array[Value])? {
   Some((callable, vals))
 }
 
+///|
 fn callback_scalar(value : Value) -> Value {
   match scalarize(value) {
     Range(_) | Callable(_) | Omitted => Value::Err(XlError::Calc)
@@ -189,6 +190,9 @@ fn fn_map(ctx : Ctx, args : Array[Thunk]) -> Value {
       out_cols = r.cols
     }
   }
+  if out_rows <= 0 || out_cols <= 0 || out_rows > sequence_max_cells / out_cols {
+    return Value::Err(XlError::Value)
+  }
   let cells : Array[Value] = []
   for row in 0..<out_rows {
     for col in 0..<out_cols {
@@ -202,7 +206,9 @@ fn fn_map(ctx : Ctx, args : Array[Thunk]) -> Value {
           values.push(Value::Err(XlError::NA))
         }
       }
-      cells.push(callback_scalar(invoke_values(ctx, callable, values, false, false)))
+      cells.push(
+        callback_scalar(invoke_values(ctx, callable, values, false, false)),
+      )
     }
   }
   Value::Range(RangeValue::array(out_rows, out_cols, cells))
@@ -284,13 +290,17 @@ fn fn_makearray(ctx : Ctx, args : Array[Thunk]) -> Value {
   let cells : Array[Value] = []
   for row in 1..<=rows {
     for col in 1..<=cols {
-      cells.push(callback_scalar(invoke_values(
-        ctx,
-        callable,
-        [Value::Num(row.to_double()), Value::Num(col.to_double())],
-        false,
-        false,
-      )))
+      cells.push(
+        callback_scalar(
+          invoke_values(
+            ctx,
+            callable,
+            [Value::Num(row.to_double()), Value::Num(col.to_double())],
+            false,
+            false,
+          ),
+        ),
+      )
     }
   }
   Value::Range(RangeValue::array(rows, cols, cells))
@@ -312,13 +322,17 @@ fn fn_byrow(ctx : Ctx, args : Array[Thunk]) -> Value {
     for col in 0..<array.cols {
       line.push(array.cells[row * array.cols + col])
     }
-    cells.push(callback_scalar(invoke_values(
-      ctx,
-      callable,
-      [Value::Range(RangeValue::array(1, array.cols, line))],
-      false,
-      false,
-    )))
+    cells.push(
+      callback_scalar(
+        invoke_values(
+          ctx,
+          callable,
+          [Value::Range(RangeValue::array(1, array.cols, line))],
+          false,
+          false,
+        ),
+      ),
+    )
   }
   Value::Range(RangeValue::array(array.rows, 1, cells))
 }
@@ -339,13 +353,17 @@ fn fn_bycol(ctx : Ctx, args : Array[Thunk]) -> Value {
     for row in 0..<array.rows {
       line.push(array.cells[row * array.cols + col])
     }
-    cells.push(callback_scalar(invoke_values(
-      ctx,
-      callable,
-      [Value::Range(RangeValue::array(array.rows, 1, line))],
-      false,
-      false,
-    )))
+    cells.push(
+      callback_scalar(
+        invoke_values(
+          ctx,
+          callable,
+          [Value::Range(RangeValue::array(array.rows, 1, line))],
+          false,
+          false,
+        ),
+      ),
+    )
   }
   Value::Range(RangeValue::array(1, array.cols, cells))
 }

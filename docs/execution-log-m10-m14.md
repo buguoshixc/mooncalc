@@ -178,3 +178,28 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
 - TINV 补充探针显示有效形式 `=TINV` 返回 `#NAME?`，目录修正为未注册，M10 分母由 440 调整为 **439**。
 - 14 个离线宿主依赖函数按 [ADR 0012](adr/0012-offline-host-function-degradation.md) 书面降级；ENCODEURL/FILTERXML/HYPERLINK 保持本地实现。
 - 证据检查点本地提交：`c661362`（`test(corpus): collect M10 real-Excel wave evidence`）。
+
+## 2026-11-25 附录 C 修复会话：R0 保全与审计基线
+
+- 计划文档先行提交 `38adcbf`（`docs: add appendix C remediation plan (audit baseline)`）。
+- 工作区 73 个真实 WIP 文件原样保全为 `27d3e1b`（`wip: preserve M10 W1-W6 implementation (gate red)`），共 21,309 行新增、871 行删除；`.qoder/` 明确排除并加入 `.gitignore`。该提交是恢复点，不是通过检查点。
+- 未使用 reset/clean/checkout；旧 11 个答案键文件未改。当前 main 起点为 `27d3e1b`，其父提交为 `dcb31f1`。
+- COM 预检通过：Excel `Application.Version=16.0`、`Build=20625`，与 ADR 0010 钉死标准一致。
+- 带 `ulimit -v 4000000` 与 `timeout 300` 的全量基线在 `w1-w1-areas-010` 物化全网格后 SIGSEGV（exit 139），与独立审计一致；未写入库 `real.json`。
+- 用 `_build/r0-batches/<batch>` 单文件隔离目录逐批复跑：旧 11 批、dynamic、m11、w2、w5 全部通过；w1 SIGSEGV；w4 SIGABRT；w3 **2,224/2,614（390 失败）**；w6 **718/769（51 失败）**。报告留在 `_build/r0-*.json`，不作为权威入库报告。
+- R1 起点崩溃项：AREAS 全网格/整行、ISOWEEKNUM serial 0、CHOOSECOLS/CHOOSEROWS 负索引；另有 `w1_test.mbt` 的 `println` 违反零 IO 守卫。
+
+### R1 解除崩溃后的新增归因
+
+- AREAS 改为引用几何/并集元数据计数；ISOWEEKNUM serial 0 回到 1900-01-00 的 ISO 周 52；
+  CHOOSE 负索引测试 Helper 的 D4 锚点坐标已修正，并补极值回归。
+- 引用元数据模式揭示并修复 ROWS/COLUMNS 对空 cells 几何的 panic；`D4#` 在元数据模式保留真实 spill 尺寸。
+- 删除 W3 AGGREGATE 调试 `println`；当前 `src/` 零 IO 守卫扫描无命中。
+- 崩溃移除后，W1 另有 159 条、W4 另有 317 条历史半成品失败，不能按“仅 w3/w6 失败”假设收口；
+  R1 门禁因此包含这些已暴露语义修复，R2 继续逐键归因。
+- W3 已收口 ERF/ERFC/PRECISE、AGGREGATE 14–19 与数组形式、COMBINA 引用标量化、ODD/EVEN、
+  SQRTPI、SUMX2*、DEC/BIN/OCT/HEX 边界；W6 稳定分母 766/766。
+- W1 已修复 beta/Student 正则化、F 分布、LINEST/LOGEST 系数顺序/常量项/统计形状、
+  XMATCH/LOOKUP/FREQUENCY/MINA/KURT/Z.TEST 等；ETS 按固定候选表与谱检测实现中。
+- 新增宿主侧契约：WEBSERVICE URL 响应映射、GETPIVOTDATA 透视缓存注入；codec/CLI/wasm
+  共用网格 JSON，增量服务快照深度复制后变更触发全量回退。

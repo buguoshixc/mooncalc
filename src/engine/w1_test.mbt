@@ -47,15 +47,9 @@ fn w1_test_close(actual : Value, expected : Double) -> Unit raise {
         2.0e-12
       }
       let close = (d - expected).abs() <= tolerance
-      if !close {
-        println("W1 numeric mismatch: expected \{expected}, got \{d}")
-      }
       assert_true(close, msg="expected ~\{expected}, got \{d}")
     }
-    _ => {
-      println("W1 expected number, got \{actual}")
-      panic()
-    }
+    _ => assert_true(false, msg="expected number, got \{actual}")
   }
 }
 
@@ -109,6 +103,14 @@ test "W1 distribution densities and cumulative probabilities" {
       w1_test_n(5),
     ]),
     0.8033426667000001,
+  )
+  w1_test_close(
+    w1_test_call("fn_binom_dist_range", [
+      w1_test_n(10),
+      w1_test_n(0.3),
+      w1_test_n(2),
+    ]),
+    0.23347444050000005,
   )
   w1_test_close(
     w1_test_call("fn_chisq_dist", [
@@ -429,9 +431,6 @@ test "W1 conditional aggregates and order statistics" {
 ///|
 test "W1 lookup modes and approximate lookup" {
   let values = w1_test_range([10, 20, 20, 30, 40])
-  println(w1_test_call("fn_xmatch", [w1_test_n(25), values, w1_test_n(1)]))
-  println(w1_test_call("fn_xmatch", [w1_test_n(25), values, w1_test_n(-1)]))
-  println(w1_test_call("fn_xmatch", [w1_test_n(35), values, w1_test_n(1), w1_test_n(2)]))
   w1_test_close(
     w1_test_call("fn_xmatch", [w1_test_n(25), values, w1_test_n(1)]),
     4.0,
@@ -521,6 +520,10 @@ test "W1 paired regression and forecasting" {
     }
     _ => panic()
   }
+  assert_eq(
+    w1_test_call("fn_growth", [w1_test_range([1, 2]), w1_test_range([1, 2, 3])]),
+    Value::Err(XlError::NA),
+  )
 }
 
 ///|
@@ -625,4 +628,206 @@ test "W1 probability test and standard error" {
     ]),
   )
   w1_test_close(w1_test_call("fn_chisq_test", [a, b]), 0.29184054514378854)
+}
+
+///|
+test "W1 R1 coercion and boundary regressions" {
+  w1_test_close(w1_test_call("fn_vara", [w1_test_range([1, 2, 3, 4, 5])]), 2.5)
+  w1_test_close(
+    w1_test_call("fn_stdevpa", [w1_test_range([1, 2, 3, 4, 5])]),
+    1.4142135623730951,
+  )
+  assert_eq(
+    w1_test_call("fn_mina", [
+      Value::Range(RangeValue::array(2, 1, [Value::Text(""), w1_test_n(3)])),
+    ]),
+    Value::Num(0.0),
+  )
+  assert_eq(
+    w1_test_call("fn_address", [w1_test_n(2), w1_test_n(3), w1_test_n(2)]),
+    Value::Text("C$2"),
+  )
+  assert_eq(
+    w1_test_call("fn_address", [w1_test_n(2), w1_test_n(3), w1_test_n(3)]),
+    Value::Text("$C2"),
+  )
+  assert_eq(
+    w1_test_call("fn_binom_dist_range", [
+      w1_test_n(0),
+      w1_test_n(0.3),
+      w1_test_n(2),
+      w1_test_n(5),
+    ]),
+    Value::Err(XlError::Num),
+  )
+  w1_test_close(
+    w1_test_call("fn_binom_dist_range", [
+      w1_test_n(10),
+      w1_test_n(0.3),
+      w1_test_n(2),
+    ]),
+    0.23347444050000005,
+  )
+  assert_eq(
+    w1_test_call("fn_t_inv_2t", [w1_test_n(0), w1_test_n(5)]),
+    Value::Err(XlError::Num),
+  )
+  w1_test_close(w1_test_call("fn_t_inv_2t", [w1_test_n(1), w1_test_n(5)]), 0.0)
+  w1_test_close(w1_test_call("fn_t_inv", [w1_test_n(0.5), w1_test_n(5)]), 0.0)
+  w1_test_close(
+    w1_test_call("fn_t_dist_rt", [w1_test_n(-1), w1_test_n(5)]),
+    0.8183912661754387,
+  )
+  w1_test_close(
+    w1_test_call("fn_gammaln", [w1_test_n(1.0E-100)]),
+    230.25850929940458,
+  )
+  w1_test_close(w1_test_call("fn_gamma", [w1_test_n(1.0E-100)]), 1.0E100)
+  w1_test_close(
+    w1_test_call("fn_gauss", [w1_test_n(1.0E-100)]),
+    3.9894228040143276E-101,
+  )
+  w1_test_close(w1_test_call("fn_fisherinv", [w1_test_n(1.0E100)]), 1.0)
+  w1_test_close(
+    w1_test_call("fn_chisq_dist", [
+      w1_test_n(5),
+      w1_test_n(8),
+      Value::Bool(false),
+    ]),
+    0.10688150862486821,
+  )
+  w1_test_close(
+    w1_test_call("fn_f_dist", [
+      w1_test_n(1),
+      w1_test_n(8),
+      w1_test_n(10),
+      Value::Bool(false),
+    ]),
+    0.5781831533437561,
+  )
+  w1_test_close(
+    w1_test_call("fn_large", [w1_test_range([1, 2, 3, 4, 5]), w1_test_n(2.9)]),
+    3.0,
+  )
+  assert_eq(
+    w1_test_call("fn_mode_sngl", [
+      Value::Range(
+        RangeValue::array(1, 5, [
+          w1_test_n(2),
+          w1_test_n(1),
+          w1_test_n(2),
+          w1_test_n(3),
+          w1_test_n(1),
+        ]),
+      ),
+    ]),
+    Value::Num(2.0),
+  )
+  assert_eq(
+    w1_test_call("fn_z_test", [w1_test_range([1, 2, 3, 4, 5]), w1_test_n(3)]),
+    Value::Num(0.5),
+  )
+}
+
+///|
+test "W1 R1 regression lookup and frequency regressions" {
+  w1_test_close(
+    w1_test_call("fn_linest", [
+      w1_test_range([3, 5, 7, 9]),
+      w1_test_range([1, 2, 3, 4]),
+      w1_test_n(0),
+      Value::Bool(false),
+    ]),
+    2.3333333333333335,
+  )
+  w1_test_close(
+    w1_test_call("fn_slope", [
+      w1_test_range([2, 2, 2, 2]),
+      w1_test_range([3, 5, 7, 9]),
+    ]),
+    0.0,
+  )
+  w1_test_close(
+    w1_test_call("fn_intercept", [
+      w1_test_range([2, 2, 2, 2]),
+      w1_test_range([3, 5, 7, 9]),
+    ]),
+    2.0,
+  )
+  w1_test_close(
+    w1_test_call("fn_steyx", [
+      w1_test_range([2, 2, 2, 2]),
+      w1_test_range([3, 5, 7, 9]),
+    ]),
+    0.0,
+  )
+  assert_eq(
+    w1_test_call("fn_lookup", [
+      Value::Text("twenty"),
+      w1_test_range([10, 20, 30, 40]),
+      Value::Range(
+        RangeValue::array(4, 1, [
+          Value::Text("ten"),
+          Value::Text("twenty"),
+          Value::Text("thirty"),
+          Value::Text("forty"),
+        ]),
+      ),
+    ]),
+    Value::Err(XlError::NA),
+  )
+  assert_eq(
+    w1_test_call("fn_lookup", [
+      w1_test_n(20),
+      w1_test_range([10, 20, 15, 40]),
+      Value::Range(
+        RangeValue::array(4, 1, [
+          Value::Text("ten"),
+          Value::Text("twenty"),
+          Value::Text("thirty"),
+          Value::Text("forty"),
+        ]),
+      ),
+    ]),
+    Value::Text("twenty"),
+  )
+  w1_test_close(
+    w1_test_call("fn_xmatch", [
+      w1_test_n(20),
+      w1_test_range([10, 20, 20, 30, 40]),
+      w1_test_n(0),
+      w1_test_n(-1),
+    ]),
+    3.0,
+  )
+  match
+    w1_test_call("fn_frequency", [
+      w1_test_range([1, 2, 3, 4]),
+      w1_test_range([4, 2]),
+    ]) {
+    Value::Range(r) =>
+      assert_eq(r.cells, [Value::Num(2), Value::Num(2), Value::Num(0)])
+    _ => panic()
+  }
+  match
+    w1_test_call("fn_growth", [
+      w1_test_range([2, 4, 8, 16]),
+      w1_test_range([1, 2, 3, 4]),
+    ]) {
+    Value::Range(r) => {
+      w1_test_close(r.cells[0], 1.9999999999999996)
+      w1_test_close(r.cells[3], 15.999999999999995)
+    }
+    _ => panic()
+  }
+  w1_test_close(
+    w1_test_call("fn_hypgeom_dist", [
+      w1_test_n(20),
+      w1_test_n(5),
+      w1_test_n(10),
+      w1_test_n(20),
+      Value::Bool(true),
+    ]),
+    1.0,
+  )
 }

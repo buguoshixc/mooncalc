@@ -20,6 +20,7 @@ pub struct RecalcState {
   priv mut sheet_order : Array[String]
   priv mut date1904 : Bool
   priv mut reference_style : String
+  priv mut host_services : HostServices?
 }
 
 ///|
@@ -40,6 +41,7 @@ pub fn recalc_init(
     sheet_order: [],
     date1904: false,
     reference_style: "a1",
+    host_services: None,
   }
   let out = full_rebuild(state, grid, options)
   (state, out)
@@ -80,7 +82,8 @@ pub fn recalc_update_report(
   if !same_names(state.names, grid.names) ||
     !same_sheet_order(state.sheet_order, grid.sheet_order) ||
     state.date1904 != grid.date1904 ||
-    state.reference_style != grid.reference_style {
+    state.reference_style != grid.reference_style ||
+    state.host_services != grid.host_services {
     return full_with_report(state, grid, options)
   }
   if state.has_cycle || state.range_fallback {
@@ -201,6 +204,7 @@ fn full_rebuild(
   state.sheet_order = grid.sheet_order.copy()
   state.date1904 = grid.date1904
   state.reference_style = grid.reference_style
+  state.host_services = copy_host_services(grid.host_services)
   state.circular.clear()
   state.has_cycle = false
   for key, o in out.cells {

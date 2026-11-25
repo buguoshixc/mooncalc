@@ -6,13 +6,19 @@
 let w6_tiny : Double = 1.0e-300
 
 ///|
-let w6_eps : Double = 3.0e-15
+let w6_eps : Double = 1.0e-16
 
 ///|
 let w6_pi : Double = 3.141592653589793238462643383279502884
 
 ///|
 let w6_ln2 : Double = 0.693147180559945309417232121458176568
+
+///|
+let w6_ln2_hi : Double = 6.93147180369123816490e-01
+
+///|
+let w6_ln2_lo : Double = 1.90821492927058770002e-10
 
 // The engine package intentionally has no @math dependency. These range-
 // reduced elementary functions keep W6 portable to both native and wasm-gc.
@@ -29,7 +35,7 @@ fn w6_exp(x : Double) -> Double {
     return 0.0
   }
   let n = (x / w6_ln2).round().to_int()
-  let r = x - n.to_double() * w6_ln2
+  let r = x - n.to_double() * w6_ln2_hi - n.to_double() * w6_ln2_lo
   let mut term = 1.0
   let mut sum = 1.0
   for k in 1..<45 {
@@ -218,11 +224,23 @@ fn w6_log_choose(n : Int32, k : Int32) -> Double {
     return w6_ln(0.0)
   }
   let kk = if k < n - k { k } else { n - k }
-  let mut out = 0.0
+  let mut choose = 1.0
   for i in 0..<kk {
-    out = out + w6_ln((n - i).to_double()) - w6_ln((i + 1).to_double())
+    choose = choose * (n - i).to_double() / (i + 1).to_double()
   }
-  out
+  if choose.is_finite() && choose > 0.0 {
+    return w6_ln(choose)
+  }
+  let mut sum = 0.0
+  let mut compensation = 0.0
+  for i in 0..<kk {
+    let term = w6_ln((n - i).to_double()) - w6_ln((i + 1).to_double())
+    let adjusted = term - compensation
+    let next = sum + adjusted
+    compensation = next - sum - adjusted
+    sum = next
+  }
+  sum
 }
 
 // Regularized incomplete gamma P(a,x), using a series near the origin and
@@ -230,24 +248,20 @@ fn w6_log_choose(n : Int32, k : Int32) -> Double {
 
 ///|
 fn w6_gamma_p(a : Double, x : Double) -> Double {
+  w1_gamma_reg(x, a)
+}
+
+///|
+fn w6_gamma_q(a : Double, x : Double) -> Double {
   if x <= 0.0 {
-    return 0.0
+    return 1.0
   }
-  let log_front = -x + a * w6_ln(x) - w6_log_gamma(a)
+  // Evaluate the upper tail directly: 1-P loses all significant digits for
+  // small Poisson/chi-square probabilities.
   if x < a + 1.0 {
-    let mut term = 1.0 / a
-    let mut sum = term
-    let mut ap = a
-    for _ in 1..<1000 {
-      ap += 1.0
-      term *= x / ap
-      sum += term
-      if term.abs() <= sum.abs() * w6_eps {
-        break
-      }
-    }
-    return sum * w6_exp(log_front)
+    return 1.0 - w1_gamma_reg(x, a)
   }
+  let log_front = -x + a * w1_ln(x) - w1_lgamma(a)
   let mut b = x + 1.0 - a
   let mut c = 1.0 / w6_tiny
   let mut d = 1.0 / b
@@ -270,15 +284,7 @@ fn w6_gamma_p(a : Double, x : Double) -> Double {
       break
     }
   }
-  1.0 - w6_exp(log_front) * h
-}
-
-///|
-fn w6_gamma_q(a : Double, x : Double) -> Double {
-  if x <= 0.0 {
-    return 1.0
-  }
-  1.0 - w6_gamma_p(a, x)
+  w1_exp(log_front) * h
 }
 
 // Regularized incomplete beta via the modified Lentz continued fraction.
@@ -384,18 +390,37 @@ fn w6_normal_q(z : Double) -> Double {
     return 0.5
   }
   if x >= 38.0 {
-    return 0.0
+    return if z < 0.0 { 1.0 } else { 0.0 }
   }
-  w6_gamma_q(0.5, x * x / 2.0) / 2.0
+  let tail = w6_gamma_q(0.5, x * x / 2.0) / 2.0
+  if z < 0.0 {
+    1.0 - tail
+  } else {
+    tail
+  }
 }
 
 ///|
 fn w6_normal_cdf(z : Double) -> Double {
-  if z >= 0.0 {
-    1.0 - w6_normal_q(z)
-  } else {
-    w6_normal_q(z)
+  w1_norm_cdf(z)
+}
+
+///|
+fn w6_poly(x : Double, coefficients : Array[Double]) -> Double {
+  let mut y = coefficients[0]
+  for i in 1..<coefficients.length() {
+    y = y * x + coefficients[i]
   }
+  y
+}
+
+///|
+fn w6_poly_leading_one(x : Double, coefficients : Array[Double]) -> Double {
+  let mut y = x + coefficients[0]
+  for i in 1..<coefficients.length() {
+    y = y * x + coefficients[i]
+  }
+  y
 }
 
 ///|
@@ -403,20 +428,70 @@ fn w6_normal_inverse(p : Double) -> Double {
   if p <= 0.0 || p >= 1.0 {
     return 0.0 / 0.0
   }
-  if p > 0.5 {
-    return -w6_normal_inverse(1.0 - p)
+  if p == 0.5 {
+    return 0.0
   }
-  let mut lo = -40.0
-  let mut hi = 0.0
-  for _ in 0..<180 {
-    let mid = (lo + hi) / 2.0
-    if w6_normal_cdf(mid) < p {
-      lo = mid
+  // Cephes' rational inverse reproduces Excel's slightly asymmetric extreme
+  // tails (unlike reflecting a single lower-tail approximation).
+  let p0 = [
+    -59.9633501014107895267, 98.0010754185999661536, -56.6762857469070293439, 13.9312609387279679503,
+    -1.23916583867381258016,
+  ]
+  let q0 = [
+    1.95448858338141759834, 4.67627912898881538453, 86.3602421390890590575, -225.462687854119370527,
+    200.260212380060660359, -82.0372256168333339912, 15.9056225126211695515, -1.18331621121330003142,
+  ]
+  let p1 = [
+    4.05544892305962419923, 31.5251094599893866154, 57.1628192246421288162, 44.0805073893200834700,
+    14.6849561928858024014, 2.18663306850790267539, -0.140256079171354495875, -0.0350424626827848203418,
+    -0.000857456785154685413611,
+  ]
+  let q1 = [
+    15.7799883256466749731, 45.3907635128879210584, 41.3172038254672030440, 15.0425385692907503408,
+    2.50464946208309415979, -0.142182922854787788574, -0.0380806407691578277194,
+    -0.000933259480895457427372,
+  ]
+  let p2 = [
+    3.23774891776946035970, 6.91522889068984211695, 3.93881025292474443415, 1.33303460815807542389,
+    0.201485389549179081538, 0.0123716634817820021358, 0.000301581553508235416007,
+    0.00000265806974686737550832, 0.00000000623974539184983293730,
+  ]
+  let q2 = [
+    6.02427039364742014255, 3.67983563856160859403, 1.37702099489081330271, 0.216236993594496635890,
+    0.0134204006088543189037, 0.000328014464682127739104, 0.00000289247864745380683936,
+    0.00000000679019408009981274425,
+  ]
+  let split = 0.13533528323661269189
+  let mut tail = p
+  let mut negate = false
+  if p > 1.0 - split {
+    tail = 1.0 - p
+  } else if p < split {
+    tail = p
+    negate = true
+  }
+  let mut x = 0.0
+  if tail > split {
+    let q = tail - 0.5
+    let q2 = q * q
+    x = q + q * q2 * w6_poly(q2, p0) / w6_poly_leading_one(q2, q0)
+    x *= 2.50662827463100050242
+  } else {
+    x = (-2.0 * w1_ln(tail)).sqrt()
+    let x0 = x - w1_ln(x) / x
+    let z = 1.0 / x
+    let correction = if x < 8.0 {
+      z * w6_poly(z, p1) / w6_poly_leading_one(z, q1)
     } else {
-      hi = mid
+      z * w6_poly(z, p2) / w6_poly_leading_one(z, q2)
     }
+    x = x0 - correction
   }
-  (lo + hi) / 2.0
+  if negate {
+    -x
+  } else {
+    x
+  }
 }
 
 ///|
@@ -676,7 +751,7 @@ fn fn_chiinv(_ctx : Ctx, args : Array[Thunk]) -> Value {
     1.0 - p,
     df,
   )
-  w6_num_value(Ok(2.0 * x))
+  w6_num_value(Ok(x))
 }
 
 ///|
@@ -764,11 +839,10 @@ fn fn_chitest(_ctx : Ctx, args : Array[Thunk]) -> Value {
     let d = a[i] - b[i]
     statistic += d * d / b[i]
   }
-  let rows = if a.length() == ar.cells.length() { ar.rows } else { 1 }
-  let cols = if a.length() == ar.cells.length() { ar.cols } else { a.length() }
-  let mut df = (rows - 1) * (cols - 1)
-  if df < 1 {
-    df = 1
+  let df = if ar.rows == 1 || ar.cols == 1 {
+    ar.cells.length() - 1
+  } else {
+    (ar.rows - 1) * (ar.cols - 1)
   }
   Value::Num(w6_gamma_q(df.to_double() / 2.0, statistic / 2.0))
 }
@@ -861,7 +935,7 @@ fn fn_critbinom(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut hi = n
   while lo < hi {
     let mid = lo + (hi - lo) / 2
-    if w6_binomial_cdf(mid, n, p) < alpha {
+    if w6_binomial_cdf(mid, n, p) <= alpha {
       lo = mid + 1
     } else {
       hi = mid
@@ -938,7 +1012,7 @@ fn fn_finv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w6_num_value(
     Ok(
       w6_monotone_inverse(
-        (x : Double) => 1.0 - w6_f_survival(x, d1, d2),
+        (x : Double) => w6_beta_p(d1 / 2.0, d2 / 2.0, d1 * x / (d2 + d1 * x)),
         1.0 - ns[0],
         1.0,
       ),
@@ -975,12 +1049,23 @@ fn w6_f_test_value(a : Array[Double], b : Array[Double]) -> Value {
     return Value::Num(1.0)
   }
   let f = va / vb
-  let tail = w6_f_survival(
-    f,
-    (a.length() - 1).to_double(),
-    (b.length() - 1).to_double(),
-  )
-  let p = 2.0 * (if tail < 0.5 { tail } else { 1.0 - tail })
+  let p = if f < 1.0 {
+    2.0 *
+    w6_beta_p(
+      (a.length() - 1).to_double() / 2.0,
+      (b.length() - 1).to_double() / 2.0,
+      (a.length() - 1).to_double() *
+      f /
+      ((b.length() - 1).to_double() + (a.length() - 1).to_double() * f),
+    )
+  } else {
+    let tail = w6_f_survival(
+      f,
+      (a.length() - 1).to_double(),
+      (b.length() - 1).to_double(),
+    )
+    2.0 * tail
+  }
   Value::Num(if p > 1.0 { 1.0 } else { p })
 }
 
@@ -1031,8 +1116,8 @@ fn fn_gammadist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return Value::Err(e)
   }
-  let a = ns[1].trunc()
-  if ns[0] < 0.0 || a < 1.0 || ns[2] <= 0.0 {
+  let a = ns[1]
+  if ns[0] < 0.0 || a <= 0.0 || ns[2] <= 0.0 {
     return Value::Err(XlError::Num)
   }
   if !cumulative && ns[0] == 0.0 {
@@ -1057,8 +1142,8 @@ fn fn_gammainv(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return Value::Err(e)
   }
-  let a = ns[1].trunc()
-  if ns[0] < 0.0 || ns[0] >= 1.0 || a < 1.0 || ns[2] <= 0.0 {
+  let a = ns[1]
+  if ns[0] < 0.0 || ns[0] >= 1.0 || a <= 0.0 || ns[2] <= 0.0 {
     return Value::Err(XlError::Num)
   }
   if ns[0] == 0.0 {
@@ -1153,6 +1238,7 @@ fn fn_mode(_ctx : Ctx, args : Array[Thunk]) -> Value {
     for c in r.cells {
       match c {
         Num(d) => numeric.push(d)
+        Err(e) => return Value::Err(e)
         _ => ()
       }
     }
@@ -1349,7 +1435,7 @@ fn fn_poisson(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Num(if k == 0 { 1.0 } else { 0.0 })
   }
   if cumulative {
-    Value::Num(w6_gamma_p((k + 1).to_double(), mean))
+    Value::Num(w6_gamma_q((k + 1).to_double(), mean))
   } else {
     Value::Num(
       w6_exp(
@@ -1513,21 +1599,41 @@ fn fn_ttest(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if tails < 1 || tails > 2 || kind < 1 || kind > 3 {
     return Value::Err(XlError::Num)
   }
-  let a = match w6_numeric_cells(vals[0]) {
-    Ok(v) => v
-    Err(e) => return Value::Err(e)
-  }
-  let b = match w6_numeric_cells(vals[1]) {
-    Ok(v) => v
-    Err(e) => return Value::Err(e)
+  let mut a : Array[Double] = []
+  let mut b : Array[Double] = []
+  if kind == 1 {
+    let ar = as_range(vals[0])
+    let br = as_range(vals[1])
+    if ar.cells.length() != br.cells.length() {
+      return Value::Err(XlError::NA)
+    }
+    // Pairwise deletion is positional: text on one side removes that pair,
+    // not the independently numbered observations on the other side.
+    for i in 0..<ar.cells.length() {
+      match (ar.cells[i], br.cells[i]) {
+        (Err(e), _) => return Value::Err(e)
+        (_, Err(e)) => return Value::Err(e)
+        (Num(x), Num(y)) => {
+          a.push(x)
+          b.push(y)
+        }
+        _ => ()
+      }
+    }
+  } else {
+    a = match w6_numeric_cells(vals[0]) {
+      Ok(v) => v
+      Err(e) => return Value::Err(e)
+    }
+    b = match w6_numeric_cells(vals[1]) {
+      Ok(v) => v
+      Err(e) => return Value::Err(e)
+    }
   }
   if a.length() < 2 || b.length() < 2 {
     return Value::Err(XlError::NA)
   }
   if kind == 1 {
-    if a.length() != b.length() {
-      return Value::Err(XlError::NA)
-    }
     let diff : Array[Double] = []
     for i in 0..<a.length() {
       diff.push(a[i] - b[i])
@@ -1583,6 +1689,33 @@ fn fn_ttest(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
+fn fn_tinv(_ctx : Ctx, args : Array[Thunk]) -> Value {
+  let vals = w6_values(args)
+  if w6_arg_error(vals) is Some(e) {
+    return Value::Err(e)
+  }
+  let p = match w6_num(vals[0]) {
+    Ok(d) => d
+    Err(e) => return Value::Err(e)
+  }
+  let df = match w6_num(vals[1]) {
+    Ok(d) => d.trunc()
+    Err(e) => return Value::Err(e)
+  }
+  if p < 0.0 || p == 0.0 || p > 2.0 || df < 1.0 {
+    return Value::Err(XlError::Num)
+  }
+  if p == 1.0 {
+    return Value::Num(0.0)
+  }
+  let answer = if p > 1.0 {
+    -w1_student_inv(2.0 - p, df, true)
+  } else {
+    w1_student_inv(p, df, true)
+  }
+  w6_num_value(Ok(answer))
+}
+
 fn fn_weibull(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = w6_values(args)
   if w6_arg_error(vals) is Some(e) {
@@ -1640,11 +1773,10 @@ fn fn_ztest(_ctx : Ctx, args : Array[Thunk]) -> Value {
       Err(e) => return Value::Err(e)
     }
   } else {
-    let mut ss = 0.0
-    for x in nums {
-      ss += (x - mean) * (x - mean)
+    if nums.length() < 2 {
+      return Value::Err(XlError::Div0)
     }
-    (ss / nums.length().to_double()).sqrt()
+    w6_sample_variance(nums).sqrt()
   }
   if sigma == 0.0 {
     return Value::Err(XlError::Div0)
@@ -1697,9 +1829,14 @@ fn w6_db_selection(
     return Err(XlError::Value)
   }
   let cols : Array[Int32] = []
+  let criteria_cols : Array[Int32] = []
   for c in 0..<criteria.cols {
     let name = match scalarize(criteria.cells[c]) {
       Text(s) => s
+      Blank | Omitted =>
+        // A trailing blank criteria column contributes no predicate. This is
+        // common when a copied criteria block is wider than its active header.
+        continue
       Err(e) => return Err(e)
       _ => return Err(XlError::Value)
     }
@@ -1714,16 +1851,21 @@ fn w6_db_selection(
       return Err(XlError::Value)
     }
     cols.push(col)
+    criteria_cols.push(c)
+  }
+  if cols.length() == 0 {
+    return Err(XlError::Value)
   }
   let groups : Array[Array[(Int32, Criteria)]] = []
   for r in 1..<criteria.rows {
     let pairs : Array[(Int32, Criteria)] = []
-    for c in 0..<criteria.cols {
+    for ci in 0..<cols.length() {
+      let c = criteria_cols[ci]
       let crit = match criteria.cells[r * criteria.cols + c] {
         Err(_) => return Err(XlError::Value)
         v => parse_criteria(v)
       }
-      pairs.push((cols[c], crit))
+      pairs.push((cols[ci], crit))
     }
     groups.push(pairs)
   }
@@ -2262,6 +2404,7 @@ fn w6_xml_select(root : W6XmlNode, path : String) -> W6XmlNode? {
     return None
   }
   let mut nodes = [root]
+  let mut first_segment = true
   for part in path.substring(start=1).split("/") {
     let segment = part.to_string()
     if segment.length() == 0 {
@@ -2287,17 +2430,27 @@ fn w6_xml_select(root : W6XmlNode, path : String) -> W6XmlNode? {
       }
     }
     let selected : Array[W6XmlNode] = []
-    for parent in nodes {
-      let mut seen = 0
-      for child in parent.children {
-        if child.name == name {
-          seen += 1
-          if seen == index {
-            selected.push(child)
+    if first_segment &&
+      nodes.length() == 1 &&
+      nodes[0].name == name &&
+      index == 1 {
+      // An absolute XPath starts at the document root; do not look for a
+      // second child with the same name before descending into its contents.
+      selected.push(nodes[0])
+    } else {
+      for parent in nodes {
+        let mut seen = 0
+        for child in parent.children {
+          if child.name == name {
+            seen += 1
+            if seen == index {
+              selected.push(child)
+            }
           }
         }
       }
     }
+    first_segment = false
     if selected.length() == 0 {
       return None
     }
@@ -2362,11 +2515,186 @@ fn fn_hyperlink(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
 }
 
-// Host-dependent functions deliberately expose only deterministic offline
-// errors. They never simulate a connection, add-in, pivot cache or web success.
-// IMAGE's #BLOCKED! and STOCKHISTORY's #GETTING_DATA probe sentinels have no
-// shared XlError representation yet; those two use #VALUE! as the offline
-// fallback rather than returning text or fabricating host data.
+// Host-only successes require caller-injected services. Missing resources keep
+// the deterministic Excel offline error, while web/pivot injections stay pure.
+
+///|
+fn w6_pivot_item_equal(cell : Value, item : Value) -> Bool {
+  match (cell, item) {
+    (Text(a), Text(b)) => a.compare_ignore_ascii_case(b) == 0
+    (Num(a), Num(b)) => a == b
+    (Bool(a), Bool(b)) => a == b
+    _ => false
+  }
+}
+
+///|
+fn fn_getpivotdata(ctx : Ctx, args : Array[Thunk]) -> Value {
+  let vals = w6_values(args)
+  let data_field = match vals[0] {
+    Err(e) => return Value::Err(e)
+    _ =>
+      match to_text(scalarize(vals[0])) {
+        Ok(s) => s
+        Err(_) => return Value::Err(XlError::Ref)
+      }
+  }
+  let (sheet, row, col) = match vals[1] {
+    Err(e) => return Value::Err(e)
+    Range(r) =>
+      if r.is_union() || !r.is_ref {
+        return Value::Err(XlError::Ref)
+      } else {
+        (r.sheet, r.origin_row, r.origin_col)
+      }
+    _ => return Value::Err(XlError::Ref)
+  }
+  let services = match ctx.grid.host_services {
+    Some(s) => s
+    None => return Value::Err(XlError::Ref)
+  }
+  let mut selected : PivotCacheDef? = None
+  for cache in services.pivot_caches {
+    if cache.sheet == sheet &&
+      row >= cache.anchor.row &&
+      row < cache.anchor.row + cache.rows &&
+      col >= cache.anchor.col &&
+      col < cache.anchor.col + cache.cols {
+      selected = Some(cache)
+      break
+    }
+  }
+  let cache = match selected {
+    Some(c) => c
+    None => return Value::Err(XlError::Ref)
+  }
+  if data_field.compare_ignore_ascii_case(cache.data_field) != 0 &&
+    data_field.compare_ignore_ascii_case(cache.caption) != 0 {
+    return Value::Err(XlError::Ref)
+  }
+  if (vals.length() - 2) % 2 != 0 {
+    return Value::Err(XlError::Ref)
+  }
+  let filters : Array[(Int32, Value)] = []
+  let mut i = 2
+  while i < vals.length() {
+    let field_name = match vals[i] {
+      Err(_) => return Value::Err(XlError::Ref)
+      _ =>
+        match to_text(scalarize(vals[i])) {
+          Ok(name) => name
+          Err(_) => return Value::Err(XlError::Ref)
+        }
+    }
+    let item = match vals[i + 1] {
+      Err(_) => return Value::Err(XlError::Ref)
+      Num(_) | Text(_) | Bool(_) => vals[i + 1]
+      _ => return Value::Err(XlError::Ref)
+    }
+    let mut field_index = -1
+    for j in 0..<cache.fields.length() {
+      let field = cache.fields[j]
+      if field.name.compare_ignore_ascii_case(field_name) == 0 &&
+        (field.role == "row" || field.role == "column" || field.role == "page") {
+        field_index = j
+        break
+      }
+    }
+    if field_index < 0 {
+      return Value::Err(XlError::Ref)
+    }
+    filters.push((field_index, item))
+    i += 2
+  }
+  let mut data_index = -1
+  for j in 0..<cache.fields.length() {
+    if cache.fields[j].name.compare_ignore_ascii_case(cache.data_field) == 0 {
+      data_index = j
+      break
+    }
+  }
+  if data_index < 0 {
+    return Value::Err(XlError::Ref)
+  }
+  let numbers : Array[Double] = []
+  let mut matched_rows = 0
+  for source_index in 1..<cache.source.length() {
+    let source_row = cache.source[source_index]
+    if source_row.length() <= data_index {
+      continue
+    }
+    let mut matches = true
+    for (field_index, item) in filters {
+      if field_index >= source_row.length() ||
+        !w6_pivot_item_equal(source_row[field_index], item) {
+        matches = false
+        break
+      }
+    }
+    if matches {
+      matched_rows += 1
+      match source_row[data_index] {
+        Num(d) if d.is_finite() => numbers.push(d)
+        _ => ()
+      }
+    }
+  }
+  if matched_rows == 0 {
+    return Value::Err(XlError::Ref)
+  }
+  if numbers.length() == 0 &&
+    cache.aggregation != "sum" &&
+    cache.aggregation != "count" {
+    return Value::Err(XlError::Ref)
+  }
+  let answer = match cache.aggregation {
+    "count" => numbers.length().to_double()
+    "sum" =>
+      if numbers.length() == 0 {
+        0.0
+      } else {
+        let mut total = 0.0
+        for d in numbers {
+          total += d
+        }
+        total
+      }
+    "average" =>
+      if numbers.length() == 0 {
+        return Value::Err(XlError::Ref)
+      } else {
+        let mut total = 0.0
+        for d in numbers {
+          total += d
+        }
+        total / numbers.length().to_double()
+      }
+    "min" => w6_min(numbers)
+    "max" => w6_max(numbers)
+    _ => return Value::Err(XlError::Ref)
+  }
+  w6_num_value(Ok(answer))
+}
+
+///|
+fn fn_webservice(ctx : Ctx, args : Array[Thunk]) -> Value {
+  let vals = w6_values(args)
+  if w6_arg_error(vals) is Some(e) {
+    return Value::Err(e)
+  }
+  let url = match to_text(scalarize(vals[0])) {
+    Ok(s) => s
+    Err(e) => return Value::Err(e)
+  }
+  match ctx.grid.host_services {
+    Some(services) =>
+      match services.web_responses.get(url) {
+        Some(response) => Value::Text(response)
+        None => Value::Err(XlError::Value)
+      }
+    None => Value::Err(XlError::Value)
+  }
+}
 
 ///|
 fn fn_cubekpimember(_ctx : Ctx, _args : Array[Thunk]) -> Value {
@@ -2380,7 +2708,7 @@ fn fn_cubemember(_ctx : Ctx, _args : Array[Thunk]) -> Value {
 
 ///|
 fn fn_cubememberproperty(_ctx : Ctx, _args : Array[Thunk]) -> Value {
-  Value::Err(XlError::NA)
+  Value::Err(XlError::Value)
 }
 
 ///|
@@ -2419,21 +2747,45 @@ fn fn_rtd(_ctx : Ctx, _args : Array[Thunk]) -> Value {
 }
 
 ///|
-fn fn_webservice(_ctx : Ctx, _args : Array[Thunk]) -> Value {
-  Value::Err(XlError::Value)
+fn fn_stockhistory(_ctx : Ctx, args : Array[Thunk]) -> Value {
+  let vals = w6_values(args)
+  if w6_arg_error(vals) is Some(e) {
+    return Value::Err(e)
+  }
+  if args.length() < 3 {
+    return Value::Err(XlError::Value)
+  }
+  if args.length() == 3 {
+    let valid = match (vals[0], vals[1], vals[2]) {
+      (Text(symbol), Num(start), Num(end)) =>
+        symbol != "" && start.is_finite() && end.is_finite()
+      _ => false
+    }
+    if valid {
+      Value::Err(XlError::GettingData)
+    } else {
+      Value::Err(XlError::Value)
+    }
+  } else {
+    Value::Err(XlError::Value)
+  }
 }
 
 ///|
-fn fn_stockhistory(_ctx : Ctx, _args : Array[Thunk]) -> Value {
-  Value::Err(XlError::Value)
-}
-
-///|
-fn fn_image(_ctx : Ctx, _args : Array[Thunk]) -> Value {
-  Value::Err(XlError::Value)
-}
-
-///|
-fn fn_getpivotdata(_ctx : Ctx, _args : Array[Thunk]) -> Value {
-  Value::Err(XlError::Ref)
+fn fn_image(_ctx : Ctx, args : Array[Thunk]) -> Value {
+  let vals = w6_values(args)
+  if w6_arg_error(vals) is Some(e) {
+    return Value::Err(e)
+  }
+  let source = match to_text(scalarize(vals[0])) {
+    Ok(s) => s
+    Err(e) => return Value::Err(e)
+  }
+  if source == "" ||
+    args.length() >= 2 ||
+    (!source.has_prefix("http://") && !source.has_prefix("https://")) {
+    Value::Err(XlError::Value)
+  } else {
+    Value::Err(XlError::Blocked)
+  }
 }

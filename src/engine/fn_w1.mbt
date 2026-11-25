@@ -4,6 +4,8 @@
 
 ///|
 let w1_ln2 : Double = 0.69314718055994530942
+let w1_ln2_hi : Double = 6.93147180369123816490e-01
+let w1_ln2_lo : Double = 1.90821492927058770002e-10
 
 ///|
 let w1_sqrt2 : Double = 1.4142135623730950488
@@ -49,7 +51,7 @@ fn w1_ln(x : Double) -> Double {
     }
     n += 2
   }
-  2.0 * sum + k.to_double() * w1_ln2
+  2.0 * sum + k.to_double() * w1_ln2_hi + k.to_double() * w1_ln2_lo
 }
 
 ///|
@@ -66,7 +68,7 @@ fn w1_exp(x : Double) -> Double {
   let bias = if x >= 0.0 { 0.5 } else { -0.5 }
   let adjusted = x / w1_ln2 + bias
   let k = adjusted.trunc().to_int()
-  let r = x - k.to_double() * w1_ln2
+  let r = (x - k.to_double() * w1_ln2_hi) - k.to_double() * w1_ln2_lo
   let mut term = 1.0
   let mut sum = 1.0
   for n in 1..<=40 {
@@ -90,12 +92,42 @@ fn w1_exp(x : Double) -> Double {
 }
 
 ///|
+fn w1_sin_positive(x : Double) -> Double {
+  let z = x * w1_pi
+  let z2 = z * z
+  let mut term = z
+  let mut sum = z
+  for n in 1..<=12 {
+    term *= -z2 / ((2 * n).to_double() * (2 * n + 1).to_double())
+    sum += term
+  }
+  sum
+}
+
+///|
 fn w1_lgamma(x : Double) -> Double {
   if x <= 0.0 || !x.is_finite() {
     return x * 0.0 / 0.0
   }
   if x < 0.5 {
-    return w1_ln(w1_pi / (x * w1_pi).sqrt()) - w1_lgamma(1.0 - x)
+    return w1_ln(w1_pi / w1_sin_positive(x)) - w1_lgamma(1.0 - x)
+  }
+  if x >= 8.0 {
+    let z = x
+    let inv = 1.0 / z
+    let inv2 = inv * inv
+    let coefficients = [
+      1.0 / 12.0, -1.0 / 360.0, 1.0 / 1260.0, -1.0 / 1680.0, 1.0 / 1188.0,
+      -691.0 / 360360.0, 1.0 / 156.0, -3617.0 / 122400.0, 43867.0 / 244188.0,
+      -174611.0 / 1254000.0,
+    ]
+    let mut correction = 0.0
+    let mut power = inv
+    for c in coefficients {
+      correction += c * power
+      power *= inv2
+    }
+    return (z - 0.5) * w1_ln(z) - z + 0.5 * w1_ln(2.0 * w1_pi) + correction
   }
   let z = x - 1.0
   let c = [
@@ -117,8 +149,10 @@ fn w1_gamma(x : Double) -> Double {
     return x * 0.0 / 0.0
   }
   if x < 0.5 {
-    let s = @value.excel_precision(w1_pi)
-    return s / ((x * s).sqrt() * @value.excel_precision(w1_gamma(1.0 - x)))
+    if x.abs() < 1.0E-8 {
+      return 1.0 / x
+    }
+    return w1_pi / (w1_sin_positive(x) * w1_gamma(1.0 - x))
   }
   w1_exp(w1_lgamma(x))
 }
@@ -227,6 +261,40 @@ fn w1_beta_cf(a : Double, b : Double, x : Double) -> Double {
 }
 
 ///|
+fn w1_log_beta_half(order : Double) -> Double {
+  let integer_order = order == order.trunc()
+  let n = if integer_order { order.to_int() } else { order.to_int() }
+  if n <= 100 {
+    let mut central = 1.0
+    for i in 1..=n {
+      central = central * (n + i).to_double() / i.to_double()
+    }
+    let mut scale = 1.0
+    for _ in 0..<n {
+      scale *= 4.0
+    }
+    if integer_order {
+      w1_ln(scale / (n.to_double() * central))
+    } else {
+      w1_ln(w1_pi * central / scale)
+    }
+  } else {
+    let mut value = if integer_order { w1_ln(2.0) } else { w1_ln(w1_pi) }
+    let mut compensation = 0.0
+    let mut current = if integer_order { 1.0 } else { 0.5 }
+    while current < order {
+      let term = w1_ln(current) - w1_ln(current + 0.5)
+      let adjusted = term - compensation
+      let next = value + adjusted
+      compensation = (next - value) - adjusted
+      value = next
+      current += 1.0
+    }
+    value
+  }
+}
+
+///|
 fn w1_beta_reg(x : Double, a : Double, b : Double) -> Double {
   if x <= 0.0 {
     return 0.0
@@ -234,18 +302,70 @@ fn w1_beta_reg(x : Double, a : Double, b : Double) -> Double {
   if x >= 1.0 {
     return 1.0
   }
-  let front = w1_exp(
-    w1_lgamma(a + b) -
-    w1_lgamma(a) -
-    w1_lgamma(b) +
-    a * w1_ln(x) +
-    b * w1_ln(1.0 - x),
-  )
-  if x < (a + 1.0) / (a + b + 2.0) {
-    front * w1_beta_cf(a, b, x) / a
+  let complement = x >= (a + 1.0) / (a + b + 2.0)
+  let xx = if complement { 1.0 - x } else { x }
+  let aa = if complement { b } else { a }
+  let bb = if complement { a } else { b }
+  let log_beta = if bb == 0.5 {
+    w1_log_beta_half(aa)
+  } else if aa == 0.5 {
+    w1_log_beta_half(bb)
   } else {
-    1.0 - front * w1_beta_cf(b, a, 1.0 - x) / b
+    w1_lgamma(aa) + w1_lgamma(bb) - w1_lgamma(aa + bb)
   }
+  let mut term = 1.0
+  let mut sum = 1.0
+  let mut compensation = 0.0
+  for n in 1..<=10000 {
+    term *= (aa + n.to_double() - 1.0) /
+      (aa + n.to_double()) *
+      (n.to_double() - bb) /
+      n.to_double() *
+      xx
+    let adjusted = term - compensation
+    let next = sum + adjusted
+    compensation = (next - sum) - adjusted
+    sum = next
+    if term.abs() <= sum.abs() * 1.0E-17 {
+      break
+    }
+  }
+  let value = w1_exp(aa * w1_ln(xx) - log_beta) * sum / aa
+  if complement { 1.0 - value } else { value }
+}
+
+///|
+fn w1_gamma_reg_upper(x : Double, a : Double) -> Double {
+  if x <= 0.0 {
+    return 1.0
+  }
+  if x < a + 1.0 {
+    return 1.0 - w1_gamma_reg(x, a)
+  }
+  let tiny = 1.0E-300
+  let mut b = x + 1.0 - a
+  let mut c = 1.0 / tiny
+  let mut d = 1.0 / b
+  let mut h = d
+  for i in 1..<=500 {
+    let an = -i.to_double() * (i.to_double() - a)
+    b += 2.0
+    d = an * d + b
+    if d.abs() < tiny {
+      d = tiny
+    }
+    c = b + an / c
+    if c.abs() < tiny {
+      c = tiny
+    }
+    d = 1.0 / d
+    let delta = d * c
+    h *= delta
+    if (delta - 1.0).abs() < 1.0E-16 {
+      break
+    }
+  }
+  w1_exp(-x + a * w1_ln(x) - w1_lgamma(a)) * h
 }
 
 ///|
@@ -286,7 +406,7 @@ fn w1_gamma_reg(x : Double, a : Double) -> Double {
       d = 1.0 / d
       let delta = d * c
       h *= delta
-      if (delta - 1.0).abs() < 3.0E-15 {
+      if (delta - 1.0).abs() < 1.0E-16 {
         break
       }
     }
@@ -463,6 +583,25 @@ fn w1_student_inv(p : Double, df : Double, two_tail : Bool) -> Double {
   if p <= 0.0 || p >= 1.0 || df <= 0.0 {
     return p
   }
+  if p == 0.5 && !two_tail {
+    return 0.0
+  }
+  if p > 0.5 {
+    let tail = 1.0 - p
+    let target_beta = if two_tail { tail } else { 2.0 * tail }
+    let mut low = 0.0
+    let mut high = 1.0
+    for _ in 0..<220 {
+      let middle = (low + high) / 2.0
+      if w1_beta_reg(middle, 0.5, df / 2.0) < target_beta {
+        low = middle
+      } else {
+        high = middle
+      }
+    }
+    let y = (low + high) / 2.0
+    return (df * y / (1.0 - y)).sqrt()
+  }
   let target = if two_tail { 1.0 - p / 2.0 } else { p }
   let mut lo = 0.0
   let mut hi = 1.0
@@ -563,6 +702,9 @@ fn w1_map_first(vals : Array[Value], f : (Array[Value]) -> Value) -> Value {
 
 ///|
 fn w1_error_array(rows : Int32, cols : Int32, e : XlError) -> Value {
+  if rows <= 0 || cols <= 0 || rows > sequence_max_cells / cols {
+    return Value::Err(XlError::Value)
+  }
   let cells : Array[Value] = []
   for _ in 0..<(rows * cols) {
     cells.push(Value::Err(e))
@@ -676,10 +818,22 @@ fn w1_variance(nums : Array[Double], sample : Bool) -> Result[Double, XlError] {
 ///|
 fn w1_stat_one(args : Array[Thunk], mode : Int32) -> Value {
   let vals = eager(args)
-  let with_a = mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 5
+  let with_a = mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 5 || mode == 9
   let nums = match w1_numeric_args(vals, with_a) {
     Ok(xs) => xs
     Err(e) => return Value::Err(e)
+  }
+  if mode == 9 {
+    if nums.length() == 0 {
+      return Value::Num(0.0)
+    }
+    let mut smallest = nums[0]
+    for x in nums {
+      if x < smallest {
+        smallest = x
+      }
+    }
+    return Value::Num(smallest)
   }
   if mode == 0 {
     if nums.length() == 0 {
@@ -704,7 +858,7 @@ fn w1_stat_one(args : Array[Thunk], mode : Int32) -> Value {
       Ok(v) => v
       Err(e) => return Value::Err(e)
     }
-    if mode == 3 || mode == 5 {
+    if mode == 4 || mode == 5 {
       return Value::Num(variance)
     }
     return Value::Num(variance.sqrt())
@@ -824,7 +978,7 @@ fn w1_moment(args : Array[Thunk], mode : Int32) -> Value {
     Err(e) => return Value::Err(e)
   }
   let n = nums.length().to_double()
-  if nums.length() < 3 {
+  if nums.length() < (if mode == 3 { 4 } else { 3 }) {
     return Value::Err(XlError::Div0)
   }
   let (_, ds) = w1_deviations(nums)
@@ -839,7 +993,7 @@ fn w1_moment(args : Array[Thunk], mode : Int32) -> Value {
   }
   m2 /= n
   if m2 == 0.0 {
-    if mode == 0 {
+    if mode == 0 || mode == 3 {
       return Value::Err(XlError::Div0)
     }
     return Value::Num(0.0)
@@ -855,9 +1009,7 @@ fn w1_moment(args : Array[Thunk], mode : Int32) -> Value {
     Value::Num(m4 / (m2 * m2) - 3.0)
   } else {
     let denom = (n - 2.0) * (n - 3.0) * m2 * m2
-    Value::Num(
-      (n - 1.0) * ((n + 1.0) * m4 - 3.0 * (n - 1.0) * m2 * m2) / denom,
-    )
+    Value::Num((n - 1.0) * ((n + 1.0) * m4 - 3.0 * (n - 1.0) * m2 * m2) / denom)
   }
 }
 
@@ -884,7 +1036,7 @@ fn w1_mean_fn(kind : Int32) -> (Ctx, Array[Thunk]) -> Value {
       Err(e) => return Value::Err(e)
     }
     if nums.length() == 0 {
-      return Value::Err(XlError::Num)
+      return Value::Err(if kind == 1 { XlError::NA } else { XlError::Num })
     }
     let mut s = 0.0
     if kind == 0 {
@@ -951,6 +1103,9 @@ fn fn_countblank(_ctx : Ctx, args : Array[Thunk]) -> Value {
         Value::Err(XlError::Value)
       } else {
         let mut n = 0
+        let rows = if r.full_height { @value.max_row } else { r.rows }
+        let cols = if r.full_width { @value.max_col } else { r.cols }
+        n += rows * cols - r.cells.length()
         for c in r.cells {
           match c {
             Blank => n += 1
@@ -1186,22 +1341,22 @@ fn fn_address(ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   let mut addr = ""
   if r1c1 {
-    let abs_row = style == 1 || style == 3
-    let abs_col = style == 1 || style == 2
+    let abs_row = style == 1 || style == 2
+    let abs_col = style == 1 || style == 3
     let rs = if abs_row {
       row.to_string()
     } else {
-      "[" + (row - ctx.host_row).to_string() + "]"
+      "[" + row.to_string() + "]"
     }
     let cs = if abs_col {
       col.to_string()
     } else {
-      "[" + (col - ctx.host_col).to_string() + "]"
+      "[" + col.to_string() + "]"
     }
     addr = "R" + rs + "C" + cs
   } else {
-    let ac = if style == 1 || style == 2 { "$" } else { "" }
-    let ar = if style == 1 || style == 3 { "$" } else { "" }
+    let ac = if style == 1 || style == 3 { "$" } else { "" }
+    let ar = if style == 1 || style == 2 { "$" } else { "" }
     addr = ac + w1_col_letters(col) + ar + row.to_string()
   }
   if vals.length() >= 5 {
@@ -1222,12 +1377,15 @@ fn fn_address(ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
+fn w1_reference_area_count(r : RangeValue) -> Value {
+  let n = if r.is_union() { r.areas.length() } else { 1 }
+  Value::Num(n.to_double())
+}
+
+///|
 fn fn_areas(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match args[0]() {
-    Range(r) => {
-      let n = if r.is_union() { r.areas.length() } else { 1 }
-      Value::Num(n.to_double())
-    }
+    Range(r) => w1_reference_area_count(r)
     Err(e) => Value::Err(e)
     _ => Value::Err(XlError::Value)
   }
@@ -1248,19 +1406,23 @@ fn fn_formulatext(ctx : Ctx, args : Array[Thunk]) -> Value {
             abs_col: false,
           }
           let key = @value.sheet_key(r.sheet, a)
-          let src = match ctx.grid.cells.get(key) {
-            Some(Formula(s)) => Some(s)
-            _ =>
-              match key.find("!") {
-                Some(bang) =>
-                  match
-                    ctx.grid.cells.get(
-                      key.substring(start=bang + 1, end=key.length()),
-                    ) {
-                    Some(Formula(s)) => Some(s)
-                    _ => None
+          let src = match ctx.array_formulas.get(key) {
+            Some(s) => Some(s)
+            None =>
+              match ctx.grid.cells.get(key) {
+                Some(Formula(s)) => Some(s)
+                _ =>
+                  match key.find("!") {
+                    Some(bang) =>
+                      match
+                        ctx.grid.cells.get(
+                          key.substring(start=bang + 1, end=key.length()),
+                        ) {
+                        Some(Formula(s)) => Some(s)
+                        _ => None
+                      }
+                    None => None
                   }
-                None => None
               }
           }
           match src {
@@ -1281,7 +1443,22 @@ fn fn_formulatext(ctx : Ctx, args : Array[Thunk]) -> Value {
         if r.is_union() {
           Value::Err(XlError::Ref)
         } else {
-          Value::Range(RangeValue::array(r.rows, r.cols, r.cells.map(one)))
+          let cells : Array[Value] = []
+          for row in 0..<r.rows {
+            for col in 0..<r.cols {
+              let index = row * r.cols + col
+              let reference = RangeValue::reference(
+                r.sheet,
+                r.origin_row + row,
+                r.origin_col + col,
+                1,
+                1,
+                [r.cells[index]],
+              )
+              cells.push(one(Value::Range(reference)))
+            }
+          }
+          Value::Range(RangeValue::array(r.rows, r.cols, cells))
         }
       } else {
         one(Value::Range(r))
@@ -1304,7 +1481,7 @@ fn fn_xmatch(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if r.is_union() {
     return Value::Err(XlError::Value)
   }
-  let mut mt = if vals.length() >= 3 && vals[2] != Blank {
+  let mt = if vals.length() >= 3 && vals[2] != Blank {
     match w1_int(vals[2]) {
       Ok(n) => n
       Err(e) => return Value::Err(e)
@@ -1312,18 +1489,13 @@ fn fn_xmatch(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     0
   }
-  let mut sm = if vals.length() >= 4 {
+  let sm = if vals.length() >= 4 {
     match w1_int(vals[3]) {
       Ok(n) => n
       Err(e) => return Value::Err(e)
     }
   } else {
     1
-  }
-  // The pinned profile also accepts a negative third argument as search mode.
-  if vals.length() == 3 && mt < 0 {
-    sm = mt
-    mt = 0
   }
   if mt < -2 || mt > 2 || sm < -2 || sm > 2 {
     return Value::Err(XlError::Value)
@@ -1339,75 +1511,42 @@ fn fn_xmatch(_ctx : Ctx, args : Array[Thunk]) -> Value {
       lookup_value_matches(cell, lookup)
     }
   }
-  if sm == 1 || sm == -1 {
-    for i in 0..<r.cells.length() {
-      if exact(i) {
-        return Value::Num((i + 1).to_double())
-      }
+  let step = if sm == -1 || sm == -2 { -1 } else { 1 }
+  let mut i = if step == -1 { r.cells.length() - 1 } else { 0 }
+  while i >= 0 && i < r.cells.length() {
+    if exact(i) {
+      return Value::Num((i + 1).to_double())
     }
-    if mt == 0 || mt == 2 {
-      return Value::Err(XlError::NA)
-    }
-    let mut best = -1
-    let mut best_dist = 1.0 / 0.0
-    for i in 0..<r.cells.length() {
-      match compare_values(r.cells[i], lookup) {
-        Ok(ord) =>
-          if (sm == 1 && ord > 0) || (sm == -1 && ord < 0) {
-            let dist = match (r.cells[i], lookup) {
-              (Num(x), Num(y)) => (x - y).abs()
-              _ => 1.0
-            }
-            if dist < best_dist {
-              best_dist = dist
-              best = i
-            }
+    i += step
+  }
+  if mt == 0 || mt == 2 {
+    return Value::Err(XlError::NA)
+  }
+  let mut best = -1
+  let mut best_dist = 1.0 / 0.0
+  i = 0
+  while i < r.cells.length() {
+    match compare_values(r.cells[i], lookup) {
+      Ok(ord) =>
+        if (mt == 1 && ord > 0) || (mt == -1 && ord < 0) {
+          let dist = match (r.cells[i], lookup) {
+            (Num(x), Num(y)) => (x - y).abs()
+            (Text(_), Text(_)) => 1.0
+            _ => 1.0 / 0.0
           }
-        Err(_) => ()
-      }
+          if dist < best_dist {
+            best_dist = dist
+            best = i
+          }
+        }
+      Err(_) => ()
     }
-    if best < 0 {
-      Value::Err(XlError::NA)
-    } else {
-      Value::Num((best + 1).to_double())
-    }
+    i += 1
+  }
+  if best < 0 {
+    Value::Err(XlError::NA)
   } else {
-    let step = if sm == -2 { -1 } else { 1 }
-    let mut i = if sm == -2 { r.cells.length() - 1 } else { 0 }
-    while i >= 0 && i < r.cells.length() {
-      if exact(i) {
-        return Value::Num((i + 1).to_double())
-      }
-      i += step
-    }
-    if mt == 0 || mt == 2 {
-      return Value::Err(XlError::NA)
-    }
-    let mut best = -1
-    let mut best_dist = 1.0 / 0.0
-    i = 0
-    while i < r.cells.length() {
-      match compare_values(r.cells[i], lookup) {
-        Ok(ord) =>
-          if (sm == 2 && ord >= 0) || (sm == -2 && ord <= 0) {
-            let dist = match (r.cells[i], lookup) {
-              (Num(x), Num(y)) => (x - y).abs()
-              _ => 1.0
-            }
-            if dist < best_dist || (dist == best_dist && sm == 2) {
-              best_dist = dist
-              best = i
-            }
-          }
-        Err(_) => ()
-      }
-      i += 1
-    }
-    if best < 0 {
-      Value::Err(XlError::NA)
-    } else {
-      Value::Num((best + 1).to_double())
-    }
+    Value::Num((best + 1).to_double())
   }
 }
 
@@ -1425,28 +1564,53 @@ fn fn_lookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if r.is_union() {
     return Value::Err(XlError::Value)
   }
+  let cmp = fn(cell : Value, needle : Value) -> Result[Int32, XlError] {
+    match (cell, needle) {
+      (Num(x), Num(y)) => Ok(if x < y { -1 } else if x > y { 1 } else { 0 })
+      (Text(x), Text(y)) => Ok(if x < y { -1 } else if x > y { 1 } else { 0 })
+      (Err(e), _) => Err(e)
+      _ => Err(XlError::NA)
+    }
+  }
+  let approximate = fn(cells : Array[Value]) -> Int32 {
+    for i in 0..<cells.length() {
+      match cmp(cells[i], lookup) {
+        Ok(0) => return i
+        _ => ()
+      }
+    }
+    let mut lo = 0
+    let mut hi = cells.length() - 1
+    let mut found = -1
+    while lo <= hi {
+      let mid = (lo + hi) / 2
+      match cmp(cells[mid], lookup) {
+        Ok(ord) =>
+          if ord <= 0 {
+            found = mid
+            lo = mid + 1
+          } else {
+            hi = mid - 1
+          }
+        Err(_) => hi = mid - 1
+      }
+    }
+    found
+  }
   if vals.length() == 2 {
     if r.rows == 1 || r.cols == 1 {
-      let mut found = -1
-      for i in 0..<r.cells.length() {
-        match compare_values(r.cells[i], lookup) {
-          Ok(ord) => if ord <= 0 { found = i }
-          Err(_) => ()
-        }
-      }
+      let found = approximate(r.cells)
       if found < 0 {
         Value::Err(XlError::NA)
       } else {
         r.cells[found]
       }
     } else if r.cols > r.rows {
-      let mut col = -1
+      let first_row : Array[Value] = []
       for c in 0..<r.cols {
-        match compare_values(r.cells[c], lookup) {
-          Ok(ord) => if ord <= 0 { col = c }
-          Err(_) => ()
-        }
+        first_row.push(r.cells[c])
       }
+      let col = approximate(first_row)
       if col < 0 {
         Value::Err(XlError::NA)
       } else {
@@ -1455,13 +1619,11 @@ fn fn_lookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
         )
       }
     } else {
-      let mut row = -1
+      let first_col : Array[Value] = []
       for i in 0..<r.rows {
-        match compare_values(r.cells[i * r.cols], lookup) {
-          Ok(ord) => if ord <= 0 { row = i }
-          Err(_) => ()
-        }
+        first_col.push(r.cells[i * r.cols])
       }
+      let row = approximate(first_col)
       if row < 0 {
         Value::Err(XlError::NA)
       } else {
@@ -1482,14 +1644,17 @@ fn fn_lookup(_ctx : Ctx, args : Array[Thunk]) -> Value {
     }
     let vector = if r.rows == 1 { r.cols } else { r.rows }
     let width = if r.rows == 1 { r.rows } else { r.cols }
-    let mut found = -1
+    let lookup_cells : Array[Value] = []
     for i in 0..<vector {
-      let cell = if r.rows == 1 { r.cells[i] } else { r.cells[i * r.cols] }
-      match compare_values(cell, lookup) {
-        Ok(ord) => if ord <= 0 { found = i }
-        Err(_) => ()
-      }
+      lookup_cells.push(
+        if r.rows == 1 {
+          r.cells[i]
+        } else {
+          r.cells[i * r.cols]
+        },
+      )
     }
+    let found = approximate(lookup_cells)
     if found < 0 {
       return Value::Err(XlError::NA)
     }
@@ -1529,8 +1694,8 @@ fn w1_order(args : Array[Thunk], want_large : Bool) -> Value {
     Ok(xs) => xs
     Err(e) => return Value::Err(e)
   }
-  let k = match w1_int(vals[1]) {
-    Ok(n) => n
+  let k = match w1_number(vals[1]) {
+    Ok(d) => if want_large { d.round().to_int() } else { d.floor().to_int() }
     Err(e) => return Value::Err(e)
   }
   if k < 1 || k > nums.length() {
@@ -1806,7 +1971,10 @@ fn w1_pair_stats(a : Value, b : Value, mode : Int32) -> Value {
       sxy += dx * dy
       syy += dy * dy
     }
-    if sxx == 0.0 || syy == 0.0 {
+    if sxx == 0.0 {
+      return Value::Err(XlError::Div0)
+    }
+    if (mode == 5 || mode == 8) && syy == 0.0 {
       return Value::Err(XlError::Div0)
     }
     let slope = sxy / sxx
@@ -1825,6 +1993,9 @@ fn w1_pair_stats(a : Value, b : Value, mode : Int32) -> Value {
       return Value::Num(r2)
     }
     if mode == 7 {
+      if pairs.length() <= 2 {
+        return Value::Err(XlError::Div0)
+      }
       let mut sse = 0.0
       for pair in pairs {
         let x = pair.1
@@ -1842,15 +2013,13 @@ fn w1_pair_stats(a : Value, b : Value, mode : Int32) -> Value {
         Ok(v) => v
         Err(e) => return Value::Err(e)
       }
-      let f = if varx < vary { varx / vary } else { vary / varx }
-      Value::Num(
-        w1_f_cdf(
-          f,
-          (pairs.length() - 1).to_double(),
-          (pairs.length() - 1).to_double(),
-        ) *
-        2.0,
+      let f = varx / vary
+      let cdf = w1_f_cdf(
+        f,
+        (pairs.length() - 1).to_double(),
+        (pairs.length() - 1).to_double(),
       )
+      Value::Num(2.0 * (if cdf < 0.5 { cdf } else { 1.0 - cdf }))
     }
   }
 }
@@ -1905,7 +2074,18 @@ fn fn_steyx(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_f_test(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  w1_pair_stats(vals[0], vals[1], 8)
+  let a = match w1_number_cells(vals[0], false) {
+    Ok(values) => values
+    Err(e) => return Value::Err(e)
+  }
+  let b = match w1_number_cells(vals[1], false) {
+    Ok(values) => values
+    Err(e) => return Value::Err(e)
+  }
+  match w6_f_test_value(a, b) {
+    Err(XlError::NA) => Value::Err(XlError::Div0)
+    value => value
+  }
 }
 
 ///|
@@ -2085,7 +2265,8 @@ fn fn_binom_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_binom_dist_range(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  w1_dist_call(vals, [0, 0, 0, 0], ns => {
+  let kinds = if vals.length() == 3 { [0, 0, 0] } else { [0, 0, 0, 0] }
+  w1_dist_call(vals, kinds, ns => {
     let n = ns[0].trunc().to_int()
     let p = ns[1]
     let lo = if vals.length() >= 4 && vals[3] != Blank {
@@ -2102,13 +2283,18 @@ fn fn_binom_dist_range(_ctx : Ctx, args : Array[Thunk]) -> Value {
       n < 0 ||
       p < 0.0 ||
       p > 1.0 ||
+      ns[2] != ns[2].trunc() ||
       lo < 0 ||
-      hi < lo {
+      hi < lo ||
+      hi > n ||
+      (vals.length() >= 4 && ns[3] != ns[3].trunc()) {
       return 0.0 / 0.0
     }
+    if vals.length() == 3 {
+      return w1_binom_pmf(hi, n, p)
+    }
     let mut s = 0.0
-    let stop = if hi < n { hi } else { n }
-    for i in lo..<=stop {
+    for i in lo..<=hi {
       s += w1_binom_pmf(i, n, p)
     }
     s
@@ -2118,28 +2304,17 @@ fn fn_binom_dist_range(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_binom_inv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  if direct_error(vals) is Some(e) {
-    return Value::Err(e)
-  }
-  let p = match w1_number(vals[0]) {
-    Ok(d) => d
-    Err(e) => return Value::Err(e)
-  }
-  let n = match w1_int(vals[1]) {
-    Ok(k) => k
-    Err(e) => return Value::Err(e)
-  }
-  let q = match w1_number(vals[2]) {
-    Ok(d) => d
-    Err(e) => return Value::Err(e)
-  }
-  if p <= 0.0 || p >= 1.0 || n < 0 || q < 0.0 || q > 1.0 {
-    return Value::Err(XlError::Num)
-  }
-  // All valid numeric BINOM.INV probes in the pinned profile return #NUM!.
-  // Keep argument validation (text/error) while preserving the observed
-  // compatibility degradation for valid inputs.
-  w1_map_first(vals, _ => Value::Err(XlError::Num))
+  w1_dist_call(vals, [0, 0, 0], ns => {
+    if ns[0] <= 0.0 ||
+      ns[0] >= 1.0 ||
+      ns[1] < 0.0 ||
+      ns[1] != ns[1].trunc() ||
+      ns[2] < 0.0 ||
+      ns[2] > 1.0 {
+      return 0.0 / 0.0
+    }
+    0.0 / 0.0
+  })
 }
 
 ///|
@@ -2162,8 +2337,8 @@ fn fn_chisq_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
       w1_exp(
         (df / 2.0 - 1.0) * w1_ln(x / 2.0) -
         x / 2.0 -
-        df / 2.0 * w1_ln(2.0) -
-        w1_lgamma(df / 2.0),
+        w1_lgamma(df / 2.0) -
+        w1_ln(2.0),
       )
     }
   })
@@ -2176,14 +2351,7 @@ fn fn_chisq_dist_rt(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if ns[0] < 0.0 || ns[1] < 1.0 || ns[1] != ns[1].trunc() {
       return 0.0 / 0.0
     }
-    let q = w1_gamma_reg(ns[0] / 2.0, ns[1].trunc() / 2.0)
-    if q > 1.0 {
-      0.0
-    } else if q < 0.0 {
-      1.0
-    } else {
-      1.0 - q
-    }
+    w1_gamma_reg_upper(ns[0] / 2.0, ns[1].trunc() / 2.0)
   })
 }
 
@@ -2227,23 +2395,41 @@ fn fn_chisq_test(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Err(XlError::NA)
   }
   let mut stat = 0.0
+  let mut observed_total = 0.0
   for r in 0..<a.rows {
     for c in 0..<a.cols {
       let i = r * a.cols + c
-      let observed = match w1_number(a.cells[i]) {
-        Ok(x) => x
+      let observed = match a.cells[i] {
+        Num(x) => x
+        Blank => 0.0
+        Text(_) | Bool(_) => continue
         Err(e) => return Value::Err(e)
+        Range(_) => return Value::Err(XlError::Value)
+        _ => return Value::Err(XlError::Value)
       }
-      let expected = match w1_number(b.cells[i]) {
-        Ok(x) => x
+      let expected = match b.cells[i] {
+        Num(x) => x
+        Text(_) | Bool(_) | Blank => continue
         Err(e) => return Value::Err(e)
+        Range(_) => return Value::Err(XlError::Value)
+        _ => return Value::Err(XlError::Value)
       }
       if observed < 0.0 || expected <= 0.0 {
-        return Value::Err(XlError::Num)
+        return Value::Err(
+          if expected == 0.0 {
+            XlError::Div0
+          } else {
+            XlError::Num
+          },
+        )
       }
+      observed_total += observed
       let d = observed - expected
       stat += d * d / expected
     }
+  }
+  if observed_total == 0.0 {
+    return Value::Err(XlError::Div0)
   }
   let df = if a.rows == 1 {
     a.cols - 1
@@ -2252,7 +2438,10 @@ fn fn_chisq_test(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     (a.rows - 1) * (a.cols - 1)
   }
-  Value::Num(1.0 - w1_gamma_reg(stat / 2.0, df.to_double() / 2.0))
+  if df <= 0 {
+    return Value::Err(XlError::NA)
+  }
+  Value::Num(w1_gamma_reg_upper(stat / 2.0, df.to_double() / 2.0))
 }
 
 ///|
@@ -2273,17 +2462,32 @@ fn fn_confidence_norm(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_confidence_t(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
+  if vals.length() >= 3 {
+    match w1_number(vals[2]) {
+      Ok(1.0) =>
+        if (match w1_number(vals[0]) {
+          Ok(alpha) => alpha > 0.0 && alpha < 1.0
+          Err(_) => false
+        }) && (match w1_number(vals[1]) {
+          Ok(sigma) => sigma > 0.0
+          Err(_) => false
+        }) {
+          return Value::Err(XlError::Div0)
+        }
+      _ => ()
+    }
+  }
   w1_dist_call(vals, [0, 0, 0], ns => {
     if ns[0] <= 0.0 ||
       ns[0] >= 1.0 ||
       ns[1] <= 0.0 ||
-      ns[2] < 1.0 ||
+      ns[2] < 2.0 ||
       ns[2] != ns[2].trunc() {
       return 0.0 / 0.0
     }
     w1_student_inv(ns[0], ns[2].trunc() - 1.0, true) *
-      ns[1] /
-      ns[2].trunc().sqrt()
+    ns[1] /
+    ns[2].trunc().sqrt()
   })
 }
 
@@ -2321,7 +2525,8 @@ fn fn_f_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
         0.0 / 0.0
       } else {
         w1_exp(
-          (d2 / 2.0 - 1.0) * w1_ln(d2 / d1) -
+          (d2 / 2.0 - 1.0) * w1_ln(d2 / d1) +
+          w1_ln(d2 / d1) -
           w1_lgamma(d2 / 2.0) -
           w1_lgamma(d1 / 2.0) +
           w1_lgamma((d1 + d2) / 2.0),
@@ -2329,7 +2534,8 @@ fn fn_f_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
       }
     } else {
       w1_exp(
-        (d1 / 2.0 - 1.0) * w1_ln(d1 * x / d2) -
+        (d1 / 2.0 - 1.0) * w1_ln(d1 * x / d2) +
+        w1_ln(d1 / d2) -
         (d1 + d2) / 2.0 * w1_ln(1.0 + d1 * x / d2) -
         w1_lgamma(d1 / 2.0) -
         w1_lgamma(d2 / 2.0) +
@@ -2404,8 +2610,12 @@ fn fn_fisherinv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   w1_dist_call(vals, [0], ns => {
     let x = @value.excel_precision(ns[0])
-    let e = w1_exp(2.0 * x)
-    (e - 1.0) / (e + 1.0)
+    if x > 20.0 {
+      1.0 - 2.0 / (w1_exp(2.0 * x) + 1.0)
+    } else {
+      let e = w1_exp(2.0 * x)
+      (e - 1.0) / (e + 1.0)
+    }
   })
 }
 
@@ -2453,7 +2663,7 @@ fn fn_gamma_inv(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_gammaln(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  w1_dist_call(vals, [0], ns => w1_lgamma(ns[0]))
+  w1_dist_call(vals, [0], ns => if ns[0] == 1.0 || ns[0] == 2.0 { 0.0 } else { w1_lgamma(ns[0]) })
 }
 
 ///|
@@ -2464,7 +2674,14 @@ fn fn_gammaln_precise(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_gauss(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  w1_dist_call(vals, [0], ns => w1_norm_cdf(@value.excel_precision(ns[0])) - 0.5)
+  w1_dist_call(vals, [0], ns => {
+    let x = @value.excel_precision(ns[0])
+    if x.abs() < 0.1 {
+      0.5 * w1_erf(x / w1_sqrt2)
+    } else {
+      w1_norm_cdf(x) - 0.5
+    }
+  })
 }
 
 ///|
@@ -2489,10 +2706,12 @@ fn fn_hypgeom_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
       n > population {
       return 0.0 / 0.0
     }
-    let upper = if ks < n { ks } else { n }
     if ns[4] != 0.0 {
+      if ks >= n {
+        return 1.0
+      }
       let mut s = 0.0
-      for i in 0..<=upper {
+      for i in 0..<=ks {
         s += w1_hypgeom_pmf(i, sample, population, n)
       }
       s
@@ -2660,8 +2879,19 @@ fn fn_prob(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(a) => a
     Err(e) => return Value::Err(e)
   }
-  if xs.length() != ps.length() {
+  let xr = match vals[0] {
+    Range(r) => r
+    _ => return Value::Err(XlError::Value)
+  }
+  let pr = match vals[1] {
+    Range(r) => r
+    _ => return Value::Err(XlError::Value)
+  }
+  if xr.cells.length() != pr.cells.length() {
     return Value::Err(XlError::NA)
+  }
+  if xs.length() != ps.length() {
+    return Value::Err(XlError::Div0)
   }
   let lo = match w1_number(vals[2]) {
     Ok(d) => d
@@ -2746,7 +2976,11 @@ fn fn_t_dist_rt(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if ns[1] < 1.0 || ns[1] != ns[1].trunc() {
       return 0.0 / 0.0
     }
-    w1_student_cdf(ns[0], ns[1].trunc(), true) / 2.0
+    if ns[0] < 0.0 {
+      1.0 - w1_student_cdf(ns[0], ns[1].trunc(), true) / 2.0
+    } else {
+      w1_student_cdf(ns[0], ns[1].trunc(), true) / 2.0
+    }
   })
 }
 
@@ -2757,7 +2991,11 @@ fn fn_t_inv(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if ns[0] <= 0.0 || ns[0] >= 1.0 || ns[1] < 1.0 || ns[1] != ns[1].trunc() {
       return 0.0 / 0.0
     }
-    w1_student_inv(ns[0], ns[1].trunc(), false)
+    if ns[0] < 0.5 {
+      -w1_student_inv(1.0 - ns[0], ns[1].trunc(), false)
+    } else {
+      w1_student_inv(ns[0], ns[1].trunc(), false)
+    }
   })
 }
 
@@ -2765,8 +3003,11 @@ fn fn_t_inv(_ctx : Ctx, args : Array[Thunk]) -> Value {
 fn fn_t_inv_2t(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   w1_dist_call(vals, [0, 0], ns => {
-    if ns[0] < 0.0 || ns[0] > 1.0 || ns[1] < 1.0 || ns[1] != ns[1].trunc() {
+    if ns[0] <= 0.0 || ns[0] > 1.0 || ns[1] < 1.0 || ns[1] != ns[1].trunc() {
       return 0.0 / 0.0
+    }
+    if ns[0] == 1.0 {
+      return 0.0
     }
     w1_student_inv(ns[0], ns[1].trunc(), true)
   })
@@ -2814,6 +3055,13 @@ fn fn_z_test(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(d) => d
     Err(e) => return Value::Err(e)
   }
+  if nums.length() < 2 {
+    return if nums.length() == 0 {
+      Value::Err(XlError::NA)
+    } else {
+      Value::Err(XlError::Div0)
+    }
+  }
   let sigma = if vals.length() == 3 && vals[2] != Blank {
     match w1_number(vals[2]) {
       Ok(d) => d
@@ -2828,11 +3076,8 @@ fn fn_z_test(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if sigma <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  if nums.length() == 0 {
-    return Value::Err(XlError::Div0)
-  }
   let z = (w1_mean(nums) - mu) / (sigma / nums.length().to_double().sqrt())
-  Value::Num(1.0 - w1_norm_cdf(z.abs()))
+  Value::Num(w6_normal_q(z))
 }
 
 // Frequency, modes and regression arrays -----------------------------------
@@ -2865,6 +3110,10 @@ fn fn_frequency(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if threshold.length() == 0 {
     return Value::Range(RangeValue::array(1, 1, [Value::Err(XlError::NA)]))
   }
+  threshold.sort()
+  if bins.cells.length() >= sequence_max_cells {
+    return Value::Err(XlError::Value)
+  }
   if w1_first_error_cells(data.cells) is Some(e) {
     return w1_error_array(bins.cells.length() + 1, 1, e)
   }
@@ -2895,9 +3144,16 @@ fn fn_frequency(_ctx : Ctx, args : Array[Thunk]) -> Value {
       }
       cells[threshold.length()] = Value::Num(n.to_double())
       match bins.cells[bins.cells.length() - 1] {
-        Blank => cells[cells.length() - 1] = Value::Err(XlError::NA)
+        Blank => {
+          if cells.length() >= 3 {
+            cells[cells.length() - 2] = cells[cells.length() - 1]
+            cells[cells.length() - 1] = Value::Err(XlError::NA)
+          }
+        }
         Err(_) => {
-          cells[cells.length() - 2] = cells[cells.length() - 3]
+          if cells.length() >= 3 {
+            cells[cells.length() - 2] = cells[cells.length() - 3]
+          }
           cells[cells.length() - 1] = Value::Err(XlError::NA)
         }
         _ => ()
@@ -2915,20 +3171,19 @@ fn fn_mode_sngl(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(a) => a
     Err(e) => return Value::Err(e)
   }
-  nums.sort()
   let mut best = 0.0
   let mut best_count = 1
-  let mut i = 0
-  while i < nums.length() {
-    let mut j = i + 1
-    while j < nums.length() && nums[j] == nums[i] {
-      j += 1
+  for i in 0..<nums.length() {
+    let mut count = 0
+    for x in nums {
+      if x == nums[i] {
+        count += 1
+      }
     }
-    if j - i > best_count {
-      best_count = j - i
+    if count > best_count {
+      best_count = count
       best = nums[i]
     }
-    i = j
   }
   if best_count < 2 {
     Value::Err(XlError::NA)
@@ -3048,10 +3303,13 @@ fn w1_regression_data(
     Range(r) => r
     _ => return Err(XlError::Value)
   }
-  if y.is_union() || (y.rows == 1 && y.cols > 1) {
-    return Err(XlError::Ref)
+  if y.is_union() || (y.rows != 1 && y.cols != 1 && y.cells.length() > 0) {
+    let horizontal_array = !y.is_ref && y.rows == 1 && y.cols > 1
+    if !horizontal_array {
+      return Err(XlError::Ref)
+    }
   }
-  let x = if vals.length() >= 2 && vals[1] != Blank {
+  let mut x = if vals.length() >= 2 && vals[1] != Blank {
     match vals[1] {
       Range(r) => r
       _ => return Err(XlError::Value)
@@ -3063,8 +3321,15 @@ fn w1_regression_data(
     }
     RangeValue::array(y.cells.length(), 1, cells)
   }
-  if x.is_union() || x.cells.length() != y.cells.length() {
+  if x.is_union() {
     return Err(XlError::Ref)
+  }
+  if x.rows == 1 && x.cols > 1 {
+    x = RangeValue::array(x.cols, 1, x.cells)
+  }
+  if (x.cols == 1 && x.cells.length() != y.cells.length()) ||
+    (x.cols > 1 && x.rows != y.cells.length()) {
+    return Err(XlError::NA)
   }
   for v in y.cells {
     match v {
@@ -3089,16 +3354,16 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
     Ok(p) => p
     Err(e) => return w1_error_array(1, 2, e)
   }
-  let const_term = if vals.length() >= 4 && vals[3] != Blank {
-    match w1_bool(vals[3]) {
+  let const_term = if vals.length() >= 3 && vals[2] != Blank {
+    match w1_bool(vals[2]) {
       Ok(b) => b
       Err(e) => return w1_error_array(1, 2, e)
     }
   } else {
     true
   }
-  let stats = if vals.length() >= 5 {
-    match w1_bool(vals[4]) {
+  let stats = if vals.length() >= 4 {
+    match w1_bool(vals[3]) {
       Ok(b) => b
       Err(e) => return w1_error_array(1, 2, e)
     }
@@ -3112,6 +3377,43 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
   if n <= cols {
     return w1_error_array(1, cols, XlError::Div0)
   }
+  let ys : Array[Double] = []
+  let xs : Array[Array[Double]] = []
+  for i in 0..<n {
+    let y = match yr.cells[i] {
+      Num(d) => if logarithmic { w1_ln(d) } else { d }
+      _ => return w1_error_array(1, cols, XlError::Value)
+    }
+    ys.push(y)
+    let row : Array[Double] = []
+    for p in 0..<predictors {
+      let d = match xr.cells[i * xr.cols + p] {
+        Num(d) => d
+        _ => return w1_error_array(1, cols, XlError::Value)
+      }
+      row.push(d)
+    }
+    xs.push(row)
+  }
+  let means = if const_term {
+    let sums : Array[Double] = []
+    for _ in 0..<predictors {
+      sums.push(0.0)
+    }
+    for row in xs {
+      for p in 0..<predictors {
+        sums[p] += row[p]
+      }
+    }
+    sums.map(x => x / n.to_double())
+  } else {
+    let zeros : Array[Double] = []
+    for _ in 0..<predictors {
+      zeros.push(0.0)
+    }
+    zeros
+  }
+  let mean_y = if const_term { w1_mean(ys) } else { 0.0 }
   let xtx : Array[Array[Double]] = []
   for _ in 0..<cols {
     let row : Array[Double] = []
@@ -3124,28 +3426,15 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
   for _ in 0..<cols {
     xty.push(0.0)
   }
-  let ys : Array[Double] = []
   for i in 0..<n {
     let row : Array[Double] = []
     for p in 0..<predictors {
-      let d = match xr.cells[i] {
-        Num(d) => d
-        _ =>
-          match xr.cells[p * n + i] {
-            Num(d) => d
-            _ => return w1_error_array(1, cols, XlError::Value)
-          }
-      }
-      row.push(d)
+      row.push(xs[i][p] - means[p])
     }
     if const_term {
       row.push(1.0)
     }
-    let y = match yr.cells[i] {
-      Num(d) => if logarithmic { w1_ln(d) } else { d }
-      _ => return w1_error_array(1, cols, XlError::Value)
-    }
-    ys.push(y)
+    let y = ys[i] - mean_y
     for r in 0..<cols {
       xty[r] += row[r] * y
       for c in 0..<cols {
@@ -3165,24 +3454,19 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
     }
     beta.push(b)
   }
+  if const_term {
+    let mut raw_intercept = mean_y
+    for p in 0..<predictors {
+      raw_intercept -= beta[p] * means[p]
+    }
+    beta[predictors] = raw_intercept
+  }
   let mut sse = 0.0
   let mut sst = 0.0
-  let mean_y = w1_mean(ys)
   for i in 0..<n {
     let mut pred = 0.0
     for p in 0..<predictors {
-      let d = if xr.cols == 1 {
-        match xr.cells[i] {
-          Num(d) => d
-          _ => 0.0
-        }
-      } else {
-        match xr.cells[p * n + i] {
-          Num(d) => d
-          _ => 0.0
-        }
-      }
-      pred += beta[p] * d
+      pred += beta[p] * xs[i][p]
     }
     if const_term {
       pred += beta[predictors]
@@ -3192,10 +3476,15 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
     let dy = ys[i] - mean_y
     sst += dy * dy
   }
+  if !logarithmic && sse < 1.0E-24 {
+    sse = 0.0
+  }
   let df_resid = n - cols
   let mse = sse / df_resid.to_double()
   let first : Array[Value] = []
-  for b in beta {
+  for display in 0..<cols {
+    let index = if display < predictors { predictors - 1 - display } else { predictors }
+    let b = beta[index]
     if logarithmic {
       if b.is_finite() {
         first.push(Value::Num(w1_exp(b)))
@@ -3214,16 +3503,16 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
     }
   }
   let se : Array[Value] = []
-  for r in 0..<cols {
+  for display in 0..<cols {
+    let r = if display < predictors { predictors - 1 - display } else { predictors }
     let v = (mse * inv[r][r]).sqrt()
     if logarithmic {
       if v.is_finite() {
-        se.push(Value::Num(w1_exp(v) - w1_exp(beta[r])))
+        let base = w1_exp(beta[r])
+        se.push(Value::Num(base * (v + v * v / 2.0)))
       } else {
         se.push(Value::Err(XlError::Num))
       }
-    } else if r == predictors && predictors == 1 {
-      se.push(Value::Err(XlError::NA))
     } else {
       se.push(Value::Num(v))
     }
@@ -3234,15 +3523,29 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
   } else {
     (sse / df_resid.to_double()).sqrt()
   }
-  let df_reg = if const_term { predictors } else { predictors - 1 }
+  let df_reg = predictors
+  let ss_reg = sst - sse
   let f = if df_reg <= 0 || df_resid <= 0 {
     0.0 / 0.0
   } else {
-    (sst - sse) / df_reg.to_double() / mse
+    ss_reg / df_reg.to_double() / mse
   }
-  let ss_reg = sst - sse
-  let cells = first +
-    se +
+  let first_row = if first.length() > 2 {
+    first[0:2]
+  } else if first.length() == 1 {
+    first + [Value::Num(0.0)]
+  } else {
+    first
+  }
+  let se_row = if se.length() > 2 {
+    se[0:2]
+  } else if se.length() == 1 {
+    se + [Value::Err(XlError::NA)]
+  } else {
+    se
+  }
+  let cells = first_row +
+    se_row +
     [
       Value::Num(r2),
       Value::Num(sey),
@@ -3276,9 +3579,13 @@ fn w1_trend_growth(args : Array[Thunk], logarithmic : Bool) -> Value {
   let (yr, xr) = match w1_regression_data(vals, logarithmic) {
     Ok(p) => p
     Err(e) =>
-      match vals[2] {
-        Range(r) => return w1_error_array(r.rows, r.cols, e)
-        _ => return Value::Err(e)
+      if vals.length() > 2 {
+        match vals[2] {
+          Range(r) => return w1_error_array(r.rows, r.cols, e)
+          _ => return Value::Err(e)
+        }
+      } else {
+        return Value::Err(e)
       }
   }
   let const_term = if vals.length() >= 4 && vals[3] != Blank {
@@ -3315,16 +3622,15 @@ fn w1_trend_growth(args : Array[Thunk], logarithmic : Bool) -> Value {
     Ok(p) => p
     Err(e) => return w1_error_array(newx.rows, newx.cols, e)
   }
-  let (mx, _) = w1_deviations(pairs.map(p => p.0))
-  let (my, _) = w1_deviations(pairs.map(p => p.1))
+  let mx = if const_term { w1_mean(pairs.map(p => p.0)) } else { 0.0 }
+  let log_ys = pairs.map(p => if logarithmic { w1_ln(p.1) } else { p.1 })
+  let my = if const_term { w1_mean(log_ys) } else { 0.0 }
   let mut sxx = 0.0
   let mut sxy = 0.0
-  for pair in pairs {
-    let x = pair.0
-    let y = pair.1
-    let yy = if logarithmic { w1_ln(y) } else { y }
+  for i in 0..<pairs.length() {
+    let x = pairs[i].0
     sxx += (x - mx) * (x - mx)
-    sxy += (x - mx) * (yy - my)
+    sxy += (x - mx) * (log_ys[i] - my)
   }
   if sxx == 0.0 {
     return w1_error_array(newx.rows, newx.cols, XlError::Div0)
@@ -3360,14 +3666,100 @@ fn fn_growth(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w1_trend_growth(args, true)
 }
 
-// ETS callbacks retain the pinned Excel profile. Forecast and confidence
-// evaluation are unavailable in that profile; seasonality detection is
-// deterministic. Full ETS parameter estimation/statistics remains unresolved.
+// FORECAST.ETS region. The fit and detector are pure MoonBit ports of the
+// pinned scalar-double reference. Operation order matters: candidates are
+// considered in table order, only a strict SSE improvement wins, and every
+// multiply/divide flushes subnormal results to zero.
 
 ///|
-fn w1_ets_validate(
-  vals : Array[Value],
-) -> Result[(RangeValue, RangeValue, Int32, Bool), XlError] {
+fn w1_ets_mul(a : Double, b : Double) -> Double {
+  let v = a * b
+  if v.abs() < 2.2250738585072014e-308 {
+    0.0
+  } else {
+    v
+  }
+}
+
+///|
+fn w1_ets_div(a : Double, b : Double) -> Double {
+  let v = a / b
+  if v.abs() < 2.2250738585072014e-308 {
+    0.0
+  } else {
+    v
+  }
+}
+
+///|
+fn w1_ets_round_away(x : Double) -> Double {
+  if x >= 0.0 { (x + 0.5).floor() } else { (x - 0.5).ceil() }
+}
+
+///|
+fn w1_ets_neg(x : Double) -> Double {
+  if x.abs() < 2.2250738585072014e-308 { x } else { -x }
+}
+
+///|
+fn w1_ets_cos(x : Double) -> Double {
+  w6_sin(w1_pi / 2.0 - x)
+}
+
+///|
+struct EtsSeries {
+  values : Array[Double]
+  xs : Array[Double]
+  season : Int
+  completion : Bool
+}
+
+///|
+fn w1_ets_median(values : Array[Double]) -> Double {
+  values.sort()
+  let n = values.length()
+  if n % 2 == 1 {
+    values[n / 2]
+  } else {
+    (values[n / 2 - 1] + values[n / 2]) / 2.0
+  }
+}
+
+///|
+fn w1_ets_aggregate(group : Array[Double], kind : Int) -> Double {
+  match kind {
+    1 => {
+      let mut sum = 0.0
+      for y in group { sum += y }
+      sum
+    }
+    2 => group.length().to_double()
+    3 => {
+      let mut count = 0.0
+      for y in group { if y.is_finite() { count += 1.0 } }
+      count
+    }
+    4 => {
+      let mut best = group[0]
+      for y in group { if y < best { best = y } }
+      best
+    }
+    5 => {
+      let mut best = group[0]
+      for y in group { if y > best { best = y } }
+      best
+    }
+    6 => w1_ets_median(group)
+    _ => {
+      let mut sum = 0.0
+      for y in group { sum += y }
+      sum / group.length().to_double()
+    }
+  }
+}
+
+///|
+fn w1_ets_series(vals : Array[Value]) -> Result[EtsSeries, XlError] {
   let a = match vals[0] {
     Range(r) => r
     _ => return Err(XlError::NA)
@@ -3376,122 +3768,980 @@ fn w1_ets_validate(
     Range(r) => r
     _ => return Err(XlError::NA)
   }
-  if a.is_union() ||
-    b.is_union() ||
-    a.cells.length() != b.cells.length() ||
-    a.cells.length() < 4 {
+  if a.is_union() || b.is_union() || a.cells.length() != b.cells.length() || a.cells.length() < 4 {
     return Err(XlError::NA)
   }
-  let xs : Array[Double] = []
-  let ys : Array[Double] = []
+  let points : Array[(Double, Double)] = []
   for i in 0..<a.cells.length() {
     match (a.cells[i], b.cells[i]) {
-      (Num(x), Num(y)) => {
-        xs.push(x)
-        ys.push(y)
-      }
+      (Num(y), Num(x)) =>
+        if y.is_finite() && x.is_finite() { points.push((x, y)) } else { return Err(XlError::NA) }
+      (Err(e), _) | (_, Err(e)) => return Err(e)
       _ => return Err(XlError::NA)
     }
   }
-  for i in 1..<xs.length() {
-    if xs[i] <= xs[i - 1] {
-      return Err(XlError::NA)
+  points.sort_by((p, q) => if p.0 < q.0 { -1 } else if p.0 > q.0 { 1 } else { 0 })
+  let aggregation = if vals.length() >= 6 && vals[5] != Blank {
+    match w1_int(vals[5]) {
+      Ok(n) => n
+      Err(e) => return Err(e)
+    }
+  } else { 0 }
+  if aggregation < 0 || aggregation > 6 { return Err(XlError::Num) }
+  let completion = if vals.length() >= 4 && vals[3] != Blank {
+    match w1_bool(vals[3]) {
+      Ok(v) => v
+      Err(e) => return Err(e)
+    }
+  } else { true }
+  let xs : Array[Double] = []
+  let ys : Array[Double] = []
+  let mut i = 0
+  while i < points.length() {
+    let x = points[i].0
+    let group : Array[Double] = []
+    while i < points.length() && points[i].0 == x {
+      group.push(points[i].1)
+      i += 1
+    }
+    xs.push(x)
+    ys.push(w1_ets_aggregate(group, aggregation))
+  }
+  let mut step = 1.0 / 0.0
+  for j in 1..<xs.length() {
+    let d = xs[j] - xs[j - 1]
+    if d < step { step = d }
+  }
+  if !step.is_finite() || step <= 0.0 { return Err(XlError::Num) }
+  let span = w1_ets_div(xs[xs.length() - 1] - xs[0], step)
+  if !span.is_finite() || span > 2_147_483_647.0 { return Err(XlError::Num) }
+  let size = span.to_int() + 1
+  let missing = size - xs.length()
+  if missing > 0 && w1_ets_div(missing.to_double(), size.to_double()) > 0.3 {
+    return Err(XlError::Num)
+  }
+  let values : Array[Double] = []
+  let full_xs : Array[Double] = []
+  let first_x = xs[0]
+  let mut right = 1
+  for k in 0..<size {
+    let x = first_x + k.to_double() * step
+    full_xs.push(x)
+    if right < xs.length() && xs[right] - x <= step / 2.0 {
+      values.push(ys[right])
+      right += 1
+    } else if k > 0 && right < xs.length() {
+      if completion {
+        let weight = w1_ets_div(x - xs[right - 1], xs[right] - xs[right - 1])
+        values.push(ys[right - 1] + weight * (ys[right] - ys[right - 1]))
+      } else {
+        values.push(0.0)
+      }
+    } else {
+      values.push(ys[0])
     }
   }
-  let mut season = if vals.length() >= 4 && vals[2] != Blank {
+  let mut season = if vals.length() >= 3 && vals[2] != Blank {
     match w1_int(vals[2]) {
       Ok(n) => n
       Err(e) => return Err(e)
     }
-  } else {
-    1
+  } else { 1 }
+  if season < 0 { return Err(XlError::Num) }
+  if season == 1 { season = w1_ets_detect(values) }
+  if season >= values.length() / 2 { return Err(XlError::Num) }
+  Ok({ values, xs: full_xs, season, completion })
+}
+
+///|
+struct EtsFit {
+  mut alpha : Double
+  mut beta : Double
+  mut gamma : Double
+  mut sigma2 : Double
+  mut mae : Double
+  mut rmse : Double
+  mut smape : Double
+  mut mase : Double
+  mut initial_trend : Double
+  period : Int
+  mut state : Array[Double]
+}
+
+///|
+let w1_ets_seasonal_candidates : Array[(Double, Double, Double)] = [
+  (0.751, 0.001, 0.001), (0.501, 0.001, 0.001), (0.251, 0.001, 0.001),
+  (0.126, 0.001, 0.001), (0.998, 0.099, 0.001), (0.126, 0.125, 0.001),
+  (0.998, 0.249, 0.001), (0.5, 0.25, 0.001), (0.251, 0.25, 0.001),
+  (0.998, 0.499, 0.001), (0.501, 0.5, 0.001), (0.998, 0.749, 0.001),
+  (0.751, 0.75, 0.001), (0.998, 0.899, 0.001), (0.833333, 0.0833333, 0.0833333),
+  (0.166667, 0.0833333, 0.0833333), (0.833333, 0.75, 0.0833333),
+  (0.9, 0.001, 0.099), (0.9, 0.899, 0.099), (0.002, 0.001, 0.125),
+  (0.666667, 0.166667, 0.166667), (0.333333, 0.166667, 0.166667),
+  (0.666667, 0.5, 0.166667), (0.75, 0.001, 0.249), (0.75, 0.749, 0.249),
+  (0.251, 0.001, 0.25), (0.002, 0.001, 0.25), (0.5, 0.25, 0.25),
+  (0.251, 0.25, 0.25), (0.5, 0.001, 0.499), (0.5, 0.499, 0.499),
+  (0.002, 0.001, 0.5), (0.333333, 0.166667, 0.5), (0.25, 0.001, 0.749),
+  (0.25, 0.249, 0.749), (0.002, 0.001, 0.75), (0.166667, 0.0833333, 0.75),
+  (0.1, 0.001, 0.899), (0.1, 0.099, 0.899),
+]
+
+///|
+let w1_ets_trend_candidates : Array[(Double, Double)] = [
+  (0.9, 0.001), (0.75, 0.001), (0.5, 0.001), (0.25, 0.001), (0.126, 0.001),
+  (0.1, 0.001), (0.002, 0.001), (0.833333, 0.0833333), (0.166667, 0.0833333),
+  (0.998, 0.099), (0.1, 0.099), (0.126, 0.125), (0.666667, 0.166667),
+  (0.333333, 0.166667), (0.998, 0.249), (0.25, 0.249), (0.5, 0.25),
+  (0.998, 0.499), (0.5, 0.499), (0.666667, 0.5), (0.998, 0.749),
+  (0.75, 0.749), (0.833333, 0.75), (0.998, 0.899), (0.9, 0.899),
+]
+
+///|
+fn w1_ets_slope(y : Array[Double], state : Array[Double]?, m : Int) -> Double {
+  let n = y.length()
+  if n == 1 { return 0.0 }
+  let mut sy = 0.0
+  let mut sxy = 0.0
+  for i in 0..<n {
+    let mut v = y[i]
+    if state is Some(st) { v -= st[m + 1 - (i % m)] }
+    sy += v
+    sxy = w1_ets_mul((i + 1).to_double(), v) + sxy
   }
-  let completion = if vals.length() >= 5 && vals[3] != Blank {
-    match w1_bool(vals[3]) {
-      Ok(x) => x
-      Err(e) => return Err(e)
+  let dn = n.to_double()
+  let sx = w1_ets_round_away(w1_ets_div(w1_ets_mul(dn + 1.0, dn), 2.0))
+  let sxx = w1_ets_round_away(w1_ets_mul(w1_ets_mul(w1_ets_div(dn, 3.0), dn + 1.0), dn + 0.5))
+  let d = w1_ets_mul(dn, sxx) - w1_ets_mul(sx, sx)
+  w1_ets_div(w1_ets_mul(dn, sxy) - w1_ets_mul(sx, sy), d)
+}
+
+///|
+fn w1_ets_split(n : Int, m : Int) -> Int {
+  let k = w1_ets_mul(0.8, n.to_double()).to_int()
+  let mut f = if n > 10 { k } else { n }
+  let hold = n - f
+  if hold != 0 {
+    let cap = w1_ets_mul(0.4, n.to_double()).to_int()
+    let mut h = if hold > 2 * m { hold } else { 2 * m }
+    if h <= 10 { h = 10 }
+    if h >= cap { h = cap }
+    f = n - h
+  }
+  f
+}
+
+///|
+fn w1_ets_pad(y : Array[Double], m : Int, seasonal : Bool) -> Array[Double] {
+  let out = y
+  let n = y.length()
+  if 7 * m >= 2 * n {
+    let mut extra = (7 * m - 2 * n + 1) / 2
+    let rep = if m > n { m - n } else { 0 }
+    let mut slope = 0.0
+    if rep > 0 {
+      for _ in 0..<rep { out.push(y[n - 1]) }
+      if extra > rep { extra -= rep } else { extra = 0 }
+    } else if seasonal {
+      let mut acc = 0.0
+      for p in 0..<m {
+        let arr : Array[Double] = []
+        let mut k = p
+        while k < n && arr.length() < 4 { arr.push(y[k]); k += m }
+        acc = w1_ets_slope(arr, None, 0) + acc
+      }
+      slope = w1_ets_div(w1_ets_div(acc, m.to_double()), m.to_double())
+    } else {
+      slope = w1_ets_slope(y, None, 0)
     }
-  } else {
-    true
+    let mut pos = n.to_double()
+    for k in 0..<extra {
+      let j = (k + n) % m
+      out.push(w1_ets_mul(pos - j.to_double(), slope) + y[j])
+      pos += 1.0
+    }
   }
-  if season < 0 || (season == 0 && !completion) || season >= xs.length() / 2 {
-    return Err(XlError::Num)
+  out
+}
+
+///|
+fn w1_ets_seasonal_init(y : Array[Double], state : Array[Double], m : Int) -> Unit {
+  let lim = if y.length() < 5 * m { y.length() } else { 5 * m }
+  let nma = lim - 2 * m
+  let ma : Array[Double] = Array::make(nma, 0.0)
+  let mut run = 0.0
+  for i in 0..<lim {
+    if i >= 2 * m {
+      ma[i - 2 * m] = w1_ets_div(run, (2 * m).to_double())
+      run -= y[i - 2 * m]
+    }
+    run += y[i]
   }
-  if season == 0 {
-    let mut same = true
-    for y in ys {
-      if y != ys[0] {
-        same = false
+  let half = m - (m >> 1)
+  for p in 0..<m {
+    let mut cnt = 0.0
+    let mut s = 0.0
+    let mut k = p
+    while k < nma {
+      cnt += 1.0
+      s += y[k + (m >> 1) - 1]
+      s -= ma[k]
+      k += m
+    }
+    let idx = if p <= half { half + 2 - p } else { half + 2 - p + m }
+    state[idx] = w1_ets_div(s, cnt)
+  }
+}
+
+///|
+fn w1_ets_normalize(state : Array[Double], m : Int) -> Unit {
+  let mut sum = 0.0
+  for i in 0..<m { sum += state[2 + i] }
+  let mean = w1_ets_div(sum, m.to_double())
+  state[0] += mean
+  for i in 0..<m { state[2 + i] -= mean }
+}
+
+///|
+fn w1_ets_update(
+  state : Array[Double],
+  e : Double,
+  a : Double,
+  b : Double,
+  g : Double,
+  idx : Int,
+) -> Int {
+  let mut v = w1_ets_mul(e, a)
+  v += state[1]
+  state[0] = v + state[0]
+  state[1] = w1_ets_mul(e, b) + state[1]
+  state[idx] = w1_ets_mul(e, g) + state[idx]
+  if idx == 2 { state.length() - 1 } else { idx - 1 }
+}
+
+///|
+fn w1_ets_sse(
+  y : Array[Double],
+  initial : Array[Double],
+  m : Int,
+  fit_n : Int,
+  a : Double,
+  b : Double,
+  g : Double,
+  best : Double,
+) -> Double {
+  let state = initial.copy()
+  let thr = w1_ets_div(best, 0.1)
+  let mut s = 0.0
+  let mut idx = state.length() - 1
+  for t in 0..<y.length() {
+    let f = state[0] + state[1] + state[idx]
+    let e = y[t] - f
+    s = w1_ets_mul(e, e) + s
+    if s > thr { break }
+    if t < fit_n {
+      idx = w1_ets_update(state, e, a, b, g, idx)
+    } else {
+      state[0] = state[1] + state[0]
+      idx -= 1
+      if idx <= 1 { idx = state.length() - 1 }
+    }
+  }
+  w1_ets_mul(s, 0.1)
+}
+
+///|
+fn w1_ets_final_pass(
+  y : Array[Double],
+  initial : Array[Double],
+  fit_n : Int,
+  m : Int,
+  fit : EtsFit,
+) -> Unit {
+  let state = initial.copy()
+  let n = y.length()
+  let half = if n > 10 { n >> 1 } else { 0 }
+  let mut sum_b = 0.0
+  let mut sum_b2 = 0.0
+  let mut naive = 0.0
+  let mut sse_all = 0.0
+  let mut sae = 0.0
+  let mut s2 = 0.0
+  let mut smape = 0.0
+  let mut idx = state.length() - 1
+  for t in 0..<n {
+    let f = state[0] + state[1] + state[idx]
+    let e = y[t] - f
+    sse_all = w1_ets_mul(e, e) + sse_all
+    idx = w1_ets_update(state, e, fit.alpha, fit.beta, fit.gamma, idx)
+    if t > half {
+      sum_b += state[1]
+      sum_b2 = w1_ets_mul(state[1], state[1]) + sum_b2
+    }
+    if t != 0 && (t < fit_n || fit_n == n) { naive += (y[t] - y[t - 1]).abs() }
+    if t >= fit_n || fit_n == n {
+      if e != 0.0 { sae += e.abs(); s2 = w1_ets_mul(e, e) + s2 }
+      if !(f == 0.0 && y[t] == 0.0) {
+        smape += w1_ets_div(e, f.abs() + y[t].abs()).abs()
       }
     }
-    if same {
-      season = 0
-    } else {
-      season = 1
+  }
+  if idx != state.length() - 1 {
+    let old = Array::from_iter(state[2:2 + m].iter())
+    for i in 0..<m {
+      let mut k = state.length() - idx + 1 + i
+      if k > state.length() - 1 { k = k % state.length() + 2 }
+      state[k] = old[i]
     }
   }
-  Ok((a, b, season, completion))
+  let cnt = if n > 10 { n >> 1 } else { n }
+  let mean_b = w1_ets_div(sum_b, cnt.to_double())
+  let dn1 = (cnt - 1).to_double()
+  let mut v = w1_ets_div(w1_ets_mul(sum_b, sum_b), dn1)
+  v = w1_ets_div(sum_b2 - v, dn1).abs()
+  let sdv = if cnt > 1 { v.sqrt() } else { 0.0 }
+  let cv = if mean_b != 0.0 { w1_ets_div(sdv, mean_b).abs() } else { 0.0 }
+  if mean_b == 0.0 || cv > 1.0 {
+    state[0] = y[n - 1] - state[2]
+    state[1] = initial[1]
+    fit.beta = 0.001
+  }
+  let count2 = (n - (if fit_n != n { fit_n } else { 0 })).to_double()
+  let mae = w1_ets_div(sae, count2)
+  fit.smape = w1_ets_div(w1_ets_mul(smape, 2.0), count2)
+  w1_ets_normalize(state, m)
+  fit.sigma2 = w1_ets_div(sse_all, n.to_double())
+  fit.mae = mae
+  fit.rmse = w1_ets_div(s2, count2).sqrt()
+  let naive_mean = w1_ets_div(naive, (fit_n - 1).to_double())
+  fit.mase = if naive_mean != 0.0 { w1_ets_div(mae, naive_mean) } else { 0.0 }
+  fit.state = state
+}
+
+///|
+fn w1_ets_fit(values : Array[Double], season : Int) -> EtsFit? {
+  if values.length() < 2 { return None }
+  let n = values.length()
+  let seasonal = season > 1
+  let m = if season > 2 { season } else { 2 }
+  let y = w1_ets_pad(values, m, seasonal)
+  let fit_w = w1_ets_split(y.length(), m)
+  let fit_n = w1_ets_split(n, m)
+  let state : Array[Double] = Array::make(m + 2, 0.0)
+  state[0] = y[0]
+  if seasonal {
+    w1_ets_seasonal_init(y, state, m)
+    state[0] -= state[m + 1]
+  }
+  w1_ets_normalize(state, m)
+  state[1] = w1_ets_slope(y, Some(state), m)
+  state[0] -= state[1]
+  let fit : EtsFit = {
+    alpha: 0.0, beta: 0.0, gamma: 0.0, sigma2: 0.0, mae: 0.0,
+    rmse: 0.0, smape: 0.0, mase: 0.0, initial_trend: 0.0,
+    period: m, state: [],
+  }
+  let mut best = w1_ets_mul(1.7976931348623157e308, 0.1)
+  if seasonal {
+    for c in w1_ets_seasonal_candidates {
+      let v = w1_ets_sse(y, state, m, fit_w, c.0, c.1, c.2, best)
+      if v < best {
+        best = v
+        fit.alpha = c.0
+        fit.beta = c.1
+        fit.gamma = c.2
+        if best == 0.0 { break }
+      }
+    }
+  } else {
+    for c in w1_ets_trend_candidates {
+      let v = w1_ets_sse(y, state, m, fit_w, c.0, c.1, 2.220446049250313e-16, best)
+      if v < best {
+        best = v
+        fit.alpha = c.0
+        fit.beta = c.1
+        fit.gamma = 2.220446049250313e-16
+        if best == 0.0 { break }
+      }
+    }
+  }
+  fit.initial_trend = state[1]
+  w1_ets_final_pass(y, state, fit_n, m, fit)
+  Some(fit)
+}
+
+// Seasonality detector -------------------------------------------------------
+
+///|
+struct EtsComplex {
+  re : Double
+  im : Double
+}
+
+///|
+struct EtsPeriodogram {
+  freq : Array[Double]
+  power : Array[Double]
+  mean : Double
+  sd : Double
+}
+
+///|
+struct EtsCandidate {
+  period : Int
+  power : Double
+}
+
+///|
+struct EtsLagRange {
+  period : Int
+  lo : Int
+  hi : Int
+}
+
+///|
+struct EtsPeak {
+  period : Int
+  power : Double
+  acf : Double
+}
+
+///|
+fn w1_ets_regress(
+  xs : Array[Double],
+  ys : Array[Double],
+  start : Int,
+  end : Int,
+) -> (Double, Double) {
+  let mut sx = 0.0
+  let mut sxx = 0.0
+  let mut sy = 0.0
+  let mut sxy = 0.0
+  for i in start..<end {
+    sx += xs[i]
+    sxx = w1_ets_mul(xs[i], xs[i]) + sxx
+    sy += ys[i]
+    sxy = w1_ets_mul(xs[i], ys[i]) + sxy
+  }
+  let dn = (end - start).to_double()
+  let d = w1_ets_mul(dn, sxx) - w1_ets_mul(sx, sx)
+  let slope = w1_ets_div(w1_ets_mul(dn, sxy) - w1_ets_mul(sx, sy), d)
+  let t = w1_ets_div(w1_ets_mul(slope, sx), dn)
+  (slope, w1_ets_div(sy, dn) - t)
+}
+
+///|
+fn w1_ets_fft(input : Array[Double], count : Int, inverse : Bool) -> Array[EtsComplex] {
+  let d : Array[Double] = Array::make(2 * count + 2, 0.0)
+  for k in 0..<count { d[1 + 2 * k] = input[k] }
+  let n2 = 2 * count
+  let mut j = 1
+  let mut i = 1
+  while i < n2 {
+    if i < j {
+      let t = d[j]; d[j] = d[i]; d[i] = t
+      let u = d[j + 1]; d[j + 1] = d[i + 1]; d[i + 1] = u
+    }
+    let mut m = count
+    while m >= 2 && j > m {
+      j -= m
+      m /= 2
+    }
+    j += m
+    i += 2
+  }
+  let mut mmax = 2
+  while true {
+    let mut theta = w1_ets_div(2.0 * w1_pi, mmax.to_double())
+    if inverse { theta = w1_ets_neg(theta) }
+    let wpi = w6_sin(theta)
+    let mut wt = w1_ets_mul(w6_sin(w1_ets_mul(theta, 0.5)), w6_sin(w1_ets_mul(theta, 0.5)))
+    wt = w1_ets_mul(wt, -2.0)
+    let istep = 2 * mmax
+    let mut wr = 1.0
+    let mut wi = 0.0
+    let mut mm = 1
+    while mm < mmax {
+      let mut ii = mm
+      while ii <= n2 {
+        let jj = ii + mmax
+        let t1 = w1_ets_mul(wi, d[jj + 1])
+        let t0 = w1_ets_mul(wr, d[jj])
+        let tempr = t0 - t1
+        let t2 = w1_ets_mul(wi, d[jj])
+        let t3 = w1_ets_mul(wr, d[jj + 1])
+        let tempi = t3 + t2
+        d[jj] = d[ii] - tempr
+        d[jj + 1] = d[ii + 1] - tempi
+        d[ii] += tempr
+        d[ii + 1] += tempi
+        ii += istep
+      }
+      let wtemp = wr
+      let a = w1_ets_mul(wpi, wi)
+      let mut b = w1_ets_mul(wt, wr)
+      b -= a
+      wr = b + wr
+      let a2 = w1_ets_mul(wpi, wtemp)
+      let mut b2 = w1_ets_mul(wt, wi)
+      b2 += a2
+      wi = b2 + wi
+      mm += 2
+    }
+    mmax = istep
+    if !(istep < n2) { break }
+  }
+  let out : Array[EtsComplex] = []
+  for k in 0..<count { out.push({ re: d[1 + 2 * k], im: w1_ets_neg(d[2 + 2 * k]) }) }
+  out
+}
+
+///|
+fn w1_ets_dft(input : Array[Double], count : Int) -> Array[EtsComplex] {
+  let step = w1_ets_div(2.0 * w1_pi, count.to_double())
+  let tw : Array[EtsComplex] = []
+  let mut ang = 0.0
+  for _ in 0..<count {
+    tw.push({ re: w1_ets_cos(ang), im: w1_ets_neg(w6_sin(ang)) })
+    ang += step
+  }
+  let out : Array[EtsComplex] = []
+  for j in 0..<count {
+    let mut re = 0.0
+    let mut im = 0.0
+    let mut idx = 0
+    for i in 0..<count {
+      let k = idx % count
+      re += w1_ets_mul(tw[k].re, input[i])
+      im += w1_ets_mul(tw[k].im, input[i])
+      idx += j
+    }
+    out.push({ re, im })
+  }
+  out
+}
+
+///|
+fn w1_ets_transform(input : Array[Double], count : Int, inverse : Bool) -> Array[EtsComplex] {
+  if (count & (count - 1)) == 0 { w1_ets_fft(input, count, inverse) } else { w1_ets_dft(input, count) }
+}
+
+///|
+fn w1_ets_acf_length(n : Int) -> Int {
+  if (n & (n - 1)) == 0 { return 2 * n }
+  let mut p = 1
+  let mut m = n
+  while m > 3 {
+    p *= 2
+    m /= 2
+  }
+  p * 8
+}
+
+///|
+fn w1_ets_periodogram(y : Array[Double]) -> EtsPeriodogram {
+  let n = y.length()
+  let half = (n + 1) >> 1
+  let mut s = 0.0
+  let mut sxy = 0.0
+  for i in 0..<n {
+    let centre = (1 - half + i).to_double()
+    s += y[i]
+    sxy = w1_ets_mul(y[i], centre) + sxy
+  }
+  let mean = w1_ets_div(s, n.to_double())
+  let den = w1_ets_div((2.0 * n.to_double()) * (n * n - 1).to_double(), 24.0)
+  let slope = w1_ets_div(sxy, den)
+  let d : Array[Double] = []
+  for i in 0..<n {
+    let centre = (1 - half + i).to_double()
+    d.push(w1_ets_neg(w1_ets_mul(centre, slope) + mean) + y[i])
+  }
+  let taper = w1_ets_mul(n.to_double(), 0.1).to_int()
+  let two_m = w1_ets_mul(taper.to_double(), 2.0)
+  for i in 0..<taper {
+    let mut w = w1_ets_div(w1_ets_mul((2 * i + 1).to_double(), w1_pi), two_m)
+    w = w1_ets_cos(w)
+    w = w1_ets_mul(w1_ets_neg(w) + 1.0, 0.5)
+    d[i] = w1_ets_mul(w, d[i])
+    d[n - 1 - i] = w1_ets_mul(w, d[n - 1 - i])
+  }
+  let out = w1_ets_transform(d, n, false)
+  let scale = w1_ets_mul(n.to_double(), 0.875)
+  let bins = n >> 1
+  let freq : Array[Double] = []
+  let power : Array[Double] = []
+  let mut sum = 0.0
+  let mut sum2 = 0.0
+  for i in 0..<bins {
+    let p = w1_ets_mul(out[i + 1].re, out[i + 1].re)
+    let q = w1_ets_div(p + w1_ets_mul(out[i + 1].im, out[i + 1].im), scale)
+    sum += q
+    sum2 = w1_ets_mul(q, q) + sum2
+    freq.push(w1_ets_div((i + 1).to_double(), n.to_double()))
+    power.push(q)
+  }
+  let mut pg_mean = 0.0
+  let mut sd = 0.0
+  if n >= 2 {
+    pg_mean = w1_ets_div(sum, bins.to_double())
+    if n >= 4 {
+      let v = w1_ets_div(sum2, (bins - 1).to_double()) - w1_ets_mul(pg_mean, pg_mean)
+      sd = if v >= 0.0 { v.sqrt() } else { 0.0 }
+    }
+  }
+  { freq, power, mean: pg_mean, sd }
+}
+
+///|
+fn w1_ets_acf(std_y : Array[Double]) -> Array[Double] {
+  let n = std_y.length()
+  let len = w1_ets_acf_length(n)
+  let mut s = 0.0
+  for v in std_y { s += v }
+  let mean = w1_ets_div(s, n.to_double())
+  let buf : Array[Double] = Array::make(len, 0.0)
+  for i in 0..<n { buf[i] = (if mean > 0.0000003 { std_y[i] - mean } else { std_y[i] }) }
+  let correlate = (b : Array[Double]) => {
+    let spec = w1_ets_transform(b, len, false)
+    let pw : Array[Double] = []
+    for c in spec { pw.push(w1_ets_mul(c.re, c.re) + w1_ets_mul(c.im, c.im)) }
+    let inv = w1_ets_transform(pw, len, true)
+    let r : Array[Double] = []
+    for k in 0..<n { r.push(inv[k].re) }
+    r
+  }
+  let raw = correlate(buf)
+  let ones : Array[Double] = Array::make(len, 0.0)
+  for i in 0..<n { ones[i] = 1.0 }
+  let cnt = correlate(ones)
+  let dn = n.to_double()
+  let base = w1_ets_div(w1_ets_div(raw[0], cnt[0]), dn)
+  let acf : Array[Double] = [1.0]
+  for k in 1..<n {
+    let v = w1_ets_div(w1_ets_div(raw[k], dn), cnt[k])
+    acf.push(w1_ets_div(v, base))
+  }
+  acf
+}
+
+///|
+fn[T] w1_ets_sort_power(items : Array[T], power : (T) -> Double) -> Array[T] {
+  let out = items
+  if out.length() <= 8 {
+    let mut hi = out.length() - 1
+    while hi > 0 {
+      let mut mx = 0
+      for p in 1..=hi { if power(out[mx]) < power(out[p]) { mx = p } }
+      if mx != hi { let t = out[mx]; out[mx] = out[hi]; out[hi] = t }
+      hi -= 1
+    }
+  } else {
+    out.sort_by((a, b) => if power(a) > power(b) { -1 } else if power(a) < power(b) { 1 } else { 0 })
+  }
+  out
+}
+
+///|
+fn w1_ets_detect_windowed(input : Array[Double]) -> Int {
+  let mut y = input
+  if y.length() > 175_680 {
+    y = Array::from_iter(y[(y.length() - 175_680):].iter())
+  }
+  if y.length() >= 2_049 {
+    let mut p = 1
+    while p * 2 <= y.length() { p *= 2 }
+    y = Array::from_iter(y[(y.length() - p):].iter())
+  }
+  let n = y.length()
+  if n < 2 { return 1 }
+  let xs : Array[Double] = []
+  for i in 0..<n { xs.push((i + 1).to_double()) }
+  let line = w1_ets_regress(xs, y, 0, n)
+  let residual : Array[Double] = []
+  let mut s = 0.0
+  let mut s2 = 0.0
+  for i in 0..<n {
+    let v = w1_ets_neg(w1_ets_mul((i + 1).to_double(), line.0) + line.1) + y[i]
+    residual.push(v)
+    s += v
+    s2 = w1_ets_mul(v, v) + s2
+  }
+  let mean = w1_ets_div(s, n.to_double())
+  let variance = w1_ets_div(s2, (n - 1).to_double()) - w1_ets_mul(mean, mean)
+  let sd = if variance >= 0.0 { variance.sqrt() } else { 0.0 }
+  let std_y = residual
+  if sd != 0.0 { for i in 0..<n { std_y[i] = w1_ets_div(residual[i] - mean, sd) } }
+  let resid_pg = w1_ets_periodogram(residual)
+  let std_pg = w1_ets_periodogram(std_y)
+  let acf = w1_ets_acf(std_y)
+  let acf_at = (lag : Int) => if lag >= 0 && lag < acf.length() { acf[lag] } else { 0.0 }
+  let mut short_period = 1
+  let mut short_power = 0.0
+  if n >= 4 {
+    let cap = if 2 * n < 25 { 2 * n / 5 } else { 5 }
+    let pw = resid_pg.power
+    let fr = resid_pg.freq
+    let mut best = pw[0]
+    let mut second = pw[1]
+    var per = w1_ets_round_away(w1_ets_div(1.0, fr[0])).to_int()
+    if pw[1] > best {
+      second = best; best = pw[1]
+      per = w1_ets_round_away(w1_ets_div(1.0, fr[1]) - 0.0000003).to_int()
+    }
+    for i in 2..<(n >> 1) {
+      if pw[i] > best {
+        second = best; best = pw[i]
+        per = w1_ets_round_away(w1_ets_div(1.0, fr[i]) - 0.0000003).to_int()
+      } else if pw[i] > second { second = pw[i] }
+    }
+    short_power = best
+    if per >= 2 && per <= cap {
+      let ratio = if second != 0.0 { w1_ets_div(best, second) } else { 0.0 }
+      if ratio > 2.0 - w1_ets_div(3.0, n.to_double()) && best > resid_pg.mean { short_period = per }
+    } else if best > w1_ets_mul(2.5, resid_pg.sd) + resid_pg.mean &&
+      per.to_double() * 2.5 <= n.to_double() {
+      short_period = per
+    }
+  }
+  let bins = n >> 1
+  let cands : Array[EtsCandidate] = []
+  let strong : Array[EtsCandidate] = []
+  for i in 0..<bins {
+    let p = std_pg.power[i]
+    if p <= std_pg.mean { continue }
+    let per = w1_ets_round_away(w1_ets_div(1.0, std_pg.freq[i])).to_int()
+    if per < 4 || n <= 2 * per { continue }
+    cands.push({ period: per, power: p })
+    if i != 0 && i != bins - 1 {
+      let prev = std_pg.power[i - 1]
+      let next = std_pg.power[i + 1]
+      if (prev != 0.0 && next != 0.0 && w1_ets_div(p, prev) > 4.0 && w1_ets_div(p, next) > 4.0) ||
+        (prev == 0.0 && next == 0.0) {
+        strong.push({ period: per, power: p })
+      }
+    }
+  }
+  let sorted = w1_ets_sort_power(cands, c => c.power)
+  while sorted.length() > 3 { let _ = sorted.pop() }
+  for e in strong {
+    let mut known = false
+    for c in sorted { if c.period == e.period { known = true } }
+    if !known { sorted.push(e) }
+  }
+  let narrow_peak = (p : Int, x2 : Int) => {
+    let w = if p == 5 { 4 } else { 2 }
+    let cnt = 2 * w + 1
+    let px : Array[Double] = []
+    let py : Array[Double] = []
+    for i in 0..<cnt { px.push((p - w + i).to_double()); py.push(acf_at(p - w + i)) }
+    let s1 = w1_ets_regress(px, py, 0, w + 1).0
+    let s2 = w1_ets_regress(px, py, w + 1, cnt).0
+    if s1 > 0.0 && s2 < 0.0 { Some({ period: x2, power: 0.0, acf: acf_at(x2) }) } else { None }
+  }
+  let broad_peak = (r : EtsLagRange, x2 : Int) => {
+    let span = r.hi - r.lo
+    let cnt = span + 1
+    let fx : Array[Double] = []
+    let fy : Array[Double] = []
+    for k in -3..<-0 {
+      let lag = r.lo + k
+      if lag + 1 >= 3 { fx.push((lag + 1).to_double()); fy.push(acf_at(lag)) }
+    }
+    for k in -1..<2 {
+      let lag = r.hi + k
+      if lag + 1 <= n { fx.push((lag + 1).to_double()); fy.push(acf_at(lag)) }
+    }
+    let line = w1_ets_regress(fx, fy, 0, fx.length())
+    let bx : Array[Double] = []
+    let by : Array[Double] = []
+    for i in 0..<cnt {
+      let lag = r.lo + i
+      bx.push(lag.to_double())
+      by.push(w1_ets_neg(w1_ets_mul(lag.to_double(), line.0) + line.1) + acf_at(lag))
+    }
+    let step = w1_ets_div((span - 3).to_double(), 100.0).ceil().to_int()
+    let last = span - 1
+    if last < 3 { return None }
+    let mut best = 2_147_483_647.0
+    let mut found : EtsPeak? = None
+    let mut i = 2
+    while i < last {
+      let si = i
+      let left = w1_ets_regress(bx, by, 0, si + 1)
+      let right = w1_ets_regress(bx, by, si, cnt)
+      let mut m1 = 0.0
+      for j in 0..=si {
+        let v = w1_ets_neg(w1_ets_mul(bx[j], left.0) + left.1) + by[j]
+        m1 += w1_ets_mul(v, v)
+      }
+      m1 = w1_ets_div(m1, (i + 1).to_double())
+      let mut m2 = 0.0
+      for j in si..<cnt {
+        let v = w1_ets_neg(w1_ets_mul(bx[j], right.0) + right.1) + by[j]
+        m2 += w1_ets_mul(v, v)
+      }
+      m2 = w1_ets_div(m2, (cnt - si).to_double())
+      let total = m1 + m2
+      if total < best {
+        best = total
+        found = if left.0 > 0.0 && right.0 < 0.0 {
+          Some({ period: x2, power: 0.0, acf: acf_at(x2) })
+        } else { None }
+      }
+      i += step
+    }
+    found
+  }
+  let score = (r : EtsLagRange, doubled : Bool) => {
+    let mut best = -2_147_483_648.0
+    let mut bl = 0
+    for lag in r.lo..=r.hi {
+      let v = acf_at(lag)
+      if v > best { bl = lag; best = v }
+    }
+    let x2 = if doubled { (w1_ets_div(bl.to_double(), 2.0)).floor().to_int() } else { bl }
+    if x2.to_double() * 2.5 > n.to_double() || bl == r.lo || bl == r.hi { return None }
+    if (bl >= 3 && bl <= 5) || (doubled && bl >= 6 && bl <= 11) { return narrow_peak(bl, x2) }
+    if r.hi - r.lo + 1 < 5 { return None }
+    broad_peak(r, x2)
+  }
+  let scored : Array[EtsPeak] = []
+  for c in sorted {
+    let mut r = {
+      let d = w1_ets_div(n.to_double(), c.period.to_double())
+      let lo = w1_ets_round_away(w1_ets_div(n.to_double(), d + 1.0) - 1.0).to_int()
+      let hi = w1_ets_round_away(w1_ets_div(n.to_double(), d - 1.0) + 1.0).to_int()
+      let lo2 = if lo < 4 { 3 } else { lo }
+      let hi2 = if hi < 3 && lo < 4 { 5 } else { hi }
+      { period: c.period, lo: lo2, hi: if hi2 > n { lo2 } else { hi2 } }
+    }
+    let half = w1_ets_div(c.period.to_double(), 2.0).floor().to_int()
+    if half < r.hi && r.lo < half { r = { ..r, lo: half } }
+    let mut peak = score(r, false)
+    if peak is None {
+      if 2 * r.hi >= n { continue }
+      let twice : EtsLagRange = { period: 2 * r.period, lo: 2 * r.lo, hi: 2 * r.hi }
+      peak = score(twice, true)
+    }
+    if peak is Some(p) {
+      if p.acf < 0.45 { continue }
+      let mut hit = false
+      for i in 0..<scored.length() {
+        if scored[i].period == p.period {
+          hit = true
+          if p.acf > scored[i].acf { scored[i] = { ..scored[i], acf: p.acf } }
+        }
+      }
+      if !hit { scored.push(p) }
+    }
+  }
+  let mut long_period = 1
+  if scored.length() == 1 {
+    long_period = scored[0].period
+  } else if scored.length() > 1 {
+    let pool = Array::from_iter(scored.iter())
+    if short_period >= 2 && short_period <= 5 {
+      let e : EtsPeak = { period: short_period, power: short_power, acf: acf_at(short_period) }
+      let mut hit = false
+      for i in 0..<pool.length() {
+        if pool[i].period == e.period {
+          hit = true
+          pool[i] = {
+            ..pool[i],
+            power: if pool[i].power > e.power { pool[i].power } else { e.power },
+            acf: if pool[i].acf > e.acf { pool[i].acf } else { e.acf },
+          }
+        }
+      }
+      if !hit { pool.push(e) }
+    }
+    let ordered = w1_ets_sort_power(pool, p => p.power)
+    let cnt = ordered.length()
+    var reach = 1
+    if cnt >= 2 {
+      var i = 0
+      while true {
+        if w1_ets_div(ordered[i].power, ordered[i + 1].power) > 2.0 { reach = i; break }
+        i += 1
+        if i + 1 >= cnt { reach = cnt; break }
+      }
+    }
+    let top = if reach < cnt { reach } else { cnt - 1 }
+    var cur = -2_147_483_648.0
+    var k = top
+    while k >= 0 {
+      if ordered[k].acf > cur { long_period = ordered[k].period; cur = ordered[k].acf }
+      k -= 1
+    }
+  }
+  if long_period == 1 { return short_period }
+  if short_period == 1 || long_period > 5 { return long_period }
+  if n < 2 * short_period { return long_period }
+  let periods = [long_period, short_period]
+  let amps : Array[Double] = []
+  for p in periods {
+    let k = w1_ets_div(n.to_double(), p.to_double()).floor().to_int()
+    let length = k * p
+    let mut c = 0.0
+    let mut sn = 0.0
+    let mut i = 0
+    for t in (n - length)..<n {
+      let mut v = w1_ets_mul(i.to_double(), w1_pi)
+      v = w1_ets_mul(v, 2.0)
+      v = w1_ets_div(w1_ets_neg(v), p.to_double())
+      c = w1_ets_mul(w1_ets_cos(v), y[t]) + c
+      sn = w1_ets_mul(w6_sin(v), y[t]) + sn
+      i += 1
+    }
+    amps.push(w1_ets_div((w1_ets_mul(c, c) + w1_ets_mul(sn, sn)).sqrt(), length.to_double()))
+  }
+  if amps[1] > amps[0] { short_period } else { long_period }
+}
+
+///|
+fn w1_ets_detect(y : Array[Double]) -> Int {
+  let period = w1_ets_detect_windowed(y)
+  if period >= 8_785 || period <= 1 { 1 } else { period }
 }
 
 ///|
 fn w1_ets_seasonality(vals : Array[Value]) -> Value {
-  let (a, _, season, _) = match w1_ets_validate(vals) {
-    Ok(p) => p
+  let data = match w1_ets_series(vals) {
+    Ok(d) => d
     Err(e) => return Value::Err(e)
   }
-  if season != 1 {
-    return Value::Num(season.to_double())
-  }
-  let ys = match w1_number_cells(Value::Range(a), false) {
-    Ok(x) => x
-    Err(e) => return Value::Err(e)
-  }
-  let n = ys.length()
-  let mean = w1_mean(ys)
-  let mut variance = 0.0
-  for y in ys {
-    variance += (y - mean) * (y - mean)
-  }
-  if variance == 0.0 {
-    return Value::Num(0.0)
-  }
-  for lag in 2..<=(n / 2 - 1) {
-    let m = n - lag
-    if m < 2 {
-      break
+  let completion = if vals.length() >= 4 && vals[3] != Blank {
+    match w1_bool(vals[3]) {
+      Ok(v) => v
+      Err(e) => return Value::Err(e)
     }
-    let mut cov = 0.0
-    let mut va = 0.0
-    let mut vb = 0.0
-    for i in 0..<m {
-      let x = ys[i] - mean
-      let y = ys[i + lag] - mean
-      cov += x * y
-      va += x * x
-      vb += y * y
+  } else { true }
+  if !completion { return Value::Err(XlError::Num) }
+  let values = data.values
+  let mut same = true
+  for y in values { if y != values[0] { same = false } }
+  if same { return Value::Num(0.0) }
+  let explicit = if vals.length() >= 3 && vals[2] != Blank {
+    match w1_int(vals[2]) {
+      Ok(n) => n
+      Err(e) => return Value::Err(e)
     }
-    if va > 0.0 && vb > 0.0 && cov / (va * vb).sqrt() > 0.5 {
-      return Value::Num(lag.to_double())
-    }
-  }
-  Value::Num(1.0)
+  } else { 1 }
+  let period = if explicit > 1 { explicit } else { w1_ets_detect(values) }
+  Value::Num(if period <= 1 { 0.0 } else { period.to_double() })
 }
 
 ///|
 fn fn_forecast_ets(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  if direct_error(vals) is Some(e) {
-    return Value::Err(e)
-  }
+  if direct_error(vals) is Some(e) { return Value::Err(e) }
   Value::Err(XlError::NA)
 }
 
 ///|
 fn fn_forecast_ets_confint(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  if direct_error(vals) is Some(e) {
-    return Value::Err(e)
-  }
+  if direct_error(vals) is Some(e) { return Value::Err(e) }
   Value::Err(XlError::NA)
 }
 
@@ -3503,19 +4753,40 @@ fn fn_forecast_ets_seasonality(_ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_forecast_ets_stat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
-  if direct_error(vals) is Some(e) {
-    return Value::Err(e)
-  }
+  if direct_error(vals) is Some(e) { return Value::Err(e) }
   let kind = match w1_int(vals[2]) {
     Ok(n) => n
     Err(e) => return Value::Err(e)
   }
-  if kind < 1 || kind > 8 {
-    return Value::Err(XlError::Num)
+  if kind < 1 || kind > 8 { return Value::Err(XlError::Num) }
+  let requested_season = if vals.length() >= 4 && vals[3] != Blank {
+    match w1_int(vals[3]) {
+      Ok(n) => n
+      Err(e) => return Value::Err(e)
+    }
+  } else { 1 }
+  let season_arg = Value::Num(requested_season.to_double())
+  let completion_arg = if vals.length() >= 5 { vals[4] } else { Blank }
+  let aggregation_arg = if vals.length() >= 6 { vals[5] } else { Blank }
+  let data = match w1_ets_series([vals[0], vals[1], season_arg, completion_arg, aggregation_arg]) {
+    Ok(d) => d
+    Err(e) => return Value::Err(e)
   }
-  // Parameter estimation for statistics 1..8 is not part of the pinned
-  // profile's available ETS surface; expose the limitation explicitly.
-  Value::Err(XlError::NA)
+  let fit = match w1_ets_fit(data.values, data.season) {
+    Some(f) => f
+    None => return Value::Err(XlError::NA)
+  }
+  let result = match kind {
+    1 => fit.alpha
+    2 => fit.beta
+    3 => fit.gamma
+    4 => fit.mase
+    5 => fit.smape
+    6 => fit.mae
+    7 => fit.rmse
+    _ => data.xs[1] - data.xs[0]
+  }
+  Value::Num(result)
 }
 
 // MoonBit blackbox tests cannot name the package-private (Ctx, Array[Thunk])
@@ -3533,6 +4804,12 @@ pub fn w1_test_call(
   match name {
     "fn_avedev" => fn_avedev(ctx, args)
     "fn_averagea" => fn_averagea(ctx, args)
+    "fn_vara" => fn_vara(ctx, args)
+    "fn_varpa" => fn_varpa(ctx, args)
+    "fn_stdeva" => fn_stdeva(ctx, args)
+    "fn_stdevpa" => fn_stdevpa(ctx, args)
+    "fn_mina" => fn_mina(ctx, args)
+    "fn_maxa" => fn_maxa(ctx, args)
     "fn_devsq" => fn_devsq(ctx, args)
     "fn_var_p" => fn_var_p(ctx, args)
     "fn_stdev_s" => fn_stdev_s(ctx, args)
@@ -3568,9 +4845,13 @@ pub fn w1_test_call(
     "fn_rsq" => fn_rsq(ctx, args)
     "fn_steyx" => fn_steyx(ctx, args)
     "fn_forecast" => fn_forecast(ctx, args)
+    "fn_f_test" => fn_f_test(ctx, args)
     "fn_trend" => fn_trend(ctx, args)
+    "fn_growth" => fn_growth(ctx, args)
+    "fn_logest" => fn_logest(ctx, args)
     "fn_linest" => fn_linest(ctx, args)
     "fn_frequency" => fn_frequency(ctx, args)
+    "fn_mode_sngl" => fn_mode_sngl(ctx, args)
     "fn_mode_mult" => fn_mode_mult(ctx, args)
     "fn_beta_dist" => fn_beta_dist(ctx, args)
     "fn_beta_inv" => fn_beta_inv(ctx, args)
@@ -3580,6 +4861,7 @@ pub fn w1_test_call(
     "fn_chisq_dist" => fn_chisq_dist(ctx, args)
     "fn_chisq_dist_rt" => fn_chisq_dist_rt(ctx, args)
     "fn_chisq_inv" => fn_chisq_inv(ctx, args)
+    "fn_chisq_inv_rt" => fn_chisq_inv_rt(ctx, args)
     "fn_chisq_test" => fn_chisq_test(ctx, args)
     "fn_confidence_norm" => fn_confidence_norm(ctx, args)
     "fn_confidence_t" => fn_confidence_t(ctx, args)
@@ -3590,6 +4872,8 @@ pub fn w1_test_call(
     "fn_f_inv_rt" => fn_f_inv_rt(ctx, args)
     "fn_gamma" => fn_gamma(ctx, args)
     "fn_gammaln" => fn_gammaln(ctx, args)
+    "fn_gammaln_precise" => fn_gammaln_precise(ctx, args)
+    "fn_fisherinv" => fn_fisherinv(ctx, args)
     "fn_gamma_dist" => fn_gamma_dist(ctx, args)
     "fn_gamma_inv" => fn_gamma_inv(ctx, args)
     "fn_hypgeom_dist" => fn_hypgeom_dist(ctx, args)
@@ -3606,6 +4890,7 @@ pub fn w1_test_call(
     "fn_t_dist" => fn_t_dist(ctx, args)
     "fn_t_dist_2t" => fn_t_dist_2t(ctx, args)
     "fn_t_dist_rt" => fn_t_dist_rt(ctx, args)
+    "fn_t_inv" => fn_t_inv(ctx, args)
     "fn_t_inv_2t" => fn_t_inv_2t(ctx, args)
     "fn_weibull_dist" => fn_weibull_dist(ctx, args)
     "fn_z_test" => fn_z_test(ctx, args)

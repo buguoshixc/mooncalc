@@ -179,11 +179,37 @@ fn fn_concat(_ctx : Ctx, args : Array[Thunk]) -> Value {
 fn fn_value(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let v = scalarize(args[0]())
   match v {
-    Text(s) =>
-      match parse_excel_number(s) {
-        Ok(d) => Value::Num(d)
+    Text(s) => {
+      let mut source = s
+      let mut negative = false
+      if source.starts_with("(") && source.ends_with(")") {
+        negative = true
+        source = source.substring(start=1, end=source.length() - 1)
+      }
+      if source.length() > 1 &&
+        (source.starts_with("+") || source.starts_with("-")) &&
+        (source.substring(start=1, end=2) == "¥" ||
+          source.substring(start=1, end=2) == "$" ||
+          source.substring(start=1, end=2) == "€" ||
+          source.substring(start=1, end=2) == "£") {
+        source = source.substring(start=0, end=1) + source.substring(start=2)
+      } else if source.starts_with("¥") ||
+        source.starts_with("$") ||
+        source.starts_with("€") ||
+        source.starts_with("£") {
+        source = source.substring(start=1)
+      }
+      match parse_excel_number(source) {
+        Ok(d) => {
+          let mut answer = d
+          if negative {
+            answer = -answer
+          }
+          Value::Num(answer)
+        }
         Err(e) => Value::Err(e)
       }
+    }
     Num(d) => Value::Num(d)
     Blank => Value::Num(0.0)
     Err(e) => Value::Err(e)

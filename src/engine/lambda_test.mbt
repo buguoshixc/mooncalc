@@ -87,7 +87,7 @@ test "lambda review edge cases" {
   let layout = @engine.new_array_layout()
   layout.set_dynamic("D4", "=MAP({1,2},{10,20,30},LAMBDA(a,b,a+b))")
   layout.set_dynamic("H4", "=BYROW({1,2},LAMBDA(r,{9,9}))")
-  let out = @engine.recalc_arrays(g, layout, { now: None })
+  let out = @engine.recalc_arrays(g, layout, { now: None, })
   assert_eq(out.values["D4"], @value.Value::Num(11.0))
   assert_eq(out.values["F4"], @value.Value::Err(@value.XlError::NA))
   assert_eq(out.values["H4"], @value.Value::Err(@value.XlError::Calc))
@@ -95,9 +95,13 @@ test "lambda review edge cases" {
     lambda_ev("=MAP({1,2},LAMBDA(a,b,a+b))", g),
     @value.Value::Err(@value.XlError::NA),
   )
-  assert_eq(lambda_ev("=LAMBDA(x,x)", g), @value.Value::Err(@value.XlError::Calc))
+  assert_eq(
+    lambda_ev("=LAMBDA(x,x)", g),
+    @value.Value::Err(@value.XlError::Calc),
+  )
 }
 
+///|
 test "makearray byrow and bycol callbacks" {
   let g = @engine.new_grid()
   for (key, value) in [("A1", 1.0), ("B1", 2.0), ("A2", 3.0), ("B2", 4.0)] {

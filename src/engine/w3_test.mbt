@@ -24,10 +24,11 @@ fn w3_test_close(
   tolerance : Double,
 ) -> Unit raise {
   match actual {
-    @value.Value::Num(d) => assert_true(
-      (d - expected).abs() <= tolerance,
-      msg="expected ~\{expected}, got \{d}",
-    )
+    @value.Value::Num(d) =>
+      assert_true(
+        (d - expected).abs() <= tolerance,
+        msg="expected ~\{expected}, got \{d}",
+      )
     _ => panic()
   }
 }
@@ -43,6 +44,138 @@ test "W3 trig and inverse trig honor Excel domains" {
   assert_eq(w3_test_ev("=ATANH(1)"), @value.Value::Err(@value.XlError::Num))
   assert_eq(w3_test_ev("=SIN(1E10)"), @value.Value::Err(@value.XlError::Num))
   w3_test_close(w3_test_ev("=ACOTH(2)"), 0.5493061443340549, 1.0e-14)
+}
+
+///|
+test "W3 legacy numerical kernels and scalarization regressions" {
+  w3_test_close(w3_test_ev("=ATAN(0.5)"), 0.4636476090008061, 1.0e-15)
+  w3_test_close(w3_test_ev("=ACOT(-2)"), 2.677945044588987, 1.0e-15)
+  w3_test_close(w3_test_ev("=ATAN2(1,-1)"), -0.7853981633974483, 1.0e-15)
+  w3_test_close(w3_test_ev("=ATANH(0.0001)"), 0.00010000000033333334, 1.0e-20)
+  w3_test_close(w3_test_ev("=COTH(0.0001)"), 10000.000033333334, 1.0e-11)
+  w3_test_close(w3_test_ev("=SINH(0.0001)"), 0.00010000000016666667, 1.0e-20)
+  w3_test_close(w3_test_ev("=TANH(0.0001)"), 9.999999966666667e-5, 1.0e-15)
+  assert_eq(w3_test_ev("=ODD(1.1)"), @value.Value::Num(3.0))
+  assert_eq(w3_test_ev("=EVEN(1.1)"), @value.Value::Num(2.0))
+  assert_eq(w3_test_ev("=MROUND(6.05,0.1)"), @value.Value::Num(6.0))
+  assert_eq(w3_test_ev("=MROUND(6.15,0.1)"), @value.Value::Num(6.2))
+  assert_eq(
+    w3_test_ev("=MROUND(TRUE,1)"),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(w3_test_ev("=CEILING.MATH(-4.3,2)"), @value.Value::Num(-4.0))
+  assert_eq(w3_test_ev("=FLOOR.MATH(-4.3,2)"), @value.Value::Num(-6.0))
+  assert_eq(w3_test_ev("=DEC2BIN(512)"), @value.Value::Err(@value.XlError::Num))
+  assert_eq(
+    w3_test_ev("=BIN2OCT(1111111111)"),
+    @value.Value::Text("7777777777"),
+  )
+  assert_eq(
+    w3_test_ev("=HEX2OCT(\"FF\")"),
+    @value.Value::Text("377"),
+  )
+  assert_eq(
+    w3_test_ev("=HEX2OCT(\"FFFFFFFF00\")"),
+    @value.Value::Text("7777777400"),
+  )
+  let grid = @engine.new_grid()
+  grid.cells["A1"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+  grid.cells["A2"] = @engine.Cell::Literal(@value.Value::Num(2.0))
+  grid.cells["B1"] = @engine.Cell::Literal(@value.Value::Num(3.0))
+  grid.cells["B2"] = @engine.Cell::Literal(@value.Value::Num(4.0))
+  assert_eq(
+    w3_test_grid_ev("=SERIESSUM(A1:B2,1,0,1)", grid),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(
+    w3_test_grid_ev("=SQRTPI(A1:B2)", grid),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(
+    w3_test_ev("=IMSUB(\"3-4i\",\"1-2j\")"),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w3_test_ev("=IMSUM(\"3-4i\",\"1-2j\")"),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(
+    w3_test_ev("=IMPRODUCT(\"3-4i\",\"1-2j\")"),
+    @value.Value::Err(@value.XlError::Value),
+  )
+}
+
+///|
+test "W3 Bessel regressions use Excel legacy approximations" {
+  w3_test_close(w3_test_ev("=BESSELI(1,0)"), 1.2660658480342601, 1.0e-14)
+  w3_test_close(w3_test_ev("=BESSELI(1.9,2)"), 0.6032724354874498, 1.0e-14)
+  w3_test_close(w3_test_ev("=BESSELJ(1,0)"), 0.7651976837548592, 1.0e-14)
+  w3_test_close(w3_test_ev("=BESSELJ(2.5,1.9)"), 0.4970941025044218, 1.0e-14)
+  w3_test_close(w3_test_ev("=BESSELK(0.5,0)"), 0.9244190350213235, 1.0e-14)
+  w3_test_close(w3_test_ev("=BESSELY(0.5,0)"), -0.44451873376270784, 1.0e-14)
+  w3_test_close(w3_test_ev("=BESSELK(100,0)"), 4.656628697971076e-45, 1.0e-58)
+  w3_test_close(w3_test_ev("=BESSELY(100,0)"), -0.0772443133567247, 1.0e-14)
+  w3_test_close(
+    w3_test_ev("=BESSELI(-2.5,3)"),
+    -0.4743704128646217,
+    1.0e-14,
+  )
+  assert_eq(
+    w3_test_ev("=BESSELY(-1,2)"),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  w3_test_close(w3_test_ev("=ERF(1)"), 0.8427007929497149, 1.0e-15)
+  w3_test_close(w3_test_ev("=ERFC(5)"), 1.5374597944280351e-12, 1.0e-26)
+  assert_eq(
+    w3_test_ev("=ERF.PRECISE(1,2)"),
+    @value.Value::Err(@value.XlError::Value),
+  )
+}
+
+///|
+test "W3 aggregate mapping strict sums and radix regressions" {
+  let grid = @engine.new_grid()
+  grid.cells["A1"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+  grid.cells["A2"] = @engine.Cell::Literal(@value.Value::Num(2.0))
+  grid.cells["A3"] = @engine.Cell::Literal(@value.Value::Num(3.0))
+  grid.cells["A4"] = @engine.Cell::Literal(@value.Value::Num(4.0))
+  grid.cells["A5"] = @engine.Cell::Literal(@value.Value::Num(5.0))
+  grid.cells["B1"] = @engine.Cell::Literal(
+    @value.Value::Err(@value.XlError::Div0),
+  )
+  assert_eq(
+    w3_test_grid_ev("=AGGREGATE(9,4,A1:B1)", grid),
+    @value.Value::Err(@value.XlError::Div0),
+  )
+  assert_eq(
+    w3_test_grid_ev("=AGGREGATE(9,6,{1,2,3})", grid),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  w3_test_close(
+    w3_test_grid_ev("=AGGREGATE(14,6,(A1:A5)/(A1:A5>2),1)", grid),
+    5.0,
+    1.0e-15,
+  )
+  assert_eq(
+    w3_test_grid_ev("=AGGREGATE(16,6,A1:A5,0.5)", grid),
+    @value.Value::Num(3.0),
+  )
+  grid.cells["B2"] = @engine.Cell::Literal(@value.Value::Text("2"))
+  grid.cells["B3"] = @engine.Cell::Literal(@value.Value::Text("3"))
+  assert_eq(
+    w3_test_grid_ev("=SUMIFS(A1:A3,B2:B3,\">1\")", grid),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  grid.cells["C1"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+  grid.cells["C2"] = @engine.Cell::Literal(@value.Value::Text("2"))
+  grid.cells["C3"] = @engine.Cell::Literal(@value.Value::Bool(true))
+  grid.cells["D1"] = @engine.Cell::Literal(@value.Value::Num(4.0))
+  grid.cells["D2"] = @engine.Cell::Literal(@value.Value::Num(5.0))
+  grid.cells["D3"] = @engine.Cell::Literal(@value.Value::Num(6.0))
+  assert_eq(
+    w3_test_grid_ev("=SUMX2MY2(C1:C3,D1:D3)", grid),
+    @value.Value::Num(-15.0),
+  )
 }
 
 ///|
@@ -90,12 +223,12 @@ test "W3 base conversion uses signed widths and padding" {
     @value.Value::Text("FFFFFFFFFF"),
   )
   assert_eq(w3_test_ev("=DEC2BIN(-100)"), @value.Value::Text("1110011100"))
-  assert_eq(w3_test_ev("=DEC2HEX(-54)"), @value.Value::Text("FFFFFFFFFFCA"))
+  assert_eq(w3_test_ev("=DEC2HEX(-54)"), @value.Value::Text("FFFFFFFFCA"))
   assert_eq(w3_test_ev("=HEX2DEC(\"FFFFFFFF5B\")"), @value.Value::Num(-165.0))
   assert_eq(w3_test_ev("=HEX2BIN(\"F\",8)"), @value.Value::Text("00001111"))
   assert_eq(
     w3_test_ev("=HEX2BIN(\"FF\")"),
-    @value.Value::Err(@value.XlError::Num),
+    @value.Value::Text("11111111"),
   )
   assert_eq(w3_test_ev("=BASE(255,16,4)"), @value.Value::Text("00FF"))
   assert_eq(w3_test_ev("=DECIMAL(\"1E2\",16)"), @value.Value::Num(482.0))
@@ -169,17 +302,13 @@ test "W3 matrices preserve shape and reject singular inputs" {
   let layout = @engine.new_array_layout()
   layout.set_cse("A1", "=MINVERSE({1,2;3,4})", 2, 2)
   layout.set_cse("D1", "=MMULT({1,2;3,4},{5,6;7,8})", 2, 2)
-  let out = @engine.recalc_arrays(
-    @engine.new_grid(),
-    layout,
-    { now: None, },
-  )
+  let out = @engine.recalc_arrays(@engine.new_grid(), layout, { now: None, })
   assert_eq(out.ranges["A1"], (2, 2))
   w3_test_close(out.values["A1"], -2.0, 1.0e-14)
-  w3_test_close(out.values["B2"], -1.0, 1.0e-14)
+  w3_test_close(out.values["B2"], -0.5, 1.0e-14)
   assert_eq(out.ranges["D1"], (2, 2))
   w3_test_close(out.values["D1"], 19.0, 1.0e-14)
-  w3_test_close(out.values["E2"], 22.0, 1.0e-14)
+  w3_test_close(out.values["E2"], 50.0, 1.0e-14)
 }
 
 ///|
@@ -214,7 +343,7 @@ test "W3 aggregate and subtotal handle errors and nested totals" {
   subtotal_grid.cells["A4"] = @engine.Cell::Literal(@value.Value::Num(4.0))
   assert_eq(
     w3_test_grid_ev("=SUBTOTAL(9,A1:A4)", subtotal_grid),
-    @value.Value::Num(15.0),
+    @value.Value::Num(8.0),
   )
   assert_eq(
     w3_test_grid_ev("=SUBTOTAL(109,A1:A4)", subtotal_grid),
