@@ -203,3 +203,40 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
   XMATCH/LOOKUP/FREQUENCY/MINA/KURT/Z.TEST 等；ETS 按固定候选表与谱检测实现中。
 - 新增宿主侧契约：WEBSERVICE URL 响应映射、GETPIVOTDATA 透视缓存注入；codec/CLI/wasm
   共用网格 JSON，增量服务快照深度复制后变更触发全量回退。
+
+## 2026-11-25 F1：W4 财务族收口
+
+- 起点：W4 1,172/1,261，89 失败；门禁 297/299。逐键归因确认 IPMT/PPMT 参数顺序为
+  rate→per→nper→pv，答案键可信，未重生成或修改 W4 键。
+- 摊还族：type=1 首期利息为 0，后续利息按 `/ (1+rate)` 时序；CUMIPMT/CUMPRINC 的
+  start 向上取整、end 向下取整，type=1 使用独立余额和；per<1、per>nper、布尔 pv 拒录；
+  负利率在 `r>-1` 且不溢出的范围合法；长 nper 的 PMT 渐近分支修正符号。
+- 债券族：修复 COUPNCD/COUPPCD 在 settlement 越过名义券息日后的 schedule 循环；
+  ODDFPRICE/ODDFYIELD 增加长首付息期 schedule，Actual/Actual 的 DSC 按实际券息期
+  折算，basis 2/3 使用前一券息日；DURATION/MDURATION 闰年月末 schedule 恢复。
+- TIME：负分量与非有限值报 `#NUM!`，h/m/s 分别截断，总秒数超过 32-bit 上限报 `#NUM!`。
+- RATE 采用最多 20 次牛顿迭代并拒绝负 guess/布尔 pv/无解；XIRR 拒绝负 guess，日期 0
+  与低利率根增加括号回退；IRR 零根归一。实机探针 `f1_finance_clarify`、
+  `f1_solver_clarify`、`f1_bond_components` 的 meta 均为 Build 20625 / 16.0.20625.20108。
+- 财务迭代答案保留 Excel 的容差内非精确根，bench 新增单列
+  `financial-solver-tolerance`（仅七个财务标签、绝对差 ≤1e-8），语义与 schema 已披露。
+- 验证：W4 **1,261/1,261**；新增财务回归后 `moon test` **303/303**；全量 **9,598/9,598**。
+- TIMEVALUE 的 `ds+frac-ds` 表面像恒等式，但实机答案键保留 serial 加减尾差，按“真实 Excel
+  唯一裁判”保留该舍入路径，不做数学化简。
+
+## 2026-11-25 F2：1904 双纪元接通
+
+- `serial_date` 增加纪元实现：1904 serial 0=1904-01-01、无幻影日、上界 2957003，
+  与 1900 相差 1462 日；旧 pub API 保留 1900 包装，新增 `*_system` 侧契约。
+- DATE/YEAR/MONTH/DAY/EOMONTH、WEEKDAY/ISOWEEKNUM/WEEKNUM/YEARFRAC、EDATE、
+  WORKDAY/NETWORKDAYS、TEXT、DATEVALUE/TIMEVALUE 与算术文本日期转换读取
+  `Grid.date1904`；codec 既有字段直接接通，旧 `recalc` 契约不变。
+- 验证：date1904 **35/35**；旧 date/iter 批无回归；全量 **9,598/9,598**。
+
+## 2026-11-25 F3：zh-CN 日期解析与语义披露
+
+- DATEVALUE 与数值文本转换新增 `YYYY年M月D日`，经当前纪元日期往返校验；
+  `DATEVALUE("2024年2月29日")=45351`。
+- `docs/semantics.md` 将“其余 locale 一律 #VALUE!”改为钉死 zh-CN 口径，并披露 1904
+  支持与财务求解容差桶；`corpus/schema.md` 同步比较策略。
+- 验证：locale_zhcn **29/29**、numbervalue_clarify **20/20**；全量 **9,598/9,598**。

@@ -89,7 +89,7 @@ Excel 优先级（高→低）：
 
 ## 强制转换（src/engine/coerce.mbt，唯一入口）
 
-**locale 不变式**：小数点恒为 `.`；接受**严格千分位分组**（`"1,000"`）与 **ISO 日期文本**（`YYYY-MM-DD` / `YYYY/M/D`，可带 ` HH:MM[:SS]`）；其余 locale 形式（货币符号、US 日期顺序如 `"11/14/2026"`、locale 日期格式）一律 `#VALUE!`（不猜 locale）。
+**locale 不变式**：小数点恒为 `.`；接受**严格千分位分组**（`"1,000"`）、**ISO 日期文本**（`YYYY-MM-DD` / `YYYY/M/D`，可带 ` HH:MM[:SS]`）与钉死 zh-CN 的 `YYYY年M月D日`；其余 locale 形式（货币符号、US 日期顺序如 `"11/14/2026"`、其他 locale 日期格式）一律 `#VALUE!`（不猜 locale）。
 
 ### to_number（算术运算、数值参数）
 
@@ -230,8 +230,9 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 - **EOMONTH**：`EOMONTH(start_date, months)` 返回 `start_date` 之后 `months` 个月那个月的最后一天序列日。两个参数都走 `date_arg`（trunc；`|d|>1e7` → `#NUM!`）；实现为 `serial_to_ymd(start)` 后按月算术得到目标年/月，再取**公历月末**（1900 年不是闰年）并映射回序列日。因此 `EOMONTH(60,0)=59`（不是幻影日 60）、`EOMONTH(1,-1)=#NUM!`、`EOMONTH(0,0)=31`、`EOMONTH(DATE(9999,12,1),0)=2958465`、`EOMONTH(2958465,1)=#NUM!`（语料 `date-eomonth-0016`–`0021`）。
 
 - **1900 日期系统 + Lotus bug**：serial 60 = 幻影 1900-02-29；1..59 用 epoch 1899-12-31，≥61 用 1899-12-30；serial 0 → DAY=0。
+- **1904 日期系统**：`Grid.date1904=true` 时 serial 0 = 1904-01-01，无幻影日，上界 2957003；与 1900 系统相差 1462 日。DATE/YEAR/MONTH/DAY/WEEKDAY/ISOWEEKNUM/WEEKNUM/YEARFRAC/EOMONTH/EDATE/WORKDAY/NETWORKDAYS/TEXT/DATEVALUE/TIMEVALUE 与算术文本日期转换均读取该开关；1904 下 1900-02-29 等早于纪元日期返回 `#NUM!`。旧 `recalc` 契约不变，codec 已解析该可选字段。
 - **DATE 算法（按 Excel 实测）**：年参数 0..1899 先 +1900；再按月溢出归一化（`DATE(2026,13,1)` → 2027-01-01；归一化落到 1899 → `#NUM!`，故 `DATE(1900,0,1)` = `#NUM!`）；序列 = 该月 1 日的 Excel 序列（1900 年 1–2 月按幻影日之前的历法，其余按含幻影日的历法）+ (d−1)。因此 **`DATE(1900,2,29)=60`、`DATE(1900,3,0)=60`、`DATE(1900,2,30)=61`、`DATE(1900,1,0)=0`、`DATE(1900,3,-1)=59`**。年 >9999 或参数使序列越界（<0 或 >2958465）→ `#NUM!`。
-- **文本日期**：`YEAR/MONTH/DAY` 等数值参数走 to_number，因此接受 ISO 日期文本（`YEAR("2026-11-14")=2026`），日期文本必须能按幻影历往返（`"1900-02-29"` 接受，`"2026-02-30"` → `#VALUE!`）。
+- **文本日期**：`YEAR/MONTH/DAY` 等数值参数走 to_number，因此接受 ISO 日期文本（`YEAR("2026-11-14")=2026`）与 zh-CN `YYYY年M月D日`（`DATEVALUE("2024年2月29日")=45351`）；日期文本必须能按当前纪元历往返（1900 下 `"1900-02-29"` 接受，`"2026-02-30"` → `#VALUE!`）。
 - 负 serial / ≥2958466 → `#NUM!`。
 - **时钟注入契约**：`EvalOptions { now : Double? }`（序列日含小数）。TODAY=INT(now)、NOW=now；**未注入 → `#NUM!`**（核心不读系统时钟，CLI `--now` 在壳层转换 ISO/serial）。
 
@@ -342,6 +343,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 - **match**：数值精确相等（Double 位相等），文本/布尔/错误按值相等。
 - **excel-precision**（通过，单列披露）：数值相对差 ≤ 1e-14。来源是 Excel/VBA 只能以 **15 位有效数字**序列化答案（`CStr`），因此 15 位表征差不算行为差异（当前 1,731 条中 16 条，历史 M5 首条为 `SQRT`）。
 - **clock-tolerance**（通过，单列披露）：用例带 `clock` 标签且数值**绝对差 ≤ `--clock-tol`（默认 1e-6 天 ≈0.086 s）**。`now` 由生成器在同一重算中经 `=NOW()` 辅助格捕获（见 `corpus/cases/PROVENANCE.md`），派生运算的尾差在此容差内（当前 3 条）。
+- **financial-solver-tolerance**（通过，单列披露）：仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 标签，数值**绝对差 ≤ 1e-8**。Excel 对这些函数使用迭代求根/余额差分，官方精度的量级为 1e-8～1e-7；答案键保留实机非精确根。该桶不放宽公式语义，容差外的差异仍归入 numeric-tolerance 或 value-mismatch。
 - **numeric-tolerance**（失败）：相对差介于 1e-14 与 `--tol`（默认 1e-9）之间，单独归因。
 - **value-mismatch / type-mismatch / parse-error**：失败并逐条列出 expected/actual。
 

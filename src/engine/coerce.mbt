@@ -130,19 +130,31 @@ fn parse_ymd_text(
   if i1 - start != 4 || i1 >= stop {
     return None
   }
+  let chinese = chars[i1] == '年'
   let sep = chars[i1]
-  if sep != '-' && sep != '/' {
+  if !chinese && sep != '-' && sep != '/' {
     return None
   }
   let (m, i2) = read_int_at(chars, i1 + 1, stop)
   if i2 == i1 + 1 || i2 - (i1 + 1) > 2 || i2 >= stop {
     return None
   }
-  if chars[i2] != sep {
+  if chinese {
+    if chars[i2] != '月' {
+      return None
+    }
+  } else if chars[i2] != sep {
     return None
   }
   let (d, i3) = read_int_at(chars, i2 + 1, stop)
-  if i3 == i2 + 1 || i3 - (i2 + 1) > 2 || i3 != stop {
+  if i3 == i2 + 1 || i3 - (i2 + 1) > 2 {
+    return None
+  }
+  if chinese {
+    if i3 + 1 != stop || chars[i3] != '日' {
+      return None
+    }
+  } else if i3 != stop {
     return None
   }
   if m < 1 || m > 12 || d < 0 || d > 31 {
