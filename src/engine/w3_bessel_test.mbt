@@ -11,16 +11,20 @@ fn w3_bessel_test_ev(formula : String) -> @value.Value {
 }
 
 ///|
-fn w3_bessel_test_close(
-  formula : String,
-  expected : Double,
-) -> Unit raise {
+fn w3_bessel_test_close(formula : String, expected : Double) -> Unit raise {
   let actual = w3_bessel_test_ev(formula)
   match actual {
     @value.Value::Num(d) => {
-      let scale = if d.abs() > expected.abs() { d.abs() } else { expected.abs() }
+      let scale = if d.abs() > expected.abs() {
+        d.abs()
+      } else {
+        expected.abs()
+      }
       let error = if scale == 0.0 { 0.0 } else { (d - expected).abs() / scale }
-      assert_true(error <= 1.0e-14, msg="\{formula}: expected ~\{expected}, got \{d}")
+      assert_true(
+        error <= 1.0e-14,
+        msg="\{formula}: expected ~\{expected}, got \{d}",
+      )
     }
     _ => panic()
   }

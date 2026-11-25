@@ -12,16 +12,17 @@
 | 项 | 数量 |
 | --- | ---: |
 | 官方目录候选 | 520 |
-| 钉死版本已注册 | 508 |
-| 官方目录但钉死版本未注册 | 12 |
-| 当前已实现 | 69 |
-| **M10 剩余分母** | **439** |
+| 钉死版本已注册 | 509 |
+| 官方目录但钉死版本未注册 | 11 |
+| 当前已实现 | 70 |
+| 书面降级 | 12 |
+| **M10 剩余分母** | **440** |
 
-未注册 12 项：`DETECTLANGUAGE`、`EUROCONVERT`、`GROUPBY`、`JIS`、`PERCENTOF`、`PIVOTBY`、
-`REGEXEXTRACT`、`REGEXREPLACE`、`REGEXTEST`、`TRANSLATE`、`TRIMRANGE`、`TINV`。前 11 项由
-`=NAME()` 直接得到 `#NAME?`；`TINV` 的空括号调用被 Excel 拒录，但有效形式 `=TINV` 返回
-`#NAME?`，补充探针据此判定为未注册。它们不进入 M10 分母，原始结果保留在
-`corpus/probes/catalog.results.json` 与 `corpus/probes/w6.results.json`。
+未注册 11 项：`DETECTLANGUAGE`、`EUROCONVERT`、`GROUPBY`、`JIS`、`PERCENTOF`、`PIVOTBY`、
+`REGEXEXTRACT`、`REGEXREPLACE`、`REGEXTEST`、`TRANSLATE`、`TRIMRANGE`。TINV 已由 R3 的
+44 条有效两参数/尾部探针纠正为 registered/implemented；`=TINV` 名称探针与三参数拒录不再作为
+未注册证据。原始结果保留在 `corpus/probes/catalog.results.json`、`w6.results.json` 与
+`tinv.results.json`。
 
 ## 波次与三分
 
@@ -35,12 +36,11 @@ implemented/classification/wave`。
 | W3 | 119 | 数学、三角、工程 |
 | W4 | 73 | 日期、财务 |
 | W5 | 23 | 数组形态、LAMBDA 族 |
-| W6 | 63 | 数据库、兼容、Web/Cube/加载项余项 |
+| W6 | 64 | 数据库、兼容、Web/Cube/加载项余项 |
 
-初始三分：421 个纯计算、2 个随机性质（`RAND`/`RANDBETWEEN`）、17 个降级候选
-（CUBE*、RTD、WEBSERVICE、STOCKHISTORY、IMAGE、FILTERXML、ENCODEURL、HYPERLINK、
-GETPIVOTDATA、CALL、REGISTER.ID）。降级候选必须逐项 ADR 与探针证据；纯计算函数不得因
-实现难度降级。每个已注册函数至少 15 条真实答案键，随机函数按 ADR 0011 性质桶。
+R4 复审后：12 项书面降级，WEBSERVICE/GETPIVOTDATA 为宿主注入实现，
+ENCODEURL/FILTERXML/HYPERLINK 为本地实现。每个已注册函数至少 15 条真实答案键，随机函数按
+ADR 0011 性质桶；降级项按 ADR 0012 每项至少 1 条稳定行为键。
 
 ## 证据
 
@@ -48,4 +48,4 @@ GETPIVOTDATA、CALL、REGISTER.ID）。降级候选必须逐项 ADR 与探针证
 - 探针规格 SHA-256：`71a466ee3051e017fb74d7cd0904a889e434d57d563382ad0228cda4c89ebe16`
 - 探针结果 SHA-256：`d0eb0663a3e107e5773de9d6d462e1f2fce766e6499a33ad81107d5d82840ce6`
 - 版本指纹 SHA-256：`dfe0a2fbbcd8cf885b7a990417b46c955cba27e522091a683964db8a29f129ad`
-- 目录 SHA-256：`7e08ed7715ab7e83335f94f85887ef6e43de45223460339f5231a8c5b8d62c7b`
+- 目录 SHA-256：`a929c21f3088107f848a3aceea103893f8a978c2782042229ca27f1fd631f3aa`

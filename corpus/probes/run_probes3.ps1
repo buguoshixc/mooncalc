@@ -1,12 +1,16 @@
-# MoonCalc semantic probes v5 against real desktop Excel (COM, headless).
+# MoonCalc semantic probes v5.1 against real desktop Excel (COM, headless).
 # Each probe gets a fresh workbook. The optional eighth TSV column is JSON:
 # {sheets:[...],hostSheet:"...",names:[{scope:"*"|"S1",name,ref}],
-#  date1904:bool,r1c1:bool,external:[{file,setup,open}]}.
-# v4 result encoding and fingerprint sidecars remain compatible.
+#  date1904:bool,r1c1:bool,external:[{file,setup,open}],
+#  iter:{max_iterations:N,max_change:C}}.
+# v4 result encoding and fingerprint sidecars remain compatible. v5.1 adds an
+# `evaluate` mode for host-only functions that Excel rejects in Range.Formula,
+# and per-probe iterative-calculation options with finally restoration. Iterative
+# probes use manual calculation until the single explicit Calculate call.
 #
 # TSV columns: id <TAB> anchor <TAB> mode <TAB> rows <TAB> cols <TAB> formula <TAB> setup
-#   mode  : normal | dynamic | cse
-#   rows/cols : cse target range size (1 for normal/dynamic)
+#   mode  : normal | dynamic | cse | evaluate
+#   rows/cols : cse target range size (1 for normal/dynamic/evaluate)
 #   setup : ADDR=spec;ADDR=spec  with spec n:1.5 t:abc b:1 e:#N/A f:=A1+1 blank
 # Blank lines and lines starting with # are ignored.
 param(
@@ -22,6 +26,8 @@ $xl.ScreenUpdating = $false
 $xl.AutomationSecurity = 3   # msoAutomationSecurityForceDisable (no macros)
 $xl.EnableEvents = $false
 $wb = $null
+$savedIteration = $null
+$savedCalculation = $null
 $results = New-Object System.Collections.ArrayList
 
 function Err-Name([int]$code) {
@@ -76,6 +82,22 @@ function Read-Range($rng) {
     [void]$out.Add($row)
   }
   return @{ t = "array"; rows = $rows; cols = $cols; v = $out }
+}
+
+function Read-Eval($v) {
+  if ($null -eq $v) { return @{ t = "blank" } }
+  if ($v -is [System.Int32]) {
+    $code = [int]$v
+    if ($code -lt 0) { return @{ t = "error"; v = (Err-Name $code) } }
+    return @{ t = "number"; v = [double]$code }
+  }
+  $ty = $v.GetType().Name
+  if ($ty -eq "Boolean") { return @{ t = "bool"; v = [bool]$v } }
+  if ($ty -eq "String") { return @{ t = "text"; v = [string]$v } }
+  if ($ty -eq "Double" -or $ty -eq "Int64" -or $ty -eq "Decimal") {
+    return @{ t = "number"; v = [double]$v }
+  }
+  return @{ t = "text"; v = [string]$v }
 }
 
 function Parse-Spec([string]$s) {
@@ -177,6 +199,23 @@ foreach ($line in $lines) {
   $extPaths = @{}
   try {
     $wb = $xl.Workbooks.Add()
+    if ($null -ne $opts -and $null -ne $opts.iter) {
+      if ($null -eq $savedCalculation) { $savedCalculation = [int]$xl.Calculation }
+      $xl.Calculation = -4135
+    }
+    if ($null -eq $savedIteration) {
+      $savedIteration = @{
+        enabled = [bool]$xl.Iteration
+        max_iterations = [int]$xl.MaxIterations
+        max_change = [double]$xl.MaxChange
+      }
+    }
+    $xl.Iteration = $false
+    if ($null -ne $opts -and $null -ne $opts.iter) {
+      $xl.Iteration = $true
+      $xl.MaxIterations = [int]$opts.iter.max_iterations
+      $xl.MaxChange = [double]$opts.iter.max_change
+    }
     $ws = $wb.Worksheets.Item(1)
     $sheetNames = @()
     if ($null -ne $opts -and $null -ne $opts.sheets) { $sheetNames = @($opts.sheets) }
@@ -247,31 +286,44 @@ foreach ($line in $lines) {
         })
       }
     }
-    if ($mode -eq "cse") {
-      if ($nrows -gt 1 -or $ncols -gt 1) {
-        $end = $target.ws.Cells.Item($rng.Row + $nrows - 1, $rng.Column + $ncols - 1)
-        $rng = $target.ws.Range($target.ws.Cells.Item($rng.Row, $rng.Column), $end)
+    if ($mode -eq "evaluate") {
+      $wb.Activate()
+      $defaultSheet.Activate()
+      $rng.Select()
+      $rec.entered = $excelFormula
+      $rec.hasArray = $false
+      $rec.hasSpill = $false
+      $rec.value = Read-Eval ($xl.Evaluate($excelFormula))
+    } else {
+      if ($mode -eq "cse") {
+        if ($nrows -gt 1 -or $ncols -gt 1) {
+          $end = $target.ws.Cells.Item($rng.Row + $nrows - 1, $rng.Column + $ncols - 1)
+          $rng = $target.ws.Range($target.ws.Cells.Item($rng.Row, $rng.Column), $end)
+        }
+        $enteredRange = $rng
+        if ($r1c1) { $rng.FormulaArrayR1C1 = $excelFormula } else { $rng.FormulaArray = $excelFormula }
+      } elseif ($mode -eq "dynamic") {
+        if ($r1c1) { $rng.Formula2R1C1 = $excelFormula } else { $rng.Formula2 = $excelFormula }
+      } else {
+        if ($r1c1) { $rng.FormulaR1C1 = $excelFormula } else { $rng.Formula = $excelFormula }
       }
-      $enteredRange = $rng
-      if ($r1c1) { $rng.FormulaArrayR1C1 = $excelFormula } else { $rng.FormulaArray = $excelFormula }
-    } elseif ($mode -eq "dynamic") {
-      if ($r1c1) { $rng.Formula2R1C1 = $excelFormula } else { $rng.Formula2 = $excelFormula }
-    } else {
-      if ($r1c1) { $rng.FormulaR1C1 = $excelFormula } else { $rng.Formula = $excelFormula }
-    }
-    $stage = "calculate"
-    $xl.Calculate()
-    $stage = "read"
-    $anchorCell = $target.ws.Range($target.addr)
-    if ($r1c1) { $rec.entered = $anchorCell.FormulaR1C1 } else { $rec.entered = $anchorCell.Formula }
-    $rec.hasArray = [bool]$anchorCell.HasArray
-    $rec.hasSpill = [bool]$anchorCell.HasSpill
-    if ($anchorCell.HasSpill) {
-      try { $rec.spillRange = $anchorCell.SpillingToRange.Address($false, $false) } catch { $rec.spillRange = "?" }
-      try { $rec.value = Read-Range $anchorCell.SpillingToRange } catch { $rec.value = Read-Cell $anchorCell }
-    } else {
-      if ($null -ne $enteredRange) { $rec.value = Read-Range $enteredRange }
-      else { $rec.value = Read-Range $anchorCell }
+      $stage = "calculate"
+      $xl.Calculate()
+      $stage = "read"
+      $anchorCell = $target.ws.Range($target.addr)
+      if ($r1c1) { $rec.entered = $anchorCell.FormulaR1C1 } else { $rec.entered = $anchorCell.Formula }
+      $rec.hasArray = [bool]$anchorCell.HasArray
+      $rec.hasSpill = [bool]$anchorCell.HasSpill
+      if ($anchorCell.HasSpill) {
+        try { $rec.spillRange = $anchorCell.SpillingToRange.Address($false, $false) } catch { $rec.spillRange = "?" }
+        try { $rec.value = Read-Range $anchorCell.SpillingToRange } catch { $rec.value = Read-Cell $anchorCell }
+      } else {
+        if ($null -ne $enteredRange) { $rec.value = Read-Range $enteredRange }
+        else { $rec.value = Read-Range $anchorCell }
+      }
+      if ($null -ne $opts -and $null -ne $opts.capture_now -and [bool]$opts.capture_now) {
+        $rec.now = [double]$xl.Evaluate("=NOW()")
+      }
     }
   } catch {
     $rec.entered = $null
@@ -288,6 +340,10 @@ foreach ($line in $lines) {
       [System.Runtime.InteropServices.Marshal]::ReleaseComObject($wb) | Out-Null
       $wb = $null
     }
+    if ($null -ne $savedCalculation) {
+      try { $xl.Calculation = [int]$savedCalculation } catch {}
+      $savedCalculation = $null
+    }
   }
   Add-Result $rec
 }
@@ -296,7 +352,7 @@ $json = ($results | ConvertTo-Json -Depth 12) -replace "`r`n", "`n"
 [System.IO.File]::WriteAllText($OutPath, $json, (New-Object System.Text.UTF8Encoding($false)))
 $exeInfo = (Get-Item (Join-Path $xl.Path "EXCEL.EXE")).VersionInfo
 $meta = [ordered]@{
-  runner                  = "run_probes3.ps1 v5"
+  runner                  = "run_probes3.ps1 v5.1"
   generated_at_utc        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
   excel_version           = [string]$xl.Version
   excel_build             = [string]$xl.Build
@@ -314,6 +370,13 @@ $metaJson = ($meta | ConvertTo-Json -Depth 4) -replace "`r`n", "`n"
 try {
   [System.IO.File]::WriteAllText($OutPath + ".meta.json", $metaJson, (New-Object System.Text.UTF8Encoding($false)))
 } finally {
+  if ($null -ne $savedIteration) {
+    try {
+      $xl.Iteration = [bool]$savedIteration.enabled
+      $xl.MaxIterations = [int]$savedIteration.max_iterations
+      $xl.MaxChange = [double]$savedIteration.max_change
+    } catch {}
+  }
   $xl.Quit()
   [System.Runtime.InteropServices.Marshal]::ReleaseComObject($xl) | Out-Null
 }

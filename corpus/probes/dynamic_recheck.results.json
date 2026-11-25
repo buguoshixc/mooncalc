@@ -1,0 +1,4118 @@
+[
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl001",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A5,A1:A5\u003e2)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=FILTER(A1:A5,A1:A5\u003e2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl002",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e9,0)",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e9,0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl003",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e9)",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e9)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl004",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  "none",
+                      "t":  "text"
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e9,\"none\")",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e9,\"none\")"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl005",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6;C1=n:7;C2=n:8;C3=n:9;A4=b:1;B4=b:0;C4=b:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  7,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  8,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:C2,A4:C4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E5",
+        "entered":  "=FILTER(A1:C2,A4:C4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl006",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6;C1=n:7;C2=n:8;C3=n:9;A3=b:1;A4=b:0",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  7,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:C2,A3:A4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:F4",
+        "entered":  "=FILTER(A1:C2,A3:A4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl007",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A4,A1:A4\u003c\u003e2,\"x\")",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=FILTER(A1:A4,A1:A4\u003c\u003e2,\"x\")"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl008",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e1,FALSE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e1,FALSE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl009",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e1,#N/A)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e1,#N/A)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl010",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  20,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e9,{10,20})",
+        "anchor":  "D4",
+        "spillRange":  "D4:E4",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e9,{10,20})"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl011",
+        "hasSpill":  true,
+        "setup":  "A1=t:1;A2=t:2;A3=t:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "1",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "2",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "3",
+                                        "t":  "text"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e1)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl012",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=FILTER(A1:A3,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl013",
+        "hasSpill":  false,
+        "setup":  "A1=n:7",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=FILTER(A1:A1,A1:A1)",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A1,A1:A1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl014",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;E4=n:99",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e1)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl015",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(FILTER(A1:A4,A1:A4\u003e1))",
+        "anchor":  "D4",
+        "entered":  "=SUM(FILTER(A1:A4,A1:A4\u003e1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "fl016",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e1)",
+        "anchor":  "F1",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e9,)",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e9,)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl018",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,{TRUE;FALSE;TRUE},FALSE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=FILTER(A1:A3,{TRUE;FALSE;TRUE},FALSE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl019",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=FILTER(A1:A3,{TRUE;FALSE})",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A3,{TRUE;FALSE})"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl020",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,{TRUE;FALSE;TRUE},0)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=FILTER(A1:A3,{TRUE;FALSE;TRUE},0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl021",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:0;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=FILTER(A1:A3,A1:A3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl022",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=FILTER({1,2;3,4},{1,0;0,1})",
+        "anchor":  "D4",
+        "entered":  "=FILTER({1,2;3,4},{1,0;0,1})"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl023",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e9,\"\")",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e9,\"\")"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "fl024",
+        "hasSpill":  false,
+        "setup":  "A1=blank;A2=blank;A3=blank",
+        "value":  {
+                      "v":  "empty",
+                      "t":  "text"
+                  },
+        "formula":  "=FILTER(A1:A3,A1:A3\u003e1,\"empty\")",
+        "anchor":  "D4",
+        "entered":  "=FILTER(A1:A3,A1:A3\u003e1,\"empty\")"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so001",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:4;A4=n:2;A5=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  5,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A5)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D8",
+        "entered":  "=SORT(A1:A5)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so002",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;B1=n:1;C1=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:C1)",
+        "anchor":  "D4",
+        "spillRange":  "D4:F4",
+        "entered":  "=SORT(A1:C1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so003",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;B1=n:2;C1=n:1;A2=n:1;B2=n:3;C2=n:2;A3=n:2;B3=n:1;C3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:C3,2,-1)",
+        "anchor":  "D4",
+        "spillRange":  "D4:F6",
+        "entered":  "=SORT(A1:C3,2,-1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so004",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;B1=n:1;C1=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:C1,1,1,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:F4",
+        "entered":  "=SORT(A1:C1,1,1,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so005",
+        "hasSpill":  true,
+        "setup":  "A1=t:beta;A2=t:Alpha;A3=t:alpha;A4=t:Beta",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "Alpha",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "alpha",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "beta",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "Beta",
+                                        "t":  "text"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D7",
+        "entered":  "=SORT(A1:A4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so006",
+        "hasSpill":  true,
+        "setup":  "A1=t:a;A2=b:0;A3=n:2;A4=blank;A5=b:1;A6=t:0",
+        "value":  {
+                      "t":  "array",
+                      "rows":  6,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "0",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "a",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  false,
+                                        "t":  "bool"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  true,
+                                        "t":  "bool"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A6)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D9",
+        "entered":  "=SORT(A1:A6)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so007",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:4;A4=n:2;A5=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  5,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A5,,,FALSE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D8",
+        "entered":  "=SORT(A1:A5,,,FALSE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so008",
+        "hasSpill":  true,
+        "setup":  "A1=e:#N/A;A2=n:1;A3=e:#DIV/0!",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#DIV/0!",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORT(A1:A3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so009",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  4,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT({3,1,2,1},1,1)",
+        "anchor":  "D4",
+        "spillRange":  "D4:G4",
+        "entered":  "=SORT({3,1,2,1},1,1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so010",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SORT(A1:A3,0)",
+        "anchor":  "D4",
+        "entered":  "=SORT(A1:A3,0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so011",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SORT(A1:A3,4)",
+        "anchor":  "D4",
+        "entered":  "=SORT(A1:A3,4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so012",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A3,1.5)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORT(A1:A3,1.5)"
+    },
+    {
+        "mode":  "dynamic",
+        "id":  "so013",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=blank",
+        "formula":  "=SORT({})",
+        "anchor":  "D4",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so014",
+        "hasSpill":  false,
+        "setup":  "A1=n:5",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=SORT(A1)",
+        "anchor":  "D4",
+        "entered":  "=SORT(A1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so015",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;E4=n:99",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORT(A1:A3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so016",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(SORT(A1:A3))",
+        "anchor":  "D4",
+        "entered":  "=SUM(SORT(A1:A3))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "so017",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SORT(A1:A3)",
+        "anchor":  "F1",
+        "entered":  "=SORT(A1:A3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so018",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORT(A1:A3,1,-1,FALSE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORT(A1:A3,1,-1,FALSE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so019",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SORT(A1:A3,1,2)",
+        "anchor":  "D4",
+        "entered":  "=SORT(A1:A3,1,2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "so020",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SORT(A1:A3,1,-2)",
+        "anchor":  "D4",
+        "entered":  "=SORT(A1:A3,1,-2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb001",
+        "hasSpill":  true,
+        "setup":  "A1=n:30;A2=n:10;A3=n:40;A4=n:20;B1=n:3;B2=n:1;B3=n:4;B4=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  20,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  40,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A4,B1:B4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D7",
+        "entered":  "=SORTBY(A1:A4,B1:B4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb002",
+        "hasSpill":  true,
+        "setup":  "A1=n:10;A2=n:20;A3=n:30;A4=n:40;B1=n:1;B2=n:1;B3=n:2;B4=n:2;C1=n:3;C2=n:1;C3=n:4;C4=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  20,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  40,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A4,B1:B4,1,C1:C4,-1)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D7",
+        "entered":  "=SORTBY(A1:A4,B1:B4,1,C1:C4,-1)"
+    },
+    {
+        "mode":  "dynamic",
+        "id":  "sb003",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:3;B1=n:1;C1=n:2;D1=n:2",
+        "formula":  "=SORTBY(A1:C1,B1:D1,1,TRUE)",
+        "anchor":  "D4",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb004",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;B1=n:2;B2=n:4;C1=n:1;C2=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:C2,B1:B2)",
+        "anchor":  "D4",
+        "spillRange":  "D4:F5",
+        "entered":  "=SORTBY(A1:C2,B1:B2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb005",
+        "hasSpill":  false,
+        "setup":  "A1=n:10;A2=n:20;A3=n:30;A4=n:40;B1=n:1;B2=n:2;B3=n:3",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SORTBY(A1:A4,B1:B3)",
+        "anchor":  "D4",
+        "entered":  "=SORTBY(A1:A4,B1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb006",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=t:beta;B2=t:Alpha;B3=t:alpha",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORTBY(A1:A3,B1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb007",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:2;B2=e:#N/A;B3=n:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORTBY(A1:A3,B1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb008",
+        "hasSpill":  true,
+        "setup":  "A1=n:10;A2=n:20;A3=n:30;A4=n:40;B1=n:1;B2=n:1;B3=n:1;B4=n:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  20,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  40,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A4,B1:B4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D7",
+        "entered":  "=SORTBY(A1:A4,B1:B4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb009",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=blank;B2=n:0;B3=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORTBY(A1:A3,B1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb010",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORTBY(A1:A3,B1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb011",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3,0)",
+        "anchor":  "D4",
+        "entered":  "=SORTBY(A1:A3,B1:B3,0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb012",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2;E4=n:99",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORTBY(A1:A3,B1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb013",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(SORTBY(A1:A3,B1:B3))",
+        "anchor":  "D4",
+        "entered":  "=SUM(SORTBY(A1:A3,B1:B3))"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb014",
+        "hasSpill":  false,
+        "setup":  "A1=n:5;B1=n:1",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=SORTBY(A1,B1)",
+        "anchor":  "D4",
+        "entered":  "=SORTBY(A1,B1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "sb015",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3)",
+        "anchor":  "F1",
+        "entered":  "=SORTBY(A1:A3,B1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb016",
+        "hasSpill":  false,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3,2)",
+        "anchor":  "D4",
+        "entered":  "=SORTBY(A1:A3,B1:B3,2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb017",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3,-1)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORTBY(A1:A3,B1:B3,-1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "sb018",
+        "hasSpill":  true,
+        "setup":  "A1=n:3;A2=n:1;A3=n:2;B1=n:3;B2=n:1;B3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SORTBY(A1:A3,B1:B3,1.5)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=SORTBY(A1:A3,B1:B3,1.5)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un001",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:1;A4=n:3;A5=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:A5)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=UNIQUE(A1:A5)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un002",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;C1=n:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:C1,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E4",
+        "entered":  "=UNIQUE(A1:C1,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un003",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:1;B3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:B3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E5",
+        "entered":  "=UNIQUE(A1:B3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un004",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:1;B3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:B3,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E6",
+        "entered":  "=UNIQUE(A1:B3,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un005",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:1;A4=n:3;A5=n:2",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=UNIQUE(A1:A5,,TRUE)",
+        "anchor":  "D4",
+        "entered":  "=UNIQUE(A1:A5,,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un006",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:1;A4=n:3;A5=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:A5)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=UNIQUE(A1:A5)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un007",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE({1,1,2})",
+        "anchor":  "D4",
+        "spillRange":  "D4:F4",
+        "entered":  "=UNIQUE({1,1,2})"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un008",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE({1,1,2},0,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:F4",
+        "entered":  "=UNIQUE({1,1,2},0,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un009",
+        "hasSpill":  true,
+        "setup":  "A1=blank;A2=t:;A3=blank;A4=n:0",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:A4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=UNIQUE(A1:A4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un010",
+        "hasSpill":  true,
+        "setup":  "A1=t:1;A2=n:1;A3=t:01;A4=t:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "1",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "01",
+                                        "t":  "text"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:A4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=UNIQUE(A1:A4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un011",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  5,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  true,
+                                        "t":  "bool"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  false,
+                                        "t":  "bool"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE({1,TRUE,0,FALSE,1})",
+        "anchor":  "D4",
+        "spillRange":  "D4:H4",
+        "entered":  "=UNIQUE({1,TRUE,0,FALSE,1})"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un012",
+        "hasSpill":  true,
+        "setup":  "A1=t:Alpha;A2=t:alpha;A3=t:Beta;A4=t:beta",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "Alpha",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "Beta",
+                                        "t":  "text"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:A4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=UNIQUE(A1:A4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un013",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  4,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE({1,#N/A,2,#N/A})",
+        "anchor":  "D4",
+        "spillRange":  "D4:G4",
+        "entered":  "=UNIQUE({1,#N/A,2,#N/A})"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un014",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:1",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=UNIQUE(A1:A3,,2)",
+        "anchor":  "D4",
+        "entered":  "=UNIQUE(A1:A3,,2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un015",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:1;E4=n:99",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:A3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D5",
+        "entered":  "=UNIQUE(A1:A3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un016",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:1;A4=n:3;A5=n:2",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNT(UNIQUE(A1:A5))",
+        "anchor":  "D4",
+        "entered":  "=COUNT(UNIQUE(A1:A5))"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un017",
+        "hasSpill":  false,
+        "setup":  "A1=n:5",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=UNIQUE(A1,TRUE)",
+        "anchor":  "D4",
+        "entered":  "=UNIQUE(A1,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "id":  "un018",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=blank",
+        "formula":  "=UNIQUE({})",
+        "anchor":  "D4",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un019",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:1;B3=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:B3,FALSE,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E4",
+        "entered":  "=UNIQUE(A1:B3,FALSE,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra001",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0.52262058868310612,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.84990633149275374,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.3952356612164234,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.68103514134240917,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(4)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D7",
+        "entered":  "=RANDARRAY(4)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra002",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0.56861615559620837,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.62873832534524121,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.10869935781504814,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.57379009366808087,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.71513488702189365,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.0977374448560242,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(2,3)",
+        "anchor":  "D4",
+        "spillRange":  "D4:F5",
+        "entered":  "=RANDARRAY(2,3)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra003",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  5,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  8,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  7,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  9,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(5,1,1,10,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D8",
+        "entered":  "=RANDARRAY(5,1,1,10,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra004",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  9,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(3,2,1,9,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E6",
+        "entered":  "=RANDARRAY(3,2,1,9,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra005",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=RANDARRAY(0)",
+        "anchor":  "D4",
+        "entered":  "=RANDARRAY(0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra006",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=RANDARRAY(-1)",
+        "anchor":  "D4",
+        "entered":  "=RANDARRAY(-1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra007",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=RANDARRAY(2,2,10,1)",
+        "anchor":  "D4",
+        "entered":  "=RANDARRAY(2,2,10,1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra008",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  5.8186767537367574,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  5.7410268161702929,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4.0347041441364073,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4.666714462340277,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2.8701989514749915,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4.2802861824704479,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(3,2,1.9,5.9)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E6",
+        "entered":  "=RANDARRAY(3,2,1.9,5.9)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra009",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2.9870656180423953,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2.2520965328613016,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1.2389704182431913,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(3,1,1,10,FALSE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=RANDARRAY(3,1,1,10,FALSE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra010",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  100,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0.88430076192230334,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.26210856874211763,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.073115154985662123,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.38095775208531868,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.35327514035155994,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.15509454212115803,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.079659739872386837,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.12369105009234627,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.43455189733031019,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.6185025730778162,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.60912500734492347,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.0093110995964575949,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.073182275772802008,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.16422454825277777,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.82772661235300848,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.1312606524442923,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.27551894208496952,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.49782013246972312,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.97567797374852949,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.76431812202057769,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.64800429390142744,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.23613180843054171,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.75609659916534366,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.75289231097918474,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.18447167957894806,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.78543312103763063,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.91058394097859452,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.42921225686581277,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.78777844448230594,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.94100659997185332,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.77232298353214235,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.34948132163356527,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.32273598749758725,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.81086735679236566,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.75277010227342944,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.80773308126324772,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.10359864946805097,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.92919522378636144,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.22055522184094234,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.33478290409674916,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.11987488616265574,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.670663417215611,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.4257421522395346,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.17055808803005235,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.35490094381919057,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.69443302797795781,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.90662283717022008,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.73836171806623407,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.34247725148231023,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.060168251391343519,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.24490267379228325,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.76735531594303752,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.29046276055008913,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.10942535025310973,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.87192110845446713,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.20319699882991316,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.547377319015613,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.13456821680260034,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.051214226741635116,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.53049068029089175,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.77855036515631149,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.76731095187497833,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.63380664834006661,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.936175893294658,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.297528214618594,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.78063340264530745,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.039645631869501985,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.44574008066320947,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.95882763978966157,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.24641391190531814,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.36123674045096088,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.52895540258249074,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.66560616056674937,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.058126974933605968,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.074264737908703582,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.62366938322113952,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.78749787321702147,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.67454405006920792,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.5328333155907492,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.45283977025048161,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.57036971366952893,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.35564379942586366,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.62398158139911986,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.8697552843799119,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.52435747930900467,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.11201740699707186,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.2683614134605472,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.970430624590946,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.98153762938562861,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.63163590019084581,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.63879860629207741,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.33743078002677152,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.63085909930367245,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.84606681639621528,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.065201506817577082,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.85009664934844764,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.056729751612213386,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.51201435566592046,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.4923309747570892,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.87478579369718967,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(100)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D103",
+        "entered":  "=RANDARRAY(100)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra011",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0.90910164183585507,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.5447424470788218,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.35960851769748992,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.96108468457789953,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.33322119632390845,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.81851425401258537,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(\"3\",\"2\")",
+        "anchor":  "D4",
+        "spillRange":  "D4:E6",
+        "entered":  "=RANDARRAY(\"3\",\"2\")"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra012",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=RANDARRAY(TRUE,FALSE)",
+        "anchor":  "D4",
+        "entered":  "=RANDARRAY(TRUE,FALSE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra013",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(2,2,1,1,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E5",
+        "entered":  "=RANDARRAY(2,2,1,1,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra014",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=RANDARRAY(3,2,1.9,5.9,TRUE)",
+        "anchor":  "D4",
+        "entered":  "=RANDARRAY(3,2,1.9,5.9,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra015",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=RANDARRAY(\"x\")",
+        "anchor":  "D4",
+        "entered":  "=RANDARRAY(\"x\")"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra016",
+        "hasSpill":  false,
+        "setup":  "A1=blank;E4=n:99",
+        "value":  {
+                      "v":  "#SPILL!",
+                      "t":  "error"
+                  },
+        "formula":  "=RANDARRAY(2,2,1,2,TRUE)",
+        "anchor":  "D4",
+        "entered":  "=RANDARRAY(2,2,1,2,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ra017",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDARRAY(3,2,1,10,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=RANDARRAY(3,2,1,10,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra018",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNT(RANDARRAY(2,3))",
+        "anchor":  "D4",
+        "entered":  "=COUNT(RANDARRAY(2,3))"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra019",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0.14645032435251459,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.32815756721178713,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0.75199025008454878,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.1767240608239764,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(2.9,2.9)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E5",
+        "entered":  "=RANDARRAY(2.9,2.9)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra020",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  -3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  -1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  -1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  -4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  -2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  -3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(3,2,-5,-1,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E6",
+        "entered":  "=RANDARRAY(3,2,-5,-1,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra021",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(2,2,0,1,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E5",
+        "entered":  "=RANDARRAY(2,2,0,1,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "ra022",
+        "hasSpill":  true,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1.373429228486807,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0.30128074469974875,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  -2.1182673771465406,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  -0.27441699551312526,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=RANDARRAY(2,2,-2.5,2.5)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E5",
+        "entered":  "=RANDARRAY(2,2,-2.5,2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro001",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9;A4=n:10;B4=n:11;C4=n:12",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(A1:C4)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(A1:C4)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro002",
+        "hasSpill":  false,
+        "setup":  "D4=f2:={1;2;3}",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(D4#)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(D4#)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro003",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS({1,2;3,4;5,6})",
+        "anchor":  "F1",
+        "entered":  "=ROWS({1,2;3,4;5,6})"
+    },
+    {
+        "mode":  "normal",
+        "id":  "ro004",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=blank",
+        "formula":  "=ROWS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro005",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=ROWS(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro006",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(A1:A1)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(A1:A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro007",
+        "hasSpill":  false,
+        "setup":  "A2=n:2;A5=n:5",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(2:5)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(2:5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro008",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A5=n:5",
+        "value":  {
+                      "v":  1048576,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(A:A)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(A:A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro009",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;B1=n:3;B2=n:4;B3=n:5",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROWS((A1:A2,B1:B3))",
+        "anchor":  "F1",
+        "entered":  "=ROWS((A1:A2,B1:B3))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro010",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(\"abc\")",
+        "anchor":  "F1",
+        "entered":  "=ROWS(\"abc\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro011",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(SEQUENCE(3,2))",
+        "anchor":  "F1",
+        "entered":  "=ROWS(SEQUENCE(3,2))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro012",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;B1=n:3;B2=n:4;B3=n:5",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(INDEX((A1:A2,B1:B3),0,0,2))",
+        "anchor":  "F1",
+        "entered":  "=ROWS(INDEX((A1:A2,B1:B3),0,0,2))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro013",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(A1:A2)+ROWS({1;2;3;4})",
+        "anchor":  "F1",
+        "entered":  "=ROWS(A1:A2)+ROWS({1;2;3;4})"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro014",
+        "hasSpill":  false,
+        "setup":  "D4:D6=cse:=A1:A3*1;A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(D4:D6)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(D4:D6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro015",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROWS(TRANSPOSE(A1:C1))",
+        "anchor":  "F1",
+        "entered":  "=ROWS(TRANSPOSE(A1:C1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro016",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(A1)",
+        "anchor":  "F1",
+        "entered":  "=ROWS(A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co001",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9;A4=n:10;B4=n:11;C4=n:12",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(A1:C4)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(A1:C4)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co002",
+        "hasSpill":  false,
+        "setup":  "D4=f2:={1,2,3}",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(D4#)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(D4#)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co003",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS({1,2;3,4;5,6})",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS({1,2;3,4;5,6})"
+    },
+    {
+        "mode":  "normal",
+        "id":  "co004",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=blank",
+        "formula":  "=COLUMNS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co005",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=COLUMNS(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co006",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(A1)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co007",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(A:C)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(A:C)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co008",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;D1=n:4",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=COLUMNS((A1:B1,C1:D1))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS((A1:B1,C1:D1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co009",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(\"abc\")",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(\"abc\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co010",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(SEQUENCE(3,2))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(SEQUENCE(3,2))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co011",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;B1=n:3;B2=n:4;B3=n:5",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(INDEX((A1:A2,B1:B3),0,0,2))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(INDEX((A1:A2,B1:B3),0,0,2))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co012",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(A1:B2)+COLUMNS({1,2,3,4})",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(A1:B2)+COLUMNS({1,2,3,4})"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co013",
+        "hasSpill":  false,
+        "setup":  "A1:C3=cse:=A5:C6*1;A5=n:1;B5=n:2;C5=n:3;A6=n:4;B6=n:5;C6=n:6",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(A1:C3)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(A1:C3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co014",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(TRANSPOSE(A1:A3))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(TRANSPOSE(A1:A3))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co015",
+        "hasSpill":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(A1)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co016",
+        "hasSpill":  false,
+        "setup":  "D4=f2:=SEQUENCE(3,2)",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(D4#)",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(D4#)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un020",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;C1=n:1;A2=n:3;B2=n:4;C2=n:3;A3=n:1;B3=n:2;C3=n:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:C3,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E6",
+        "entered":  "=UNIQUE(A1:C3,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un021",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;C1=n:1;A2=n:3;B2=n:4;C2=n:3;A3=n:1;B3=n:2;C3=n:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:C3,TRUE,TRUE)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D6",
+        "entered":  "=UNIQUE(A1:C3,TRUE,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "un022",
+        "hasSpill":  true,
+        "setup":  "A1=t:1;A2=n:1;A3=b:1;A4=blank;A5=t:;A6=e:#N/A;A7=n:1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  6,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "1",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  true,
+                                        "t":  "bool"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "",
+                                        "t":  "text"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=UNIQUE(A1:A7)",
+        "anchor":  "D4",
+        "spillRange":  "D4:D9",
+        "entered":  "=UNIQUE(A1:A7)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "ro017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(INDEX(A1:C3,0,0))",
+        "anchor":  "F1",
+        "entered":  "=ROWS(INDEX(A1:C3,0,0))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "co017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(INDEX(A1:C3,0,0))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(INDEX(A1:C3,0,0))"
+    }
+]

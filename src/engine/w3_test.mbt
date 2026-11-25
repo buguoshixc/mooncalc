@@ -70,10 +70,7 @@ test "W3 legacy numerical kernels and scalarization regressions" {
     w3_test_ev("=BIN2OCT(1111111111)"),
     @value.Value::Text("7777777777"),
   )
-  assert_eq(
-    w3_test_ev("=HEX2OCT(\"FF\")"),
-    @value.Value::Text("377"),
-  )
+  assert_eq(w3_test_ev("=HEX2OCT(\"FF\")"), @value.Value::Text("377"))
   assert_eq(
     w3_test_ev("=HEX2OCT(\"FFFFFFFF00\")"),
     @value.Value::Text("7777777400"),
@@ -106,6 +103,38 @@ test "W3 legacy numerical kernels and scalarization regressions" {
 }
 
 ///|
+test "W3 complex text follows Excel binary64 evaluation order" {
+  assert_eq(
+    w3_test_ev("=IMCOSH(\"3+4i\")"),
+    @value.Value::Text("-6.58066304055116-7.58155274274654i"),
+  )
+  assert_eq(
+    w3_test_ev("=IMLOG10(\"1.5+2.75i\")"),
+    @value.Value::Text("0.495889834876655+0.465324651138761i"),
+  )
+  assert_eq(
+    w3_test_ev("=IMPOWER(\"2+3i\",3)"),
+    @value.Value::Text("-46+9.00000000000001i"),
+  )
+  assert_eq(
+    w3_test_ev("=IMSEC(\"1.5+2.75i\")"),
+    @value.Value::Text("0.00915504481274994+0.128048229051024i"),
+  )
+  assert_eq(
+    w3_test_ev("=IMSECH(\"1\")"),
+    @value.Value::Text("0.648054273663885"),
+  )
+  assert_eq(
+    w3_test_ev("=IMSQRT(\"-3-4j\")"),
+    @value.Value::Text("1-2j"),
+  )
+  assert_eq(
+    w3_test_ev("=ERFC(10)"),
+    @value.Value::Num(2.0884875837625446e-45),
+  )
+}
+
+///|
 test "W3 Bessel regressions use Excel legacy approximations" {
   w3_test_close(w3_test_ev("=BESSELI(1,0)"), 1.2660658480342601, 1.0e-14)
   w3_test_close(w3_test_ev("=BESSELI(1.9,2)"), 0.6032724354874498, 1.0e-14)
@@ -115,11 +144,7 @@ test "W3 Bessel regressions use Excel legacy approximations" {
   w3_test_close(w3_test_ev("=BESSELY(0.5,0)"), -0.44451873376270784, 1.0e-14)
   w3_test_close(w3_test_ev("=BESSELK(100,0)"), 4.656628697971076e-45, 1.0e-58)
   w3_test_close(w3_test_ev("=BESSELY(100,0)"), -0.0772443133567247, 1.0e-14)
-  w3_test_close(
-    w3_test_ev("=BESSELI(-2.5,3)"),
-    -0.4743704128646217,
-    1.0e-14,
-  )
+  w3_test_close(w3_test_ev("=BESSELI(-2.5,3)"), -0.4743704128646217, 1.0e-14)
   assert_eq(
     w3_test_ev("=BESSELY(-1,2)"),
     @value.Value::Err(@value.XlError::Num),
@@ -226,10 +251,7 @@ test "W3 base conversion uses signed widths and padding" {
   assert_eq(w3_test_ev("=DEC2HEX(-54)"), @value.Value::Text("FFFFFFFFCA"))
   assert_eq(w3_test_ev("=HEX2DEC(\"FFFFFFFF5B\")"), @value.Value::Num(-165.0))
   assert_eq(w3_test_ev("=HEX2BIN(\"F\",8)"), @value.Value::Text("00001111"))
-  assert_eq(
-    w3_test_ev("=HEX2BIN(\"FF\")"),
-    @value.Value::Text("11111111"),
-  )
+  assert_eq(w3_test_ev("=HEX2BIN(\"FF\")"), @value.Value::Text("11111111"))
   assert_eq(w3_test_ev("=BASE(255,16,4)"), @value.Value::Text("00FF"))
   assert_eq(w3_test_ev("=DECIMAL(\"1E2\",16)"), @value.Value::Num(482.0))
 }

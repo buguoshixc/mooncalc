@@ -1,0 +1,53 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3r-rb022-1",
+        "hasArray":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3r-rb022-2",
+        "hasArray":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3r-rb022-3",
+        "hasArray":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    }
+]

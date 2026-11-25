@@ -1,0 +1,304 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  24,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(2,3,4)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(2,3,4)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-002",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5",
+        "value":  {
+                      "v":  120,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(A1:A5)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-003",
+        "hasArray":  false,
+        "setup":  "A1=n:2;B1=n:3;A2=n:4;B2=n:5",
+        "value":  {
+                      "v":  120,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(A1:B2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(A1:B2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  24,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT({2,3,4})",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT({2,3,4})"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(\"2\",3,TRUE)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(\"2\",3,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-006",
+        "hasArray":  false,
+        "setup":  "A1=t:2;A2=t:x;A3=b:1",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(A1:A3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-007",
+        "hasArray":  false,
+        "setup":  "A1=n:2;A2=blank;A3=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(A1:A3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(0,5,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(0,5,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  24,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(-2,3,-4)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(-2,3,-4)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.875,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(0.5,1.5,2.5)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(0.5,1.5,2.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=PRODUCT(1/0,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(1/0,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-012",
+        "hasArray":  false,
+        "setup":  "A1=e:#N/A;A2=n:2",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=PRODUCT(A1,A2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-013",
+        "hasArray":  false,
+        "setup":  "A1=e:#N/A;A2=n:2",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=PRODUCT(A1:A2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(A1:A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=PRODUCT(\"x\",\"y\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(\"x\",\"y\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-015",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=PRODUCT()",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  720,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(2,3,4,5,6)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(2,3,4,5,6)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-017",
+        "hasArray":  false,
+        "setup":  "A1=n:2;A2=n:3;B1=n:4;B2=n:5",
+        "value":  {
+                      "v":  120,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT((A1:A2,B1:B2))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT((A1:A2,B1:B2))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "prod-018",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=PRODUCT(A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PRODUCT(A1:A3)"
+    }
+]

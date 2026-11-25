@@ -1,0 +1,20 @@
+# getpivotdata_offline against Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+gp-001	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1)		{}
+gp-002	J1	normal	1	1	=GETPIVOTDATA("Sum of Sales",$A$3,"Region","East")	A1=t:Region;A2=t:East;A3=t:Sum of Sales;B3=n:100	{}
+gp-003	J1	normal	1	1	=GETPIVOTDATA("Revenue",$A$1,"Year",2024,"Month","Jan")	A1=t:Year;A2=n:2024	{}
+gp-004	J1	normal	1	1	=GETPIVOTDATA("Sales",A1)	A1=n:1	{}
+gp-005	J1	normal	1	1	=GETPIVOTDATA("Sales",A1,"Region","East")	A1=blank	{}
+gp-006	J1	normal	1	1	=GETPIVOTDATA("Sales",A1,"Missing","x")	A1=n:1	{}
+gp-007	J1	normal	1	1	=GETPIVOTDATA(1,A1)	A1=n:1	{}
+gp-008	J1	normal	1	1	=GETPIVOTDATA(TRUE,A1)	A1=n:1	{}
+gp-009	J1	normal	1	1	=GETPIVOTDATA("",A1)	A1=n:1	{}
+gp-010	J1	normal	1	1	=GETPIVOTDATA("Sales",1/0)		{}
+gp-011	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1,"Region",1/0)	A1=n:1	{}
+gp-012	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1,"Region","EAST")	A1=t:Region	{}
+gp-013	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1,"Region","East","Product","Apple")	A1=t:Region	{}
+gp-014	J1	normal	1	1	=GETPIVOTDATA("Sum of Sales",$A$1,"Region","East","Product","Apple")	A1=t:Sum of Sales	{}
+gp-015	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1,"Region")	A1=t:Region	{}
+gp-016	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1,"Region","East","Product")	A1=t:Region	{}
+gp-017	J1	normal	1	1	=GETPIVOTDATA("Sales",$A$1,"Region","East","Product","Apple","Extra",1)	A1=t:Region	{}
+gp-018	J1	normal	1	1	=GETPIVOTDATA()		{}

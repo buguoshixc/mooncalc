@@ -86,10 +86,38 @@
 | `referenceStyle` | `"a1"` / `"r1c1"` | 公式引用风格，缺省 `a1`；R1C1 相对引用按公式宿主格解析 |
 | `date1904` | 布尔 | 1904 日期系统开关，缺省 `false`；日期偏移语义见 M13 |
 | `names` | 对象 | 工作簿级 `NAME` 或工作表级 `SHEET!NAME` → 引用文本 |
+| `webResponses` | 对象 | URL → 响应文本的宿主注入映射；`WEBSERVICE` 只查此映射，核心不访问网络 |
+| `pivotCaches` | 对象数组 | 确定性透视缓存注入；字段见下节 |
 
 外部链接使用 `[Book.xlsx]SHEET!A1` 网格键注入源工作簿缓存值；缺少对应键时按真实 Excel
 返回 `#REF!`。M11 探针还裁定：外部工作簿存在但所引工作表不存在时，Excel 2024 回退到
 该外部工作簿的首个可用表，引擎复刻该行为并记录。
+
+### 宿主服务注入（R4，零 IO）
+
+`webResponses` 是精确 URL 键映射；未注入或未命中时 `WEBSERVICE` 按实机离线探针返回
+`#VALUE!`。注入成功只代表宿主承诺该 URL 的响应内容，不冒充 Excel 网络答案键。
+
+`pivotCaches` 每项形如：
+
+```json
+{
+  "anchor": "E1", "rows": 4, "cols": 2,
+  "source": [["Region", "Product", "Sales"], ["East", "Apple", 10]],
+  "fields": [
+    {"name": "Region", "role": "row"},
+    {"name": "Product", "role": "source"},
+    {"name": "Sales", "role": "data"}
+  ],
+  "data_field": "Sales", "caption": "Sum of Sales", "aggregation": "sum"
+}
+```
+
+`anchor` 限定透视表区域，`rows`/`cols` 是该区域尺寸；`source` 首行是字段名，后续行是缓存记录。
+字段 `role` 可为 `row`/`column`/`page`/`source`/`data`；聚合为 `sum`/`count`/`average`/`min`/`max`。
+`GETPIVOTDATA` 的数据字段名与 caption 匹配不区分 ASCII 大小写，字段/项精确匹配（项文本不区分
+ASCII 大小写，无通配符），锚点必须落在注入区域，缺缓存/字段/项返回 `#REF!`。活透视表答案键由
+`probe_pivot.ps1` 在真实 Excel 上生成后转换为该确定性缓存契约。
 
 ### 单元格编码（grid 的值）
 
@@ -196,7 +224,16 @@ id	formula	grid	now	tags	iter	names
 v3 生成器另写 `<OutPath>.meta.json` 版本指纹。来源、版本、SHA-256
 与排除项见 `corpus/cases/PROVENANCE.md`。
 
-### 当前缺口（不是书面排除）
+#### M10–M14 探针运行器（v5.1）
+
+`corpus/probes/run_probes3.ps1` 每条新建工作簿，TSV 为 7 列，第 8 列可选 JSON：
+`{sheets,hostSheet,names,date1904,r1c1,external,iter}`。`mode` 支持 `normal`/`dynamic`/`cse`；
+v5.1 新增 `evaluate`，用 `Application.Evaluate` 裁定 Excel 拒绝写入单元格但可求值的宿主函数。
+`iter` 为 `{max_iterations,max_change}`，每条用例在 `finally` 中还原 Excel 迭代设置。
+v5.1 的结果 sidecar 记录 runner 版本、Build 20625、规格/结果 SHA-256；历史 v5 批次保留原标签与
+当时 SHA，当前磁盘 v5 字节已变化，不能据当前运行器冒充历史批次的精确生成字节。
+
+## 当前缺口（不是书面排除）
 
 M11 的 3D 引用、工作表级定义名称、外部工作簿链接与 R1C1 opt-in 已由
 `m11.json` 覆盖；省略实参语法已通用化，各函数默认语义随 M10 探针逐族裁定。

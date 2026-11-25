@@ -1,0 +1,342 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,2,3\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,2,3\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"1.2.3\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1.2.3\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  123.4,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1.2.3,4\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1.2.3,4\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  123.4,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,2,3.4\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,2,3.4\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"12.34.56\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"12.34.56\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234567.89,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1.234.567,89\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1.234.567,89\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"¥1,234.50\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"¥1,234.50\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"$1,234.50\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"$1,234.50\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"€1,234.50\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"€1,234.50\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,234.50¥\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,234.50¥\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"¥ 1,234.50\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"¥ 1,234.50\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.56,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234567.89,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,234,567.89\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,234,567.89\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  123456.78,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,23,456.78\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,23,456.78\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  12.3456,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1.234,56%\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1.234,56%\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.56,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"¥1.234,56\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"¥1.234,56\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"(1,234.50)\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"(1,234.50)\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-019",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"-¥1,234.50\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"-¥1,234.50\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "nvc-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  123,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,2,3\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,2,3\",\".\",\",\")"
+    }
+]

@@ -1,0 +1,26 @@
+# TINV compatibility alias audit against Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+tinv-001	J1	normal	1	1	=TINV(0.5,10)		{}
+tinv-002	J1	normal	1	1	=TINV(0.05,10)		{}
+tinv-003	J1	normal	1	1	=TINV(0.01,30)		{}
+tinv-004	J1	normal	1	1	=TINV(0.95,2)		{}
+tinv-005	J1	normal	1	1	=TINV(0.1,12)		{}
+tinv-006	J1	normal	1	1	=TINV(0.025,5)		{}
+tinv-007	J1	normal	1	1	=TINV(0.5,1)		{}
+tinv-008	J1	normal	1	1	=TINV(0.5,2)		{}
+tinv-009	J1	normal	1	1	=TINV(0.999999,1000)		{}
+tinv-010	J1	normal	1	1	=TINV("0.1","12")		{}
+tinv-011	J1	normal	1	1	=TINV(TRUE,10)		{}
+tinv-012	J1	normal	1	1	=TINV(0.05,TRUE)		{}
+tinv-013	J1	normal	1	1	=TINV(0.1,12.9)		{}
+tinv-014	J1	normal	1	1	=TINV(0,10)		{}
+tinv-015	J1	normal	1	1	=TINV(1,10)		{}
+tinv-016	J1	normal	1	1	=TINV(-0.1,10)		{}
+tinv-017	J1	normal	1	1	=TINV(1.1,10)		{}
+tinv-018	J1	normal	1	1	=TINV(0.05,0)		{}
+tinv-019	J1	normal	1	1	=TINV(0.05,-1)		{}
+tinv-020	J1	normal	1	1	=TINV("abc",10)		{}
+tinv-021	J1	normal	1	1	=TINV(0.05,"abc")		{}
+tinv-022	J1	normal	1	1	=TINV(A1,A2)	A1=n:0.1;A2=n:12	{}
+tinv-023	J1	normal	1	1	=TINV(A1,A2)	A1=e:#N/A;A2=n:12	{}
+tinv-024	J1	normal	1	1	=TINV(A1,A2)	A1=n:0.1;A2=e:#N/A	{}

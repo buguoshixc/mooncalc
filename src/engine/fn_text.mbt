@@ -188,10 +188,12 @@ fn fn_value(_ctx : Ctx, args : Array[Thunk]) -> Value {
       }
       if source.length() > 1 &&
         (source.starts_with("+") || source.starts_with("-")) &&
-        (source.substring(start=1, end=2) == "¥" ||
+        (
+          source.substring(start=1, end=2) == "¥" ||
           source.substring(start=1, end=2) == "$" ||
           source.substring(start=1, end=2) == "€" ||
-          source.substring(start=1, end=2) == "£") {
+          source.substring(start=1, end=2) == "£"
+        ) {
         source = source.substring(start=0, end=1) + source.substring(start=2)
       } else if source.starts_with("¥") ||
         source.starts_with("$") ||

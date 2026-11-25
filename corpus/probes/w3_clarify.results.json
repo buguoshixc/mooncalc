@@ -1,0 +1,1209 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.6032724354874498,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(1.9,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(1.9,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.0634833439946074,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(0.5,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(0.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.13574766658069928,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(-1,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(-1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  10.331150195999527,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.2660658480342601,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.5167162420253608,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(2.5,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(2.5,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.33783462087443816,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(1.5,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(1.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2815.7166648041534,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(10,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(10,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.47437041286462173,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(-2.5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(-2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.56515909758194349,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(1,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(1,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.0025015614596955,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(0.1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(0.1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besseli-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.0737511994317893E+42,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELI(100,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELI(100,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.3299258286697852,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(1.9,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(1.9,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.93846980742354058,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(0.5,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(0.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.11490348499246938,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(-1,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(-1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.36483123351500163,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.76519768375485919,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.49709410250442176,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(2.5,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(2.5,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.23208767901744795,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(1.5,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(1.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.24593576444129961,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(10,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(10,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.21660040280734166,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(-2.5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(-2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.44005058567713012,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(1,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(1,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.99750156477001672,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(0.1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(0.1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselj-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.019985850252688894,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELJ(100,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELJ(100,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.66987867369583121,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(1.9,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(1.9,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.44451873376270784,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(0.5,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(0.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BESSELY(-1,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(-1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.1462671633022527,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.088256971397708064,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.14591813750831284,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(2.5,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(2.5,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.93219376062623394,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(1.5,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(1.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.055671167430951227,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(10,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(10,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BESSELY(-2.5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(-2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.78121282095311972,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(1,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(1,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.5342386613496624,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(0.1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(0.1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-bessely-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.0772443133567247,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELY(100,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELY(100,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.29690930137427463,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(1.9,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(1.9,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.9244190350213235,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(0.5,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(0.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BESSELK(-1,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(-1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.0082917683714031666,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.421024421083418,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.073890815650266936,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(2.5,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(2.5,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.58365597416666559,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(1.5,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(1.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.7780061933126626E-05,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(10,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(10,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BESSELK(-2.5,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(-2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.60190723166690574,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(1,1.9)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(1,1.9)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.427069024858024,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(0.1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(0.1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-besselk-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4.6566286979710759E-45,
+                      "t":  "number"
+                  },
+        "formula":  "=BESSELK(100,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BESSELK(100,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-mround-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(6.05,0.1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MROUND(6.05,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-mround-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6.2,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(6.15,0.1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MROUND(6.15,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-mround-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=MROUND(-6.05,0.1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MROUND(-6.05,0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-mround-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=MROUND(6.05,-0.1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MROUND(6.05,-0.1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-mround-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MROUND(TRUE,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MROUND(TRUE,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-mround-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(\"6.05\",\"0.1\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MROUND(\"6.05\",\"0.1\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-001",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=AGGREGATE(14,6,A1:A8,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(14,6,A1:A8,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-002",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=AGGREGATE(16,6,A1:A8,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(16,6,A1:A8,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-003",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=e:#DIV/0!;A3=n:3;A4=n:4;A5=n:5",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=AGGREGATE(9,4,A1:A5)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(9,4,A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-004",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=AGGREGATE(16,6,A1:A5,0.5)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(16,6,A1:A5,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-005",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=AGGREGATE(14,6,(A1:A5)/(A1:A5\u003e2),1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(14,6,(A1:A5)/(A1:A5\u003e2),1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-006",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=AGGREGATE(16,6,(A1:A5)/(A1:A5\u003e0),0.5)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(16,6,(A1:A5)/(A1:A5\u003e0),0.5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-007",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=AGGREGATE(9,0,A1:A4)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(9,0,A1:A4)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-008",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4",
+        "value":  {
+                      "v":  15,
+                      "t":  "number"
+                  },
+        "formula":  "=AGGREGATE(9,5,A1:A4)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(9,5,A1:A4)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-aggregate-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=AGGREGATE(9,6,{1,2,3})",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AGGREGATE(9,6,{1,2,3})"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-sqrtpi-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SQRTPI(TRUE)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SQRTPI(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-sumifs-001",
+        "hasArray":  false,
+        "setup":  "A1=t:1;A2=t:2;A3=t:3;B1=n:10;B2=n:20;B3=n:30",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUMIFS(B1:B3,A1:A3,\"\u003e1\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SUMIFS(B1:B3,A1:A3,\"\u003e1\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-sumx2my2-001",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  -15,
+                      "t":  "number"
+                  },
+        "formula":  "=SUMX2MY2(A1:A3,B1:B3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SUMX2MY2(A1:A3,B1:B3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-imsub-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=IMSUB(\"3-4i\",\"1-2j\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IMSUB(\"3-4i\",\"1-2j\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-imdiv-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=IMDIV(\"3-4i\",\"1-2j\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IMDIV(\"3-4i\",\"1-2j\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-imsum-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=IMSUM(\"3-4i\",\"1-2j\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IMSUM(\"3-4i\",\"1-2j\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-improduct-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=IMPRODUCT(\"3-4i\",\"1-2j\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IMPRODUCT(\"3-4i\",\"1-2j\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "w3c-seriesum-001",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=n:2;A2=n:3;B2=n:4",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SERIESSUM(A1:B2,1,1,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SERIESSUM(A1:B2,1,1,1)"
+    }
+]

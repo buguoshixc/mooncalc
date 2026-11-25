@@ -1,0 +1,9 @@
+# W6 regression expectations not covered by the original wave keys.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+w6c-chitest-001	J1	normal	1	1	=CHITEST({0,0;1,1},{10,20;30,40})		{}
+w6c-chitest-002	J1	normal	1	1	=CHITEST({0,0},{1,1})		{}
+w6c-ftest-001	J1	normal	1	1	=FTEST({1,2,3,4},{2,4,6,8})		{}
+w6c-finv-001	J1	normal	1	1	=FINV(0.95,1,2)		{}
+w6c-normsinv-001	J1	normal	1	1	=NORMSINV(0.75)		{}
+w6c-normsinv-002	J1	normal	1	1	=NORMSINV(0.999999)		{}
+w6c-dsum-001	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}

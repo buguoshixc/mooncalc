@@ -1,0 +1,442 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-001",
+        "hasArray":  false,
+        "now":  46351.80499571759,
+        "setup":  "A1=f:=A1+1",
+        "value":  {
+                      "v":  101,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-002",
+        "hasArray":  false,
+        "now":  46351.804996643521,
+        "setup":  "A1=f:=A1+NOW()*0",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-003",
+        "hasArray":  false,
+        "now":  46351.804996990744,
+        "setup":  "A1=f:=A1+RAND()*0",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-004",
+        "hasArray":  false,
+        "now":  46351.805000925924,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(NOW()\u003e=TODAY(),1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IF(NOW()\u003e=TODAY(),1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-005",
+        "hasArray":  false,
+        "now":  46351.805001273147,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(TODAY()\u003c=NOW(),1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IF(TODAY()\u003c=NOW(),1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-006",
+        "hasArray":  false,
+        "now":  46351.805001620371,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=INT(NOW())=TODAY()",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=INT(NOW())=TODAY()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-007",
+        "hasArray":  false,
+        "now":  46351.805002083333,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=YEAR(TODAY())=YEAR(NOW())",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=YEAR(TODAY())=YEAR(NOW())"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-008",
+        "hasArray":  false,
+        "now":  46351.805002546294,
+        "setup":  "A1=f:=NOW()",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1-A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1-A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-009",
+        "hasArray":  false,
+        "now":  46351.805002893518,
+        "setup":  "A1=f:=TODAY()",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1-A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1-A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-010",
+        "hasArray":  false,
+        "now":  46351.805003472226,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(NOW()\u003e=TODAY(),RAND()\u003e=0,RAND()\u003c1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AND(NOW()\u003e=TODAY(),RAND()\u003e=0,RAND()\u003c1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-011",
+        "hasArray":  false,
+        "now":  46351.805003819441,
+        "setup":  "A1=f:=RAND()",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(A1\u003e=0,A1\u003c1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=AND(A1\u003e=0,A1\u003c1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-012",
+        "hasArray":  false,
+        "now":  46351.805004282411,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNT(RAND())",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNT(RAND())"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-013",
+        "hasArray":  false,
+        "now":  46351.805004629627,
+        "setup":  "",
+        "value":  {
+                      "v":  0.99013872258296809,
+                      "t":  "number"
+                  },
+        "formula":  "=RAND()",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=RAND()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-014",
+        "hasArray":  false,
+        "now":  46351.805004861111,
+        "setup":  "",
+        "value":  {
+                      "v":  0.019010758938051042,
+                      "t":  "number"
+                  },
+        "formula":  "=RAND()",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=RAND()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  1,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-015",
+        "hasArray":  false,
+        "now":  46351.805005439812,
+        "setup":  "A1=f:=A1+1",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  5,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-016",
+        "hasArray":  false,
+        "now":  46351.80500601852,
+        "setup":  "A1=f:=A1+1",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  1
+                                 }
+                    },
+        "id":  "iv-017",
+        "hasArray":  false,
+        "now":  46351.805006365743,
+        "setup":  "A1=f:=A1+1",
+        "value":  {
+                      "v":  101,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-018",
+        "hasArray":  false,
+        "now":  46351.805006944443,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(NOW()\u003e0,1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IF(NOW()\u003e0,1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-019",
+        "hasArray":  false,
+        "now":  46351.805007407405,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(TODAY()\u003e0,1,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=IF(TODAY()\u003e0,1,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "capture_now":  true,
+                        "iter":  {
+                                     "max_iterations":  100,
+                                     "max_change":  0.001
+                                 }
+                    },
+        "id":  "iv-020",
+        "hasArray":  false,
+        "now":  46351.805007870367,
+        "setup":  "A1=f:=IF(NOW()\u003e0,A1,0)",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    }
+]

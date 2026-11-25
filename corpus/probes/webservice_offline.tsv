@@ -1,0 +1,20 @@
+# webservice_offline against Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+ws-001	J1	normal	1	1	=WEBSERVICE("https://example.invalid/w6.xml")		{}
+ws-002	J1	normal	1	1	=WEBSERVICE("not a url")		{}
+ws-003	J1	normal	1	1	=WEBSERVICE("")		{}
+ws-004	J1	normal	1	1	=WEBSERVICE(1)		{}
+ws-005	J1	normal	1	1	=WEBSERVICE(TRUE)		{}
+ws-006	J1	normal	1	1	=WEBSERVICE(A1)	A1=blank	{}
+ws-007	J1	normal	1	1	=WEBSERVICE(1/0)		{}
+ws-008	J1	normal	1	1	=WEBSERVICE("http://example.invalid/data")		{}
+ws-009	J1	normal	1	1	=WEBSERVICE("ftp://example.invalid/data")		{}
+ws-010	J1	normal	1	1	=WEBSERVICE("file:///C:/missing.xml")		{}
+ws-011	J1	normal	1	1	=WEBSERVICE("   ")		{}
+ws-012	J1	normal	1	1	=WEBSERVICE("https://example.invalid/月相.xml")		{}
+ws-013	J1	normal	1	1	=WEBSERVICE("#A1")		{}
+ws-014	J1	normal	1	1	=WEBSERVICE("https://example.invalid/data?q=1&x=2")		{}
+ws-015	J1	normal	1	1	=WEBSERVICE(A2)	A2=t:not a url	{}
+ws-016	J1	normal	1	1	=WEBSERVICE("HTTPS://EXAMPLE.INVALID/DATA")		{}
+ws-017	J1	normal	1	1	=WEBSERVICE("https://example.invalid/data","extra")		{}
+ws-018	J1	normal	1	1	=WEBSERVICE()		{}

@@ -68,12 +68,16 @@ fn w1_exp(x : Double) -> Double {
   let bias = if x >= 0.0 { 0.5 } else { -0.5 }
   let adjusted = x / w1_ln2 + bias
   let k = adjusted.trunc().to_int()
-  let r = (x - k.to_double() * w1_ln2_hi) - k.to_double() * w1_ln2_lo
+  let r = x - k.to_double() * w1_ln2_hi - k.to_double() * w1_ln2_lo
   let mut term = 1.0
   let mut sum = 1.0
+  let mut compensation = 0.0
   for n in 1..<=40 {
     term *= r / n.to_double()
-    sum += term
+    let adjusted = term - compensation
+    let next = sum + adjusted
+    compensation = next - sum - adjusted
+    sum = next
     if term.abs() < 1.0E-18 {
       break
     }
@@ -579,47 +583,122 @@ fn w1_student_cdf(t : Double, df : Double, two_tail : Bool) -> Double {
 }
 
 ///|
-fn w1_student_inv(p : Double, df : Double, two_tail : Bool) -> Double {
-  if p <= 0.0 || p >= 1.0 || df <= 0.0 {
-    return p
-  }
-  if p == 0.5 && !two_tail {
+fn w1_beta_half_cf(x : Double, half_order : Double) -> Double {
+  if x <= 0.0 {
     return 0.0
   }
-  if p > 0.5 {
-    let tail = 1.0 - p
-    let target_beta = if two_tail { tail } else { 2.0 * tail }
-    let mut low = 0.0
-    let mut high = 1.0
-    for _ in 0..<220 {
-      let middle = (low + high) / 2.0
-      if w1_beta_reg(middle, 0.5, df / 2.0) < target_beta {
-        low = middle
-      } else {
-        high = middle
-      }
-    }
-    let y = (low + high) / 2.0
-    return (df * y / (1.0 - y)).sqrt()
+  if x >= 1.0 {
+    return 1.0
   }
-  let target = if two_tail { 1.0 - p / 2.0 } else { p }
-  let mut lo = 0.0
-  let mut hi = 1.0
-  for _ in 0..<30 {
-    if w1_student_cdf(hi, df, false) >= target {
+  let a = 0.5
+  let b = half_order
+  let qab = a + b
+  let qap = a + 1.0
+  let qam = a - 1.0
+  let tiny = 1.0E-300
+  let mut c = 1.0
+  let mut d = 1.0 - qab * x / qap
+  if d.abs() < tiny {
+    d = tiny
+  }
+  d = 1.0 / d
+  let mut h = d
+  for m in 1..<=500 {
+    let mf = m.to_double()
+    let m2 = mf * 2.0
+    let aa = mf * (b - mf) * x / ((qam + m2) * (a + m2))
+    d = 1.0 + aa * d
+    if d.abs() < tiny {
+      d = tiny
+    }
+    c = 1.0 + aa / c
+    if c.abs() < tiny {
+      c = tiny
+    }
+    d = 1.0 / d
+    h *= d * c
+    let aa = -(a + mf) * (qab + mf) * x / ((a + m2) * (qap + m2))
+    d = 1.0 + aa * d
+    if d.abs() < tiny {
+      d = tiny
+    }
+    c = 1.0 + aa / c
+    if c.abs() < tiny {
+      c = tiny
+    }
+    d = 1.0 / d
+    let delta = d * c
+    h *= delta
+    if (delta - 1.0).abs() < 3.0E-15 {
       break
     }
-    hi *= 2.0
   }
-  for _ in 0..<100 {
-    let mid = (lo + hi) / 2.0
-    if w1_student_cdf(mid, df, false) < target {
-      lo = mid
+  let integer_order = b == b.trunc()
+  let mut log_beta = if integer_order { @math.ln(2.0) } else { @math.ln(w1_pi) }
+  let mut compensation = 0.0
+  let mut current = if integer_order { 1.0 } else { 0.5 }
+  while current < b {
+    let term = @math.ln(current / (current + 0.5))
+    let adjusted = term - compensation
+    let next = log_beta + adjusted
+    compensation = (next - log_beta) - adjusted
+    log_beta = next
+    current += 1.0
+  }
+  @math.exp(a * @math.ln(x) + b * @math.ln(1.0 - x) - log_beta) * h / a
+}
+
+///|
+fn w1_student_inv_one_tail(p : Double, df : Double) -> Double {
+  if p >= 1.0 || df <= 0.0 {
+    return 0.0 / 0.0
+  }
+  if p == 0.5 {
+    return 0.0
+  }
+  let q = 0.5 - p + 0.5
+  let mut out = if df == 1.0 {
+    let angle = (if p < 0.5 { p } else { q }) * w1_pi
+    let (s, c) = w3_sin_cos(angle)
+    1.0 / (s / c)
+  } else {
+    let pp = if p < q { 2.0 * p } else { 2.0 * q }
+    let a = df * 0.5
+    if pp > 0.9 {
+      let complement_target = (0.5 - pp) + 0.5
+      let mut low = 0.0
+      let mut high = 1.5 / (a + 2.5)
+      for _ in 0..<160 {
+        let middle = (low + high) / 2.0
+        if w1_beta_half_cf(middle, a) < complement_target {
+          low = middle
+        } else {
+          high = middle
+        }
+      }
+      let lower = (low + high) / 2.0
+      (df * lower / (1.0 - lower)).sqrt()
     } else {
-      hi = mid
+      let x = w1_beta_inv(pp, a, 0.5)
+      (df * (1.0 / x - 1.0)).sqrt()
     }
   }
-  (lo + hi) / 2.0
+  if p < 0.5 {
+    out = -out
+  }
+  out
+}
+
+///|
+fn w1_student_inv(p : Double, df : Double, two_tail : Bool) -> Double {
+  if two_tail {
+    if p <= 0.0 {
+      return 0.0 / 0.0
+    }
+    -w1_student_inv_one_tail(p / 2.0, df)
+  } else {
+    w1_student_inv_one_tail(p, df)
+  }
 }
 
 ///|
@@ -3329,7 +3408,7 @@ fn w1_regression_data(
   }
   if (x.cols == 1 && x.cells.length() != y.cells.length()) ||
     (x.cols > 1 && x.rows != y.cells.length()) {
-    return Err(XlError::NA)
+    return Err(XlError::Ref)
   }
   for v in y.cells {
     match v {
@@ -3345,6 +3424,271 @@ fn w1_regression_data(
     }
   }
   Ok((y, x))
+}
+
+struct W1RegressionQrStep {
+  column : Int32
+  multipliers : Array[(Int32, Double)]
+  row : Array[Double]
+}
+
+///|
+struct W1RegressionQrFit {
+  coefficients : Array[Double]
+  standard_errors : Array[Double]
+  ss_resid : Double
+  ss_total : Double
+  df : Int32
+  steps : Int32
+}
+
+///|
+fn w1_regression_qr_div(a : Double, b : Double) -> Double {
+  if b == 0.0 {
+    0.0
+  } else {
+    a / b
+  }
+}
+
+///|
+fn w1_regression_qr_build_row(
+  raw : Array[Array[Double]],
+  r : Int32,
+  steps : Array[W1RegressionQrStep],
+  upto : Int32,
+) -> Array[Double] {
+  let a = raw[r].copy()
+  for i in 0..<upto {
+    let ai = a[steps[i].column]
+    for jm in steps[i].multipliers {
+      a[jm.0] = a[jm.0] + -(ai * jm.1)
+    }
+  }
+  a
+}
+
+///|
+/// Centered Householder QR with Excel's downdated-norm pivoting. Every sum is
+/// deliberately plain IEEE-double arithmetic in row order: neither FMA nor
+/// compensated summation is part of the Excel/Formulon numerical recipe.
+fn w1_regression_qr(
+  xs : Array[Array[Double]],
+  ys : Array[Double],
+  const_term : Bool,
+  want_se : Bool,
+) -> W1RegressionQrFit {
+  let m = ys.length()
+  let predictors = xs[0].length()
+  let cols = predictors + (if const_term { 1 } else { 0 })
+  let width = cols + 1
+  let ycol = cols
+  let ones = predictors
+  let means = Array::make(predictors, 0.0)
+  let mut mean_y = 0.0
+  if const_term {
+    for j in 0..<predictors {
+      for r in 0..<m {
+        means[j] = means[j] + xs[r][j]
+      }
+      means[j] = means[j] / m.to_double()
+    }
+    for r in 0..<m {
+      mean_y = mean_y + ys[r]
+    }
+    mean_y = mean_y / m.to_double()
+  }
+  let raw : Array[Array[Double]] = []
+  for r in 0..<m {
+    let row = Array::make(width, 0.0)
+    for j in 0..<predictors {
+      row[j] = xs[r][j] - means[j]
+    }
+    if const_term {
+      row[ones] = 1.0
+    }
+    row[ycol] = ys[r] - mean_y
+    raw.push(row)
+  }
+  let original_norms = Array::make(cols, 0.0)
+  for c in 0..<cols {
+    for r in 0..<m {
+      original_norms[c] = original_norms[c] + raw[r][c] * raw[r][c]
+    }
+  }
+  let mut ss_total = 0.0
+  for r in 0..<m {
+    let v = ys[r] - mean_y
+    ss_total = ss_total + v * v
+  }
+  let remaining = original_norms.copy()
+  let physical = Array::makei(cols, c => c)
+  let mut available = physical.copy()
+  let steps : Array[W1RegressionQrStep] = []
+  let mut k = 0
+  while available.length() > 0 && k < m {
+    let mut pivot = if const_term && k == 0 { ones } else { physical[k] }
+    if !(const_term && k == 0) {
+      let mut best = 0.0
+      for t in k..<cols {
+        if remaining[physical[t]] > best {
+          best = remaining[physical[t]]
+          pivot = physical[t]
+        }
+      }
+      if remaining[pivot] < 4.547473508864641e-13 * original_norms[pivot] {
+        break
+      }
+    }
+    for t in 0..<cols {
+      if physical[t] == pivot {
+        let tmp = physical[k]
+        physical[k] = physical[t]
+        physical[t] = tmp
+        break
+      }
+    }
+    for t in 0..<available.length() {
+      if available[t] == pivot {
+        available = Array::from_iter((available[:t] + available[t + 1:]).iter())
+        break
+      }
+    }
+    let rows : Array[Array[Double]] = []
+    for r in k..<m {
+      rows.push(w1_regression_qr_build_row(raw, r, steps, k))
+    }
+    let mut ssq = 0.0
+    let mut tail = 0.0
+    for i in 0..<rows.length() {
+      let v = rows[i][pivot]
+      ssq = ssq + v * v
+      if i != 0 {
+        tail = tail + v * v
+      }
+    }
+    let akk = rows[0][pivot]
+    let nrm = ssq.sqrt()
+    let beta = if akk > 0.0 { -nrm } else { nrm }
+    let vk = -beta + akk
+    let vn = vk * vk + tail
+    let multipliers : Array[(Int32, Double)] = []
+    let rrow = Array::make(width, 0.0)
+    rrow[pivot] = beta
+    for j in available + [ycol] {
+      let mut w = vk * rows[0][j]
+      for i in 1..<rows.length() {
+        w = w + rows[i][pivot] * rows[i][j]
+      }
+      let multiplier = w1_regression_qr_div(2.0 * w, vn)
+      multipliers.push((j, multiplier))
+      let rkj = rows[0][j] + -(multiplier * vk)
+      rrow[j] = rkj
+      if j != ycol {
+        remaining[j] = remaining[j] + -(rkj * rkj)
+      }
+    }
+    steps.push({ column: pivot, multipliers, row: rrow, })
+    k += 1
+  }
+  let coefficients = Array::make(cols, 0.0)
+  let mut reverse = steps.length()
+  while reverse > 0 {
+    reverse -= 1
+    let row = reverse
+    let mut t = 0.0
+    for j in (row + 1)..<steps.length() {
+      t = t + steps[row].row[steps[j].column] * coefficients[steps[j].column]
+    }
+    coefficients[steps[row].column] = w1_regression_qr_div(
+      steps[row].row[ycol] - t,
+      steps[row].row[steps[row].column],
+    )
+  }
+  let mut ss_resid = 0.0
+  for r in steps.length()..<m {
+    let v = w1_regression_qr_build_row(raw, r, steps, steps.length())[ycol]
+    ss_resid = ss_resid + v * v
+  }
+  if const_term {
+    let mut intercept = mean_y
+    for j in 0..<predictors {
+      intercept = intercept - coefficients[j] * means[j]
+    }
+    coefficients[ones] = intercept
+  }
+  let standard_errors = Array::make(cols, 0.0)
+  if want_se {
+    let rinv = Array::make(steps.length() * steps.length(), 0.0)
+    for c in 0..<steps.length() {
+      reverse = steps.length()
+      while reverse > 0 {
+        reverse -= 1
+        let row = reverse
+        let mut s = if row == c { 1.0 } else { 0.0 }
+        for j in (row + 1)..<steps.length() {
+          s = s +
+            -(steps[row].row[steps[j].column] * rinv[j * steps.length() + c])
+        }
+        rinv[row * steps.length() + c] = w1_regression_qr_div(
+          s,
+          steps[row].row[steps[row].column],
+        )
+      }
+    }
+    let covariance = Array::make(steps.length() * steps.length(), 0.0)
+    for r in 0..<steps.length() {
+      for c in 0..<steps.length() {
+        let mut s = 0.0
+        for j in 0..<steps.length() {
+          s = s + rinv[r * steps.length() + j] * rinv[c * steps.length() + j]
+        }
+        covariance[r * steps.length() + c] = w1_regression_qr_div(
+          s * ss_resid,
+          (m - steps.length()).to_double(),
+        )
+      }
+    }
+    let position = Array::make(cols, -1)
+    for i in 0..<steps.length() {
+      position[steps[i].column] = i
+    }
+    let vc = fn(a : Int32, c : Int32) -> Double {
+      if position[a] < 0 || position[c] < 0 {
+        0.0
+      } else {
+        covariance[position[a] * steps.length() + position[c]]
+      }
+    }
+    for j in 0..<predictors {
+      if position[j] >= 0 {
+        standard_errors[j] = vc(j, j).sqrt()
+      }
+    }
+    if const_term {
+      let mut voo = vc(ones, ones)
+      for j in 0..<predictors {
+        voo = voo + means[j] * means[j] * vc(j, j)
+      }
+      for j in 0..<predictors {
+        for l in (j + 1)..<predictors {
+          voo = voo + 2.0 * means[j] * means[l] * vc(j, l)
+        }
+      }
+      for j in 0..<predictors {
+        voo = voo - 2.0 * means[j] * vc(j, ones)
+      }
+      standard_errors[ones] = if voo >= 0.0 { voo.sqrt() } else { 0.0 / 0.0 }
+    }
+  }
+  {
+    coefficients,
+    standard_errors,
+    ss_resid,
+    ss_total,
+    df: m - steps.length(),
+    steps: steps.length(),
+  }
 }
 
 ///|
@@ -3395,95 +3739,19 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
     }
     xs.push(row)
   }
-  let means = if const_term {
-    let sums : Array[Double] = []
-    for _ in 0..<predictors {
-      sums.push(0.0)
-    }
-    for row in xs {
-      for p in 0..<predictors {
-        sums[p] += row[p]
-      }
-    }
-    sums.map(x => x / n.to_double())
-  } else {
-    let zeros : Array[Double] = []
-    for _ in 0..<predictors {
-      zeros.push(0.0)
-    }
-    zeros
-  }
-  let mean_y = if const_term { w1_mean(ys) } else { 0.0 }
-  let xtx : Array[Array[Double]] = []
-  for _ in 0..<cols {
-    let row : Array[Double] = []
-    for _ in 0..<cols {
-      row.push(0.0)
-    }
-    xtx.push(row)
-  }
-  let xty : Array[Double] = []
-  for _ in 0..<cols {
-    xty.push(0.0)
-  }
-  for i in 0..<n {
-    let row : Array[Double] = []
-    for p in 0..<predictors {
-      row.push(xs[i][p] - means[p])
-    }
-    if const_term {
-      row.push(1.0)
-    }
-    let y = ys[i] - mean_y
-    for r in 0..<cols {
-      xty[r] += row[r] * y
-      for c in 0..<cols {
-        xtx[r][c] += row[r] * row[c]
-      }
-    }
-  }
-  let inv = match w1_matrix_inverse(xtx) {
-    Some(m) => m
-    None => return w1_error_array(1, cols, XlError::Num)
-  }
-  let beta : Array[Double] = []
-  for r in 0..<cols {
-    let mut b = 0.0
-    for c in 0..<cols {
-      b += inv[r][c] * xty[c]
-    }
-    beta.push(b)
-  }
-  if const_term {
-    let mut raw_intercept = mean_y
-    for p in 0..<predictors {
-      raw_intercept -= beta[p] * means[p]
-    }
-    beta[predictors] = raw_intercept
-  }
-  let mut sse = 0.0
-  let mut sst = 0.0
-  for i in 0..<n {
-    let mut pred = 0.0
-    for p in 0..<predictors {
-      pred += beta[p] * xs[i][p]
-    }
-    if const_term {
-      pred += beta[predictors]
-    }
-    let e = ys[i] - pred
-    sse += e * e
-    let dy = ys[i] - mean_y
-    sst += dy * dy
-  }
-  if !logarithmic && sse < 1.0E-24 {
-    sse = 0.0
-  }
-  let df_resid = n - cols
-  let mse = sse / df_resid.to_double()
+  let fit = w1_regression_qr(xs, ys, const_term, stats)
+  let beta = fit.coefficients
+  let sse = fit.ss_resid
+  let sst = fit.ss_total
+  let df_resid = fit.df
+  let mse = w1_regression_qr_div(sse, df_resid.to_double())
   let first : Array[Value] = []
   for display in 0..<cols {
-    let index = if display < predictors { predictors - 1 - display } else { predictors }
+    let index = if display < predictors {
+      predictors - 1 - display
+    } else {
+      predictors
+    }
     let b = beta[index]
     if logarithmic {
       if b.is_finite() {
@@ -3504,27 +3772,22 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
   }
   let se : Array[Value] = []
   for display in 0..<cols {
-    let r = if display < predictors { predictors - 1 - display } else { predictors }
-    let v = (mse * inv[r][r]).sqrt()
-    if logarithmic {
-      if v.is_finite() {
-        let base = w1_exp(beta[r])
-        se.push(Value::Num(base * (v + v * v / 2.0)))
-      } else {
-        se.push(Value::Err(XlError::Num))
-      }
+    let r = if display < predictors {
+      predictors - 1 - display
     } else {
+      predictors
+    }
+    let v = fit.standard_errors[r]
+    if v.is_finite() {
       se.push(Value::Num(v))
+    } else {
+      se.push(Value::Err(XlError::Num))
     }
   }
-  let r2 = if sst == 0.0 { 0.0 / 0.0 } else { 1.0 - sse / sst }
-  let sey = if df_resid <= 0 {
-    0.0 / 0.0
-  } else {
-    (sse / df_resid.to_double()).sqrt()
-  }
-  let df_reg = predictors
   let ss_reg = sst - sse
+  let r2 = if sst == 0.0 { 0.0 / 0.0 } else { ss_reg / sst }
+  let sey = if df_resid <= 0 { 0.0 / 0.0 } else { mse.sqrt() }
+  let df_reg = fit.steps - (if const_term { 1 } else { 0 })
   let f = if df_reg <= 0 || df_resid <= 0 {
     0.0 / 0.0
   } else {
@@ -3533,7 +3796,7 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
   let first_row = if first.length() > 2 {
     first[0:2]
   } else if first.length() == 1 {
-    first + [Value::Num(0.0)]
+    first + [Value::Num(if logarithmic { 1.0 } else { 0.0 })]
   } else {
     first
   }
@@ -3549,7 +3812,13 @@ fn w1_regression(args : Array[Thunk], logarithmic : Bool) -> Value {
     [
       Value::Num(r2),
       Value::Num(sey),
-      Value::Num(f),
+      Value::Num(
+        if sse == 0.0 && df_reg > 0 && df_resid > 0 {
+          0.0 / 0.0
+        } else {
+          f
+        },
+      ),
       Value::Num(df_resid.to_double()),
       Value::Num(ss_reg),
       Value::Num(sse),

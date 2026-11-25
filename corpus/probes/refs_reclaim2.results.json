@@ -1,0 +1,87 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "refs2-missheet-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDIRECT(\"NoSheet!A1\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=INDIRECT(\"NoSheet!A1\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "refs2-missheet-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDIRECT(\"\u0027My Ghost\u0027!B2\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=INDIRECT(\"\u0027My Ghost\u0027!B2\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "refs2-probe-003",
+        "hasArray":  false,
+        "setup":  "A1=n:3;A2=t:x",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=SUMSQ(A1:A2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SUMSQ(A1:A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "refs2-probe-004",
+        "hasArray":  false,
+        "setup":  "A1=f:=A1+1",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "refs2-probe-006",
+        "hasArray":  false,
+        "setup":  "A1=blank;A2=t:abc;A3=blank",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(A1:A3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTBLANK(A1:A3)"
+    }
+]

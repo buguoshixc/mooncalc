@@ -5,4 +5,4 @@ w2-midb-015	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w2-phonetic-012	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w2-phonetic-013	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w2-phonetic-014	excel-rejected: 异常来自 HRESULT:0x800A03EC
-w2-phonetic-015	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w2-phonetic-015	rejected duplicate-id topup =PHONETIC("hello"); the answer-bearing w2-phonetic-015 =TYPE(PHONETIC(A1)) remains in w2.json

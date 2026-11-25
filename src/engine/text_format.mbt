@@ -519,7 +519,11 @@ pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
     // (TEXT(123,"General") = #VALUE!), unlike plain number-to-text coercion.
     return Err(XlError::Value)
   }
-  for color in ["[Black]", "[Blue]", "[Cyan]", "[Dark Green]", "[Magenta]", "[Red]", "[White]", "[Yellow]"] {
+  for
+    color in [
+      "[Black]", "[Blue]", "[Cyan]", "[Dark Green]", "[Magenta]", "[Red]", "[White]",
+      "[Yellow]",
+    ] {
     if fmt.contains(color) {
       return Err(XlError::Value)
     }

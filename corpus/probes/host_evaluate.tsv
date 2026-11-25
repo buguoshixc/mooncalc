@@ -1,0 +1,18 @@
+# Stable host-only behavior through Excel.Application.Evaluate (v5.1).
+# Range.Formula rejects these functions; Evaluate returns their real offline values.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+he-call-001	J1	evaluate	1	1	=CALL("MoonCalcMissingAddin","MissingProcedure",1)		{}
+he-call-002	J1	evaluate	1	1	=CALL("x","y")		{}
+he-call-003	J1	evaluate	1	1	=CALL("","MissingProcedure",1)		{}
+he-call-004	J1	evaluate	1	1	=CALL("x","y",1/0)		{}
+he-call-005	J1	evaluate	1	1	=CALL("x","y",TRUE)		{}
+he-register-001	J1	evaluate	1	1	=REGISTER.ID("MoonCalc.MissingAddin")		{}
+he-register-002	J1	evaluate	1	1	=REGISTER.ID("")		{}
+he-register-003	J1	evaluate	1	1	=REGISTER.ID("Not.A.Registered.ProgID")		{}
+he-register-004	J1	evaluate	1	1	=REGISTER.ID(1/0)		{}
+he-register-005	J1	evaluate	1	1	=REGISTER.ID(1)		{}
+he-cubeprop-001	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),"Name")		{}
+he-cubeprop-002	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Measures].[Revenue]"),"Caption")		{}
+he-cubeprop-003	J1	evaluate	1	1	=CUBEMEMBERPROPERTY("member","Name")		{}
+he-cubeprop-004	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(#N/A,"Name")		{}
+he-cubeprop-005	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),1/0)		{}

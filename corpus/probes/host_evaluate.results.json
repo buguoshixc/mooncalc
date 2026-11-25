@@ -1,0 +1,257 @@
+[
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-call-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CALL(\"MoonCalcMissingAddin\",\"MissingProcedure\",1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CALL(\"MoonCalcMissingAddin\",\"MissingProcedure\",1)"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-call-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CALL(\"x\",\"y\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CALL(\"x\",\"y\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-call-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CALL(\"\",\"MissingProcedure\",1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CALL(\"\",\"MissingProcedure\",1)"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-call-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CALL(\"x\",\"y\",1/0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CALL(\"x\",\"y\",1/0)"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-call-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CALL(\"x\",\"y\",TRUE)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CALL(\"x\",\"y\",TRUE)"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-register-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=REGISTER.ID(\"MoonCalc.MissingAddin\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REGISTER.ID(\"MoonCalc.MissingAddin\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-register-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=REGISTER.ID(\"\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REGISTER.ID(\"\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-register-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=REGISTER.ID(\"Not.A.Registered.ProgID\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REGISTER.ID(\"Not.A.Registered.ProgID\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-register-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=REGISTER.ID(1/0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REGISTER.ID(1/0)"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-register-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=REGISTER.ID(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REGISTER.ID(1)"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-cubeprop-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Product].[Category].[All Products]\"),\"Name\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Product].[Category].[All Products]\"),\"Name\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-cubeprop-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Measures].[Revenue]\"),\"Caption\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Measures].[Revenue]\"),\"Caption\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-cubeprop-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CUBEMEMBERPROPERTY(\"member\",\"Name\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CUBEMEMBERPROPERTY(\"member\",\"Name\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-cubeprop-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CUBEMEMBERPROPERTY(#N/A,\"Name\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CUBEMEMBERPROPERTY(#N/A,\"Name\")"
+    },
+    {
+        "mode":  "evaluate",
+        "options":  {
+
+                    },
+        "id":  "he-cubeprop-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Product].[Category].[All Products]\"),1/0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Product].[Category].[All Products]\"),1/0)"
+    }
+]

@@ -1,0 +1,145 @@
+// Focused financial regressions for the Appendix C R2 W4 corpus.
+
+///|
+fn w4_finance_eval(formula : String, grid : @engine.Grid) -> @value.Value {
+  match @engine.eval_formula(formula, grid, { now: None, }) {
+    Ok(out) => out.value
+    Err(_) => panic()
+  }
+}
+
+///|
+fn w4_finance_close(
+  value : @value.Value,
+  expected : Double,
+  tolerance : Double,
+) -> Unit raise {
+  match value {
+    @value.Value::Num(actual) =>
+      assert_true((actual - expected).abs() <= tolerance)
+    _ => assert_true(false)
+  }
+}
+
+///|
+test "W4 coupon count excludes the previous coupon" {
+  let grid = @engine.new_grid()
+  assert_eq(
+    w4_finance_eval("=COUPNUM(DATE(2011,1,25),DATE(2011,11,15),2,1)", grid),
+    @value.Value::Num(2.0),
+  )
+  assert_eq(
+    w4_finance_eval("=COUPNUM(DATE(2024,2,29),DATE(2024,7,31),4,1)", grid),
+    @value.Value::Num(2.0),
+  )
+}
+
+///|
+test "W4 duration uses frequency and basis positions without redemption" {
+  let grid = @engine.new_grid()
+  w4_finance_close(
+    w4_finance_eval(
+      "=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,1)", grid,
+    ),
+    14.683559822609539,
+    1.0e-12,
+  )
+  w4_finance_close(
+    w4_finance_eval(
+      "=MDURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,2,1)", grid,
+    ),
+    14.255883322921882,
+    1.0e-12,
+  )
+  assert_eq(
+    w4_finance_eval(
+      "=DURATION(DATE(2018,7,1),DATE(2048,1,1),0.05,0.06,3,1)", grid,
+    ),
+    @value.Value::Err(@value.XlError::Num),
+  )
+}
+
+///|
+test "W4 amortization remains finite for very long periods" {
+  let grid = @engine.new_grid()
+  w4_finance_close(
+    w4_finance_eval("=IPMT(0.05/12,360,200000,1)", grid),
+    -0.004166666666666667,
+    1.0e-18,
+  )
+  w4_finance_close(
+    w4_finance_eval("=IPMT(0.05/12,360,200000,1,0,1)", grid),
+    -0.004149377593360996,
+    1.0e-18,
+  )
+  assert_eq(
+    w4_finance_eval("=IPMT(0.05/12,360,TRUE,1)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  w4_finance_close(
+    w4_finance_eval("=CUMIPMT(0.05/12,360,200000,1,12,1)", grid),
+    -9061.897023558216,
+    1.0e-9,
+  )
+  w4_finance_close(
+    w4_finance_eval("=CUMPRINC(0.05/12,360,200000,1,12,1)", grid),
+    -3768.3625139933215,
+    1.0e-9,
+  )
+}
+
+///|
+test "W4 odd coupon pricing includes every coupon cash flow" {
+  let grid = @engine.new_grid()
+  w4_finance_close(
+    w4_finance_eval(
+      "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0.06,100,2,1)",
+      grid,
+    ),
+    96.78220643737333,
+    1.0e-12,
+  )
+  w4_finance_close(
+    w4_finance_eval(
+      "=ODDLPRICE(DATE(2008,2,7),DATE(2008,6,15),DATE(2007,10,15),0.0375,0.0405,100,2,1)",
+      grid,
+    ),
+    99.87916768152911,
+    1.0e-12,
+  )
+}
+
+///|
+test "W4 DB truncates period and month independently" {
+  let grid = @engine.new_grid()
+  w4_finance_close(
+    w4_finance_eval("=DB(24000,3000,10.9,5.9,12.9)", grid),
+    1943.930255774976,
+    1.0e-12,
+  )
+}
+
+///|
+test "W4 TIME rejects negative components and truncates fractional seconds" {
+  let grid = @engine.new_grid()
+  assert_eq(
+    w4_finance_eval("=TIME(-1,0,0)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=TIME(0,-1,0)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=TIME(0,0,-1)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=TIME(12,30,30.9)", grid),
+    @value.Value::Num(0.5211805555555555),
+  )
+  assert_eq(
+    w4_finance_eval("=TIME(23,59,59.999999)", grid),
+    @value.Value::Num(0.999988425925926),
+  )
+}

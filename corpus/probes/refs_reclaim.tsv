@@ -1,0 +1,7 @@
+# R5: re-probe the five historical refs exclusions on Excel 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+refs2-missheet-006	J1	normal	1	1	=INDIRECT("NoSheet!A1")		{}
+refs2-missheet-007	J1	normal	1	1	=INDIRECT("'My Ghost'!B2")		{}
+refs2-probe-003	J1	normal	1	1	=SUMSQ(A1:A2)	A1=n:3;A2=t:x	{}
+refs2-probe-004	J1	normal	1	1	=A1	A1=f:=A1+1	{}
+refs2-probe-006	J1	normal	1	1	=COUNTBLANK(A1:A3)	A1=blank;A2=t:abc;A3=blank	{}

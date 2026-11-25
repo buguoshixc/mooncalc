@@ -1,0 +1,22 @@
+# R3: distinguish legacy TINV edge behavior from modern T.INV.2T.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+tinv-c001	J1	normal	1	1	=TINV(0.999999,1000)		{}
+tinv-c002	J1	normal	1	1	=T.INV.2T(0.999999,1000)		{}
+tinv-c003	J1	normal	1	1	=TINV(0.999,10)		{}
+tinv-c004	J1	normal	1	1	=T.INV.2T(0.999,10)		{}
+tinv-c005	J1	normal	1	1	=TINV(0.99,10)		{}
+tinv-c006	J1	normal	1	1	=T.INV.2T(0.99,10)		{}
+tinv-c007	J1	normal	1	1	=TINV(0.9,10)		{}
+tinv-c008	J1	normal	1	1	=T.INV.2T(0.9,10)		{}
+tinv-c009	J1	normal	1	1	=TINV(0.5,1000)		{}
+tinv-c010	J1	normal	1	1	=T.INV.2T(0.5,1000)		{}
+tinv-c011	J1	normal	1	1	=TINV(0.1,12)		{}
+tinv-c012	J1	normal	1	1	=T.INV.2T(0.1,12)		{}
+tinv-c013	J1	normal	1	1	=TINV(0.05,10)		{}
+tinv-c014	J1	normal	1	1	=T.INV.2T(0.05,10)		{}
+tinv-c015	J1	normal	1	1	=TINV(0.001,10)		{}
+tinv-c016	J1	normal	1	1	=T.INV.2T(0.001,10)		{}
+tinv-c017	J1	normal	1	1	=TINV(1.1,10)		{}
+tinv-c018	J1	normal	1	1	=TINV(1.5,10)		{}
+tinv-c019	J1	normal	1	1	=TINV(2,10)		{}
+tinv-c020	J1	normal	1	1	=TINV(0.5,1)		{}

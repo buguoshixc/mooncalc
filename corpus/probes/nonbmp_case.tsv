@@ -1,0 +1,23 @@
+# nonbmp_case against Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+case-001	J1	normal	1	1	=UPPER("𐐨")		{}
+case-002	J1	normal	1	1	=LOWER("𐐀")		{}
+case-003	J1	normal	1	1	=PROPER("𐐨𐐲𐐯")		{}
+case-004	J1	normal	1	1	=UPPER("😀")		{}
+case-005	J1	normal	1	1	=LOWER("😀")		{}
+case-006	J1	normal	1	1	=PROPER("😀abc")		{}
+case-007	J1	normal	1	1	=UPPER("a😀b")		{}
+case-008	J1	normal	1	1	=LOWER("A😀B")		{}
+case-009	J1	normal	1	1	=LEN("😀")		{}
+case-010	J1	normal	1	1	=UPPER("ß")		{}
+case-011	J1	normal	1	1	=LOWER("İ")		{}
+case-012	J1	normal	1	1	=PROPER("ßeta")		{}
+case-013	J1	normal	1	1	=UPPER("ﬃ")		{}
+case-014	J1	normal	1	1	=LOWER("K")		{}
+case-015	J1	normal	1	1	=UPPER("ǰ")		{}
+case-016	J1	normal	1	1	=UPPER("𐐨😀𐐀")		{}
+case-017	J1	normal	1	1	=LOWER("𐐀😀𐐨")		{}
+case-018	J1	normal	1	1	=EXACT(UPPER("𐐨"),"𐐀")		{}
+case-019	J1	normal	1	1	=EXACT(LOWER("𐐀"),"𐐨")		{}
+case-020	J1	normal	1	1	=CODE("😀")		{}
+case-021	J1	normal	1	1	=UNICODE("😀")		{}

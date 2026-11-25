@@ -9,9 +9,14 @@ fn w4_test_eval(formula : String, grid : @engine.Grid) -> @value.Value {
 }
 
 ///|
-fn w4_test_close(value : @value.Value, expected : Double, tolerance : Double) -> Unit raise {
+fn w4_test_close(
+  value : @value.Value,
+  expected : Double,
+  tolerance : Double,
+) -> Unit raise {
   match value {
-    @value.Value::Num(actual) => assert_true((actual - expected).abs() <= tolerance)
+    @value.Value::Num(actual) =>
+      assert_true((actual - expected).abs() <= tolerance)
     _ => assert_true(false)
   }
 }
@@ -71,15 +76,36 @@ test "W4 date basis and business-day regressions" {
 ///|
 test "W4 finance and depreciation regressions" {
   let grid = @engine.new_grid()
-  assert_eq(w4_test_eval("=ACCRINT(DATE(2011,1,1),DATE(2012,1,1),DATE(2011,6,15),0.08,2500,1,0)", grid), @value.Value::Num(91.11111111111111))
-  w4_test_close(w4_test_eval("=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,1)", grid), 0.031037414965986422, 1.0e-14)
+  assert_eq(
+    w4_test_eval(
+      "=ACCRINT(DATE(2011,1,1),DATE(2012,1,1),DATE(2011,6,15),0.08,2500,1,0)", grid,
+    ),
+    @value.Value::Num(91.11111111111111),
+  )
+  w4_test_close(
+    w4_test_eval("=DISC(DATE(2011,1,25),DATE(2011,11,15),97.5,100,1)", grid),
+    0.031037414965986422,
+    1.0e-14,
+  )
   assert_eq(w4_test_eval("=DOLLARDE(1.02,16)", grid), @value.Value::Num(1.125))
   assert_eq(w4_test_eval("=DOLLARFR(1.125,16)", grid), @value.Value::Num(1.02))
-  w4_test_close(w4_test_eval("=DDB(24000,3000,10,10)", grid), 221.2254720000028, 1.0e-11)
-  w4_test_close(w4_test_eval("=DB(24000,3000,10,10,12)", grid), 692.4259796758412, 1.0e-12)
-  assert_eq(w4_test_eval("=VDB(24000,3000,10,1,5,0)", grid), @value.Value::Num(8400.0))
+  w4_test_close(
+    w4_test_eval("=DDB(24000,3000,10,10)", grid),
+    221.2254720000028,
+    1.0e-11,
+  )
+  w4_test_close(
+    w4_test_eval("=DB(24000,3000,10,10,12)", grid),
+    692.4259796758412,
+    1.0e-12,
+  )
+  assert_eq(
+    w4_test_eval("=VDB(24000,3000,10,1,5,0)", grid),
+    @value.Value::Num(8400.0),
+  )
 }
 
+///|
 test "W4 ISOWEEKNUM handles blank zero and date boundaries without panic" {
   let grid = @engine.new_grid()
   assert_eq(w4_test_eval("=ISOWEEKNUM(A1)", grid), @value.Value::Num(52.0))

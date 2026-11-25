@@ -374,12 +374,28 @@ test "W6 local web text helpers encode URL XML and hyperlink labels" {
 ///|
 test "TINV compatibility alias follows real Excel two-argument semantics" {
   let g = @engine.new_grid()
-  w6_assert_num(w6_eval("=TINV(0.5,10)", g), 0.6998120613124317, tolerance=1.0e-14)
-  w6_assert_num(w6_eval("=TINV(0.05,10)", g), 2.2281388519862744, tolerance=1.0e-14)
+  w6_assert_num(
+    w6_eval("=TINV(0.5,10)", g),
+    0.6998120613124317,
+    tolerance=1.0e-14,
+  )
+  w6_assert_num(
+    w6_eval("=TINV(0.05,10)", g),
+    2.2281388519862744,
+    tolerance=1.0e-14,
+  )
   w6_assert_num(w6_eval("=TINV(0.5,1)", g), 1.0, tolerance=1.0e-15)
   w6_assert_num(w6_eval("=TINV(1,10)", g), 0.0, tolerance=0.0)
-  w6_assert_num(w6_eval("=TINV(1.1,10)", g), -0.12889018929327162, tolerance=1.0e-14)
-  w6_assert_num(w6_eval("=TINV(0.1,12.9)", g), 1.7822875556493194, tolerance=1.0e-14)
+  w6_assert_num(
+    w6_eval("=TINV(1.1,10)", g),
+    -0.12889018929327162,
+    tolerance=1.0e-14,
+  )
+  w6_assert_num(
+    w6_eval("=TINV(0.1,12.9)", g),
+    1.7822875556493194,
+    tolerance=1.0e-14,
+  )
   w6_assert_err(w6_eval("=TINV(0,10)", g), @value.XlError::Num)
   w6_assert_err(w6_eval("=TINV(-0.1,10)", g), @value.XlError::Num)
   w6_assert_err(w6_eval("=TINV(0.05,0)", g), @value.XlError::Num)

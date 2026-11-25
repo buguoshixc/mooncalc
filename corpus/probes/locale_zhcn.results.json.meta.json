@@ -1,0 +1,15 @@
+{
+    "runner":  "run_probes3.ps1 v5.1",
+    "generated_at_utc":  "2026-11-25T11:12:00Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20108",
+    "excel_product_version":  "16.0.20625.20108",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "C:\\mooncalc_work11\\locale_zhcn.tsv",
+    "spec_sha256":  "b1ae30ac7f1f04d29a7fa162b86ea19a6f02b5c1423d5c5e8526995906d80ed8",
+    "results_file":  "C:\\mooncalc_work11\\locale_zhcn.results.json",
+    "results_sha256":  "73a97e488e35d1219933ac07be10ec1bc912570503ebcb6a1b898c5037eea812",
+    "probes":  29
+}

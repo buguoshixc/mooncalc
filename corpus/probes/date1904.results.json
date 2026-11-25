@@ -1,0 +1,597 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1904,1,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(1904,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1904,1,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(1904,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1904,2,29)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(1904,2,29)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  60,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1904,3,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(1904,3,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  43830,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2024,1,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(2024,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  43889,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2024,2,29)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(2024,2,29)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1904,
+                      "t":  "number"
+                  },
+        "formula":  "=YEAR(0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=YEAR(0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=MONTH(0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MONTH(0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DAY(0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DAY(0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1904,
+                      "t":  "number"
+                  },
+        "formula":  "=YEAR(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=YEAR(1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=MONTH(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MONTH(1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=DAY(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DAY(1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1908,
+                      "t":  "number"
+                  },
+        "formula":  "=YEAR(1462)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=YEAR(1462)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=MONTH(1462)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MONTH(1462)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=DAY(1462)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DAY(1462)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(0,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEEKDAY(0,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(0,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEEKDAY(0,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  53,
+                      "t":  "number"
+                  },
+        "formula":  "=ISOWEEKNUM(0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ISOWEEKNUM(0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-019",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1904-01-01",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"yyyy-mm-dd\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(0,\"yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1904-01-02",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"yyyy-mm-dd\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(1,\"yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-021",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1908-01-02",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1462,\"yyyy-mm-dd\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(1462,\"yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-022",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2027-03-16",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(45000,\"yyyy-mm-dd\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(45000,\"yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-023",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"1904-01-01\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"1904-01-01\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-024",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  43889,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024-02-29\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"2024-02-29\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-025",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=EOMONTH(0,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EOMONTH(0,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-026",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=EOMONTH(59,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EOMONTH(59,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-027",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.00273224043715847,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(1904,1,1),DATE(1904,1,2),1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=YEARFRAC(DATE(1904,1,1),DATE(1904,1,2),1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-028",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=DAYS(DATE(1904,1,1),DATE(1904,1,2))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DAYS(DATE(1904,1,1),DATE(1904,1,2))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-029",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=NETWORKDAYS(DATE(1904,1,1),DATE(1904,1,7))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NETWORKDAYS(DATE(1904,1,1),DATE(1904,1,7))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-030",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=WORKDAY(DATE(1904,1,1),1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WORKDAY(DATE(1904,1,1),1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-031",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  424,
+                      "t":  "number"
+                  },
+        "formula":  "=EDATE(DATE(1904,2,29),12)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EDATE(DATE(1904,2,29),12)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-032",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEDIF(DATE(1904,1,1),DATE(1904,1,2),\"d\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEDIF(DATE(1904,1,1),DATE(1904,1,2),\"d\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-033",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=DATE(1900,2,29)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(1900,2,29)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-034",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=DATE(1900,3,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATE(1900,3,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "date1904":  true
+                    },
+        "id":  "d1904-035",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=YEAR(DATE(1900,3,1))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=YEAR(DATE(1900,3,1))"
+    }
+]

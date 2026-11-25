@@ -1,0 +1,20 @@
+# R6: PRODUCT function-level coverage top-up (real Excel 2611).
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+prod-001	J1	normal	1	1	=PRODUCT(2,3,4)		{}
+prod-002	J1	normal	1	1	=PRODUCT(A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+prod-003	J1	normal	1	1	=PRODUCT(A1:B2)	A1=n:2;B1=n:3;A2=n:4;B2=n:5	{}
+prod-004	J1	normal	1	1	=PRODUCT({2,3,4})		{}
+prod-005	J1	normal	1	1	=PRODUCT("2",3,TRUE)		{}
+prod-006	J1	normal	1	1	=PRODUCT(A1:A3)	A1=t:2;A2=t:x;A3=b:1	{}
+prod-007	J1	normal	1	1	=PRODUCT(A1:A3)	A1=n:2;A2=blank;A3=n:3	{}
+prod-008	J1	normal	1	1	=PRODUCT(0,5,10)		{}
+prod-009	J1	normal	1	1	=PRODUCT(-2,3,-4)		{}
+prod-010	J1	normal	1	1	=PRODUCT(0.5,1.5,2.5)		{}
+prod-011	J1	normal	1	1	=PRODUCT(1/0,2)		{}
+prod-012	J1	normal	1	1	=PRODUCT(A1,A2)	A1=e:#N/A;A2=n:2	{}
+prod-013	J1	normal	1	1	=PRODUCT(A1:A2)	A1=e:#N/A;A2=n:2	{}
+prod-014	J1	normal	1	1	=PRODUCT("x","y")		{}
+prod-015	J1	normal	1	1	=PRODUCT()		{}
+prod-016	J1	normal	1	1	=PRODUCT(2,3,4,5,6)		{}
+prod-017	J1	normal	1	1	=PRODUCT((A1:A2,B1:B2))	A1=n:2;A2=n:3;B1=n:4;B2=n:5	{}
+prod-018	J1	normal	1	1	=PRODUCT(A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}

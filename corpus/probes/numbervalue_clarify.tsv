@@ -1,0 +1,22 @@
+# R7: zh-CN NUMBERVALUE separator and currency boundaries.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+nvc-001	J1	normal	1	1	=NUMBERVALUE("1,2,3",",",".")		{}
+nvc-002	J1	normal	1	1	=NUMBERVALUE("1.2.3",".",",")		{}
+nvc-003	J1	normal	1	1	=NUMBERVALUE("1.2.3,4",",",".")		{}
+nvc-004	J1	normal	1	1	=NUMBERVALUE("1,2,3.4",".",",")		{}
+nvc-005	J1	normal	1	1	=NUMBERVALUE("12.34.56",".",",")		{}
+nvc-006	J1	normal	1	1	=NUMBERVALUE("1.234.567,89",",",".")		{}
+nvc-007	J1	normal	1	1	=NUMBERVALUE("¥1,234.50",".",",")		{}
+nvc-008	J1	normal	1	1	=NUMBERVALUE("$1,234.50",".",",")		{}
+nvc-009	J1	normal	1	1	=NUMBERVALUE("€1,234.50",".",",")		{}
+nvc-010	J1	normal	1	1	=NUMBERVALUE("1,234.50¥",".",",")		{}
+nvc-011	J1	normal	1	1	=NUMBERVALUE("¥ 1,234.50",".",",")		{}
+nvc-012	J1	normal	1	1	=NUMBERVALUE("1 234,56",",",".")		{}
+nvc-013	J1	normal	1	1	=NUMBERVALUE("1 234,56",",",".")		{}
+nvc-014	J1	normal	1	1	=NUMBERVALUE("1,234,567.89",".",",")		{}
+nvc-015	J1	normal	1	1	=NUMBERVALUE("1,23,456.78",".",",")		{}
+nvc-016	J1	normal	1	1	=NUMBERVALUE("1.234,56%",",",".")		{}
+nvc-017	J1	normal	1	1	=NUMBERVALUE("¥1.234,56",",",".")		{}
+nvc-018	J1	normal	1	1	=NUMBERVALUE("(1,234.50)",".",",")		{}
+nvc-019	J1	normal	1	1	=NUMBERVALUE("-¥1,234.50",".",",")		{}
+nvc-020	J1	normal	1	1	=NUMBERVALUE("1,2,3",".",",")		{}

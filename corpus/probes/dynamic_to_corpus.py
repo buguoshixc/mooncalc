@@ -10,21 +10,13 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SOURCE = os.path.join(ROOT, "corpus/probes/dynamic.results.json")
+SOURCE = os.path.join(ROOT, "corpus/probes/dynamic_recheck.results.json")
 OUT = os.path.join(ROOT, "corpus/cases/dynamic.json")
 SKIPPED = os.path.join(ROOT, "corpus/cases/dynamic.skipped.txt")
 
 SETUP_SPLIT = re.compile(r";(?=[A-Z]+\d+(?::[A-Z]+\d+)?=)")
 ADDR_RE = re.compile(r"^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$")
-EXCLUDED = {
-    "so009": "Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact",
-    "un007": "Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact",
-    "un008": "Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact",
-    "un011": "Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact",
-    "un013": "Formula2 inline array constant returned its input unchanged; non-stable COM probe artifact",
-    "ro015": "TRANSPOSE normal-mode implicit intersection is deferred to M10 W5",
-    "co014": "TRANSPOSE normal-mode implicit intersection is deferred to M10 W5",
-}
+EXCLUDED = {}
 
 # min/max are inclusive for whole-number RANDARRAY and min-inclusive/max-exclusive
 # otherwise. mean/min_unique are additional distribution guards for the 100-cell probe.

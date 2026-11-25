@@ -1,0 +1,11 @@
+# Host-function formula-admission variants against Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+hv-call-001	J1	normal	1	1	=CALL("MoonCalcMissingAddin","MissingProcedure",1)		{}
+hv-call-002	J1	normal	1	1	=_xlfn.CALL("MoonCalcMissingAddin","MissingProcedure",1)		{}
+hv-call-003	J1	dynamic	1	1	=CALL("MoonCalcMissingAddin","MissingProcedure",1)		{}
+hv-register-001	J1	normal	1	1	=REGISTER.ID("MoonCalc.MissingAddin")		{}
+hv-register-002	J1	normal	1	1	=_xlfn.REGISTER.ID("MoonCalc.MissingAddin")		{}
+hv-register-003	J1	dynamic	1	1	=REGISTER.ID("MoonCalc.MissingAddin")		{}
+hv-cubeprop-001	J1	normal	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),"Name")		{}
+hv-cubeprop-002	J1	normal	1	1	=_xlfn.CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),"Name")		{}
+hv-cubeprop-003	J1	dynamic	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),"Name")		{}

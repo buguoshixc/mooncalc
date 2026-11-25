@@ -522,7 +522,7 @@ test "W1 paired regression and forecasting" {
   }
   assert_eq(
     w1_test_call("fn_growth", [w1_test_range([1, 2]), w1_test_range([1, 2, 3])]),
-    Value::Err(XlError::NA),
+    Value::Err(XlError::Ref),
   )
 }
 

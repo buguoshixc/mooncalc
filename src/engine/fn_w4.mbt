@@ -254,7 +254,7 @@ fn w4_yearfrac(a : Int32, b : Int32, basis : Int32) -> Double {
       return (hi - lo).to_double() / denominator
     }
     let mut days = 0
-    for y in y1..=(y2) {
+    for y in y1..<=y2 {
       days += w4_year_days(y)
     }
     return (hi - lo).to_double() * (y2 - y1 + 1).to_double() / days.to_double()
@@ -1085,6 +1085,24 @@ fn fn_workday_impl(args : Array[Thunk], intl : Bool) -> Value {
 }
 
 ///|
+fn w4_add_coupon_months(serial : Int32, months : Int32) -> Result[Int32, XlError] {
+  let (y, m, d) = match serial_to_ymd(serial.to_double()) {
+    Ok(v) => v
+    Err(e) => return Err(e)
+  }
+  if d != days_in_month(y, m) {
+    return w4_add_months(serial, months)
+  }
+  let total = y * 12 + (m - 1) + months
+  let yy = fdiv(total, 12)
+  let mm = total - yy * 12 + 1
+  if yy < 1900 || yy > 9999 {
+    return Err(XlError::Num)
+  }
+  date_serial(yy, mm, days_in_month(yy, mm))
+}
+
+///|
 fn w4_coupon_pair(
   settlement : Int32,
   maturity : Int32,
@@ -1110,17 +1128,33 @@ fn w4_coupon_pair(
   if sd > maturity_day {
     months += 1
   }
-  let n = fdiv(months + step - 1, step)
+  let mut n = fdiv(months + step - 1, step)
   if n <= 0 {
     return None
   }
-  let prev = match w4_add_months(maturity, -n * step) {
+  let mut prev = match w4_add_coupon_months(maturity, -n * step) {
     Ok(v) => v
     Err(_) => return None
   }
-  let next = match w4_add_months(maturity, -(n - 1) * step) {
+  let mut next = match w4_add_coupon_months(maturity, -(n - 1) * step) {
     Ok(v) => v
     Err(_) => return None
+  }
+  while next <= settlement {
+    prev = next
+    n += 1
+    next = match w4_add_coupon_months(maturity, -(n - 1) * step) {
+      Ok(v) => v
+      Err(_) => return None
+    }
+  }
+  while prev > settlement {
+    n -= 1
+    next = prev
+    prev = match w4_add_coupon_months(maturity, -n * step) {
+      Ok(v) => v
+      Err(_) => return None
+    }
   }
   Some((prev, next))
 }
@@ -1133,16 +1167,16 @@ fn w4_coupon_count(
 ) -> Int32? {
   match w4_coupon_pair(settlement, maturity, frequency) {
     None => None
-    Some((pcd, _)) => {
+    Some((_, ncd)) => {
       let step = 12 / frequency
       let mut n = 0
-      let mut d = pcd
+      let mut d = ncd
       while d <= maturity {
         n += 1
         if d == maturity {
           break
         }
-        d = match w4_add_months(d, step) {
+        d = match w4_add_coupon_months(d, step) {
           Ok(v) => v
           Err(_) => return None
         }
@@ -1214,7 +1248,7 @@ fn w4_coupon_values(
     None => return Err(XlError::Num)
   }
   let e = w4_coupon_days(pcd, ncd, f, b)
-  let dsc = w4_day_count(s, ncd, b)
+  let dsc = if s == pcd { e } else { w4_day_count(s, ncd, b) }
   let a = e - dsc
   if e <= 0.0 {
     return Err(XlError::Num)
@@ -1234,11 +1268,13 @@ fn fn_coupdaybs(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   match w4_coupon_values(s, m, f, b) {
     Ok((pcd, _, _, e, dsc, _)) =>
-      w4_out(if b == 1 || b == 2 || b == 3 {
-        (s - pcd).to_double()
-      } else {
-        e - dsc
-      })
+      w4_out(
+        if b == 1 || b == 2 || b == 3 {
+          (s - pcd).to_double()
+        } else {
+          e - dsc
+        },
+      )
     Err(e) => w4_err(e)
   }
 }
@@ -1371,7 +1407,7 @@ fn fn_accrint(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if rate <= 0.0 || par <= 0.0 || first <= issue || settle <= issue {
     return Value::Err(XlError::Num)
   }
-  let prev = match w4_add_months(first, -(12 / f)) {
+  let prev = match w4_add_coupon_months(first, -(12 / f)) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -1435,11 +1471,20 @@ fn w4_pmt(
     if q <= 0.0 {
       return None
     }
-    Some(
-      (fv + pv * q.pow(nper)) *
-      rate /
-      ((if typ == 1 { q } else { 1.0 }) * (1.0 - q.pow(nper))),
-    )
+    let z = nper * w3_log1p(rate)
+    let timing = if typ == 1 { q } else { 1.0 }
+    if z > 700.0 {
+      // q^n overflows while q^n/(q^n-1) tends to one. Keep the
+      // annuity-due payment finite instead of forming infinity/infinity.
+      Some(pv * rate / (timing * (1.0 - w3_exp(-z))))
+    } else {
+      let denom = -w3_expm1(z)
+      if denom == 0.0 {
+        None
+      } else {
+        Some((fv + pv * w3_exp(z)) * rate / (timing * denom))
+      }
+    }
   }
 }
 
@@ -1458,9 +1503,15 @@ fn w4_fv(
     if q <= 0.0 {
       return None
     }
+    let growth = if nper.is_finite() &&
+      nper.abs() < 2147483647.0 &&
+      nper.trunc() == nper {
+      w4_integer_pow(q, nper.trunc().to_int()) - 1.0
+    } else {
+      w3_expm1(nper * w3_log1p(rate))
+    }
     Some(
-      -w3_expm1(nper * w3_log1p(rate)) * (if typ == 1 { q } else { 1.0 }) * pmt / rate -
-      pv * q.pow(nper),
+      -growth * (if typ == 1 { q } else { 1.0 }) * pmt / rate - pv * q.pow(nper),
     )
   }
 }
@@ -1823,6 +1874,33 @@ fn w4_balance(
 }
 
 ///|
+fn w4_interest(
+  rate : Double,
+  nper : Double,
+  pv : Double,
+  fv : Double,
+  typ : Int32,
+  per : Double,
+) -> Double {
+  let q = 1.0 + rate
+  let log_q = w3_log1p(rate)
+  let k = per - 1.0
+  let zn = nper * log_q
+  let zk = k * log_q
+  let balance = if zn > 700.0 {
+    let ratio = w3_exp((k - nper) * log_q)
+    pv * (1.0 - ratio) + fv * (ratio - w3_exp(-zn))
+  } else if zn < -745.0 {
+    -fv
+  } else {
+    let qn = w3_exp(zn)
+    let qk = w3_exp(zk)
+    (pv * (qn - qk) + fv * (1.0 - qk)) / w3_expm1(zn)
+  }
+  -rate * balance * (if typ == 1 { q } else { 1.0 })
+}
+
+///|
 fn fn_ipmt(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w4_amort(args, 0)
 }
@@ -1882,8 +1960,7 @@ fn w4_amort(args : Array[Thunk], principal : Int32) -> Value {
   if r == 0.0 {
     return Value::Num(if principal == 1 { pmt } else { 0.0 })
   }
-  let k = per - 1.0
-  let interest = -w4_balance(r, n, pv, pmt, k) * r
+  let interest = w4_interest(r, n, pv, fv, typ, per)
   let prin = pmt - interest
   if prin.abs() < 1.0e-10 * (1.0 + pmt.abs()) {
     Value::Num(0.0)
@@ -1981,8 +2058,9 @@ fn w4_cumulative(args : Array[Thunk], want_principal : Int32) -> Value {
     Some(v) => v
     None => return Value::Err(XlError::Num)
   }
-  let before = w4_balance(r, n, pv, pmt, (start - 1).to_double())
-  let after = w4_balance(r, n, pv, pmt, end.to_double())
+  let payment = if typ == 1 { pmt * (1.0 + r) } else { pmt }
+  let before = w4_balance(r, n, pv, payment, (start - 1).to_double())
+  let after = w4_balance(r, n, pv, payment, end.to_double())
   let principal_paid = after - before
   let interest_paid = (end - start + 1).to_double() * pmt - principal_paid
   w4_out(if want_principal == 1 { principal_paid } else { interest_paid })
@@ -2321,6 +2399,27 @@ fn fn_fvschedule(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
+fn w4_integer_pow(base : Double, exponent : Int32) -> Double {
+  // Excel's integer POWER path uses exponentiation by squaring. Besides
+  // avoiding overflow in the exponent, this preserves its rounding at large
+  // frequencies such as EFFECT(0.1, 1000000).
+  if exponent < 0 {
+    return 1.0 / w4_integer_pow(base, -exponent)
+  }
+  let mut result = 1.0
+  let mut factor = base
+  let mut n = exponent
+  while n > 0 {
+    if n % 2 == 1 {
+      result *= factor
+    }
+    factor *= factor
+    n = fdiv(n, 2)
+  }
+  result
+}
+
+///|
 fn fn_effect(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
@@ -2337,7 +2436,7 @@ fn fn_effect(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if r <= 0.0 || n < 1 {
     return Value::Err(XlError::Num)
   }
-  w4_out(w3_expm1(n.to_double() * w3_log1p(r / n.to_double())))
+  w4_out(w4_integer_pow(1.0 + r / n.to_double(), n) - 1.0)
 }
 
 ///|
@@ -2581,9 +2680,9 @@ fn fn_db(_ctx : Ctx, args : Array[Thunk]) -> Value {
     salvage < 0.0 ||
     life <= 0.0 ||
     per < 1.0 ||
-    per > life ||
+    per > life.trunc() ||
     month <= 0.0 ||
-    month > 12.0 {
+    month.trunc() > 12.0 {
     return Value::Err(XlError::Num)
   }
   if cost == 0.0 {
@@ -3057,15 +3156,42 @@ fn w4_duration(args : Array[Thunk], modified : Bool) -> Value {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let (s, m, c, y, red, f, b) = match w4_bond_args(vals) {
+  let s = match w4_date(vals[0]) {
     Ok(v) => v
     Err(e) => return w4_err(e)
+  }
+  let m = match w4_date(vals[1]) {
+    Ok(v) => v
+    Err(e) => return w4_err(e)
+  }
+  let c = match w4_number(vals[2]) {
+    Ok(v) => v
+    Err(e) => return w4_err(e)
+  }
+  let y = match w4_number(vals[3]) {
+    Ok(v) => v
+    Err(e) => return w4_err(e)
+  }
+  let f = match w4_frequency(vals[4]) {
+    Ok(v) => v
+    Err(e) => return w4_err(e)
+  }
+  let b = if vals.length() >= 6 {
+    match w4_basis(vals[5]) {
+      Ok(v) => v
+      Err(e) => return w4_err(e)
+    }
+  } else {
+    0
+  }
+  if m <= s || c < 0.0 || y < 0.0 {
+    return Value::Err(XlError::Num)
   }
   let bond = match w4_bond_context(s, m, f, b) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  w4_out(w4_bond_duration(bond, c, y, red, f, modified))
+  w4_out(w4_bond_duration(bond, c, y, 100.0, f, modified))
 }
 
 ///|
@@ -3079,7 +3205,7 @@ fn w4_forward_coupon_count(
   let mut n = 1
   let mut steps = 0
   while d < maturity {
-    d = match w4_add_months(d, step) {
+    d = match w4_add_coupon_months(d, step) {
       Ok(v) => v
       Err(_) => return None
     }
@@ -3111,7 +3237,7 @@ fn w4_oddf_price(
   f : Int32,
   b : Int32,
 ) -> Double? {
-  let prev = match w4_add_months(first, -(12 / f)) {
+  let prev = match w4_add_coupon_months(first, -(12 / f)) {
     Ok(v) => v
     Err(_) => return None
   }
@@ -3123,70 +3249,15 @@ fn w4_oddf_price(
   }
   let q = 1.0 + yld / f.to_double()
   let c = 100.0 * coupon / f.to_double()
-  if dfc < e {
-    let dsc = w4_day_count(s, first, b)
-    let a = w4_day_count(issue, s, b)
-    let y = dsc / e
-    let mut price = redemption / q.pow(n.to_double() - 1.0 + y)
-    price += c * dfc / e / q.pow(y)
-    for i in 1..<n {
-      price += c / q.pow(i.to_double() + y)
-    }
-    Some(price - c * a / e)
-  } else {
-    let mut dcnl = 0.0
-    let mut anl = 0.0
-    let mut end = first
-    let mut steps = 0
-    while end > issue {
-      let start = match w4_add_months(end, -(12 / f)) {
-        Ok(v) => v
-        Err(_) => return None
-      }
-      let nl = if b == 1 { w4_day_count(start, end, b) } else { e }
-      let dci = if start <= issue && issue < end {
-        w4_day_count(issue, end, b)
-      } else {
-        nl
-      }
-      let lo = if start > issue { start } else { issue }
-      let hi = if end < s { end } else { s }
-      let ai = if hi > lo { w4_day_count(lo, hi, b) } else { 0.0 }
-      dcnl += dci / nl
-      anl += ai / nl
-      end = start
-      steps += 1
-      if steps > 100000 {
-        return None
-      }
-    }
-    let (pcd, ncd) = match w4_coupon_pair(s, first, f) {
-      Some(v) => v
-      None => return None
-    }
-    let dsc = if b == 2 || b == 3 {
-      w4_day_count(s, ncd, b)
-    } else {
-      e - w4_day_count(pcd, s, b)
-    }
-    let mut future = 0
-    let mut d = ncd
-    while d < first {
-      future += 1
-      d = match w4_add_months(d, 12 / f) {
-        Ok(v) => v
-        Err(_) => return None
-      }
-    }
-    let nq = future
-    let y = dsc / e
-    let mut price = redemption / q.pow(nq.to_double() + n.to_double() + y)
-    price += c * dcnl / q.pow(nq.to_double() + y)
-    for i in (nq + 1)..<(nq + n + 1) {
-      price += c / q.pow(i.to_double() + y)
-    }
-    Some(price - c * anl)
+  let dsc = w4_day_count(s, first, b)
+  let a = w4_day_count(issue, s, b)
+  let y = dsc / e
+  let mut price = redemption / q.pow(n.to_double() - 1.0 + y)
+  price += c * dfc / e / q.pow(y)
+  for i in 1..<n {
+    price += c / q.pow(i.to_double() + y)
   }
+  Some(price - c * a / e)
 }
 
 ///|
@@ -3316,14 +3387,24 @@ fn w4_oddl_components(
   s : Int32,
   m : Int32,
   last : Int32,
+  f : Int32,
   b : Int32,
 ) -> (Double, Double, Double)? {
   if !(m > s && s > last) {
     return None
   }
-  let dc = w4_day_count(last, m, b) / w4_basis_year_days(last, m, b)
-  let ds = w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)
-  let ai = w4_day_count(last, s, b) / w4_basis_year_days(last, s, b)
+  let denom = if b == 0 || b == 4 {
+    360.0
+  } else {
+    let next = match w4_add_coupon_months(last, 12 / f) {
+      Ok(v) => v
+      Err(_) => return None
+    }
+    (next - last).to_double() * f.to_double()
+  }
+  let dc = w4_day_count(last, m, b) / denom
+  let ds = w4_day_count(s, m, b) / denom
+  let ai = w4_day_count(last, s, b) / denom
   Some((dc, ds, ai))
 }
 
@@ -3372,7 +3453,7 @@ fn fn_oddlprice(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if coupon < 0.0 || yld < 0.0 || red <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  let (dc, ds, ai) = match w4_oddl_components(s, m, last, b) {
+  let (dc, ds, ai) = match w4_oddl_components(s, m, last, f, b) {
     Some(v) => v
     None => return Value::Err(XlError::Num)
   }
@@ -3424,7 +3505,7 @@ fn fn_oddlyield(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if coupon < 0.0 || price <= 0.0 || red <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  let (dc, ds, ai) = match w4_oddl_components(s, m, last, b) {
+  let (dc, ds, ai) = match w4_oddl_components(s, m, last, f, b) {
     Some(v) => v
     None => return Value::Err(XlError::Num)
   }
@@ -3657,9 +3738,21 @@ fn fn_yieldmat(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if !(m > s && s > issue) || rate < 0.0 || price <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  let yim = w4_day_count(issue, m, b) / w4_basis_year_days(issue, m, b)
-  let yis = w4_day_count(issue, s, b) / w4_basis_year_days(issue, s, b)
-  let ysm = w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)
+  let yim = if b == 1 {
+    w4_yearfrac(issue, m, b)
+  } else {
+    w4_day_count(issue, m, b) / w4_basis_year_days(issue, m, b)
+  }
+  let yis = if b == 1 {
+    w4_yearfrac(issue, s, b)
+  } else {
+    w4_day_count(issue, s, b) / w4_basis_year_days(issue, s, b)
+  }
+  let ysm = if b == 1 {
+    w4_yearfrac(s, m, b)
+  } else {
+    w4_day_count(s, m, b) / w4_basis_year_days(s, m, b)
+  }
   let denom = price / 100.0 + rate * yis
   if denom == 0.0 || ysm == 0.0 {
     return Value::Err(XlError::Num)

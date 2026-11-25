@@ -1,0 +1,31 @@
+# locale_zhcn against Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+loc-001	J1	normal	1	1	=TEXT(1234.5,"¥#,##0.00")		{}
+loc-002	J1	normal	1	1	=TEXT(-1234.5,"¥#,##0.00")		{}
+loc-003	J1	normal	1	1	=TEXT(0.125,"0.0%")		{}
+loc-004	J1	normal	1	1	=TEXT(45000,"yyyy年m月d日")		{}
+loc-005	J1	normal	1	1	=TEXT(45000,"yyyy-mm-dd")		{}
+loc-006	J1	normal	1	1	=TEXT(1.5,"[h]:mm:ss")		{}
+loc-007	J1	normal	1	1	=TEXT(-1.5,"[h]:mm:ss")		{}
+loc-008	J1	normal	1	1	=TEXT(0.5,"h:mm AM/PM")		{}
+loc-009	J1	normal	1	1	=NUMBERVALUE("1.234,56",",",".")		{}
+loc-010	J1	normal	1	1	=NUMBERVALUE("1,234.56",".",",")		{}
+loc-011	J1	normal	1	1	=NUMBERVALUE("12,34",",",".")		{}
+loc-012	J1	normal	1	1	=NUMBERVALUE("1 234,56",",",".")		{}
+loc-013	J1	normal	1	1	=NUMBERVALUE("¥1,234.50",".",",")		{}
+loc-014	J1	normal	1	1	=NUMBERVALUE("1.2.3,4",",",".")		{}
+loc-015	J1	normal	1	1	=DATEVALUE("2024年2月29日")		{}
+loc-016	J1	normal	1	1	=DATEVALUE("2024-02-29")		{}
+loc-017	J1	normal	1	1	=DATEVALUE("2024/02/29")		{}
+loc-018	J1	normal	1	1	=DATEVALUE("二月 29, 2024")		{}
+loc-019	J1	normal	1	1	=DATEVALUE("29-Feb-2024")		{}
+loc-020	J1	normal	1	1	=VALUE("1,234.50")		{}
+loc-021	J1	normal	1	1	=VALUE("¥1,234.50")		{}
+loc-022	J1	normal	1	1	=TEXT(1234.5,"#,##0.00_);[Red](#,##0.00)")		{}
+loc-023	J1	normal	1	1	=TEXT(0.000001,"0.00E+00")		{}
+loc-024	J1	normal	1	1	=TEXT(1234.5,"00000.00")		{}
+loc-025	J1	normal	1	1	=NUMBERVALUE("1,234,567.89",".",",")		{}
+loc-026	J1	normal	1	1	=NUMBERVALUE("1 234,56",",",".")		{}
+loc-027	J1	normal	1	1	=DATEVALUE("2024年2月30日")		{}
+loc-028	J1	normal	1	1	=DATEVALUE("2024-02-29 12:34:56")		{}
+loc-029	J1	normal	1	1	=TEXT(45000.5,"yyyy-mm-dd hh:mm:ss")		{}

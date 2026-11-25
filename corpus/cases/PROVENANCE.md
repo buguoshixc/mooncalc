@@ -341,3 +341,82 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - W6 含 RANK/ENCODEURL/FILTERXML/HYPERLINK 补足；31 条拒录/排除，其中 TINV 的有效形式 `=TINV` 返回 `#NAME?`，已从目录分母移除。
 - `wave_to_corpus.py` SHA-256 `be11b445…`；`randomize_w3.py` SHA-256 `1be70520…`。
 - 各 results sidecar 保留 Excel 完整文件版本；W3 sidecar 另列分批 SHA-256。
+
+## 2026-11-25 附录 C 修复会话：证据卫生与宿主侧契约
+
+新批次全部由真实桌面 Excel 2024 / 2611 / Build 20625 / 16.0.20625.20108（zh-CN）串行生成，
+未并发启动 Excel。历史 11 个 cases 文件字节不变；W1–W6、dynamic 等非冻结批按本节的明确
+修正重新生成。所有期望值只从 results JSON 复制，随机值按 ADR 0011 转性质断言。
+
+### R3 分母与采集修正
+
+- **TINV**：`=TINV` 是名称而非函数调用，不能据此判未注册。新增 24 条有效两参数探针
+  （`tinv.tsv`），全部转 `tinv.json`；另加 20 条尾部/反射澄清探针，共 44 条。实机确认
+  `TINV(0.5,10)=0.6998120613124317`，且 `TINV` 与 `T.INV.2T` 在已探尾部一致。
+  目录改为 registered/implemented，M10 分母 440（W6 64）。
+- **W6 瞬态键**：保留历史 results，重新生成 `w6.json` 为 766 条；`w6-stockhistory-001`
+  的 `#GETTING_DATA` 与 `w6-image-001/002` 的 `#BLOCKED!`/环境冲突分支移入 skipped。
+  `w6.skipped.txt` 34 条，含 18 条错误三参数 TINV 历史探针；有效 TINV 已由新文件承载。
+- **PHONETIC 重号**：`w2-phonetic-015` 的答案记录 `=TYPE(PHONETIC(A1))` 保留；同 id 的
+  `=PHONETIC("hello")` 补探针被 Excel 拒录，skipped 原因已改为重号说明。
+- **RANDBETWEEN 边界**：原 “blank upper endpoint” 是账目错误。v5.1 重探针 3 次均为
+  `[2,10]` 整数，转 `w3-random-reclaimed.json` 的 ADR 0011 性质键。
+- **dynamic Formula2 内联数组**：v5.1 重跑 140 条，5 条原被误判为“输入原样”的内联数组
+  全部取得正确 spill 值，转 `dynamic.json` 135 条；ro015/co014 的 TRANSPOSE 普通模式键
+  同时收回。skipped 从 12 条降为 5 条 Excel 拒录。
+- **FORMULATEXT 错误源**：探针 setup 的 `e:#N/A` 在 Excel 中是公式 `=#N/A`；修正转换后
+  以公式网格编码保留，答案值不变。
+- **W3 重号**：`w3-w3-erf.precise-020` 的两个不同探针拆为 `...-020` 与 `...-020-topup`。
+- **refs 回收**：5 条历史排除项在 v5.1 重跑三次，结果逐条一致（循环关闭单趟为 0），
+  全部收入 `refs-reclaimed.json`；旧 `refs.json` 与 excluded 文件保持冻结。
+
+### 运行器与原始错误码
+
+- `run_probes3.ps1` 当前字节版本为 **v5.1**，新增 `evaluate` 模式与 `iter` 选项；
+  SHA-256 `155208e43b191768ae1fd29dadc9efdd1381d1f441ef47680a60252a1ceb1959`。
+  M11/W1–W6 历史 sidecar 的 v5 标签对应旧字节；旧字节已被后续修改覆盖，不能拿当前
+  v5.1 文件冒充历史生成字节，故保留历史标签、SHA 和本节说明。
+- `wave_to_corpus.py` 将原始 `#ERRCODE-2146826237!` 归一为 `#BLOCKED!`，将
+  `#ERRCODE-2146826241!` 归一为 `#GETTING_DATA`；其他原始错误码不猜测、不静默改名。
+- `transpose_normal.results.json` 是 2026-11-24 的 5 条普通模式补充探针，
+  SHA-256 `b3ad4f0c71315a4be33bab28f4965ca3d5dac2eecfabe93bc6ff3bf538d938c2`；
+  已被 v5.1 `dynamic_recheck` 的 ro015/co014 取代，只作历史证据登记，不重复计入分母。
+
+### R4 宿主函数证据
+
+- `host_offline1..3.results.json` 三次字节完全一致；12 个降级项保留 32 条稳定离线键。
+  CALL/REGISTER.ID/CUBEMEMBERPROPERTY 在 `Range.Formula` 被拒录，v5.1 `Application.Evaluate`
+  在新建工作簿上下文稳定返回 `#VALUE!`，据此纠正推断的 `#NAME?`。
+- WEBSERVICE 离线 16 条、GETPIVOTDATA 普通网格 16 条；活透视表由 `probe_pivot.ps1`
+  创建真实 PivotTable 生成 18 条，再转成确定性 `pivotCaches` 注入契约。
+- 当前 `iter.json` 入库字节 SHA-256 为
+  `e98782af9c0090c7de44b462e4c1ddf6a1ab0a052338bf7f74d350815ca68d9e`；上表旧 SHA 是
+  历史生成记录。当前 `refs.json` SHA-256 为
+  `1415b4da47ba0e7f197717f9636b2760ef85b6f92a437f6678e6467d82903eb7`。
+
+### 本轮 SHA-256 清单
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `iter.json` | `e98782af9c0090c7de44b462e4c1ddf6a1ab0a052338bf7f74d350815ca68d9e` |
+| `refs.json` | `1415b4da47ba0e7f197717f9636b2760ef85b6f92a437f6678e6467d82903eb7` |
+| `tinv.json` | `85c506c42693ec2571e9b71fa9d4b6873914186c53062df2f6ea1be4e213ddd4` |
+| `product-topup.json` | `c46b791f05bc596566a3f90ab4efb3e868cddd70b1893937f237b296d8e9e930` |
+| `w6.json` | `8451597bffd702dfef45a7de4fb87cc2bef720390bca324f6c3121237090c723` |
+| `w6.skipped.txt` | `35cf06cc62e85f785ad86e01baef8de7eaeb99ccbdbf20131baec2b56763c7ff` |
+| `dynamic.json` | `274dde4e04d43249bf1ee4819c772376af3d5509c54af81ea40cd41e4291af18` |
+| `dynamic.skipped.txt` | `314fb7a720c71442964ed1a6ceca99f9c4c38e0ee76b92f452f38fd41daa459a` |
+| `w3-random-reclaimed.json` | `c57ba7fb399245f00c599862bd1206d40c234291394fd19a4abaea09c6ccb52a` |
+| `refs-reclaimed.json` | `6d557906d3ad514de9708d67c63aa46f0517bb8ae749865e50fb8b86c1e07617` |
+| `host-offline.json` | `6ee1630e79950b0e53324d46193d20ab86669c4150a8d7433caea069250763f6` |
+| `webservice.json` | `7d664c51c7980099294e914fd3a5c6eeabf1fd54c42aabef59931ceccac4d50a` |
+| `getpivotdata.json` | `c5c522e7a39d2b4e185431ef9b303b1dbbb2d8b239df5fd2a740dad50c0099c8` |
+| `pivot-live.json` | `add6fb0ff8f10400dfef8169deb0396c10c4d1b775bb171fc692f762a3bf144e` |
+| `dynamic_recheck.results.json` | `64153a610892d054356d4e0e706fa95c648beb52374ea22f4ff553440ce679b9` |
+| `w3_random_reclaim.results.json` | `fe3ce2f608ce21ba0261e9163c936a361f47983cfa7da02ca53321746ebe945a` |
+| `refs_reclaim1/2/3.results.json` | 三次均 `ba2a92b8efd61cce329ee838ef908d36620170fd279c45c2ded1a36628fd01c8` |
+| `host_offline1/2/3.results.json` | 三次均 `e6b92cee625ad17f59cc9e7adf4c521931868010cb811055d16daa619da282af` |
+| `pivot_live.results.json` | `d98bbb28b1d7ac8d37eb352484b080252429f09fb0017e30c8298591c04d740c` |
+| `w6_clarify.results.json` | `e059563d1793b6538e7d892df9309068307f6a844f6aa7c50ab8a4aa21d8e9c8` |
+| `tinv_clarify.results.json` | `44af5f67b6ab35546067dbd658f3cf4da553fec81bcff563b30b15949a268da9` |
+| `product_topup.results.json` | `11b88cc1ee76fde6532204852bf148b4f176d40452cf5dd771c7249bc094bb3c` |

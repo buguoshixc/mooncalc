@@ -1,0 +1,37 @@
+# host_offline against Excel 2024 / 2611.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+ho-call-001	J1	evaluate	1	1	=CALL("MoonCalcMissingAddin","MissingProcedure",1)		{}
+ho-call-002	J1	evaluate	1	1	=CALL("x","y")		{}
+ho-call-003	J1	evaluate	1	1	=CALL("","MissingProcedure",1)		{}
+ho-call-004	J1	evaluate	1	1	=CALL("x","y",1/0)		{}
+ho-call-005	J1	evaluate	1	1	=CALL("x","y",TRUE)		{}
+ho-register-006	J1	evaluate	1	1	=REGISTER.ID("MoonCalc.MissingAddin")		{}
+ho-register-007	J1	evaluate	1	1	=REGISTER.ID("")		{}
+ho-register-008	J1	evaluate	1	1	=REGISTER.ID("Not.A.Registered.ProgID")		{}
+ho-register-009	J1	evaluate	1	1	=REGISTER.ID(1/0)		{}
+ho-register-010	J1	evaluate	1	1	=REGISTER.ID(1)		{}
+ho-cubeprop-011	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),"Name")		{}
+ho-cubeprop-012	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Measures].[Revenue]"),"Caption")		{}
+ho-cubeprop-013	J1	evaluate	1	1	=CUBEMEMBERPROPERTY("member","Name")		{}
+ho-cubeprop-014	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(#N/A,"Name")		{}
+ho-cubeprop-015	J1	evaluate	1	1	=CUBEMEMBERPROPERTY(CUBEMEMBER("SalesModel","[Product].[Category].[All Products]"),1/0)		{}
+ho-cubekpi-001	J1	normal	1	1	=CUBEKPIMEMBER("SalesModel","[Measures].[Revenue]","KPI Value")		{}
+ho-cubekpi-002	J1	normal	1	1	=CUBEKPIMEMBER("","[Measures].[Revenue KPI]","KPI Value")		{}
+ho-cubemember-001	J1	normal	1	1	=CUBEMEMBER("SalesModel","[Product].[Category].[All Products]")		{}
+ho-cubemember-002	J1	normal	1	1	=CUBEMEMBER("","[Measures].[Revenue]")		{}
+ho-cuberanked-001	J1	normal	1	1	=CUBERANKEDMEMBER("SalesModel","[Product].[Category].Members",1)		{}
+ho-cuberanked-002	J1	normal	1	1	=CUBERANKEDMEMBER("SalesModel","[Product].[Category].Members",0)		{}
+ho-cubeset-001	J1	normal	1	1	=CUBESET("SalesModel","[Product].[Category].Members")		{}
+ho-cubeset-002	J1	normal	1	1	=CUBESET("SalesModel","{[Measures].[Revenue],[Measures].[Cost]}","Measures")		{}
+ho-cubesetcount-001	J1	normal	1	1	=CUBESETCOUNT(CUBESET("SalesModel","[Product].[Category].Members"))		{}
+ho-cubesetcount-002	J1	normal	1	1	=CUBESETCOUNT("Not a cube set")		{}
+ho-cubevalue-001	J1	normal	1	1	=CUBEVALUE("SalesModel","[Measures].[Revenue]")		{}
+ho-cubevalue-002	J1	normal	1	1	=CUBEVALUE("","[Measures].[Revenue]")		{}
+ho-rtd-001	J1	normal	1	1	=RTD("MoonCalc.MissingRTD","Server1","Price")		{}
+ho-rtd-002	J1	normal	1	1	=RTD("Not.A.Registered.ProgID","Server1","Price","USD")		{}
+ho-image-001	J1	normal	1	1	=IMAGE("https://example.invalid/w6.png")		{}
+ho-image-002	J1	normal	1	1	=IMAGE("https://example.invalid/w6.png","Offline image")		{}
+ho-image-003	J1	normal	1	1	=IMAGE("","Missing image")		{}
+ho-stock-001	J1	normal	1	1	=STOCKHISTORY("MSFT",DATE(2024,1,2),DATE(2024,1,5))		{}
+ho-stock-002	J1	normal	1	1	=STOCKHISTORY("MSFT",DATE(2024,1,2),DATE(2024,1,5),0,1,"Date,Close,Volume")		{}
+ho-stock-003	J1	normal	1	1	=STOCKHISTORY("MSFT",DATE(2024,1,2),DATE(2024,1,5),3)		{}

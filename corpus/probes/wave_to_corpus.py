@@ -126,7 +126,14 @@ def main():
     for r in data:
         pid = r["id"]
         if function_name(pid) == "TINV":
-            skipped.append((pid, "valid formula =TINV returns #NAME?; compatibility alias unavailable in Excel 2611"))
+            skipped.append((pid, "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json"))
+            continue
+        if pid in {
+            "w6-stockhistory-001": "environment-dependent #GETTING_DATA online result; non-stable/network-dependent",
+            "w6-image-001": "environment-dependent #BLOCKED! network image result; non-stable/host-policy-dependent",
+            "w6-image-002": "environment-dependent IMAGE alt-text branch conflicts with R4 re-probe; non-stable",
+        }:
+            skipped.append((pid, "environment-dependent transient sentinel excluded under R3"))
             continue
         if "value" not in r or r.get("entered") is None:
             skipped.append((pid, "excel-rejected: " + r.get("error", "no value")))

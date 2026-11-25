@@ -182,7 +182,7 @@ fn w3_exp(x : Double) -> Double {
     term = term * r / n.to_double()
     let adjusted = term - compensation
     let next = sum + adjusted
-    compensation = (next - sum) - adjusted
+    compensation = next - sum - adjusted
     if next == sum {
       n = 40
     } else {
@@ -227,7 +227,7 @@ fn w3_ln(x : Double) -> Double {
     let add = power / (2 * j + 1).to_double()
     let adjusted = add - compensation
     let next = sum + adjusted
-    compensation = (next - sum) - adjusted
+    compensation = next - sum - adjusted
     if next == sum {
       j = 80
     } else {
@@ -244,7 +244,7 @@ fn w3_ln(x : Double) -> Double {
 fn w3_sin_cos(x : Double) -> (Double, Double) {
   let q = w3_round_nearest(x / (w3_pi / 2.0)).to_int()
   let reduction = w3_two_product(q.to_double(), w3_pi / 2.0)
-  let r = (x - reduction.0) - reduction.1 - q.to_double() * (w3_trig_eps / 2.0)
+  let r = x - reduction.0 - reduction.1 - q.to_double() * (w3_trig_eps / 2.0)
   let r2 = r * r
   let mut sin_term = r
   let mut sin_sum = r
@@ -260,8 +260,8 @@ fn w3_sin_cos(x : Double) -> (Double, Double) {
     let cos_adjusted = cos_term - cos_compensation
     let sn = sin_sum + sin_adjusted
     let cn = cos_sum + cos_adjusted
-    sin_compensation = (sn - sin_sum) - sin_adjusted
-    cos_compensation = (cn - cos_sum) - cos_adjusted
+    sin_compensation = sn - sin_sum - sin_adjusted
+    cos_compensation = cn - cos_sum - cos_adjusted
     if sn == sin_sum && cn == cos_sum {
       n = 30
     } else {
@@ -563,9 +563,14 @@ fn w3_unary(args : Array[Thunk], mode : Int32) -> Value {
       if w3_abs(x) <= 1.0 {
         return Value::Err(XlError::Num)
       }
-      w3_atanh(1.0 / x)
+      let magnitude = 0.5 * w3_ln((w3_abs(x) + 1.0) / (w3_abs(x) - 1.0))
+      if x < 0.0 {
+        -magnitude
+      } else {
+        magnitude
+      }
     }
-    20 => {
+    20 =>
       if x == 0.0 {
         w3_pi / 2.0
       } else if x < 0.0 {
@@ -573,7 +578,6 @@ fn w3_unary(args : Array[Thunk], mode : Int32) -> Value {
       } else {
         w3_atan(1.0 / x)
       }
-    }
     21 => x * 180.0 / w3_pi
     22 => x * w3_pi / 180.0
     23 => w3_exp(x)
@@ -880,7 +884,11 @@ fn w3_odd_even(args : Array[Thunk], odd : Bool) -> Value {
   let q = if odd {
     let f = a.floor()
     if f % 2.0 == 1.0 {
-      if a == f { f } else { f + 2.0 }
+      if a == f {
+        f
+      } else {
+        f + 2.0
+      }
     } else {
       f + 1.0
     }
@@ -927,7 +935,7 @@ fn w3_ceiling_floor(
   let s = w3_abs(significance)
   let q = w3_abs(x) / s
   let r = if away {
-    if (ceiling && x < 0.0) || (!ceiling && x > 0.0) {
+    if ceiling {
       q.ceil()
     } else {
       q.floor()
@@ -2083,7 +2091,10 @@ fn w3_bessel_i0(x : Double) -> Double {
           (
             0.00916281 +
             y *
-            (-0.02057706 + y * (0.02635537 + y * (-0.01647633 + y * 0.00392377)))
+            (
+              -0.02057706 +
+              y * (0.02635537 + y * (-0.01647633 + y * 0.00392377))
+            )
           )
         )
       )
@@ -2154,7 +2165,7 @@ fn w3_bessel_j0(x : Double) -> Double {
   let a = 1.0 +
     y *
     (
-      // Excel's legacy transcription slips the first coefficient's last digit.
+    // Excel's legacy transcription slips the first coefficient's last digit.
       -0.001098628267 +
       y * (0.00002734510407 + y * (-0.000002073370639 + y * 0.0000002093887211))
     )
@@ -2205,7 +2216,8 @@ fn w3_bessel_j1(x : Double) -> Double {
       y *
       (
         -0.00003516396496 +
-        y * (-0.00003516396496 + y * (0.000002457520174 - y * 0.000000240337019))
+        y *
+        (-0.00003516396496 + y * (0.000002457520174 - y * 0.000000240337019))
       )
     )
   let b = 0.04687499995 +
@@ -2558,7 +2570,29 @@ fn w3_erf_pair(x : Double) -> (Double, Double) {
     }
     (sum, 1.0 - sum)
   } else {
-    let q0 = w6_gamma_q(0.5, z)
+    let q0 = if z > 16.0 {
+      let num = [
+        0.0025465291507224333, 0.022255175677805633, 0.12576669612334676, 0.46212370807529407,
+        1.224350916430729, 2.302857616690908, 3.0076650786628667, 2.481518602470922,
+        1.0001666513688992,
+      ]
+      let den = [
+        0.004513605399641127, 0.03944627183270594, 0.22517246755925643, 0.8388160818923082,
+        2.279306526289092, 4.471532191673217, 6.310184387183285, 6.07899452238681,
+        3.6109180444465694, 1.0,
+      ]
+      let mut n = num[0]
+      for c in num[1:] {
+        n = n * x.abs() + c
+      }
+      let mut d = den[0]
+      for c in den[1:] {
+        d = d * x.abs() + c
+      }
+      w3_exp(-z) * (n / d)
+    } else {
+      w6_gamma_q(0.5, z)
+    }
     let q = if x < 0.0 { 2.0 - q0 } else { q0 }
     (if x < 0.0 { -(1.0 - q0) } else { 1.0 - q0 }, q)
   }
@@ -2830,50 +2864,43 @@ fn w3_cln(z : W3Complex) -> Result[W3Complex, XlError] {
 }
 
 ///|
-fn w3_cpow_integer(z : W3Complex, power : Int32) -> Result[W3Complex, XlError] {
-  if power < 0 {
-    let positive = match w3_cpow_integer(z, -power) {
-      Ok(value) => value
-      Err(e) => return Err(e)
-    }
-    return w3_cdiv(w3_c(1.0, 0.0, z.suffix), positive)
-  }
-  let mut result = w3_c(1.0, 0.0, z.suffix)
-  let mut base = z
-  let mut exponent = power
-  while exponent > 0 {
-    if exponent % 2 == 1 {
-      result = w3_cmul(result, base)
-    }
-    base = w3_cmul(base, base)
-    exponent /= 2
-  }
-  Ok(result)
-}
-
-///|
 fn w3_cpow(z : W3Complex, power : Double) -> Result[W3Complex, XlError] {
-  let r = w3_cabs(z)
+  let r = if z.re == 0.0 {
+    z.im.abs()
+  } else if z.im == 0.0 {
+    z.re.abs()
+  } else {
+    (z.re * z.re + z.im * z.im).sqrt()
+  }
+  if r.is_nan() || !r.is_finite() {
+    return Err(XlError::Num)
+  }
   if r == 0.0 {
-    if power == 0.0 || power < 0.0 {
+    if power <= 0.0 {
       return Err(XlError::Num)
     }
     return Ok(w3_c(0.0, 0.0, z.suffix))
   }
-  if power == 0.0 {
-    return Ok(w3_c(1.0, 0.0, z.suffix))
+  let theta = w3_complex_argument(z)
+  let mag = @math.pow(r, power)
+  if mag.is_nan() || !mag.is_finite() {
+    return Err(XlError::Num)
   }
-  if power == 1.0 {
-    return Ok(z)
+  let angle = power * theta
+  Ok(w3_c(mag * @math.cos(angle), mag * @math.sin(angle), z.suffix))
+}
+
+///|
+fn w3_complex_argument(z : W3Complex) -> Double {
+  if z.re > 0.0 {
+    @math.atan(z.im / z.re)
+  } else if z.re < 0.0 {
+    @math.atan(z.im / z.re) + (if z.im >= 0.0 { w3_pi } else { -w3_pi })
+  } else if z.im < 0.0 {
+    -w3_pi / 2.0
+  } else {
+    w3_pi / 2.0
   }
-  if power == power.trunc() && power.abs() <= 1000.0 {
-    return w3_cpow_integer(z, power.to_int())
-  }
-  let log = match w3_cln(z) {
-    Ok(v) => v
-    Err(e) => return Err(e)
-  }
-  Ok(w3_cexp(w3_c(log.re * power, log.im * power, z.suffix)))
 }
 
 ///|
@@ -2910,13 +2937,81 @@ fn w3_ccos(z : W3Complex) -> W3Complex {
 }
 
 ///|
+fn w3_two_cosh(y : Double) -> Double {
+  let ay = y.abs()
+  if ay > 20.0 {
+    return @math.exp(ay)
+  }
+  if ay > 0.0001 {
+    let e = @math.exp(y)
+    return 1.0 / e + e
+  }
+  let y2 = y * y
+  (y2 * y2) / 12.0 + (y2 + 2.0)
+}
+
+///|
+fn w3_neg_two_sinh(y : Double) -> Double {
+  let ay = y.abs()
+  if ay > 20.0 {
+    let e = @math.exp(ay)
+    return if y > 0.0 { -e } else { e }
+  }
+  if ay > 0.01 {
+    let e = @math.exp(y)
+    return 1.0 / e - e
+  }
+  let ny = -y
+  let y2 = ny * ny
+  let mut sum = ny * 2.0
+  let mut term = (y2 * ny) / 3.0
+  sum = term + sum
+  term = (term * y2) / 20.0
+  term + sum
+}
+
+///|
 fn w3_csinh(z : W3Complex) -> W3Complex {
-  w3_c(w3_sinh(z.re) * w3_cos(z.im), w3_cosh(z.re) * w3_sin(z.im), z.suffix)
+  let neg_re = -z.re
+  let sinh_term = w3_neg_two_sinh(neg_re)
+  let cosh_term = w3_two_cosh(neg_re)
+  w3_c(
+    (@math.cos(z.im) / 2.0) * sinh_term,
+    (@math.sin(z.im) / 2.0) * cosh_term,
+    z.suffix,
+  )
 }
 
 ///|
 fn w3_ccosh(z : W3Complex) -> W3Complex {
-  w3_c(w3_cosh(z.re) * w3_cos(z.im), w3_sinh(z.re) * w3_sin(z.im), z.suffix)
+  let neg_re = -z.re
+  let sinh_term = w3_neg_two_sinh(neg_re)
+  let cosh_term = w3_two_cosh(neg_re)
+  w3_c(
+    (@math.cos(z.im) / 2.0) * cosh_term,
+    (@math.sin(z.im) / 2.0) * sinh_term,
+    z.suffix,
+  )
+}
+
+///|
+fn w3_csec(z : W3Complex) -> Result[W3Complex, XlError] {
+  let cosine = w3_c(
+    @math.cos(z.re) * @math.cosh(z.im),
+    -@math.sin(z.re) * @math.sinh(z.im),
+    z.suffix,
+  )
+  w3_cdiv(w3_c(1.0, 0.0, z.suffix), cosine)
+}
+
+///|
+fn w3_csech(z : W3Complex) -> Result[W3Complex, XlError] {
+  let cosine = w3_c(
+    @math.cosh(z.re) * @math.cos(z.im),
+    @math.sinh(z.re) * @math.sin(z.im),
+    z.suffix,
+  )
+  w3_cdiv(w3_c(1.0, 0.0, z.suffix), cosine)
 }
 
 ///|
@@ -2926,27 +3021,103 @@ fn w3_ctan(z : W3Complex) -> W3Complex {
 }
 
 ///|
+fn w3_bigint_pow(base : @bigint.BigInt, exponent : Int32) -> @bigint.BigInt {
+  let mut result = 1N
+  let mut factor = base
+  let mut remaining = exponent
+  while remaining > 0 {
+    if remaining % 2 == 1 {
+      result = result * factor
+    }
+    factor = factor * factor
+    remaining /= 2
+  }
+  result
+}
+
+///|
 fn w3_cnum(d : Double) -> String {
   if d == 0.0 {
     return "0"
   }
-  let dec = round_dec(dec_of_double(d), 15, 0)
-  if dec.exp < -14 || dec.exp >= 21 {
-    let mut mant = dec.digits.substring(start=0, end=1)
-    if dec.digits.length() > 1 {
-      mant += "." + dec.digits.substring(start=1)
-    }
-    let sign = if dec.neg { "-" } else { "" }
-    let esign = if dec.exp < 0 { "-" } else { "+" }
-    let e = if dec.exp < 0 { -dec.exp } else { dec.exp }
-    let mut exponent = e.to_string()
-    if exponent.length() < 2 {
-      exponent = "0" + exponent
-    }
-    sign + mant + "E" + esign + exponent
-  } else {
-    (if dec.neg { "-" } else { "" }) + dec_to_fixed(dec)
+  if d.abs() < 2.2250738585072014e-308 {
+    return if d < 0.0 { "-0" } else { "0" }
   }
+  let bits = d.reinterpret_as_uint64()
+  let negative = (bits >> 63) != 0
+  let raw_exponent = ((bits >> 52) & 0x7ffUL).to_int()
+  let fraction = bits & 0xfffffffffffffUL
+  let (mantissa, binary_exponent) = if raw_exponent == 0 {
+    (fraction, -1074)
+  } else {
+    (fraction | (1UL << 52), raw_exponent - 1023 - 52)
+  }
+  let mut numerator = @bigint.BigInt::from_int64(mantissa.to_int64())
+  let decimal_exponent = if binary_exponent >= 0 {
+    numerator = numerator * w3_bigint_pow(2N, binary_exponent)
+    0
+  } else {
+    numerator = numerator * w3_bigint_pow(5N, -binary_exponent)
+    binary_exponent
+  }
+  let exact = numerator.to_string()
+  let mut exponent = decimal_exponent + exact.length() - 1
+  let mut digits = exact
+  if digits.length() > 15 {
+    let kept = @bigint.BigInt::from_string(digits.substring(start=0, end=15))
+    let decision = digits[15].to_int() - '0'.to_int()
+    let later_nonzero = digits.substring(start=16) != ""
+    let last_odd = (digits[14].to_int() - '0'.to_int()) % 2 == 1
+    let rounded_up = decision > 5 ||
+      (decision == 5 && (later_nonzero || last_odd))
+    let rounded = if rounded_up { kept + 1N } else { kept }
+    let rounded_text = rounded.to_string()
+    if rounded_text.length() > 15 {
+      digits = "1"
+      exponent += 1
+    } else {
+      digits = rounded_text
+      while digits.length() < 15 {
+        digits = "0" + digits
+      }
+    }
+  }
+  while digits.length() > 1 && digits.ends_with("0") {
+    digits = digits.substring(start=0, end=digits.length() - 1)
+  }
+  let sign = if negative { "-" } else { "" }
+  let point = if exponent >= 0 { exponent + 1 } else { 0 }
+  let mut fixed = ""
+  if exponent >= 0 {
+    if point >= digits.length() {
+      fixed = digits
+      for _ in digits.length()..<point {
+        fixed += "0"
+      }
+    } else {
+      fixed = digits.substring(start=0, end=point) +
+        "." + digits.substring(start=point)
+    }
+  } else {
+    fixed = "0."
+    for _ in 0..<(-exponent - 1) {
+      fixed += "0"
+    }
+    fixed += digits
+  }
+  if fixed.length() <= 21 {
+    return sign + fixed
+  }
+  let mut mantissa_text = digits.substring(start=0, end=1)
+  if digits.length() > 1 {
+    mantissa_text += "." + digits.substring(start=1)
+  }
+  let exponent_sign = if exponent < 0 { "-" } else { "+" }
+  let mut exponent_text = (if exponent < 0 { -exponent } else { exponent }).to_string()
+  if exponent_text.length() < 2 {
+    exponent_text = "0" + exponent_text
+  }
+  sign + mantissa_text + "E" + exponent_sign + exponent_text
 }
 
 ///|
@@ -3147,7 +3318,7 @@ fn w3_complex_unary(args : Array[Thunk], mode : Int32) -> Value {
         Err(e) => Value::Err(e)
       }
     11 =>
-      match w3_cdiv(w3_c(1.0, 0.0, z.suffix), w3_ccos(z)) {
+      match w3_csec(z) {
         Ok(v) => w3_complex_text(v)
         Err(e) => Value::Err(e)
       }
@@ -3162,7 +3333,7 @@ fn w3_complex_unary(args : Array[Thunk], mode : Int32) -> Value {
         Err(e) => Value::Err(e)
       }
     14 =>
-      match w3_cdiv(w3_c(1.0, 0.0, z.suffix), w3_ccosh(z)) {
+      match w3_csech(z) {
         Ok(v) => w3_complex_text(v)
         Err(e) => Value::Err(e)
       }
@@ -3172,14 +3343,20 @@ fn w3_complex_unary(args : Array[Thunk], mode : Int32) -> Value {
         Ok(v) => w3_complex_text(v)
         Err(e) => Value::Err(e)
       }
-    17 =>
-      match w3_cln(z) {
-        Ok(v) =>
-          w3_complex_text(
-            w3_c(v.re / w3_ln(10.0), v.im / w3_ln(10.0), v.suffix),
-          )
-        Err(e) => Value::Err(e)
+    17 => {
+      let r = w3_cabs(z)
+      if r == 0.0 {
+        Value::Err(XlError::Num)
+      } else {
+        w3_complex_text(
+          w3_c(
+            @math.log10(r),
+            w3_complex_argument(z) / @math.ln(10.0),
+            z.suffix,
+          ),
+        )
       }
+    }
     18 =>
       match w3_cln(z) {
         Ok(v) => w3_complex_text(w3_c(v.re / w3_ln2, v.im / w3_ln2, v.suffix))
@@ -3803,11 +3980,7 @@ fn w3_aggregate_apply(mode : Int32, cells : Array[Value], k : Double) -> Value {
   }
   if mode == 16 || mode == 17 || mode == 18 || mode == 19 {
     let exclusive = mode == 18 || mode == 19
-    let percentile = if mode == 17 || mode == 19 {
-      k / 4.0
-    } else {
-      k
-    }
+    let percentile = if mode == 17 || mode == 19 { k / 4.0 } else { k }
     if (mode == 17 || mode == 19) && (k < 0.0 || k > 4.0) {
       return Value::Err(XlError::Num)
     }

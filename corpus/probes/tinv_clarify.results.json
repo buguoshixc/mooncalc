@@ -1,0 +1,342 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.2536275050033031E-06,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.999999,1000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.999999,1000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.2536275050033031E-06,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.999999,1000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.999999,1000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.0012849894064565904,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.999,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.999,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.0012849894064565904,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.999,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.999,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.012850279188571383,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.99,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.99,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.012850279188571383,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.99,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.99,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.12889018929327162,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.9,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.9,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.12889018929327162,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.9,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.9,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.674735164607012,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.5,1000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.5,1000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.674735164607012,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.5,1000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.5,1000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.7822875556493194,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.1,12)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.1,12)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.7822875556493194,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.1,12)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.1,12)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.2281388519862744,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.05,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.05,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.2281388519862744,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.05,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.05,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4.586893858702636,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.001,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.001,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4.586893858702636,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV.2T(0.001,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=T.INV.2T(0.001,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.12889018929327162,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(1.1,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(1.1,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -0.69981206131243168,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(1.5,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(1.5,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c019",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TINV(2,10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(2,10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "tinv-c020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=TINV(0.5,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TINV(0.5,1)"
+    }
+]

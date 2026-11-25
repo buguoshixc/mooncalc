@@ -1,0 +1,22 @@
+# R7: iterative calculation crossed with volatile clock/random functions.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+iv-001	J1	normal	1	1	=A1	A1=f:=A1+1	{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-002	J1	normal	1	1	=A1	A1=f:=A1+NOW()*0	{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-003	J1	normal	1	1	=A1	A1=f:=A1+RAND()*0	{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-004	J1	normal	1	1	=IF(NOW()>=TODAY(),1,0)		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-005	J1	normal	1	1	=IF(TODAY()<=NOW(),1,0)		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-006	J1	normal	1	1	=INT(NOW())=TODAY()		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-007	J1	normal	1	1	=YEAR(TODAY())=YEAR(NOW())		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-008	J1	normal	1	1	=A1-A1	A1=f:=NOW()	{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-009	J1	normal	1	1	=A1-A1	A1=f:=TODAY()	{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-010	J1	normal	1	1	=AND(NOW()>=TODAY(),RAND()>=0,RAND()<1)		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-011	J1	normal	1	1	=AND(A1>=0,A1<1)	A1=f:=RAND()	{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-012	J1	normal	1	1	=COUNT(RAND())		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-013	J1	normal	1	1	=RAND()		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-014	J1	normal	1	1	=RAND()		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-015	J1	normal	1	1	=A1	A1=f:=A1+1	{"capture_now":true,"iter":{"max_iterations":1,"max_change":0.001}}
+iv-016	J1	normal	1	1	=A1	A1=f:=A1+1	{"capture_now":true,"iter":{"max_iterations":5,"max_change":0.001}}
+iv-017	J1	normal	1	1	=A1	A1=f:=A1+1	{"capture_now":true,"iter":{"max_iterations":100,"max_change":1}}
+iv-018	J1	normal	1	1	=IF(NOW()>0,1,0)		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-019	J1	normal	1	1	=IF(TODAY()>0,1,0)		{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}
+iv-020	J1	normal	1	1	=A1	A1=f:=IF(NOW()>0,A1,0)	{"capture_now":true,"iter":{"max_iterations":100,"max_change":0.001}}

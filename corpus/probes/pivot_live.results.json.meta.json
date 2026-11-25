@@ -1,0 +1,14 @@
+{
+    "runner":  "probe_pivot.ps1 v1",
+    "generated_at_utc":  "2026-11-25T06:38:26Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20108",
+    "excel_product_version":  "16.0.20625.20108",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "spec_file":  "C:\\mooncalc_work11\\pivot_live.tsv",
+    "spec_sha256":  "26d443cabf445bf16e41a4456e40592a740555d6e19196b3c3a0d9165de17da6",
+    "results_file":  "C:\\mooncalc_work11\\pivot_live.results.json",
+    "results_sha256":  "d98bbb28b1d7ac8d37eb352484b080252429f09fb0017e30c8298591c04d740c",
+    "probes":  18
+}

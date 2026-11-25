@@ -1702,7 +1702,7 @@ fn fn_tinv(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(d) => d.trunc()
     Err(e) => return Value::Err(e)
   }
-  if p < 0.0 || p == 0.0 || p > 2.0 || df < 1.0 {
+  if p < 0.0 || p == 0.0 || p >= 2.0 || df < 1.0 {
     return Value::Err(XlError::Num)
   }
   if p == 1.0 {
@@ -1716,6 +1716,7 @@ fn fn_tinv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   w6_num_value(Ok(answer))
 }
 
+///|
 fn fn_weibull(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = w6_values(args)
   if w6_arg_error(vals) is Some(e) {

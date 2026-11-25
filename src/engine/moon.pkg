@@ -3,6 +3,8 @@ import {
   "buguoshixc/mooncalc/src/syntax",
   "moonbitlang/core/string",
   "moonbitlang/core/random",
+  "moonbitlang/core/math",
+  "moonbitlang/core/bigint",
 }
 
 import {

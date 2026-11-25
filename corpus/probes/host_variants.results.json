@@ -1,0 +1,119 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "hv-call-001",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CALL(\"MoonCalcMissingAddin\",\"MissingProcedure\",1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "hv-call-002",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=_xlfn.CALL(\"MoonCalcMissingAddin\",\"MissingProcedure\",1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "hv-call-003",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CALL(\"MoonCalcMissingAddin\",\"MissingProcedure\",1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "hv-register-001",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REGISTER.ID(\"MoonCalc.MissingAddin\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "hv-register-002",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=_xlfn.REGISTER.ID(\"MoonCalc.MissingAddin\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "hv-register-003",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REGISTER.ID(\"MoonCalc.MissingAddin\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "hv-cubeprop-001",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Product].[Category].[All Products]\"),\"Name\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "hv-cubeprop-002",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=_xlfn.CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Product].[Category].[All Products]\"),\"Name\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "hv-cubeprop-003",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=CUBEMEMBERPROPERTY(CUBEMEMBER(\"SalesModel\",\"[Product].[Category].[All Products]\"),\"Name\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    }
+]

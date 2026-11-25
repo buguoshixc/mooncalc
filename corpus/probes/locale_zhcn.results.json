@@ -1,0 +1,495 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "¥1,234.50",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"¥#,##0.00\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(1234.5,\"¥#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-¥1,234.50",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234.5,\"¥#,##0.00\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(-1234.5,\"¥#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "12.5%",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.125,\"0.0%\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(0.125,\"0.0%\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2023年3月15日",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(45000,\"yyyy年m月d日\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(45000,\"yyyy年m月d日\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2023-03-15",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(45000,\"yyyy-mm-dd\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(45000,\"yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "36:00:00",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.5,\"[h]:mm:ss\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(1.5,\"[h]:mm:ss\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(-1.5,\"[h]:mm:ss\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(-1.5,\"[h]:mm:ss\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "12:00 PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.5,\"h:mm AM/PM\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(0.5,\"h:mm AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.56,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1.234,56\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1.234,56\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.56,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,234.56\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,234.56\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  12.34,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"12,34\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"12,34\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.56,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"¥1,234.50\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"¥1,234.50\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  123.4,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1.2.3,4\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1.2.3,4\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024年2月29日\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"2024年2月29日\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024-02-29\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"2024-02-29\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024/02/29\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"2024/02/29\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=DATEVALUE(\"二月 29, 2024\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"二月 29, 2024\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-019",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"29-Feb-2024\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"29-Feb-2024\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=VALUE(\"1,234.50\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=VALUE(\"1,234.50\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-021",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.5,
+                      "t":  "number"
+                  },
+        "formula":  "=VALUE(\"¥1,234.50\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=VALUE(\"¥1,234.50\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-022",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234.5,\"#,##0.00_);[Red](#,##0.00)\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(1234.5,\"#,##0.00_);[Red](#,##0.00)\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-023",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.00E-06",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.000001,\"0.00E+00\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(0.000001,\"0.00E+00\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-024",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "01234.50",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"00000.00\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(1234.5,\"00000.00\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-025",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234567.89,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"1,234,567.89\",\".\",\",\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1,234,567.89\",\".\",\",\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-026",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=NUMBERVALUE(\"1 234,56\",\",\",\".\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-027",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=DATEVALUE(\"2024年2月30日\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"2024年2月30日\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-028",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024-02-29 12:34:56\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=DATEVALUE(\"2024-02-29 12:34:56\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "loc-029",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2023-03-15 12:00:00",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(45000.5,\"yyyy-mm-dd hh:mm:ss\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=TEXT(45000.5,\"yyyy-mm-dd hh:mm:ss\")"
+    }
+]

@@ -1,0 +1,359 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "𐐨",
+                      "t":  "text"
+                  },
+        "formula":  "=UPPER(\"𐐨\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UPPER(\"𐐨\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "𐐀",
+                      "t":  "text"
+                  },
+        "formula":  "=LOWER(\"𐐀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LOWER(\"𐐀\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "𐐨𐐲𐐯",
+                      "t":  "text"
+                  },
+        "formula":  "=PROPER(\"𐐨𐐲𐐯\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PROPER(\"𐐨𐐲𐐯\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "😀",
+                      "t":  "text"
+                  },
+        "formula":  "=UPPER(\"😀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UPPER(\"😀\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "😀",
+                      "t":  "text"
+                  },
+        "formula":  "=LOWER(\"😀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LOWER(\"😀\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "😀Abc",
+                      "t":  "text"
+                  },
+        "formula":  "=PROPER(\"😀abc\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PROPER(\"😀abc\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "A😀B",
+                      "t":  "text"
+                  },
+        "formula":  "=UPPER(\"a😀b\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UPPER(\"a😀b\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "a😀b",
+                      "t":  "text"
+                  },
+        "formula":  "=LOWER(\"A😀B\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LOWER(\"A😀B\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LEN(\"😀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LEN(\"😀\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "ß",
+                      "t":  "text"
+                  },
+        "formula":  "=UPPER(\"ß\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UPPER(\"ß\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "i",
+                      "t":  "text"
+                  },
+        "formula":  "=LOWER(\"İ\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LOWER(\"İ\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "ßeta",
+                      "t":  "text"
+                  },
+        "formula":  "=PROPER(\"ßeta\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=PROPER(\"ßeta\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "ﬃ",
+                      "t":  "text"
+                  },
+        "formula":  "=UPPER(\"ﬃ\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UPPER(\"ﬃ\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "K",
+                      "t":  "text"
+                  },
+        "formula":  "=LOWER(\"K\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LOWER(\"K\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "ǰ",
+                      "t":  "text"
+                  },
+        "formula":  "=UPPER(\"ǰ\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UPPER(\"ǰ\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "𐐨😀𐐀",
+                      "t":  "text"
+                  },
+        "formula":  "=UPPER(\"𐐨😀𐐀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UPPER(\"𐐨😀𐐀\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "𐐀😀𐐨",
+                      "t":  "text"
+                  },
+        "formula":  "=LOWER(\"𐐀😀𐐨\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LOWER(\"𐐀😀𐐨\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=EXACT(UPPER(\"𐐨\"),\"𐐀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EXACT(UPPER(\"𐐨\"),\"𐐀\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-019",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=EXACT(LOWER(\"𐐀\"),\"𐐨\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EXACT(LOWER(\"𐐀\"),\"𐐨\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  63,
+                      "t":  "number"
+                  },
+        "formula":  "=CODE(\"😀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=CODE(\"😀\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "case-021",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  128512,
+                      "t":  "number"
+                  },
+        "formula":  "=UNICODE(\"😀\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=UNICODE(\"😀\")"
+    }
+]

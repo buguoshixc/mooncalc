@@ -768,7 +768,16 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
           Some(size) => size
           None => (1, 1)
         }
-        return Value::Range(RangeValue::reference(ctx.current_sheet, addr.row, addr.col, rows, cols, []))
+        return Value::Range(
+          RangeValue::reference(
+            ctx.current_sheet,
+            addr.row,
+            addr.col,
+            rows,
+            cols,
+            [],
+          ),
+        )
       }
       Sheet(sheet, Ref(addr)) => {
         let key = @value.sheet_key(sheet, addr)
@@ -776,7 +785,9 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
           Some(size) => size
           None => (1, 1)
         }
-        return Value::Range(RangeValue::reference(sheet, addr.row, addr.col, rows, cols, []))
+        return Value::Range(
+          RangeValue::reference(sheet, addr.row, addr.col, rows, cols, []),
+        )
       }
       _ => ()
     }
@@ -1576,7 +1587,14 @@ fn apply_binary(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
 ///|
 fn reference_metadata_call(name : String) -> Bool {
   match name {
-    "AREAS" | "ROWS" | "COLUMNS" | "ROW" | "COLUMN" | "ISREF" | "SHEET" | "SHEETS" => true
+    "AREAS"
+    | "ROWS"
+    | "COLUMNS"
+    | "ROW"
+    | "COLUMN"
+    | "ISREF"
+    | "SHEET"
+    | "SHEETS" => true
     _ => false
   }
 }
@@ -1846,7 +1864,10 @@ fn eval_layout_formula(ctx : Ctx, key : String, formula : String) -> Value {
 
 ///|
 fn array_at(r : RangeValue, row : Int32, col : Int32) -> Value {
-  if r.is_union() || r.rows <= 0 || r.cols <= 0 || r.cells.length() != r.rows * r.cols {
+  if r.is_union() ||
+    r.rows <= 0 ||
+    r.cols <= 0 ||
+    r.cells.length() != r.rows * r.cols {
     Value::Err(XlError::Value)
   } else if row >= r.rows || col >= r.cols {
     Value::Err(XlError::NA)
@@ -1859,7 +1880,11 @@ fn array_at(r : RangeValue, row : Int32, col : Int32) -> Value {
 /// CSE 填充：结果按行/列循环复制；超出结果列数补 #N/A；标量填满选区。
 fn cse_fill_value(r : RangeValue, row : Int32, col : Int32) -> Value {
   if r.rows == 1 && r.cols == 1 {
-    if r.cells.length() == 1 { r.cells[0] } else { Value::Err(XlError::Value) }
+    if r.cells.length() == 1 {
+      r.cells[0]
+    } else {
+      Value::Err(XlError::Value)
+    }
   } else {
     // 单行结果沿行方向复制、单列结果沿列方向复制；结果维度 >1 的超出方向补 #N/A。
     // 探针：2x1 → 2x2 得 [[5,5],[8,8]]；1x2 → 1x3 得 [1,2,#N/A]。

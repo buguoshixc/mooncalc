@@ -1,0 +1,5 @@
+# R3: re-probe the misclassified RANDBETWEEN boundary as an ADR 0011 property.
+# Columns: id<TAB>anchor<TAB>mode<TAB>rows<TAB>cols<TAB>formula<TAB>setup<TAB>options-json
+w3r-rb022-1	J1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	{}
+w3r-rb022-2	J1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	{}
+w3r-rb022-3	J1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	{}

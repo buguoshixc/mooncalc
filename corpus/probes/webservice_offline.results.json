@@ -1,0 +1,300 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"https://example.invalid/w6.xml\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"https://example.invalid/w6.xml\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"not a url\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"not a url\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(TRUE)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-006",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(A1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(1/0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(1/0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"http://example.invalid/data\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"http://example.invalid/data\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"ftp://example.invalid/data\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"ftp://example.invalid/data\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"file:///C:/missing.xml\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"file:///C:/missing.xml\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"   \")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"   \")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"https://example.invalid/月相.xml\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"https://example.invalid/月相.xml\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"#A1\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"#A1\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"https://example.invalid/data?q=1\u0026x=2\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"https://example.invalid/data?q=1\u0026x=2\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-015",
+        "hasArray":  false,
+        "setup":  "A2=t:not a url",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(A2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=WEBSERVICE(\"HTTPS://EXAMPLE.INVALID/DATA\")",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=WEBSERVICE(\"HTTPS://EXAMPLE.INVALID/DATA\")"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-017",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WEBSERVICE(\"https://example.invalid/data\",\"extra\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "ws-018",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=WEBSERVICE()",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    }
+]
