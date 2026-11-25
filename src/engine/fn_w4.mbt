@@ -39,12 +39,17 @@ fn w4_int(v : Value) -> Result[Int32, XlError] {
 
 ///|
 fn w4_date(v : Value) -> Result[Int32, XlError] {
+  w4_date_system(v, false)
+}
+
+///|
+fn w4_date_system(v : Value, date1904 : Bool) -> Result[Int32, XlError] {
   match w4_number_any(v) {
     Ok(d) =>
-      if !d.is_finite() || d < 0.0 || d > 2958465.0 {
+      if !d.is_finite() || d < 0.0 {
         Err(XlError::Num)
       } else {
-        match serial_to_ymd(d) {
+        match serial_to_ymd_system(d, date1904) {
           Ok(_) => Ok(d.trunc().to_int())
           Err(e) => Err(e)
         }
@@ -125,6 +130,14 @@ fn w4_mod(a : Int32, b : Int32) -> Int32 {
 
 ///|
 fn w4_weekday_mon0(serial : Int32) -> Int32 {
+  w4_weekday_mon0_system(serial, false)
+}
+
+///|
+fn w4_weekday_mon0_system(serial : Int32, date1904 : Bool) -> Int32 {
+  if date1904 {
+    return w4_mod(serial + 4, 7)
+  }
   // Serial 60 is Excel's phantom leap day. From serial 61 onward the
   // proleptic weekday must be shifted back one day to match Excel.
   if serial == 1 {
@@ -141,18 +154,28 @@ fn w4_weekday_mon0(serial : Int32) -> Int32 {
 
 ///|
 fn w4_add_months(serial : Int32, months : Int32) -> Result[Int32, XlError] {
-  let (y, m, d) = match serial_to_ymd(serial.to_double()) {
+  w4_add_months_system(serial, months, false)
+}
+
+///|
+fn w4_add_months_system(
+  serial : Int32,
+  months : Int32,
+  date1904 : Bool,
+) -> Result[Int32, XlError] {
+  let (y, m, d) = match serial_to_ymd_system(serial.to_double(), date1904) {
     Ok(v) => v
     Err(e) => return Err(e)
   }
   let total = y * 12 + (m - 1) + months
   let yy = fdiv(total, 12)
   let mm = total - yy * 12 + 1
-  if yy < 1900 || yy > 9999 {
+  let lower = if date1904 { 1904 } else { 1900 }
+  if yy < lower || yy > 9999 {
     return Err(XlError::Num)
   }
   let dd = if d < days_in_month(yy, mm) { d } else { days_in_month(yy, mm) }
-  date_serial(yy, mm, dd)
+  date_serial_system(yy, mm, dd, date1904)
 }
 
 // Excel's two 30/360 variants.  The US variant preserves the Lotus-era
@@ -160,11 +183,21 @@ fn w4_add_months(serial : Int32, months : Int32) -> Result[Int32, XlError] {
 
 ///|
 fn w4_days360(a : Int32, b : Int32, european : Bool) -> Int32 {
-  let (y1, m1, day1) = match serial_to_ymd(a.to_double()) {
+  w4_days360_system(a, b, european, false)
+}
+
+///|
+fn w4_days360_system(
+  a : Int32,
+  b : Int32,
+  european : Bool,
+  date1904 : Bool,
+) -> Int32 {
+  let (y1, m1, day1) = match serial_to_ymd_system(a.to_double(), date1904) {
     Ok(v) => v
     Err(_) => return 0
   }
-  let (y2, m2, day2) = match serial_to_ymd(b.to_double()) {
+  let (y2, m2, day2) = match serial_to_ymd_system(b.to_double(), date1904) {
     Ok(v) => v
     Err(_) => return 0
   }
@@ -191,24 +224,44 @@ fn w4_days360(a : Int32, b : Int32, european : Bool) -> Int32 {
 
 ///|
 fn w4_day_count(a : Int32, b : Int32, basis : Int32) -> Double {
+  w4_day_count_system(a, b, basis, false)
+}
+
+///|
+fn w4_day_count_system(
+  a : Int32,
+  b : Int32,
+  basis : Int32,
+  date1904 : Bool,
+) -> Double {
   match basis {
-    0 => w4_days360(a, b, false).to_double()
-    4 => w4_days360(a, b, true).to_double()
+    0 => w4_days360_system(a, b, false, date1904).to_double()
+    4 => w4_days360_system(a, b, true, date1904).to_double()
     _ => (b - a).to_double()
   }
 }
 
 ///|
 fn w4_basis_year_days(a : Int32, b : Int32, basis : Int32) -> Double {
+  w4_basis_year_days_system(a, b, basis, false)
+}
+
+///|
+fn w4_basis_year_days_system(
+  a : Int32,
+  b : Int32,
+  basis : Int32,
+  date1904 : Bool,
+) -> Double {
   match basis {
     0 | 2 | 4 => 360.0
     3 => 365.0
     _ => {
-      let (y1, _, _) = match serial_to_ymd(a.to_double()) {
+      let (y1, _, _) = match serial_to_ymd_system(a.to_double(), date1904) {
         Ok(v) => v
         Err(_) => return 365.0
       }
-      let (y2, _, _) = match serial_to_ymd(b.to_double()) {
+      let (y2, _, _) = match serial_to_ymd_system(b.to_double(), date1904) {
         Ok(v) => v
         Err(_) => return 365.0
       }
@@ -231,22 +284,32 @@ fn w4_basis_year_days(a : Int32, b : Int32, basis : Int32) -> Double {
 
 ///|
 fn w4_yearfrac(a : Int32, b : Int32, basis : Int32) -> Double {
+  w4_yearfrac_system(a, b, basis, false)
+}
+
+///|
+fn w4_yearfrac_system(
+  a : Int32,
+  b : Int32,
+  basis : Int32,
+  date1904 : Bool,
+) -> Double {
   let lo = if a <= b { a } else { b }
   let hi = if a >= b { a } else { b }
   if basis == 1 {
-    let (y1, m1, d1) = serial_to_ymd(lo.to_double()).unwrap()
-    let (y2, m2, d2) = serial_to_ymd(hi.to_double()).unwrap()
+    let (y1, m1, d1) = serial_to_ymd_system(lo.to_double(), date1904).unwrap()
+    let (y2, m2, d2) = serial_to_ymd_system(hi.to_double(), date1904).unwrap()
     if y1 == y2 {
       return (hi - lo).to_double() / w4_year_days(y1).to_double()
     }
     if y2 == y1 + 1 && (m2 < m1 || (m2 == m1 && d2 <= d1)) {
       let feb29_start = w4_is_leap(y1) &&
-        (match date_serial(y1, 2, 29) {
+        (match date_serial_system(y1, 2, 29, date1904) {
           Ok(v) => lo <= v
           Err(_) => false
         })
       let feb29_end = w4_is_leap(y2) &&
-        (match date_serial(y2, 2, 29) {
+        (match date_serial_system(y2, 2, 29, date1904) {
           Ok(v) => hi >= v
           Err(_) => false
         })
@@ -262,8 +325,8 @@ fn w4_yearfrac(a : Int32, b : Int32, basis : Int32) -> Double {
   // Excel's YEARFRAC basis 4 follows the NASD February adjustment in the
   // adjudicated cases, unlike the strictly European DAYS360 basis 4.
   if basis == 0 || basis == 4 {
-    let (y1, m1, day1) = serial_to_ymd(lo.to_double()).unwrap()
-    let (y2, m2, day2) = serial_to_ymd(hi.to_double()).unwrap()
+    let (y1, m1, day1) = serial_to_ymd_system(lo.to_double(), date1904).unwrap()
+    let (y2, m2, day2) = serial_to_ymd_system(hi.to_double(), date1904).unwrap()
     let start_feb_end = y1 == 1900 && m1 == 2 && day1 == 28
     let mut d1 = day1
     let mut d2 = day2
@@ -278,7 +341,8 @@ fn w4_yearfrac(a : Int32, b : Int32, basis : Int32) -> Double {
     let count = 360 * (y2 - y1) + 30 * (m2 - m1) + (d2 - d1)
     return count.to_double() / 360.0
   }
-  w4_day_count(lo, hi, basis) / w4_basis_year_days(lo, hi, basis)
+  w4_day_count_system(lo, hi, basis, date1904) /
+  w4_basis_year_days_system(lo, hi, basis, date1904)
 }
 
 ///|
@@ -319,12 +383,23 @@ fn w4_month_number(s : String) -> Int32? {
 
 ///|
 fn w4_valid_date(y : Int32, m : Int32, d : Int32) -> Int32? {
-  if y < 1900 || y > 9999 || m < 1 || m > 12 || d < 1 || d > days_in_month(y, m) {
+  w4_valid_date_system(y, m, d, false)
+}
+
+///|
+fn w4_valid_date_system(
+  y : Int32,
+  m : Int32,
+  d : Int32,
+  date1904 : Bool,
+) -> Int32? {
+  let lower = if date1904 { 1904 } else { 1900 }
+  if y < lower || y > 9999 || m < 1 || m > 12 || d < 1 || d > days_in_month(y, m) {
     return None
   }
-  match date_serial(y, m, d) {
+  match date_serial_system(y, m, d, date1904) {
     Ok(s) =>
-      match serial_to_ymd(s.to_double()) {
+      match serial_to_ymd_system(s.to_double(), date1904) {
         Ok((yy, mm, dd)) =>
           if yy == y && mm == m && dd == d {
             Some(s)
@@ -339,6 +414,11 @@ fn w4_valid_date(y : Int32, m : Int32, d : Int32) -> Int32? {
 
 ///|
 fn w4_parse_named_date(s : String) -> Int32? {
+  w4_parse_named_date_system(s, false)
+}
+
+///|
+fn w4_parse_named_date_system(s : String, date1904 : Bool) -> Int32? {
   let clean = s.trim().to_string().replace_all(old=",", new=" ")
   let parts = Array::from_iter(clean.split(" ")).filter(x => x.length() > 0)
   if parts.length() == 3 {
@@ -350,7 +430,7 @@ fn w4_parse_named_date(s : String) -> Int32? {
       let m = w4_month_number(b)
       let d = w4_parse_uint(c)
       match (y, m, d) {
-        (Some(y), Some(m), Some(d)) => return w4_valid_date(y, m, d)
+        (Some(y), Some(m), Some(d)) => return w4_valid_date_system(y, m, d, date1904)
         _ => return None
       }
     }
@@ -359,13 +439,28 @@ fn w4_parse_named_date(s : String) -> Int32? {
       let d = w4_parse_uint(a)
       let m = w4_month_number(b)
       match (y, m, d) {
-        (Some(y), Some(m), Some(d)) => return w4_valid_date(y, m, d)
+        (Some(y), Some(m), Some(d)) => return w4_valid_date_system(y, m, d, date1904)
         _ => ()
       }
       let d = w4_parse_uint(b)
       let m = w4_month_number(a)
       match (y, m, d) {
-        (Some(y), Some(m), Some(d)) => return w4_valid_date(y, m, d)
+        (Some(y), Some(m), Some(d)) => return w4_valid_date_system(y, m, d, date1904)
+        _ => return None
+      }
+    }
+  }
+  if clean.contains("年") && clean.contains("月") && clean.contains("日") {
+    let normalized = clean.replace_all(old="年", new="/")
+      .replace_all(old="月", new="/")
+      .replace_all(old="日", new="")
+    let p = Array::from_iter(normalized.split("/")).map(x => x.to_string())
+    if p.length() == 3 {
+      let y = w4_parse_uint(p[0])
+      let m = w4_parse_uint(p[1])
+      let d = w4_parse_uint(p[2])
+      match (y, m, d) {
+        (Some(y), Some(m), Some(d)) => return w4_valid_date_system(y, m, d, date1904)
         _ => return None
       }
     }
@@ -377,7 +472,7 @@ fn w4_parse_named_date(s : String) -> Int32? {
       let m = w4_month_number(p[1])
       let y = w4_parse_uint(p[2])
       match (y, m, d) {
-        (Some(y), Some(m), Some(d)) => return w4_valid_date(y, m, d)
+        (Some(y), Some(m), Some(d)) => return w4_valid_date_system(y, m, d, date1904)
         _ => return None
       }
     }
@@ -387,6 +482,11 @@ fn w4_parse_named_date(s : String) -> Int32? {
 
 ///|
 fn w4_date_text(s : String) -> Int32? {
+  w4_date_text_system(s, false)
+}
+
+///|
+fn w4_date_text_system(s : String, date1904 : Bool) -> Int32? {
   let t = s.trim().to_string()
   if t.length() == 0 {
     return None
@@ -394,6 +494,7 @@ fn w4_date_text(s : String) -> Int32? {
   // Numeric-looking strings are not dates for DATEVALUE.
   if !t.contains("-") &&
     !t.contains("/") &&
+    !t.contains("年") &&
     !t.contains(",") &&
     !@value.unicode_lower(t).contains("jan") &&
     !@value.unicode_lower(t).contains("feb") &&
@@ -409,17 +510,19 @@ fn w4_date_text(s : String) -> Int32? {
     !@value.unicode_lower(t).contains("dec") {
     return None
   }
-  match to_number(Value::Text(t)) {
-    Ok(d) =>
-      if d.is_finite() && d >= 0.0 && d <= 2958465.0 {
-        match serial_to_ymd(d) {
+  match to_number_system(Value::Text(t), date1904) {
+    Ok(d) => {
+      let upper = if date1904 { 2957003.0 } else { 2958465.0 }
+      if d.is_finite() && d >= 0.0 && d <= upper {
+        match serial_to_ymd_system(d, date1904) {
           Ok(_) => Some(d.trunc().to_int())
           Err(_) => None
         }
       } else {
         None
       }
-    Err(_) => w4_parse_named_date(t)
+    }
+    Err(_) => w4_parse_named_date_system(t, date1904)
   }
 }
 
@@ -434,6 +537,15 @@ fn w4_parse_decimal(s : String) -> Double? {
 
 ///|
 fn w4_time_text(s : String, with_date : Bool) -> Double? {
+  w4_time_text_system(s, with_date, false)
+}
+
+///|
+fn w4_time_text_system(
+  s : String,
+  with_date : Bool,
+  date1904 : Bool,
+) -> Double? {
   let raw = s.trim().to_string()
   if raw.length() == 0 {
     return None
@@ -452,7 +564,7 @@ fn w4_time_text(s : String, with_date : Bool) -> Double? {
   let mut date_serial = 0
   let mut clock = body
   if body.contains("-") || body.contains("/") {
-    match w4_date_text(body) {
+    match w4_date_text_system(body, date1904) {
       Some(ds) => {
         date_serial = ds
         let chars = Array::from_iter(body.iter())
@@ -544,14 +656,14 @@ fn w4_clock(v : Value) -> Result[Double, XlError] {
 }
 
 ///|
-fn fn_datevalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_datevalue(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
   match scalarize(vals[0]) {
     Text(s) =>
-      match w4_date_text(s) {
+      match w4_date_text_system(s, ctx.grid.date1904) {
         Some(d) => Value::Num(d.to_double())
         None => Value::Err(XlError::Value)
       }
@@ -561,14 +673,14 @@ fn fn_datevalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
-fn fn_timevalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_timevalue(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
   match scalarize(vals[0]) {
     Text(s) =>
-      match w4_time_text(s, true) {
+      match w4_time_text_system(s, true, ctx.grid.date1904) {
         Some(d) => w4_out(d)
         None => Value::Err(XlError::Value)
       }
@@ -641,16 +753,16 @@ fn fn_days(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
-fn fn_days360(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_days360(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let a = match w4_date(vals[0]) {
+  let a = match w4_date_system(vals[0], ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let b = match w4_date(vals[1]) {
+  let b = match w4_date_system(vals[1], ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -666,12 +778,12 @@ fn fn_days360(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
-fn fn_edate(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_edate(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let start = match w4_date(vals[0]) {
+  let start = match w4_date_system(vals[0], ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -679,7 +791,7 @@ fn fn_edate(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  match w4_add_months(start, months) {
+  match w4_add_months_system(start, months, ctx.grid.date1904) {
     Ok(v) => Value::Num(v.to_double())
     Err(e) => w4_err(e)
   }
@@ -747,12 +859,12 @@ fn fn_datedif(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
-fn fn_weekday(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_weekday(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let d = match w4_date(vals[0]) {
+  let d = match w4_date_system(vals[0], ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -764,7 +876,7 @@ fn fn_weekday(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     1
   }
-  let wd = w4_weekday_mon0(d)
+  let wd = w4_weekday_mon0_system(d, ctx.grid.date1904)
   let n = match typ {
     1 => w4_mod(wd + 1, 7) + 1
     2 => wd + 1
@@ -777,40 +889,44 @@ fn fn_weekday(_ctx : Ctx, args : Array[Thunk]) -> Value {
 
 ///|
 fn w4_iso_week(serial : Int32) -> Int32 {
-  // Excel retains the pre-epoch week for the first representable date.
-  if serial == 1 {
+  w4_iso_week_system(serial, false)
+}
+
+///|
+fn w4_iso_week_system(serial : Int32, date1904 : Bool) -> Int32 {
+  if !date1904 && serial == 1 {
     return 52
   }
-  let wd = w4_weekday_mon0(serial)
+  let wd = w4_weekday_mon0_system(serial, date1904)
   let thursday = serial + (3 - wd)
   // The Thursday of serial 0 is in 1899. Use the underlying proleptic
   // calendar for ISO-year arithmetic instead of rejecting that intermediate
   // serial through the Excel-facing [0, 2958465] date bounds.
-  let (iso_year, _, _) = civil_from_days(serial_to_days(thursday))
-  let jan4 = days_to_serial(days_from_civil(iso_year, 1, 4))
-  let week1 = jan4 - w4_weekday_mon0(jan4)
+  let (iso_year, _, _) = civil_from_days(serial_to_days(thursday, date1904))
+  let jan4 = days_to_serial(days_from_civil(iso_year, 1, 4), date1904)
+  let week1 = jan4 - w4_weekday_mon0_system(jan4, date1904)
   (thursday - week1) / 7 + 1
 }
 
 ///|
-fn fn_isoweeknum(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_isoweeknum(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  match w4_date(vals[0]) {
-    Ok(d) => Value::Num(w4_iso_week(d).to_double())
+  match w4_date_system(vals[0], ctx.grid.date1904) {
+    Ok(d) => Value::Num(w4_iso_week_system(d, ctx.grid.date1904).to_double())
     Err(e) => w4_err(e)
   }
 }
 
 ///|
-fn fn_weeknum(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_weeknum(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let d = match w4_date(vals[0]) {
+  let d = match w4_date_system(vals[0], ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -823,29 +939,32 @@ fn fn_weeknum(_ctx : Ctx, args : Array[Thunk]) -> Value {
     1
   }
   if typ == 21 {
-    return Value::Num(w4_iso_week(d).to_double())
+    return Value::Num(w4_iso_week_system(d, ctx.grid.date1904).to_double())
   }
   if typ != 1 && typ != 2 && (typ < 11 || typ > 17) {
     return Value::Err(XlError::Num)
   }
-  let (y, _, _) = serial_to_ymd(d.to_double()).unwrap()
-  let jan1 = match date_serial(y, 1, 1) {
+  let (y, _, _) = serial_to_ymd_system(d.to_double(), ctx.grid.date1904).unwrap()
+  let jan1 = match date_serial_system(y, 1, 1, ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
   let first_wd = if typ == 2 {
-    w4_weekday_mon0(jan1)
+    w4_weekday_mon0_system(jan1, ctx.grid.date1904)
   } else if typ >= 11 && typ <= 17 {
-    w4_mod(w4_weekday_mon0(jan1) - (typ - 11), 7)
+    w4_mod(
+      w4_weekday_mon0_system(jan1, ctx.grid.date1904) - (typ - 11),
+      7,
+    )
   } else {
-    w4_mod(w4_weekday_mon0(jan1) + 1, 7)
+    w4_mod(w4_weekday_mon0_system(jan1, ctx.grid.date1904) + 1, 7)
   }
   let week = (d - jan1 + first_wd) / 7 + 1
   Value::Num(week.to_double())
 }
 
 ///|
-fn fn_yearfrac(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_yearfrac(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
@@ -853,11 +972,11 @@ fn fn_yearfrac(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if scalarize(vals[0]) is Bool(_) || scalarize(vals[1]) is Bool(_) {
     return Value::Err(XlError::Value)
   }
-  let a = match w4_date(vals[0]) {
+  let a = match w4_date_system(vals[0], ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let b = match w4_date(vals[1]) {
+  let b = match w4_date_system(vals[1], ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -869,7 +988,7 @@ fn fn_yearfrac(_ctx : Ctx, args : Array[Thunk]) -> Value {
   } else {
     0
   }
-  w4_out(w4_yearfrac(a, b, basis))
+  w4_out(w4_yearfrac_system(a, b, basis, ctx.grid.date1904))
 }
 
 ///|
@@ -959,9 +1078,10 @@ fn w4_networkdays_count(
   end : Int32,
   mask : Array[Bool],
   holidays : Map[Int32, Bool],
+  date1904 : Bool,
 ) -> Int32 {
   if start == end {
-    return if mask[w4_weekday_mon0(start)] || holidays.contains(start) {
+    return if mask[w4_weekday_mon0_system(start, date1904)] || holidays.contains(start) {
       0
     } else {
       1
@@ -972,7 +1092,7 @@ fn w4_networkdays_count(
   let hi = if start > end { start } else { end }
   let mut count = 0
   for d in lo..<(hi + 1) {
-    if !mask[w4_weekday_mon0(d)] && !holidays.contains(d) {
+    if !mask[w4_weekday_mon0_system(d, date1904)] && !holidays.contains(d) {
       count += 1
     }
   }
@@ -980,26 +1100,30 @@ fn w4_networkdays_count(
 }
 
 ///|
-fn fn_networkdays(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  fn_networkdays_impl(args, false)
+fn fn_networkdays(ctx : Ctx, args : Array[Thunk]) -> Value {
+  fn_networkdays_impl(args, false, ctx.grid.date1904)
 }
 
 ///|
-fn fn_networkdays_intl(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  fn_networkdays_impl(args, true)
+fn fn_networkdays_intl(ctx : Ctx, args : Array[Thunk]) -> Value {
+  fn_networkdays_impl(args, true, ctx.grid.date1904)
 }
 
 ///|
-fn fn_networkdays_impl(args : Array[Thunk], intl : Bool) -> Value {
+fn fn_networkdays_impl(
+  args : Array[Thunk],
+  intl : Bool,
+  date1904 : Bool,
+) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let start = match w4_date(vals[0]) {
+  let start = match w4_date_system(vals[0], date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let end = match w4_date(vals[1]) {
+  let end = match w4_date_system(vals[1], date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -1020,26 +1144,30 @@ fn fn_networkdays_impl(args : Array[Thunk], intl : Bool) -> Value {
   } else {
     Map::new()
   }
-  Value::Num(w4_networkdays_count(start, end, mask, holidays).to_double())
+  Value::Num(w4_networkdays_count(start, end, mask, holidays, date1904).to_double())
 }
 
 ///|
-fn fn_workday(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  fn_workday_impl(args, false)
+fn fn_workday(ctx : Ctx, args : Array[Thunk]) -> Value {
+  fn_workday_impl(args, false, ctx.grid.date1904)
 }
 
 ///|
-fn fn_workday_intl(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  fn_workday_impl(args, true)
+fn fn_workday_intl(ctx : Ctx, args : Array[Thunk]) -> Value {
+  fn_workday_impl(args, true, ctx.grid.date1904)
 }
 
 ///|
-fn fn_workday_impl(args : Array[Thunk], intl : Bool) -> Value {
+fn fn_workday_impl(
+  args : Array[Thunk],
+  intl : Bool,
+  date1904 : Bool,
+) -> Value {
   let vals = match w4_args(args) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let start = match w4_date(vals[0]) {
+  let start = match w4_date_system(vals[0], date1904) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
@@ -1074,10 +1202,11 @@ fn fn_workday_impl(args : Array[Thunk], intl : Bool) -> Value {
   while left > 0 {
     d += step
     steps += 1
-    if d < 0 || d > 2958465 || steps > 2958466 {
+    let upper = if date1904 { 2957003 } else { 2958465 }
+    if d < 0 || d > upper || steps > upper + 1 {
       return Value::Err(XlError::Num)
     }
-    if !mask[w4_weekday_mon0(d)] && !holidays.contains(d) {
+    if !mask[w4_weekday_mon0_system(d, date1904)] && !holidays.contains(d) {
       left -= 1
     }
   }

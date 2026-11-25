@@ -16,8 +16,10 @@ fn fdiv(a : Int32, b : Int32) -> Int32 {
 /// Proleptic day offset, including pre-epoch serials used by ISO-week arithmetic.
 
 ///|
-fn serial_to_days(serial : Int32) -> Int32 {
-  if serial <= 59 {
+fn serial_to_days(serial : Int32, date1904 : Bool) -> Int32 {
+  if date1904 {
+    serial - 24107
+  } else if serial <= 59 {
     serial - 25568
   } else {
     serial - 25569
@@ -27,10 +29,14 @@ fn serial_to_days(serial : Int32) -> Int32 {
 /// Inverse calendar offset; callers validate the resulting Excel serial bounds.
 
 ///|
-fn days_to_serial(days : Int32) -> Int32 {
-  let (year, month, _) = civil_from_days(days)
-  let epoch = if year == 1900 && month <= 2 { 25568 } else { 25569 }
-  days + epoch
+fn days_to_serial(days : Int32, date1904 : Bool) -> Int32 {
+  if date1904 {
+    days + 24107
+  } else {
+    let (year, month, _) = civil_from_days(days)
+    let epoch = if year == 1900 && month <= 2 { 25568 } else { 25569 }
+    days + epoch
+  }
 }
 
 ///|
@@ -62,21 +68,34 @@ fn civil_from_days(z0 : Int32) -> (Int32, Int32, Int32) {
 /// Excel 序列日 → (年, 月, 日)。含 Lotus 幻影日：序列 60 = 1900-02-29，序列 0 = (1900,1,0)。
 /// 非有限值或越界（<0 或 >2958465）返回 `#NUM!`；小数部分被截断。
 pub fn serial_to_ymd(serial : Double) -> Result[(Int32, Int32, Int32), XlError] {
+  serial_to_ymd_system(serial, false)
+}
+
+///|
+pub fn serial_to_ymd_system(
+  serial : Double,
+  date1904 : Bool,
+) -> Result[(Int32, Int32, Int32), XlError] {
   if !serial.is_finite() {
     return Err(XlError::Num)
   }
   let whole = serial.trunc()
-  if serial < 0.0 || whole > 2958465.0 {
+  let upper = if date1904 { 2957003.0 } else { 2958465.0 }
+  if serial < 0.0 || whole > upper {
     return Err(XlError::Num)
   }
   let s = whole.to_int()
-  if s == 0 {
-    return Ok((1900, 1, 0))
+  if date1904 {
+    Ok(civil_from_days(serial_to_days(s, true)))
+  } else {
+    if s == 0 {
+      return Ok((1900, 1, 0))
+    }
+    if s == 60 {
+      return Ok((1900, 2, 29))
+    }
+    Ok(civil_from_days(serial_to_days(s, false)))
   }
-  if s == 60 {
-    return Ok((1900, 2, 29))
-  }
-  Ok(civil_from_days(serial_to_days(s)))
 }
 
 ///|
@@ -88,17 +107,29 @@ pub fn date_serial(
   m0 : Int32,
   d0 : Int32,
 ) -> Result[Int32, XlError] {
+  date_serial_system(y0, m0, d0, false)
+}
+
+///|
+pub fn date_serial_system(
+  y0 : Int32,
+  m0 : Int32,
+  d0 : Int32,
+  date1904 : Bool,
+) -> Result[Int32, XlError] {
   let y_arg = if y0 >= 0 && y0 <= 1899 { y0 + 1900 } else { y0 }
   let total = y_arg * 12 + (m0 - 1)
   let y = fdiv(total, 12)
   let m = total - y * 12 + 1
-  if y < 1900 || y > 9999 {
+  let lower_year = if date1904 { 1904 } else { 1900 }
+  if y < lower_year || y > 9999 {
     return Err(XlError::Num)
   }
   let first_days = days_from_civil(y, m, 1)
-  let first_serial = days_to_serial(first_days)
+  let first_serial = days_to_serial(first_days, date1904)
   let serial = first_serial + (d0 - 1)
-  if serial < 0 || serial > 2958465 {
+  let upper = if date1904 { 2957003 } else { 2958465 }
+  if serial < 0 || serial > upper {
     return Err(XlError::Num)
   }
   Ok(serial)

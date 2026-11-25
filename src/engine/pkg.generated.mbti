@@ -14,6 +14,8 @@ pub fn copy_host_services(HostServices?) -> HostServices?
 
 pub fn date_serial(Int32, Int32, Int32) -> Result[Int32, @value.XlError]
 
+pub fn date_serial_system(Int32, Int32, Int32, Bool) -> Result[Int32, @value.XlError]
+
 pub fn days_in_month(Int32, Int32) -> Int32
 
 pub fn dependency_graph(Grid) -> DepGraph?
@@ -64,11 +66,17 @@ pub fn scalarize(@value.Value) -> @value.Value
 
 pub fn serial_to_ymd(Double) -> Result[(Int32, Int32, Int32), @value.XlError]
 
+pub fn serial_to_ymd_system(Double, Bool) -> Result[(Int32, Int32, Int32), @value.XlError]
+
 pub fn text_format(Double, String) -> Result[String, @value.XlError]
+
+pub fn text_format_system(Double, String, Bool) -> Result[String, @value.XlError]
 
 pub fn to_bool(@value.Value) -> Result[Bool, @value.XlError]
 
 pub fn to_number(@value.Value) -> Result[Double, @value.XlError]
+
+pub fn to_number_system(@value.Value, Bool) -> Result[Double, @value.XlError]
 
 pub fn to_text(@value.Value) -> Result[String, @value.XlError]
 
@@ -247,6 +255,10 @@ pub struct RecalcState {
 }
 
 type SectionChoice
+
+type W1RegressionQrFit
+
+type W1RegressionQrStep
 
 type W3Complex
 

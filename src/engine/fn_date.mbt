@@ -12,7 +12,7 @@ fn date_arg(v : Value) -> Result[Int32, XlError] {
 }
 
 ///|
-fn fn_date(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_date(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
     return Value::Err(e)
@@ -29,18 +29,18 @@ fn fn_date(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return Value::Err(e)
   }
-  match date_serial(y, m, d) {
+  match date_serial_system(y, m, d, ctx.grid.date1904) {
     Err(e) => Value::Err(e)
     Ok(s) => Value::Num(s.to_double())
   }
 }
 
 ///|
-fn ymd_part(args : Array[Thunk], part : Int32) -> Value {
-  match to_number(scalarize(args[0]())) {
+fn ymd_part(ctx : Ctx, args : Array[Thunk], part : Int32) -> Value {
+  match to_number_system(scalarize(args[0]()), ctx.grid.date1904) {
     Err(e) => Value::Err(e)
     Ok(d) =>
-      match serial_to_ymd(d) {
+      match serial_to_ymd_system(d, ctx.grid.date1904) {
         Err(e) => Value::Err(e)
         Ok((y, m, day)) => {
           let v = match part {
@@ -55,18 +55,18 @@ fn ymd_part(args : Array[Thunk], part : Int32) -> Value {
 }
 
 ///|
-fn fn_year(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  ymd_part(args, 0)
+fn fn_year(ctx : Ctx, args : Array[Thunk]) -> Value {
+  ymd_part(ctx, args, 0)
 }
 
 ///|
-fn fn_month(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  ymd_part(args, 1)
+fn fn_month(ctx : Ctx, args : Array[Thunk]) -> Value {
+  ymd_part(ctx, args, 1)
 }
 
 ///|
-fn fn_day(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  ymd_part(args, 2)
+fn fn_day(ctx : Ctx, args : Array[Thunk]) -> Value {
+  ymd_part(ctx, args, 2)
 }
 
 // Clock is injected, never read: un-injected NOW/TODAY is #NUM! by contract.
@@ -103,7 +103,7 @@ fn fn_now(ctx : Ctx, _args : Array[Thunk]) -> Value {
 // the corpus (probe rows in corpus/spec/date.tsv).
 
 ///|
-fn fn_eomonth(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_eomonth(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
     return Value::Err(e)
@@ -116,7 +116,7 @@ fn fn_eomonth(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return Value::Err(e)
   }
-  let (year, month, _day) = match serial_to_ymd(start.to_double()) {
+  let (year, month, _day) = match serial_to_ymd_system(start.to_double(), ctx.grid.date1904) {
     Ok(v) => v
     Err(e) => return Value::Err(e)
   }
@@ -129,7 +129,7 @@ fn fn_eomonth(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if ty < 1900 || ty > 9999 {
     return Value::Err(XlError::Num)
   }
-  match date_serial(ty, tm, days_in_month(ty, tm)) {
+  match date_serial_system(ty, tm, days_in_month(ty, tm), ctx.grid.date1904) {
     Ok(s) => Value::Num(s.to_double())
     Err(e) => Value::Err(e)
   }

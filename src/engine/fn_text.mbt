@@ -328,7 +328,7 @@ fn fn_substitute(_ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
-fn fn_text(_ctx : Ctx, args : Array[Thunk]) -> Value {
+fn fn_text(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   if first_error(vals) is Some(e) {
     return Value::Err(e)
@@ -342,12 +342,12 @@ fn fn_text(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Bool(b) => return Value::Text(if b { "TRUE" } else { "FALSE" })
     Blank => 0.0
     v =>
-      match to_number(v) {
+      match to_number_system(v, ctx.grid.date1904) {
         Ok(x) => x
         Err(e) => return Value::Err(e)
       }
   }
-  match text_format(d, fmt) {
+  match text_format_system(d, fmt, ctx.grid.date1904) {
     Ok(s) => Value::Text(s)
     Err(e) => Value::Err(e)
   }

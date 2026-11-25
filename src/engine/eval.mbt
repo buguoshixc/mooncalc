@@ -846,16 +846,20 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
 }
 
 ///|
-fn apply_unary_scalar(op : @syntax.UnOp, v : Value) -> Value {
+fn apply_unary_scalar(
+  ctx : Ctx,
+  op : @syntax.UnOp,
+  v : Value,
+) -> Value {
   match op {
     Pos => v
     Neg =>
-      match to_number(v) {
+      match to_number_system(v, ctx.grid.date1904) {
         Err(e) => Value::Err(e)
         Ok(d) => Value::Num(-d)
       }
     Percent =>
-      match to_number(v) {
+      match to_number_system(v, ctx.grid.date1904) {
         Err(e) => Value::Err(e)
         Ok(d) => Value::Num(d / 100.0)
       }
@@ -863,16 +867,16 @@ fn apply_unary_scalar(op : @syntax.UnOp, v : Value) -> Value {
 }
 
 ///|
-fn apply_unary(op : @syntax.UnOp, v : Value) -> Value {
+fn apply_unary(ctx : Ctx, op : @syntax.UnOp, v : Value) -> Value {
   match v {
     Range(r) => {
       let cells : Array[Value] = []
       for c in r.cells {
-        cells.push(apply_unary_scalar(op, c))
+        cells.push(apply_unary_scalar(ctx, op, c))
       }
       Value::Range(RangeValue::array(r.rows, r.cols, cells))
     }
-    _ => apply_unary_scalar(op, v)
+    _ => apply_unary_scalar(ctx, op, v)
   }
 }
 
@@ -892,6 +896,7 @@ fn apply_binary_elementwise(
   op : @syntax.BinOp,
   a : RangeValue,
   b : RangeValue,
+  date1904 : Bool,
 ) -> Value {
   let rows = if a.rows > b.rows { a.rows } else { b.rows }
   let cols = if a.cols > b.cols { a.cols } else { b.cols }
@@ -899,7 +904,9 @@ fn apply_binary_elementwise(
   for rr in 0..<rows {
     for cc in 0..<cols {
       cells.push(
-        apply_binary(op, operand_cell(a, rr, cc), operand_cell(b, rr, cc)),
+        apply_binary(
+          op, operand_cell(a, rr, cc), operand_cell(b, rr, cc), date1904,
+        ),
       )
     }
   }
@@ -907,14 +914,19 @@ fn apply_binary_elementwise(
 }
 
 ///|
-fn apply_binary_any(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
+fn apply_binary_any(
+  op : @syntax.BinOp,
+  lv : Value,
+  rv : Value,
+  date1904 : Bool,
+) -> Value {
   match (lv, rv) {
-    (Range(a), Range(b)) => apply_binary_elementwise(op, a, b)
+    (Range(a), Range(b)) => apply_binary_elementwise(op, a, b, date1904)
     (Range(a), _) =>
-      apply_binary_elementwise(op, a, RangeValue::array(1, 1, [rv]))
+      apply_binary_elementwise(op, a, RangeValue::array(1, 1, [rv]), date1904)
     (_, Range(b)) =>
-      apply_binary_elementwise(op, RangeValue::array(1, 1, [lv]), b)
-    _ => apply_binary(op, lv, rv)
+      apply_binary_elementwise(op, RangeValue::array(1, 1, [lv]), b, date1904)
+    _ => apply_binary(op, lv, rv, date1904)
   }
 }
 
@@ -1159,7 +1171,7 @@ fn eval_union_expr(ctx : Ctx, l : @syntax.Expr, r : @syntax.Expr) -> Value {
 fn index_number(ctx : Ctx, e : @syntax.Expr) -> Result[Int32, XlError] {
   match eval_value_expr(ctx, e) {
     v =>
-      match to_number(v) {
+      match to_number_system(v, ctx.grid.date1904) {
         Ok(d) => Ok(d.trunc().to_int())
         Err(err) => Err(err)
       }
@@ -1427,7 +1439,7 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
       while i >= 0 {
         // Excel unary plus is an identity operator: +"3" stays text "3" and
         // +TRUE stays boolean TRUE; only unary minus / percent coerce.
-        v = apply_unary(ops[i], v)
+        v = apply_unary(ctx, ops[i], v)
         i -= 1
       }
       v
@@ -1515,14 +1527,19 @@ fn eval_binary(
   while i >= 0 {
     let (o2, re) = spine[i]
     let rv = to_array_operand(ctx, eval_expr(ctx, re))
-    acc = apply_binary_any(o2, acc, rv)
+    acc = apply_binary_any(o2, acc, rv, ctx.grid.date1904)
     i -= 1
   }
   acc
 }
 
 ///|
-fn apply_binary(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
+fn apply_binary(
+  op : @syntax.BinOp,
+  lv : Value,
+  rv : Value,
+  date1904 : Bool,
+) -> Value {
   // Error propagation: leftmost error wins.
   match lv {
     Err(e) => return Value::Err(e)
@@ -1559,11 +1576,11 @@ fn apply_binary(op : @syntax.BinOp, lv : Value, rv : Value) -> Value {
           )
       }
     _ => {
-      let a = match to_number(scalarize(lv)) {
+      let a = match to_number_system(scalarize(lv), date1904) {
         Ok(d) => d
         Err(e) => return Value::Err(e)
       }
-      let b = match to_number(scalarize(rv)) {
+      let b = match to_number_system(scalarize(rv), date1904) {
         Ok(d) => d
         Err(e) => return Value::Err(e)
       }

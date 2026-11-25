@@ -49,6 +49,33 @@ test "W4 serial date conversion preserves Excel keys and guards bounds" {
 }
 
 ///|
+test "W4 1904 date system has no phantom day and uses its own epoch" {
+  assert_eq(@engine.serial_to_ymd_system(0.0, true), Ok((1904, 1, 1)))
+  assert_eq(@engine.serial_to_ymd_system(59.0, true), Ok((1904, 2, 29)))
+  assert_eq(@engine.serial_to_ymd_system(60.0, true), Ok((1904, 3, 1)))
+  assert_eq(@engine.date_serial_system(1904, 1, 1, true), Ok(0))
+  assert_eq(@engine.date_serial_system(2024, 2, 29, true), Ok(43889))
+  assert_eq(
+    @engine.date_serial_system(1900, 2, 29, true),
+    Err(@value.XlError::Num),
+  )
+  assert_eq(
+    @engine.serial_to_ymd_system(2957004.0, true),
+    Err(@value.XlError::Num),
+  )
+  let grid = @engine.new_grid()
+  grid.date1904 = true
+  assert_eq(w4_test_eval("=DATE(1904,1,1)", grid), @value.Value::Num(0.0))
+  assert_eq(w4_test_eval("=YEAR(0)", grid), @value.Value::Num(1904.0))
+  assert_eq(w4_test_eval("=TEXT(0,\"yyyy-mm-dd\")", grid), @value.Value::Text("1904-01-01"))
+  assert_eq(
+    w4_test_eval("=DATEVALUE(\"2024-02-29\")", grid),
+    @value.Value::Num(43889.0),
+  )
+  assert_eq(w4_test_eval("=WORKDAY(DATE(1904,1,1),1)", grid), @value.Value::Num(3.0))
+}
+
+///|
 test "W4 date basis and business-day regressions" {
   let grid = @engine.new_grid()
   assert_eq(

@@ -189,7 +189,7 @@ fn parse_hms_text(chars : Array[Char], start : Int32, stop : Int32) -> Double? {
 // is not; US-order dates are rejected). Returns an Excel serial.
 
 ///|
-fn parse_date_text(s : String) -> Double? {
+fn parse_date_text(s : String, date1904 : Bool) -> Double? {
   let chars = Array::from_iter(s.iter())
   let n = chars.length()
   let mut sp = -1
@@ -211,11 +211,11 @@ fn parse_date_text(s : String) -> Double? {
       None => return None
     }
   }
-  match date_serial(y, m, d) {
+  match date_serial_system(y, m, d, date1904) {
     Err(_) => None
     Ok(serial) => {
       let sd = serial.to_double()
-      match serial_to_ymd(sd) {
+      match serial_to_ymd_system(sd, date1904) {
         Err(_) => None
         Ok((yy, mm, dd)) =>
           if yy != y || mm != m || dd != d {
@@ -230,6 +230,14 @@ fn parse_date_text(s : String) -> Double? {
 
 ///|
 fn parse_excel_number(text : String) -> Result[Double, XlError] {
+  parse_excel_number_system(text, false)
+}
+
+///|
+fn parse_excel_number_system(
+  text : String,
+  date1904 : Bool,
+) -> Result[Double, XlError] {
   let s = text.trim().to_string()
   if s.length() == 0 {
     return Err(XlError::Value)
@@ -237,7 +245,7 @@ fn parse_excel_number(text : String) -> Result[Double, XlError] {
   match parse_plain_number(s) {
     Ok(d) => Ok(d)
     Err(_) =>
-      match parse_date_text(s) {
+      match parse_date_text(s, date1904) {
         Some(d) => Ok(d)
         None => Err(XlError::Value)
       }
@@ -249,16 +257,21 @@ fn parse_excel_number(text : String) -> Result[Double, XlError] {
 /// 文本按 Excel 数字文法解析（含千分位/百分号/科学计数，locale 不变）；错误传播；
 /// 多格区域→`#VALUE!`。
 pub fn to_number(v : Value) -> Result[Double, XlError] {
+  to_number_system(v, false)
+}
+
+///|
+pub fn to_number_system(v : Value, date1904 : Bool) -> Result[Double, XlError] {
   match v {
     Num(d) => Ok(d)
     Blank | Omitted => Ok(0.0)
     Bool(b) => Ok(if b { 1.0 } else { 0.0 })
-    Text(s) => parse_excel_number(s)
+    Text(s) => parse_excel_number_system(s, date1904)
     Err(e) => Err(e)
     Callable(_) => Err(XlError::Value)
     Range(r) =>
       if r.cells.length() == 1 {
-        to_number(r.cells[0])
+        to_number_system(r.cells[0], date1904)
       } else {
         Err(XlError::Value)
       }

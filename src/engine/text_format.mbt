@@ -511,6 +511,15 @@ fn render_scientific(
 /// 正;负;零;文本四节。子集外格式返回 `#VALUE!`（含 `"General"` 关键字，zh-CN Excel
 /// 拒绝）。完整子集见 docs/semantics.md「TEXT 子集」。
 pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
+  text_format_system(d, fmt, false)
+}
+
+///|
+pub fn text_format_system(
+  d : Double,
+  fmt : String,
+  date1904 : Bool,
+) -> Result[String, XlError] {
   if !d.is_finite() {
     return Err(XlError::Value)
   }
@@ -530,7 +539,7 @@ pub fn text_format(d : Double, fmt : String) -> Result[String, XlError] {
   }
   let raw_sections = split_sections(fmt)
   if is_date_time_format(fmt) {
-    return text_format_date_time(d, raw_sections)
+    return text_format_date_time(d, raw_sections, date1904)
   }
   if raw_sections.length() > 3 {
     return Err(XlError::Value)
@@ -963,6 +972,7 @@ fn render_elapsed(
 fn text_format_date_time(
   d : Double,
   raw_sections : Array[String],
+  date1904 : Bool,
 ) -> Result[String, XlError] {
   if raw_sections.length() > 3 {
     return Err(XlError::Value)
@@ -1008,9 +1018,9 @@ fn text_format_date_time(
     // Mixed formats such as "[h];0" or "0;yyyy": the chosen section is a
     // numeric format, so delegate (preserving the sign rules of the choice).
     return if d < 0.0 && signed_numeric {
-      text_format(d, body)
+      text_format_system(d, body, date1904)
     } else {
-      text_format(d.abs(), body)
+      text_format_system(d.abs(), body, date1904)
     }
   }
   if d < 0.0 {
@@ -1019,7 +1029,7 @@ fn text_format_date_time(
     // TEXT(-0.5,"[h]") = "-12").
     if sections.length() == 1 && !section_has_cond(sections) {
       if body_single_elapsed_token(body) {
-        match render_date_time(-d, body) {
+        match render_date_time(-d, body, date1904) {
           Ok(s) => return Ok("-" + s)
           Err(e) => return Err(e)
         }
@@ -1027,19 +1037,23 @@ fn text_format_date_time(
       return Err(XlError::Value)
     }
     if body_is_elapsed_only(body) {
-      return render_date_time(-d, body)
+      return render_date_time(-d, body, date1904)
     }
     return Err(XlError::Value)
   }
-  render_date_time(d, body)
+  render_date_time(d, body, date1904)
 }
 
 ///|
-fn render_date_time(d : Double, fmt : String) -> Result[String, XlError] {
+fn render_date_time(
+  d : Double,
+  fmt : String,
+  date1904 : Bool,
+) -> Result[String, XlError] {
   let chars = Array::from_iter(fmt.iter())
   let n = chars.length()
   let mut whole = d.trunc()
-  let mut ymd = match serial_to_ymd(whole) {
+  let mut ymd = match serial_to_ymd_system(whole, date1904) {
     Err(_) => return Err(XlError::Value)
     Ok(v) => v
   }
@@ -1047,7 +1061,7 @@ fn render_date_time(d : Double, fmt : String) -> Result[String, XlError] {
   if total_secs >= 86400 {
     total_secs -= 86400
     whole += 1.0
-    ymd = match serial_to_ymd(whole) {
+    ymd = match serial_to_ymd_system(whole, date1904) {
       Err(_) => return Err(XlError::Value)
       Ok(v) => v
     }
