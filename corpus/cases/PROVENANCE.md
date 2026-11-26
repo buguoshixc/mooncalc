@@ -623,3 +623,16 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m20_ampm.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m20_ampm_am.json` | `37db2381c28bc20080eaa3c9a59392354832db5822e7e5b8877f8e6f68635ca2` |
 | `m20_ampm_am.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M21 TEXT 分段边界批（2026-11-26）
+
+- 50 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m21_sections.tsv` | `1e2bc336f94a6c90a64a5c7ab611de7505096b13d987f71dcdacbbbf5cad6a11` |
+| `m21_sections.results.json` | `c6b994be715d05e5f8b5a7bb6a336d9e211b9a9abab545544d043b1b180378dd` |
+| `m21_sections.results.json.meta.json` | `d2c2c0f6ed37bbe24a2cd4eb021b2dc253ace2b878a35899b3116f2c01b0ccbc` |
+| `m21_to_corpus.py` | `3e38be9214eb8d928e604276202f71213680fda63e90018172189cb48a92efb3` |
+| `m21_sections.json` | `ea20b0b870e8ec81e3a4b133382dd7f4d4d6eb1cbe19847df5ea7a11270c4b53` |
+| `m21_sections.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

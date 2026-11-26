@@ -413,3 +413,13 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M20 **72/72**；全量 **10,855/10,855**（9,926 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **321/321** native + wasm-gc。
+
+## 2026-11-26 M21：TEXT 分段与缩放边界
+
+- 新增 50 条答案键，覆盖空四段、零值隐藏、条件段负号、多百分号、连续填充符、
+  千分位缩放、转义/引号字面量与 `#/?` 零值占位。
+- 空第四段合法；条件正文已有负号时抑制自动负号；重复百分号非法；连续 `*` 填充符
+  保留 Excel 的空格占位。其余缩放与转义规则经全量回归确认。
+- 验证：M21 **50/50**；全量 **10,905/10,905**（9,976 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **322/322** native + wasm-gc。

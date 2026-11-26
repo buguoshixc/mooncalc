@@ -85,8 +85,16 @@ fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
       i += 1
     } else if c == '*' {
       let mut j = i + 1
-      while j < chars.length() && chars[j] == ' ' {
+      if j < chars.length() && chars[j] == '*' {
+        toks.push(Lit(" "))
         j += 1
+        while j < chars.length() && (chars[j] == '*' || chars[j] == ' ') {
+          j += 1
+        }
+      } else {
+        while j < chars.length() && chars[j] == ' ' {
+          j += 1
+        }
       }
       if j >= chars.length() {
         return Err(XlError::Value)
@@ -1002,7 +1010,8 @@ pub fn text_format_system(
     return text_format_date_time(d, raw_sections, date1904)
   }
   if raw_sections.length() > 4 ||
-    (raw_sections.length() == 4 && !raw_sections[3].contains("@")) {
+    (raw_sections.length() == 4 && raw_sections[3].length() > 0 &&
+      !raw_sections[3].contains("@")) {
     return Err(XlError::Value)
   }
   let sections : Array[FmtSection] = []
@@ -1133,7 +1142,7 @@ pub fn text_format_system(
       }
     }
   }
-  if sections[selected].locale.dbnum != 0 && percents > 0 {
+  if percents > 1 || (sections[selected].locale.dbnum != 0 && percents > 0) {
     return Err(XlError::Value)
   }
   let mut v = d.abs()
@@ -1205,7 +1214,7 @@ pub fn text_format_system(
   // Automatic negative sign: shown for single-section formats and for
   // non-sign-marker conditional sections; suppressed by sign markers and by
   // multi-section negative sections (which carry their own sign rules).
-  if show_auto_minus &&
+  if show_auto_minus && !selected_body.has_prefix("-") &&
     (selected_body.length() == 0 || body_has_digit_placeholder(selected_body)) {
     out = "-" + out
   }

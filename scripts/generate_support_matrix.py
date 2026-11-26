@@ -32,7 +32,7 @@ SOLVER = {"RATE", "IRR", "XIRR", "YIELD", "ODDFYIELD", "CUMIPMT", "CUMPRINC"}
 NOTES = {
     "DATE": "1900/1904 双纪元；1900 保留 Lotus 幻影日",
     "DATEVALUE": "ISO 与 zh-CN `YYYY年M月D日`；遵循 Grid.date1904",
-    "TEXT": "1900/1904、分数、毫秒/日本 era、DBNum、会计格式、24 种 locale 日期名称与 AM/PM；单元格颜色码 #VALUE!",
+    "TEXT": "1900/1904、分数、毫秒/日本 era、DBNum、会计格式、分段/缩放、24 种 locale 日期名称与 AM/PM；颜色码 #VALUE!",
     "TIME": "分量截断、负分量/超大总秒数 `#NUM!`",
     "TIMEVALUE": "保留 Excel serial 加减舍入尾差",
     "TINV": "44 条实机澄清键；与 T.INV.2T 尾部一致",
@@ -109,7 +109,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 10855
+    assert report["total"] == report["passed"] == 10905
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -125,7 +125,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M20 locale AM/PM 收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M21 TEXT 分段边界收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -174,7 +174,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **321/321**"
+        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **322/322**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -183,7 +183,8 @@ def main():
         "M17 毫秒/era/会计格式与多 locale TEXT 收口；"
         "M18 新增 16 种语言的月份/星期名称表；"
         "M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；"
-        "M20 24 种 locale 的 AM/PM 文本收口。"
+        "M20 24 种 locale 的 AM/PM 文本收口；"
+        "M21 空分段、条件符号、多百分号与填充符边界收口。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

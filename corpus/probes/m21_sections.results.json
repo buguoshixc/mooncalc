@@ -1,0 +1,702 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"0;-0;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"0;-0;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\"0;-0;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"0;-0;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"0;-0;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"0;-0;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "abc",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(\"abc\",\"0;-0;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(\"abc\",\"0;-0;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "TRUE",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(TRUE,\"0;-0;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(TRUE,\"0;-0;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\";;;\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\";;;\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\";;;\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\";;;\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\";;;\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\";;;\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"0;0;\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"0;0;\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"0;0;\"\"\"\"\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"0;0;\"\"\"\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "zero",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"[=0]\"\"zero\"\";0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"[=0]\"\"zero\"\";0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\"[\u003e=0]0;[\u003c0]-0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"[\u003e=0]0;[\u003c0]-0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"[\u003e=0]0;[\u003c0]-0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"[\u003e=0]0;[\u003c0]-0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\"[\u003c0]-0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"[\u003c0]-0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"[\u003c0]-0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"[\u003c0]-0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "neg",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\"[\u003c0]\"\"neg\"\"\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"[\u003c0]\"\"neg\"\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\"[\u003c=-1]-0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"[\u003c=-1]-0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"[=1]0;[=1]1\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"[=1]0;[=1]1\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"[\u003e1]0;0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"[\u003e1]0;0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\"[\u003e1]0;[\u003c=-1]-0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"[\u003e1]0;[\u003c=-1]-0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-021",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(0,\"[\u003e1]0;[\u003c=-1]-0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"[\u003e1]0;[\u003c=-1]-0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-022",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"0;;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"0;;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-023",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"0;;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"0;;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-024",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1,\"0;;;@\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"0;;;@\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-025",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(0.125,\"0%%\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.125,\"0%%\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-026",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(0.125,\"0%%%\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.125,\"0%%%\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-027",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1235",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567,\"0,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567,\"0,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-028",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567,\"0,,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567,\"0,,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-029",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567,\"0,,,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567,\"0,,,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-030",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1,235",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567,\"#,##0,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567,\"#,##0,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-031",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567,\"#,##0,,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567,\"#,##0,,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-032",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.2",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.0,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.0,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-033",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.0,,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.0,,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-034",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.0,,,\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.0,,,\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-035",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50a;b",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00\"\"a;b\"\"\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00\"\"a;b\"\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-036",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50;",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00\\;\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00\\;\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-037",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50*",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00\\*\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00\\*\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-038",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50x",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00* x\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00* x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-039",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50 x",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00** x\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00** x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-040",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00_ \")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00_ \")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-041",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00_(\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00_(\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-042",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"0.00_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"0.00_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-043",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "(1234.50)",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234.5,\"0.00_);(0.00)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234.5,\"0.00_);(0.00)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-044",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.00 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"0.00_);(0.00)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"0.00_);(0.00)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-045",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.2",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.2,\"0.0#\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.2,\"0.0#\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-046",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.2 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.2,\"0.0?\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.2,\"0.0?\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-047",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"#\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"#\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-048",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  " ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"?\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"?\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-049",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  ".",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"#.##\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"#.##\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m21-sec-050",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-0.0,\"0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"0\")"
+    }
+]
