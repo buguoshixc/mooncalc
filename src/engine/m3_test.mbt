@@ -178,7 +178,7 @@ test "INDEX cells rows columns" {
   assert_num(evg("=SUM(INDEX(A1:B2,0,1))", g), 4.0)
   assert_num(evg("=SUM(INDEX(A1:B2,2,0))", g), 7.0)
   assert_err(evg("=INDEX(A1:B2,3,1)", g), @value.XlError::Ref)
-  assert_err(evg("=INDEX(A1:B2,-1,1)", g), @value.XlError::Ref)
+  assert_err(evg("=INDEX(A1:B2,-1,1)", g), @value.XlError::Value)
   let row = grid([("A1", lit(7.0)), ("B1", lit(8.0)), ("C1", lit(9.0))])
   assert_num(evg("=INDEX(A1:C1,2)", row), 8.0)
 }

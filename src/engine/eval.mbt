@@ -1253,7 +1253,7 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
     Ok(n) => n
     Err(e) => return Some(Value::Err(e))
   }
-  if axis is Some(_) && rn < 0 {
+  if rn < 0 {
     return Some(Value::Err(XlError::Value))
   }
   if args.length() == 2 && a.rows == 1 && a.cols > 1 {
@@ -1279,7 +1279,7 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
   } else {
     1
   }
-  if axis is Some(_) && cn < 0 {
+  if cn < 0 {
     return Some(Value::Err(XlError::Value))
   }
   if rn < 0 || cn < 0 || rn > a.rows || cn > a.cols {

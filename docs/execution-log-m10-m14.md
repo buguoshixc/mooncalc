@@ -473,3 +473,13 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M26 **300/300**；全量 **12,701/12,701**（11,772 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **326/326** native + wasm-gc。
+
+## 2026-11-26 M27：查找/引用/日期差分
+
+- 新增 94 条探针，覆盖 MATCH/XLOOKUP 模式、INDEX 零/负索引、OFFSET/INDIRECT、
+  日期序列边界、zh-CN 日期解析与空白/错误查找值。
+- 首轮 82/94；修复普通区域 INDEX 负索引 `#REF!→#VALUE!`，精确 VLOOKUP/HLOOKUP
+  的空白查找值不再命中空白格或数值 0。日期与其余查找路径首轮即一致。
+- 验证：M27 **94/94**；全量 **12,795/12,795**（11,866 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **327/327** native + wasm-gc。

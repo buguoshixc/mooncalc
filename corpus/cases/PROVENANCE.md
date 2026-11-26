@@ -710,3 +710,16 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m26_to_corpus.py` | `ebaa2e578410595b4a4aedaeb75840cb30786869f8fec67fc9cfe2b34aaffaad` |
 | `m26_scalar_diff.json` | `ef857a17ef69607d5f76770a87c9374ae3e2a01da88c105f4b274e331de35c4f` |
 | `m26_scalar_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M27 查找/日期差分批（2026-11-26）
+
+- 94 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m27_lookup_date.tsv` | `fb61130b6f88fa674dc717508ec2e12412307a1c4d0d55a2dea447f32f36ab43` |
+| `m27_lookup_date.results.json` | `6a4b7eb93654ad7ce8fb993ecc2524a407a4956a13b817620454acad856f319a` |
+| `m27_lookup_date.results.json.meta.json` | `d59118aef8a81a9b912fcbe001e80e787361ce260ccabb6a6032a51e7f72d4d8` |
+| `m27_to_corpus.py` | `dea56ce31f5f21e0d25e91c1dbeacd65a4e016c432342f61558adc405466075d` |
+| `m27_lookup_date.json` | `9f2796a7d0017a74492683d2175f7260f36b63095fb84982fc79e9f32bac8a90` |
+| `m27_lookup_date.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

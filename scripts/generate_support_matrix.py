@@ -31,6 +31,8 @@ DEGRADED = {
 SOLVER = {"RATE", "IRR", "XIRR", "YIELD", "ODDFYIELD", "CUMIPMT", "CUMPRINC"}
 NOTES = {
     "DATE": "1900/1904 双纪元；1900 保留 Lotus 幻影日",
+    "INDEX": "整轴完整网格边界；负索引 #VALUE!",
+    "VLOOKUP": "精确匹配空白不命中空白或数值 0",
     "DATEVALUE": "ISO 与 zh-CN `YYYY年M月D日`；遵循 Grid.date1904",
     "TEXT": "1900/1904、分数、毫秒/日本 era、DBNum、会计格式、完整整数占位/舍入零、分段/缩放、40 种 locale；颜色码 #VALUE!",
     "TIME": "分量截断、负分量/超大总秒数 `#NUM!`",
@@ -109,7 +111,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 12701
+    assert report["total"] == report["passed"] == 12795
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -125,7 +127,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M26 标量语义差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M27 查找/日期差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -174,7 +176,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **326/326**"
+        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **327/327**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -189,7 +191,8 @@ def main():
         "M23 240 组差分审计并修复有序整数占位；"
         "M24 300 组深度差分收口完整整数占位对齐与分组首段；"
         "M25 300 组舍入/日期/非法格式边界收口；"
-        "M26 300 组标量算术/比较/聚合/惰性差分全过。"
+        "M26 300 组标量算术/比较/聚合/惰性差分全过；"
+        "M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

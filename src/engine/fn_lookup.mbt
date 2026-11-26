@@ -15,6 +15,7 @@ fn cell_eq(a : Value, b : Value) -> Bool {
 ///|
 fn lookup_value_matches(cell : Value, lookup : Value) -> Bool {
   match lookup {
+    Blank => false
     Text(s) =>
       if s == "" {
         match cell {
@@ -79,7 +80,7 @@ fn vlookup_generic(vals : Array[Value], horizontal : Bool) -> Value {
     }
   } else {
     for line in 0..<lines {
-      if cell_eq(key_cell(line), lookup) {
+      if lookup_value_matches(key_cell(line), lookup) {
         found = line
         break
       }

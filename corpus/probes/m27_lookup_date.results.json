@@ -1,0 +1,1318 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-001",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MATCH(2,A1:A4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(2,A1:A4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-002",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=MATCH(2,A1:A4,1)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(2,A1:A4,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-003",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=MATCH(3,A1:A4,1)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(3,A1:A4,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-004",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(3,A1:A4,-1)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(3,A1:A4,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-005",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(0,A1:A4,1)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(0,A1:A4,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-006",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=MATCH(5,A1:A4,1)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(5,A1:A4,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-007",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(\"2\",A1:A4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(\"2\",A1:A4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-008",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(\"?\",A1:A4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(\"?\",A1:A4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-009",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=XLOOKUP(2,A1:A4,B1:B4)",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(2,A1:A4,B1:B4)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-010",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "missing",
+                      "t":  "text"
+                  },
+        "formula":  "=XLOOKUP(3,A1:A4,B1:B4,\"missing\")",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(3,A1:A4,B1:B4,\"missing\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-011",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=XLOOKUP(2,A1:A4,B1:B4,\"missing\",0)",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(2,A1:A4,B1:B4,\"missing\",0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-012",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=XLOOKUP(2,A1:A4,B1:B4,\"missing\",0,1)",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(2,A1:A4,B1:B4,\"missing\",0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-013",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=XLOOKUP(2,A1:A4,B1:B4,\"missing\",0,-1)",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(2,A1:A4,B1:B4,\"missing\",0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-014",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=VLOOKUP(2,A1:B4,2,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(2,A1:B4,2,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-015",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=VLOOKUP(3,A1:B4,2,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(3,A1:B4,2,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-016",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=HLOOKUP(2,A1:B4,2,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=HLOOKUP(2,A1:B4,2,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,0,0)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-018",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,0,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-019",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,0,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,0,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-020",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,0,3)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,0,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-021",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,0,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-022",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,1,0)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-023",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,1,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-024",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,1,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-025",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,1,3)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,1,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-026",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,1,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,1,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-027",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,2,0)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,2,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-028",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,2,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-029",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,2,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-030",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,2,3)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,2,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-031",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,2,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,2,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-032",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,3,0)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,3,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-033",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,3,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-034",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,3,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,3,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-035",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,3,3)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,3,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-036",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,3,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-037",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,4,0)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-038",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,4,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,4,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-039",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  40,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:B4,4,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,4,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-040",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,4,3)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,4,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-041",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,4,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,4,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-042",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,5,0)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-043",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,5,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-044",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,5,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,5,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-045",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,5,3)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,5,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-046",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,5,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-047",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,-1,0)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,-1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-048",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,-1,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,-1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-049",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,-1,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,-1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-050",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,-1,3)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,-1,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-051",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A1:B4,-1,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A1:B4,-1,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-052",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  20,
+                      "t":  "number"
+                  },
+        "formula":  "=OFFSET(A1,1,1)",
+        "anchor":  "F1",
+        "entered":  "=OFFSET(A1,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-053",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=OFFSET(A1,-1,0)",
+        "anchor":  "F1",
+        "entered":  "=OFFSET(A1,-1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-054",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=OFFSET(A1,0,0,2,2)",
+        "anchor":  "F1",
+        "entered":  "=OFFSET(A1,0,0,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-055",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=OFFSET(A1,0,0,0,1)",
+        "anchor":  "F1",
+        "entered":  "=OFFSET(A1,0,0,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-056",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(OFFSET(A1,0,0,3,1))",
+        "anchor":  "F1",
+        "entered":  "=SUM(OFFSET(A1,0,0,3,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-057",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=INDIRECT(\"A2\")",
+        "anchor":  "F1",
+        "entered":  "=INDIRECT(\"A2\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-058",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDIRECT(\"A1:B2\")",
+        "anchor":  "F1",
+        "entered":  "=INDIRECT(\"A1:B2\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-059",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDIRECT(\"NoSuch!A1\")",
+        "anchor":  "F1",
+        "entered":  "=INDIRECT(\"NoSuch!A1\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-060",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:4;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDIRECT(\"A0\")",
+        "anchor":  "F1",
+        "entered":  "=INDIRECT(\"A0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-061",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1900,1,1)",
+        "anchor":  "F1",
+        "entered":  "=DATE(1900,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-062",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  60,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1900,2,29)",
+        "anchor":  "F1",
+        "entered":  "=DATE(1900,2,29)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-063",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  60,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1900,3,0)",
+        "anchor":  "F1",
+        "entered":  "=DATE(1900,3,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-064",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2024,2,29)",
+        "anchor":  "F1",
+        "entered":  "=DATE(2024,2,29)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-065",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1900,
+                      "t":  "number"
+                  },
+        "formula":  "=YEAR(60)",
+        "anchor":  "F1",
+        "entered":  "=YEAR(60)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-066",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MONTH(60)",
+        "anchor":  "F1",
+        "entered":  "=MONTH(60)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-067",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  29,
+                      "t":  "number"
+                  },
+        "formula":  "=DAY(60)",
+        "anchor":  "F1",
+        "entered":  "=DAY(60)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-068",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=EOMONTH(60,0)",
+        "anchor":  "F1",
+        "entered":  "=EOMONTH(60,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-069",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=EDATE(DATE(2024,1,31),1)",
+        "anchor":  "F1",
+        "entered":  "=EDATE(DATE(2024,1,31),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-070",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEDIF(DATE(2024,1,1),DATE(2024,2,29),\"D\")",
+        "anchor":  "F1",
+        "entered":  "=DATEDIF(DATE(2024,1,1),DATE(2024,2,29),\"D\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-071",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEDIF(DATE(2024,1,1),DATE(2024,2,29),\"M\")",
+        "anchor":  "F1",
+        "entered":  "=DATEDIF(DATE(2024,1,1),DATE(2024,2,29),\"M\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-072",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),2)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-073",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=ISOWEEKNUM(DATE(2024,2,29))",
+        "anchor":  "F1",
+        "entered":  "=ISOWEEKNUM(DATE(2024,2,29))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-074",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),21)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),21)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-075",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.16120218579234974,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),1)",
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-076",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024年2月29日\")",
+        "anchor":  "F1",
+        "entered":  "=DATEVALUE(\"2024年2月29日\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-077",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2024,
+                      "t":  "number"
+                  },
+        "formula":  "=YEAR(\"2024-02-29\")",
+        "anchor":  "F1",
+        "entered":  "=YEAR(\"2024-02-29\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-078",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=NETWORKDAYS(DATE(2024,2,26),DATE(2024,3,1))",
+        "anchor":  "F1",
+        "entered":  "=NETWORKDAYS(DATE(2024,2,26),DATE(2024,3,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-079",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45352,
+                      "t":  "number"
+                  },
+        "formula":  "=WORKDAY(DATE(2024,2,29),1)",
+        "anchor":  "F1",
+        "entered":  "=WORKDAY(DATE(2024,2,29),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-080",
+        "hasSpill":  false,
+        "setup":  "A1=blank;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(A1,B1:B4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(A1,B1:B4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-081",
+        "hasSpill":  false,
+        "setup":  "A1=blank;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "x",
+                      "t":  "text"
+                  },
+        "formula":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-082",
+        "hasSpill":  false,
+        "setup":  "A1=blank;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=VLOOKUP(A1,A1:B4,2,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(A1,A1:B4,2,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-083",
+        "hasSpill":  false,
+        "setup":  "A1=t:;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(A1,B1:B4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(A1,B1:B4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-084",
+        "hasSpill":  false,
+        "setup":  "A1=t:;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "x",
+                      "t":  "text"
+                  },
+        "formula":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-085",
+        "hasSpill":  false,
+        "setup":  "A1=t:;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=VLOOKUP(A1,A1:B4,2,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(A1,A1:B4,2,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-086",
+        "hasSpill":  false,
+        "setup":  "A1=t:abc;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(A1,B1:B4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(A1,B1:B4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-087",
+        "hasSpill":  false,
+        "setup":  "A1=t:abc;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "x",
+                      "t":  "text"
+                  },
+        "formula":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-088",
+        "hasSpill":  false,
+        "setup":  "A1=t:abc;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=VLOOKUP(A1,A1:B4,2,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(A1,A1:B4,2,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-089",
+        "hasSpill":  false,
+        "setup":  "A1=e:#N/A;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(A1,B1:B4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(A1,B1:B4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-090",
+        "hasSpill":  false,
+        "setup":  "A1=e:#N/A;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-091",
+        "hasSpill":  false,
+        "setup":  "A1=e:#N/A;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=VLOOKUP(A1,A1:B4,2,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(A1,A1:B4,2,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-092",
+        "hasSpill":  false,
+        "setup":  "A1=n:0;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MATCH(A1,B1:B4,0)",
+        "anchor":  "F1",
+        "entered":  "=MATCH(A1,B1:B4,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-093",
+        "hasSpill":  false,
+        "setup":  "A1=n:0;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  "x",
+                      "t":  "text"
+                  },
+        "formula":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")",
+        "anchor":  "F1",
+        "entered":  "=XLOOKUP(A1,B1:B4,A1:A4,\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m27-094",
+        "hasSpill":  false,
+        "setup":  "A1=n:0;A2=n:1;A3=n:2;A4=n:3;B1=n:10;B2=n:20;B3=n:30;B4=n:40",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=VLOOKUP(A1,A1:B4,2,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=VLOOKUP(A1,A1:B4,2,FALSE)"
+    }
+]

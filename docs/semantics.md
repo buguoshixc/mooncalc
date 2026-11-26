@@ -223,9 +223,9 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 
 ### 查找（5）
 - **XLOOKUP**：`XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])`。lookup_array/return_array 必须是**行向量或列向量**且长度相同（否则 `#VALUE!`）；match_mode：0 精确（默认）、-1 精确或次小、1 精确或次大、2 通配符（仅文本，大小写不敏感，`* ? ~`）；search_mode：1 从前往后（默认）、-1 从后往前、2 升序二分、-2 降序二分。命中返回对应 return 格，空白结果归一为 0；未命中时才求值 `if_not_found`，缺省 → `#N/A`。**二分模式按标准 lower_bound 实现**（排序假设；无序输入可能落到未命中，语料 `lookup-xlookup-0027`–`0048`；降序重复键取降序小端最近的一次，符合 2024 实测）；**二分 + 通配符不组合（`#VALUE!`）**；match_mode/search_mode 必须为整数，小数 → `#VALUE!`（语料 `lookup-xlookup-0036`）。可选参数中间不能省略（空实参是其他函数的 M11 缺口；`SEQUENCE` 除外），需要 search_mode 时须显式给出 if_not_found 占位值。
-- VLOOKUP/HLOOKUP：第 4 参 FALSE/0 精确（找不到 `#N/A`）；TRUE/省略近似（首列/行升序假设，取 ≤lookup 的最后一项，小于最小值 → `#N/A`）。col/row_index <1 → `#VALUE!`，超出表宽 → `#REF!`。
+- VLOOKUP/HLOOKUP：第 4 参 FALSE/0 精确（找不到 `#N/A`；空白查找值不命中空白格或数值 0，M27）；TRUE/省略近似（首列/行升序假设，取 ≤lookup 的最后一项，小于最小值 → `#N/A`）。col/row_index <1 → `#VALUE!`，超出表宽 → `#REF!`。
 - MATCH：0 精确（支持通配符）、1 升序近似、-1 降序近似；找不到 `#N/A`。精确匹配空文本时空白格不算命中（`MATCH("",{"abc",blank,""},0)=3`，语料 `lookup-match-0107/0111/0112`）；XLOOKUP 空查找同规则。
-- INDEX：row/col = 0 返回整列/整行（Range 值）；顶层标量上下文下**单列结果取第 1 行**（`=INDEX(A1:C3,0,1)` → 1）、行/二维结果 → `#VALUE!`（见值模型）；普通区域越界 → `#REF!`。base 为整列/整行时按完整网格边界索引，used-range 内的空白格返回 0，超过 1,048,576/16,384 才 `#REF!`；整轴负索引按实机返回 `#VALUE!`（M16）。
+- INDEX：row/col = 0 返回整列/整行（Range 值）；顶层标量上下文下**单列结果取第 1 行**（`=INDEX(A1:C3,0,1)` → 1）、行/二维结果 → `#VALUE!`（见值模型）；普通区域正向越界 → `#REF!`，负索引 → `#VALUE!`（M27）。base 为整列/整行时按完整网格边界索引，used-range 内的空白格返回 0，超过 1,048,576/16,384 才 `#REF!`；整轴负索引按实机返回 `#VALUE!`（M16）。
 
 ### 日期（7）
 - **EOMONTH**：`EOMONTH(start_date, months)` 返回 `start_date` 之后 `months` 个月那个月的最后一天序列日。两个参数都走 `date_arg`（trunc；`|d|>1e7` → `#NUM!`）；实现为 `serial_to_ymd(start)` 后按月算术得到目标年/月，再取**公历月末**（1900 年不是闰年）并映射回序列日。因此 `EOMONTH(60,0)=59`（不是幻影日 60）、`EOMONTH(1,-1)=#NUM!`、`EOMONTH(0,0)=31`、`EOMONTH(DATE(9999,12,1),0)=2958465`、`EOMONTH(2958465,1)=#NUM!`（语料 `date-eomonth-0016`–`0021`）。
