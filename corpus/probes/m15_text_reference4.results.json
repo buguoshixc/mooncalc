@@ -1,0 +1,282 @@
+[
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.23456789",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.23456789012345,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.23456789012345,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "12.3456789",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(12.3456789012345,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(12.3456789012345,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "123456.789",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(123456.789012345,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(123456.789012345,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234567890",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567890.12345,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567890.12345,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.123456789",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789012345,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789012345,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.23457E-07",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.000000123456789012345,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.000000123456789012345,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "99999999999",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(99999999999.1234,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(99999999999.1234,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1.23456789",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1.23456789012345,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1.23456789012345,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234567890123",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567890123.456,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567890123.456,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "12345678901235",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(12345678901234.56,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(12345678901234.56,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "123456789012345",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(123456789012345.6,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(123456789012345.6,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.23457E-09",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.23456789012345E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.23456789012345E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "9.87654E-10",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(9.87654321098765E-10,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(9.87654321098765E-10,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1E+11",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(99999999999.999,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(99999999999.999,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1E+11",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-99999999999.999,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-99999999999.999,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "999999999999",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(999999999999.499,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(999999999999.499,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1000000000000",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(999999999999.501,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(999999999999.501,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234567890123450",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234567890123456.0,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234567890123456.0,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "999999999999999",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(999999999999999.9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(999999999999999.9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gend-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "999999999999999",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(999999999999999.0,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(999999999999999.0,\"[\u003e999999999999]0\")"
+    }
+]

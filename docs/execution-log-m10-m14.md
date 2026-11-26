@@ -319,3 +319,25 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 -833.33 均由现有答案键和实机探针支持。答案键可信，未重生成 W4 键；修复的是引擎边界、
 期初时序、schedule 与迭代精度。TIMEVALUE 的 `ds+frac-ds` 同样按实机舍入尾差保留，
 不以数学恒等式覆盖 Excel 行为。
+
+## 2026-11-26 M15：剩余引用与 TEXT 语义缺口
+
+- 词法优先解析后续跟随 `!` 的数字开头表名与 3D 表名，覆盖 `2024Data!A1`、
+  `2024!A1`、`1E3!A1`、`2024.5!A1`、中文表名及 `SUM(2024Data:2025Data!A1)`；
+  不含 `!` 的数字与科学计数法保持原语义。
+- TEXT 新增分数格式的有界连分数近似、分子/分母占位规则、假分数与零分数省略；
+  新增 locale/货币前缀、系统日期时间、简中/英文/日文/韩文日期名称，以及条件段
+  未命中时的 General 大数/小数表征。
+- **宿主 API 裁定**：`Application.Evaluate` 接受 `[Red]` 等颜色码，但单元格
+  `Range.Formula`/`Formula2` 返回 `#VALUE!`。引擎契约对应单元格公式，因此保持
+  颜色码 `#VALUE!`；差异探针 `m15_text_reference6` 完整留证，未混入主分母。
+- 实机探针：六批研究探针 224 条＋独立审查补充批 30 条；最终 normal/dynamic 单元格
+  公式批共 254 条，Excel Build 20625 / 16.0.20625.20108。转换得到 **253 条答案键**，
+  1 条 `m15-refb-005` 被 Excel 拒绝录入，原因记录在 `m15_cell_text.skipped.txt`。
+- 独立审查补充修复：`0` 分母左补零、`#` 占位不补位的无限循环、混合段货币前缀、
+  日期填充字符与 AM/PM 大小写/locale；超长 LCID 的回绕行为经实机确认与 Excel 一致。
+- 验证：M15 **253/253**；全量 **9,851/9,851**（8,922 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；`scripts/check.sh` **308/308** native + wasm-gc；
+  xlsx-demo **65/65**、array-demo **56/56**、headless smoke 通过。
+- 目录/registry/矩阵仍为 509＝497＋12；TEXT 权威记录增至 547 条，无函数低于 15 条。

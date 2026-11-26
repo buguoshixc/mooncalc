@@ -1,0 +1,450 @@
+[
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1E+11",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-100000000000,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-100000000000,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1E+12",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1000000000000,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1000000000000,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1E+20",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1E+20,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1E+20,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1E-10",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1E-10,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1E-10,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.000000001",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "9E-10",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(9E-10,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(9E-10,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.01E-09",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.01E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.01E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "99900000000",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(9.99E+10,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(9.99E+10,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "9.99E+11",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(9.99E+11,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(9.99E+11,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-genc-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-99900000000",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-9.99E+10,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-9.99E+10,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/? \")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/? \")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8  ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/?  \")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/?  \")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "x1 1/8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"\"\"x\"\"# ?/?\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"\"\"x\"\"# ?/?\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/?_x\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/?_x\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8x",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/?* x\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/?* x\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8 x",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/? \"\"x\"\"\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/? \"\"x\"\"\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/?;0;0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/?;0;0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"# ?/?;0;0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"# ?/?;0;0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1 1/8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1.125,\"# ?/?;[Red]-# ?/?\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1.125,\"# ?/?;[Red]-# ?/?\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-fracc-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "€1 1/8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"[$€-407]# ?/?\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"[$€-407]# ?/?\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804][$-409]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804][$-409]aaaa\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804][Red]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804][Red]aaaa\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[Red][$-804]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[Red][$-804]aaaa\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "周六 星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804]aaa aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804]aaa aaaa\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026年11月14日",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-F800]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-F800]0.00\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0:00:00",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-F400]yyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-F400]yyyy\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "11",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-411]mmm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-411]mmm\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "土",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-411]ddd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-411]ddd\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "토요일",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-412]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-412]aaaa\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-1036]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-1036]aaaa\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-1033]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-1033]aaaa\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-locc-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-2052]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-2052]aaaa\")"
+    }
+]

@@ -48,9 +48,8 @@ test "TEXT conditional sections [>100]" {
   assert_text(ev("=TEXT(-5,\"[<0]0;[>=0]0\")"), "5")
   assert_text(ev("=TEXT(1234567,\"[>100]#,##0\")"), "1,234,567")
   assert_text(ev("=TEXT(150,\"[>200]0;0\")"), "150")
-  // Colors and locale tags remain outside the subset.
   assert_err(ev("=TEXT(1,\"[Red]0\")"), @value.XlError::Value)
-  assert_err(ev("=TEXT(1,\"[$-409]0\")"), @value.XlError::Value)
+  assert_text(ev("=TEXT(1,\"[$-409]0\")"), "1")
 }
 
 ///|

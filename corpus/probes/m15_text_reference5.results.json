@@ -1,0 +1,170 @@
+[
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.000000002",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(2E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(2E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.1E-09",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.1E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.1E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "9.99E-10",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(9.99E-10,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(9.99E-10,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.00000001",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1E-8,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1E-8,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.01E-08",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.01E-8,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.01E-8,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "9.87654E-09",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(9.87654321E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(9.87654321E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.5E-09",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.0000000015,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.0000000015,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2.5E-09",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.0000000025,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.0000000025,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-0.000000002",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-2E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-2E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-0.000000001",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1E-9,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1E-9,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.00000001",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.00000001,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.00000001,\"[\u003e999999999999]0\")"
+    },
+    {
+        "mode":  "evaluate",
+        "hasArray":  false,
+        "id":  "m15-gene-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.01E-08",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.0000000101,\"[\u003e999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.0000000101,\"[\u003e999999999999]0\")"
+    }
+]

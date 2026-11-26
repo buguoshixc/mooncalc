@@ -1,0 +1,422 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1/02",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.5,\"?/00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.5,\"?/00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "9/008",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"?/000\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"?/000\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1/2",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.5,\"?/##\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.5,\"?/##\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1/2 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.5,\"?/??\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.5,\"?/??\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1E+20",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1E+20,\"[\u003e1E+21]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(100000000000000000000,\"[\u003e1E+21]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.23457E+20",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.23456789012345E+20,\"[\u003e1E+21]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(123456789012345000000,\"[\u003e1E+21]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-1E+20",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1E+20,\"[\u003e1E+21]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-100000000000000000000,\"[\u003e1E+21]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1E+12",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1E+12,\"[\u003e1E+21]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1000000000000,\"[\u003e1E+21]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "USD1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"[$USD-409]0;yyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"[$USD-409]0;yyyy\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(-1,\"[$USD-409]0;yyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1,\"[$USD-409]0;yyyy\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1900",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"yyyy;[$USD-409]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"yyyy;[$USD-409]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "€1.50",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.5,\"[$€-407]0.00;yyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.5,\"[$€-407]0.00;yyyy\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "土曜日",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-10000000000000411]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-10000000000000411]aaaa\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-100000000]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-100000000]aaaa\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/?*s\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/?*s\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8x",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/?* x\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/?* x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "六 PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"aaa AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"aaa AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "六 pm",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"aaa am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"aaa am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "Sat PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"ddd AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"ddd AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "周六 下午",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-804]aaa AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-804]aaa AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-021",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026x",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"yyyy* x\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"yyyy* x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-022",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1/02",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.5,\"?/00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.5,\"?/00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-023",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1/20",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.05,\"?/00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.05,\"?/00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-024",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0/1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.05,\"?/0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.05,\"?/0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-025",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1E+20",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1E+20,\"[\u003e999999999999999999999999]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(100000000000000000000,\"[\u003e999999999999999999999999]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-026",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "USD1.50",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.5,\"[$USD-409]0.00;yyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.5,\"[$USD-409]0.00;yyyy\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-027",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.50",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.5,\"0.00;[$USD-409]yyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.5,\"0.00;[$USD-409]yyyy\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-028",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(-1.5,\"[$USD-409]0.00;yyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1.5,\"[$USD-409]0.00;yyyy\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-029",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1 1/8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.125,\"# ?/?*S\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.125,\"# ?/?*S\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m15-review-030",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六 PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"aaaa AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"aaaa AM/PM\")"
+    }
+]

@@ -52,6 +52,50 @@ fn is_space(c : Char) -> Bool {
   c == ' ' || c == '\t' || c == '\n' || c == '\r'
 }
 
+fn numeric_sheet_ahead(chars : Array[Char], start : Int) -> (String, Int)? {
+  let n = chars.length()
+  let mut i = start
+  let mut colon = -1
+  while i < n {
+    let c = chars[i]
+    if c == '!' {
+      if i == start {
+        return None
+      }
+      let raw = String::from_array(chars[start:i])
+      if colon >= 0 {
+        let left = raw.substring(start=0, end=colon - start)
+        let right = raw.substring(start=colon - start + 1)
+        if !@value.valid_sheet_name(left) || !@value.valid_sheet_name(right) {
+          return None
+        }
+      } else if !@value.valid_sheet_name(raw) {
+        return None
+      }
+      return Some((raw, i))
+    }
+    if c == ':' {
+      if colon >= 0 {
+        return None
+      }
+      colon = i
+      i += 1
+      continue
+    }
+    if @value.is_ascii_letter(c) ||
+      @value.is_ascii_digit(c) ||
+      c == '_' ||
+      c == '.' ||
+      c == '$' ||
+      c.to_int() >= 128 {
+      i += 1
+    } else {
+      return None
+    }
+  }
+  None
+}
+
 fn is_operand_end_token(t : Token) -> Bool {
   match t {
     Number(_) | Str(_) | BoolLit(_) | ErrLit(_) | Ident(_) | RParen | Percent | RBrace | Hash => true
@@ -116,6 +160,16 @@ pub fn lex(input : String) -> Array[Token] raise ParseError {
     }
     if @value.is_ascii_digit(c) ||
       (c == '.' && i + 1 < n && @value.is_ascii_digit(chars[i + 1])) {
+      if @value.is_ascii_digit(c) {
+        match numeric_sheet_ahead(chars, i) {
+          Some((sheet, next)) => {
+            toks.push(SheetName(sheet))
+            i = next
+            continue
+          }
+          None => ()
+        }
+      }
       let start = i
       while i < n && @value.is_ascii_digit(chars[i]) {
         i += 1

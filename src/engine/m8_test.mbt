@@ -188,14 +188,29 @@ test "m8: invalid reference forms are parse errors" {
 }
 
 ///|
-test "m8: bare numeric-leading sheet name is rejected" {
-  let g = @engine.new_grid()
-  assert_true(
-    is_parse_error(@engine.eval_formula("=2024Data!A1", g, { now: None, })),
-  )
+test "m8: bare numeric-leading sheet names follow Excel tokenization" {
+  let g = grid([
+    (qk("2024Data", "A1"), lit(20.0)),
+    (qk("2025Data", "A1"), lit(22.0)),
+    (qk("2024", "A1"), lit(23.0)),
+    (qk("1E3", "A1"), lit(24.0)),
+    (qk("2024.5", "A1"), lit(25.0)),
+    (qk("2024年", "A1"), lit(26.0)),
+    (qk("2024-Data", "A1"), lit(27.0)),
+  ])
+  g.sheet_order = ["2024DATA", "2025DATA", "2024", "1E3", "2024.5", "2024年"]
+  assert_num(evg("=2024Data!A1", g), 20.0)
+  assert_num(evg("=2024!A1+1E3!A1+2024.5!A1+2024年!A1", g), 98.0)
+  assert_num(evg("=SUM(2024Data:2025Data!A1)", g), 42.0)
+  assert_eq(evg("=2024-Data!A1", g), @value.Value::Err(@value.XlError::Ref))
   assert_true(
     is_parse_error(@engine.eval_formula("=Data!!A1", g, { now: None, })),
   )
+  g.cells["2024DATA!B1"] = f("=2024Data!A1+1")
+  let (state, _) = @engine.recalc_init(g, { now: None, })
+  g.cells["2024DATA!A1"] = lit(30.0)
+  let out = @engine.recalc_update(state, g, ["2024DATA!A1"], { now: None, })
+  assert_num(out.cells["2024DATA!B1"].value, 31.0)
 }
 
 ///|

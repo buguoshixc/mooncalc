@@ -1,9 +1,7 @@
 // TEXT numeric subset: 0 # ? . , % , quoted literals, \ escapes, scientific
-// notation (E+/E- mantissa/exponent), conditional sections ([>100]...), and up
-// to three sections (positive;negative;zero). Date/time codes live further
-// below; elapsed-time tokens ([h] [m] [s]) are part of the date/time subset.
-// Anything else (colors, locale tags, fractions, locale names) fails loudly
-// #VALUE!.
+// notation, fractions, locale/currency prefixes, conditional sections and up
+// to three sections (positive;negative;zero). Date/time codes live below.
+// Cell-formula color tags and unsupported formats fail loudly with #VALUE!.
 
 ///|
 enum FmtTok {
@@ -13,7 +11,9 @@ enum FmtTok {
   Dot
   Comma
   Percent
+  Slash
   Exp(Char)
+  Fill(String)
   Lit(String)
 }
 
@@ -80,6 +80,19 @@ fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
     } else if c == ',' {
       toks.push(Comma)
       i += 1
+    } else if c == '/' {
+      toks.push(Slash)
+      i += 1
+    } else if c == '*' {
+      let mut j = i + 1
+      while j < chars.length() && chars[j] == ' ' {
+        j += 1
+      }
+      if j >= chars.length() {
+        return Err(XlError::Value)
+      }
+      toks.push(Fill(chars[j].to_string()))
+      i = j + 1
     } else if c == '%' {
       toks.push(Percent)
       i += 1
@@ -112,7 +125,6 @@ fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
       i += 2
     } else if (c >= 'a' && c <= 'z') ||
       (c >= 'A' && c <= 'Z') ||
-      c == '*' ||
       c == '[' ||
       c == ']' {
       return Err(XlError::Value)
@@ -204,9 +216,20 @@ struct FmtCond {
 }
 
 ///|
+struct FmtLocale {
+  lcid : Int
+  system : Int
+  currency : String
+}
+
 struct FmtSection {
   cond : FmtCond?
   body : String
+  locale : FmtLocale
+}
+
+fn no_locale() -> FmtLocale {
+  { lcid: 0, system: 0, currency: "", }
 }
 
 ///|
@@ -253,37 +276,131 @@ fn is_format_condition(inner : String) -> Bool {
   c == '<' || c == '>' || c == '='
 }
 
-// A section may start with a conditional tag ([>100]), an elapsed token ([h])
-// or a colour tag ([Red]). Only conditional tags are stripped here; elapsed
-// tokens stay in the body for the date/time renderer and colour tags fail
-// loudly in the tokenizer (outside the declared subset).
+fn is_color_tag(inner : String) -> Bool {
+  let lower = @value.ascii_lower(inner)
+  for name in ["black", "blue", "cyan", "green", "magenta", "red", "white", "yellow"] {
+    if lower == name {
+      return true
+    }
+  }
+  if !lower.has_prefix("color") {
+    return false
+  }
+  let digits = lower.substring(start=5)
+  if digits.length() == 0 {
+    return false
+  }
+  let mut n = 0
+  for c in digits.iter() {
+    if c < '0' || c > '9' {
+      return false
+    }
+    n = n * 10 + c.to_int() - '0'.to_int()
+  }
+  n >= 1 && n <= 56
+}
+
+fn hex_digit(c : Char) -> Int? {
+  if c >= '0' && c <= '9' {
+    Some(c.to_int() - '0'.to_int())
+  } else if c >= 'a' && c <= 'f' {
+    Some(c.to_int() - 'a'.to_int() + 10)
+  } else if c >= 'A' && c <= 'F' {
+    Some(c.to_int() - 'A'.to_int() + 10)
+  } else {
+    None
+  }
+}
+
+fn parse_locale_tag(inner : String) -> FmtLocale? {
+  let chars = Array::from_iter(inner.iter())
+  if chars.length() < 2 || chars[0] != '$' {
+    return None
+  }
+  let rest = chars[1:]
+  let lower = @value.ascii_lower(String::from_array(rest))
+  if lower == "-f800" || lower == "-x-sysdate" {
+    return Some({ lcid: 0x804, system: 1, currency: "", })
+  }
+  if lower == "-f400" {
+    return Some({ lcid: 0x804, system: 2, currency: "", })
+  }
+  let mut split = rest.length()
+  for i in 0..<rest.length() {
+    if rest[i] == '-' {
+      split = i
+      break
+    }
+  }
+  let currency = String::from_array(rest[:split])
+  let lcid_chars = rest[split + 1:]
+  if lcid_chars.length() == 0 {
+    return if currency.length() == 0 {
+      None
+    } else {
+      Some({ lcid: 0, system: 0, currency, })
+    }
+  }
+  let mut lcid = 0
+  for c in lcid_chars {
+    match hex_digit(c) {
+      Some(d) => lcid = lcid * 16 + d
+      None => return None
+    }
+  }
+  Some({ lcid, system: 0, currency, })
+}
+
+fn is_locale_tag(inner : String) -> Bool {
+  parse_locale_tag(inner) is Some(_)
+}
+
+// A section may start with condition and locale tags in any order. Color tags
+// are rejected for cell formulas; elapsed tokens remain in the date/time body.
 
 ///|
 fn parse_section_prefix(section : String) -> Result[FmtSection, XlError] {
   let chars = Array::from_iter(section.iter())
-  if chars.length() == 0 || chars[0] != '[' {
-    return Ok({ cond: None, body: section, })
+  let mut offset = 0
+  let mut cond : FmtCond? = None
+  let mut locale = no_locale()
+  let mut locales = 0
+  while offset < chars.length() && chars[offset] == '[' {
+    let mut close = offset + 1
+    while close < chars.length() && chars[close] != ']' {
+      close += 1
+    }
+    if close >= chars.length() || close == offset + 1 {
+      return Err(XlError::Value)
+    }
+    let inner = String::from_array(chars[offset + 1:close])
+    if is_format_condition(inner) {
+      if cond is Some(_) {
+        return Err(XlError::Value)
+      }
+      let crit = parse_criteria(Value::Text(inner))
+      match crit.operand {
+        Num(target) => cond = Some({ op: crit.op, operand: target, })
+        _ => return Err(XlError::Value)
+      }
+    } else if is_color_tag(inner) {
+      return Err(XlError::Value)
+    } else if is_locale_tag(inner) {
+      locales += 1
+      if locales > 1 {
+        return Err(XlError::Value)
+      }
+      locale = parse_locale_tag(inner).unwrap()
+    } else {
+      break
+    }
+    offset = close + 1
   }
-  let mut close = 1
-  while close < chars.length() && chars[close] != ']' {
-    close += 1
-  }
-  if close >= chars.length() || close == 1 {
-    return Err(XlError::Value)
-  }
-  let inner = section.substring(start=1, end=close)
-  if !is_format_condition(inner) {
-    return Ok({ cond: None, body: section, })
-  }
-  let crit = parse_criteria(Value::Text(inner))
-  match crit.operand {
-    Num(target) =>
-      Ok({
-        cond: Some({ op: crit.op, operand: target, }),
-        body: section.substring(start=close + 1),
-      })
-    _ => Err(XlError::Value)
-  }
+  Ok({
+    cond,
+    body: String::from_array(chars[offset:]),
+    locale,
+  })
 }
 
 ///|
@@ -400,6 +517,12 @@ fn body_is_elapsed_only(body : String) -> Bool {
       i += 1
     } else if c == '\\' || c == '_' {
       i += 2
+    } else if c == '*' {
+      i += 1
+      while i < n && chars[i] == ' ' {
+        i += 1
+      }
+      i += 1
     } else if c == '[' {
       let mut j = i + 1
       while j < n && chars[j] != ']' {
@@ -494,6 +617,8 @@ fn render_scientific(
       Dot => ()
       Comma => ()
       Percent => if i < exp_pos { out = out + "%" }
+      Slash => out = out + "/"
+      Fill(s) => out = out + s
       Lit(s) => out = out + s
       Exp(_) =>
         if !placed_exp {
@@ -503,6 +628,264 @@ fn render_scientific(
     }
   }
   out
+}
+
+fn scientific_text(dec : Dec, min_exp_width : Int) -> String {
+  let sign = if dec.neg { "-" } else { "" }
+  let mut mant = dec.digits.substring(start=0, end=1)
+  if dec.digits.length() > 1 {
+    mant = mant + "." + dec.digits.substring(start=1)
+  }
+  let e = dec.exp
+  let esign = if e < 0 { "-" } else { "+" }
+  let ea = if e < 0 { -e } else { e }
+  sign + mant + "E" + esign + pad_num(ea, min_exp_width)
+}
+
+fn general_fallback_text(d : Double) -> String {
+  if d == 0.0 {
+    return "0"
+  }
+  let a = d.abs()
+  if a >= 1.0e11 && (d < 0.0 || a >= 1.0e12) {
+    return scientific_text(round_dec(dec_of_double(d), 6, 0), 2)
+  }
+  let classified = round_dec(dec_of_double(a), 11, 0)
+  if classified.exp == 11 {
+    return scientific_text(round_dec(dec_of_double(d), 6, 0), 2)
+  }
+  if a >= 1.0e10 {
+    let dec = round_dec(dec_of_double(d), 15, 0)
+    let whole = round_dec(dec, dec.exp + 1, 0)
+    return (if whole.neg { "-" } else { "" }) + dec_to_fixed(whole)
+  }
+  let dec = round_dec(dec_of_double(d), 9, 0)
+  let fixed = dec_to_fixed(dec)
+  if fixed.length() > 11 {
+    scientific_text(round_dec(dec_of_double(d), 6, 0), 2)
+  } else {
+    (if dec.neg { "-" } else { "" }) + fixed
+  }
+}
+
+fn general_pick_text(d : Double, cond : FmtCond) -> String {
+  if d < 0.0 && cond_can_match_negative(cond) && d.abs() >= 1.0e12 {
+    return scientific_text(round_dec(dec_of_double(d.abs()), 6, 0), 2)
+  }
+  if cond_can_match_negative(cond) {
+    general_fallback_text(d.abs())
+  } else {
+    general_fallback_text(d)
+  }
+}
+
+fn best_fraction(x : Double, max_den : Int64) -> (Int64, Int64) {
+  if x <= 0.0 {
+    return (0, 1)
+  }
+  let mut n = x
+  let mut d = 1.0
+  let mut p0 = 0L
+  let mut q0 = 1L
+  let mut p1 = 1L
+  let mut q1 = 0L
+  for _ in 0..<64 {
+    let a = (n / d).floor().to_int64()
+    let p2 = p0 + a * p1
+    let q2 = q0 + a * q1
+    if q2 > max_den {
+      let k = (max_den - q0) / q1
+      let bp = p0 + k * p1
+      let bq = q0 + k * q1
+      let d1 = (x - p1.to_double() / q1.to_double()).abs()
+      let d2 = (x - bp.to_double() / bq.to_double()).abs()
+      return if d2 <= d1 { (bp, bq) } else { (p1, q1) }
+    }
+    p0 = p1
+    q0 = q1
+    p1 = p2
+    q1 = q2
+    let next_n = d
+    d = n - a.to_double() * d
+    n = next_n
+    if d == 0.0 {
+      return (p1, q1)
+    }
+  }
+  (p1, q1)
+}
+
+fn fraction_pad(
+  value : Int64,
+  toks : ArrayView[FmtTok],
+  blank : Bool,
+  trailing : Bool,
+) -> String {
+  let mut pad = ""
+  let mut zero = false
+  let mut quest = false
+  for t in toks {
+    match t {
+      Zero => zero = true
+      Quest => quest = true
+      _ => ()
+    }
+  }
+  if blank {
+    if quest {
+      pad = " "
+    }
+  } else if zero {
+    pad = "0"
+  } else if quest {
+    pad = " "
+  }
+  let mut s = if blank { "" } else { value.to_string() }
+  if pad.length() == 0 {
+    return s
+  }
+  while s.length() < toks.length() {
+    s = if trailing && !zero { s + pad } else { pad + s }
+  }
+  s
+}
+
+fn render_fraction(
+  toks : Array[FmtTok],
+  v : Double,
+  show_auto_minus : Bool,
+  currency : String,
+) -> Result[String, XlError]? {
+  let mut slash = -1
+  for i in 0..<toks.length() {
+    match toks[i] {
+      Slash =>
+        if slash >= 0 {
+          return Some(Err(XlError::Value))
+        } else {
+          slash = i
+        }
+      _ => ()
+    }
+  }
+  if slash < 0 {
+    return None
+  }
+  for t in toks {
+    match t {
+      Dot | Comma | Percent | Exp(_) => return Some(Err(XlError::Value))
+      _ => ()
+    }
+  }
+  let mut num_start = slash - 1
+  while num_start >= 0 && is_digit_tok(toks[num_start]) {
+    num_start -= 1
+  }
+  num_start += 1
+  let mut den_end = slash + 1
+  while den_end < toks.length() && is_digit_tok(toks[den_end]) {
+    den_end += 1
+  }
+  if num_start >= slash || den_end <= slash + 1 {
+    return None
+  }
+  for i in den_end..<toks.length() {
+    if is_digit_tok(toks[i]) {
+      return Some(Err(XlError::Value))
+    }
+  }
+  let num_toks = toks[num_start:slash]
+  let den_toks = toks[slash + 1:den_end]
+  let mut has_integer = false
+  let mut int_zeros = 0
+  let mut int_digits = 0
+  let mut int_quest = false
+  for i in 0..<num_start {
+    match toks[i] {
+      Zero | Hash | Quest => {
+        has_integer = true
+        int_digits += 1
+        if toks[i] is Zero {
+          int_zeros += 1
+        }
+        if toks[i] is Quest {
+          int_quest = true
+        }
+      }
+      _ => ()
+    }
+  }
+  let mut fixed_den = false
+  for t in den_toks {
+    if t is Zero {
+      fixed_den = true
+    }
+  }
+  if den_toks.length() > 15 || v >= 9.0e18 {
+    return Some(Err(XlError::Value))
+  }
+  let mut max_den = 1L
+  for _ in 0..<den_toks.length() {
+    max_den *= 10L
+  }
+  max_den -= 1L
+  let mut whole = if has_integer { v.floor() } else { 0.0 }
+  let frac = if has_integer { v - whole } else { v }
+  let pair = best_fraction(frac, max_den)
+  let mut num = pair.0
+  let mut den = pair.1
+  if num == den && num != 0 {
+    whole += 1.0
+    num = 0
+    den = 1
+  }
+  let show_fraction = num != 0 || !has_integer || fixed_den
+  let int_rendered = if has_integer {
+    if whole == 0.0 && !show_fraction {
+      "0"
+    } else {
+      render_int(
+        whole.to_int64().to_string(), int_zeros, int_digits, int_quest, false,
+      )
+    }
+  } else {
+    ""
+  }
+  let num_value = if !has_integer && show_fraction {
+    whole.to_int64() * den + num
+  } else {
+    num
+  }
+  let num_rendered = fraction_pad(num_value, num_toks, !show_fraction, false)
+  let den_rendered = fraction_pad(den, den_toks, !show_fraction, true)
+  let mut out = currency
+  let mut int_done = false
+  let mut num_done = false
+  let mut den_done = false
+  for i in 0..<toks.length() {
+    match toks[i] {
+      Zero | Hash | Quest =>
+        if i < num_start {
+          if !int_done {
+            out = out + int_rendered
+            int_done = true
+          }
+        } else if i < slash {
+          if !num_done {
+            out = out + num_rendered
+            num_done = true
+          }
+        } else if !den_done {
+          out = out + den_rendered
+          den_done = true
+        }
+      Slash => out = out + (if show_fraction { "/" } else { " " })
+      Fill(s) => if s != "s" && s != "S" { out = out + s }
+      Lit(s) => out = out + s
+      Dot | Comma | Percent | Exp(_) => return Some(Err(XlError::Value))
+    }
+  }
+  Some(Ok(if show_auto_minus { "-" + out } else { out }))
 }
 
 ///|
@@ -527,15 +910,6 @@ pub fn text_format_system(
     // zh-CN Excel rejects the English "General" keyword inside TEXT
     // (TEXT(123,"General") = #VALUE!), unlike plain number-to-text coercion.
     return Err(XlError::Value)
-  }
-  for
-    color in [
-      "[Black]", "[Blue]", "[Cyan]", "[Dark Green]", "[Magenta]", "[Red]", "[White]",
-      "[Yellow]",
-    ] {
-    if fmt.contains(color) {
-      return Err(XlError::Value)
-    }
   }
   let raw_sections = split_sections(fmt)
   if is_date_time_format(fmt) {
@@ -566,27 +940,17 @@ pub fn text_format_system(
       selected = i
       show_auto_minus = d < 0.0
     }
-    Ok(GeneralPick(c)) => {
-      // Out-of-subset guard: Excel's General text for |x| >= 1e11 uses a
-      // 6-significant-digit scientific form; we refuse loudly instead of
-      // emitting a different representation.
-      if d.abs() >= 1.0e11 {
-        return Err(XlError::Value)
-      }
-      return Ok(
-        if cond_can_match_negative(c) {
-          number_to_text(d.abs())
-        } else {
-          number_to_text(d)
-        },
-      )
-    }
+    Ok(GeneralPick(c)) => return Ok(general_pick_text(d, c))
     Err(e) => return Err(e)
   }
   let selected_body = sections[selected].body
   let toks = match tokenize_section(selected_body) {
     Ok(t) => t
     Err(e) => return Err(e)
+  }
+  match render_fraction(toks, d.abs(), show_auto_minus, sections[selected].locale.currency) {
+    Some(out) => return out
+    None => ()
   }
   // Locate the scientific exponent token (at most one) and validate its shape:
   // it needs at least one digit placeholder and no further dot/comma/E.
@@ -609,6 +973,8 @@ pub fn text_format_system(
       match toks[i] {
         Zero | Hash | Quest => exp_width += 1
         Dot | Comma | Exp(_) | Percent => return Err(XlError::Value)
+        Slash => return Err(XlError::Value)
+        Fill(_) => ()
         Lit(_) => ()
       }
     }
@@ -678,7 +1044,8 @@ pub fn text_format_system(
     v /= 1000.0
   }
   if exp_pos >= 0 {
-    let out = render_scientific(toks, exp_pos, v, frac_digits, exp_width)
+    let out = sections[selected].locale.currency +
+      render_scientific(toks, exp_pos, v, frac_digits, exp_width)
     return Ok(if show_auto_minus { "-" + out } else { out })
   }
   let rounded = round_excel(v, frac_digits, 0)
@@ -701,7 +1068,7 @@ pub fn text_format_system(
   } else {
     ""
   }
-  let mut out = ""
+  let mut out = sections[selected].locale.currency
   let mut int_done = false
   let mut frac_done = false
   let mut seen_dot = false
@@ -725,6 +1092,8 @@ pub fn text_format_system(
       }
       Comma => ()
       Percent => out = out + "%"
+      Slash => out = out + "/"
+      Fill(s) => out = out + s
       Lit(s) => out = out + s
       Exp(_) => ()
     }
@@ -739,12 +1108,9 @@ pub fn text_format_system(
   Ok(out)
 }
 // ---------------------------------------------------------------------------
-// TEXT date/time format subset (Excel codes rendered in English, which matches
-// the zh-CN Excel corpus: yyyy yy m mm mmm mmmm d dd ddd dddd h hh mm(minute)
-// s ss AM/PM, quoted literals and \ escapes; 'aaa' locale weekday names are
-// not implemented). Elapsed-time tokens [h] [hh] [m] [mm] [s] [ss] render the
-// cumulative duration (days × 24 hours etc., not modulo a day). Date formats
-// with sections (;) are rejected loudly.
+// TEXT date/time subset: y/m/d/h/s codes, AM/PM, locale weekday names, quoted
+// literals and escapes. Elapsed-time tokens [h] [m] [s] render cumulative
+// duration (days × 24 hours etc., not modulo a day); sections remain supported.
 
 ///|
 let month_abbr : Array[String] = [
@@ -756,6 +1122,9 @@ let month_full : Array[String] = [
   "January", "February", "March", "April", "May", "June", "July", "August", "September",
   "October", "November", "December",
 ]
+let month_full_zh : Array[String] = [
+  "一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月",
+]
 
 ///|
 let day_abbr : Array[String] = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"]
@@ -764,6 +1133,72 @@ let day_abbr : Array[String] = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"]
 let day_full : Array[String] = [
   "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
 ]
+
+let day_a_zh : Array[String] = ["六", "日", "一", "二", "三", "四", "五"]
+let day_abbr_zh : Array[String] = ["周六", "周日", "周一", "周二", "周三", "周四", "周五"]
+let day_full_zh : Array[String] = [
+  "星期六", "星期日", "星期一", "星期二", "星期三", "星期四", "星期五",
+]
+let day_abbr_ja : Array[String] = ["土", "日", "月", "火", "水", "木", "金"]
+let day_full_ja : Array[String] = [
+  "土曜日", "日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日",
+]
+let day_abbr_ko : Array[String] = ["토", "일", "월", "화", "수", "목", "금"]
+let day_full_ko : Array[String] = [
+  "토요일", "일요일", "월요일", "화요일", "수요일", "목요일", "금요일",
+]
+
+fn english_locale(lcid : Int) -> Bool {
+  lcid == 0 || lcid == 0x409 || lcid == 0x809
+}
+
+fn month_abbr_name(lcid : Int, month : Int) -> String {
+  if english_locale(lcid) {
+    month_abbr[month - 1]
+  } else if lcid == 0x411 {
+    month.to_string()
+  } else if lcid == 0x412 {
+    month.to_string() + "월"
+  } else {
+    month.to_string() + "月"
+  }
+}
+
+fn month_full_name(lcid : Int, month : Int) -> String {
+  if english_locale(lcid) {
+    month_full[month - 1]
+  } else if lcid == 0x411 {
+    month.to_string() + "月"
+  } else if lcid == 0x412 {
+    month.to_string() + "월"
+  } else {
+    month_full_zh[month - 1]
+  }
+}
+
+fn day_abbr_name(lcid : Int, wd : Int) -> String {
+  if english_locale(lcid) {
+    day_abbr[wd]
+  } else if lcid == 0x411 {
+    day_abbr_ja[wd]
+  } else if lcid == 0x412 {
+    day_abbr_ko[wd]
+  } else {
+    day_abbr_zh[wd]
+  }
+}
+
+fn day_full_name(lcid : Int, wd : Int) -> String {
+  if english_locale(lcid) {
+    day_full[wd]
+  } else if lcid == 0x411 {
+    day_full_ja[wd]
+  } else if lcid == 0x412 {
+    day_full_ko[wd]
+  } else {
+    day_full_zh[wd]
+  }
+}
 
 ///|
 fn is_fmt_letter(c : Char) -> Bool {
@@ -823,6 +1258,12 @@ fn is_date_time_format(fmt : String) -> Bool {
       i += 1
     } else if c == '\\' || c == '_' {
       i += 2
+    } else if c == '*' {
+      i += 1
+      while i < n && chars[i] == ' ' {
+        i += 1
+      }
+      i += 1
     } else if c == '[' {
       // [h]/[m]/[s] elapsed tokens are date/time; a leading conditional tag
       // ([>100]) is skipped and scanning continues; colour/locale tags
@@ -838,7 +1279,16 @@ fn is_date_time_format(fmt : String) -> Bool {
       if is_elapsed_token(inner) {
         return true
       }
-      if is_format_condition(inner) {
+      if is_locale_tag(inner) {
+        match parse_locale_tag(inner) {
+          Some(loc) =>
+            if loc.system != 0 {
+              return true
+            }
+          None => return false
+        }
+        i = j + 1
+      } else if is_format_condition(inner) || is_color_tag(inner) {
         i = j + 1
       } else {
         return false
@@ -886,15 +1336,28 @@ fn has_ampm(fmt : String) -> Bool {
 ///|
 fn ampm_lower(fmt : String) -> Bool {
   let chars = Array::from_iter(fmt.iter())
-  let n = chars.length()
   let mut i = 0
-  while i < n {
-    if chars[i] == 'a' {
-      return true
+  while i < chars.length() {
+    let tok = is_ampm_at(chars, i)
+    if tok > 0 {
+      return chars[i] == 'a'
     }
     i += 1
   }
   false
+}
+
+fn ampm_text(lcid : Int, afternoon : Bool, lower : Bool) -> String {
+  if lcid == 0 || lcid == 0x409 || lcid == 0x809 {
+    let s = if afternoon { "PM" } else { "AM" }
+    if lower { lower_text(s) } else { s }
+  } else if lcid == 0x411 {
+    if afternoon { "午後" } else { "午前" }
+  } else if lcid == 0x412 {
+    if afternoon { "오후" } else { "오전" }
+  } else {
+    if afternoon { "下午" } else { "上午" }
+  }
 }
 
 ///|
@@ -999,28 +1462,29 @@ fn text_format_date_time(
       selected = i
       signed_numeric = d < 0.0
     }
-    Ok(GeneralPick(c)) => {
-      if d.abs() >= 1.0e11 {
-        return Err(XlError::Value)
-      }
-      return Ok(
-        if cond_can_match_negative(c) {
-          number_to_text(d.abs())
-        } else {
-          number_to_text(d)
-        },
-      )
-    }
+    Ok(GeneralPick(c)) => return Ok(general_pick_text(d, c))
     Err(e) => return Err(e)
   }
   let body = sections[selected].body
+  if sections[selected].locale.system != 0 {
+    return render_date_time(d, body, date1904, sections[selected].locale)
+  }
   if !is_date_time_format(body) {
     // Mixed formats such as "[h];0" or "0;yyyy": the chosen section is a
-    // numeric format, so delegate (preserving the sign rules of the choice).
-    return if d < 0.0 && signed_numeric {
-      text_format_system(d, body, date1904)
+    // numeric format, so delegate with its currency prefix and sign rules.
+    let currency = sections[selected].locale.currency
+    if currency.contains("\"") {
+      return Err(XlError::Value)
+    }
+    let numeric_fmt = if currency.length() == 0 {
+      body
     } else {
-      text_format_system(d.abs(), body, date1904)
+      "\"" + currency + "\"" + body
+    }
+    return if d < 0.0 && signed_numeric {
+      text_format_system(d, numeric_fmt, date1904)
+    } else {
+      text_format_system(d.abs(), numeric_fmt, date1904)
     }
   }
   if d < 0.0 {
@@ -1029,7 +1493,7 @@ fn text_format_date_time(
     // TEXT(-0.5,"[h]") = "-12").
     if sections.length() == 1 && !section_has_cond(sections) {
       if body_single_elapsed_token(body) {
-        match render_date_time(-d, body, date1904) {
+        match render_date_time(-d, body, date1904, sections[selected].locale) {
           Ok(s) => return Ok("-" + s)
           Err(e) => return Err(e)
         }
@@ -1037,11 +1501,11 @@ fn text_format_date_time(
       return Err(XlError::Value)
     }
     if body_is_elapsed_only(body) {
-      return render_date_time(-d, body, date1904)
+      return render_date_time(-d, body, date1904, sections[selected].locale)
     }
     return Err(XlError::Value)
   }
-  render_date_time(d, body, date1904)
+  render_date_time(d, body, date1904, sections[selected].locale)
 }
 
 ///|
@@ -1049,7 +1513,59 @@ fn render_date_time(
   d : Double,
   fmt : String,
   date1904 : Bool,
+  locale : FmtLocale,
 ) -> Result[String, XlError] {
+  let scan = Array::from_iter(fmt.iter())
+  let mut has_slash = false
+  let mut k = 0
+  while k < scan.length() {
+    if is_ampm_at(scan, k) > 0 {
+      k += is_ampm_at(scan, k)
+    } else if scan[k] == '"' {
+      k += 1
+      while k < scan.length() && scan[k] != '"' {
+        k += 1
+      }
+      k += 1
+    } else if scan[k] == '\\' || scan[k] == '_' {
+      k += 2
+    } else {
+      if scan[k] == '/' {
+        has_slash = true
+      }
+      k += 1
+    }
+  }
+  if has_slash {
+    k = 0
+    while k < scan.length() {
+      let c = scan[k]
+      if is_ampm_at(scan, k) > 0 {
+        k += is_ampm_at(scan, k)
+      } else if c == '"' {
+        k += 1
+        while k < scan.length() && scan[k] != '"' {
+          k += 1
+        }
+        k += 1
+      } else if c == '\\' || c == '_' {
+        k += 2
+      } else {
+        if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') {
+          let lower = if c >= 'A' && c <= 'Z' {
+            (c.to_int() + 32).unsafe_to_char()
+          } else {
+            c
+          }
+          if lower != 'y' && lower != 'm' && lower != 'd' &&
+            lower != 'h' && lower != 's' && lower != 'a' {
+            return Err(XlError::Value)
+          }
+        }
+        k += 1
+      }
+    }
+  }
   let chars = Array::from_iter(fmt.iter())
   let n = chars.length()
   let mut whole = d.trunc()
@@ -1078,6 +1594,14 @@ fn render_date_time(
   let lower_ampm = ampm_lower(fmt)
   let hour = if use_ampm { hour12 } else { hour24 }
   let wd = (whole.to_int() % 7 + 7) % 7
+  if locale.system == 1 {
+    return Ok(year.to_string() + "年" + month.to_string() + "月" + day.to_string() + "日")
+  }
+  if locale.system == 2 {
+    return Ok(
+      hour24.to_string() + ":" + pad_num(minute, 2) + ":" + pad_num(second, 2),
+    )
+  }
   let mut out = ""
   let mut i = 0
   let mut seen_time = false
@@ -1099,6 +1623,15 @@ fn render_date_time(
     } else if c == '_' {
       out = out + " "
       i += 2
+    } else if c == '*' {
+      let mut j = i + 1
+      while j < n && chars[j] == ' ' {
+        j += 1
+      }
+      if j < n {
+        out = out + chars[j].to_string()
+      }
+      i = j + 1
     } else if c == '[' {
       match render_elapsed(chars, i, whole, total_secs) {
         Err(e) => return Err(e)
@@ -1112,8 +1645,7 @@ fn render_date_time(
       }
     } else if is_ampm_at(chars, i) > 0 {
       let tok = is_ampm_at(chars, i)
-      let s = if hour24 < 12 { "AM" } else { "PM" }
-      out = out + (if lower_ampm { lower_text(s) } else { s })
+      out = out + ampm_text(locale.lcid, hour24 >= 12, lower_ampm)
       i += tok
     } else if c == 'y' || c == 'Y' {
       let run = run_length(chars, i, 'y')
@@ -1153,9 +1685,9 @@ fn render_date_time(
           out = out + minute.to_string()
         }
       } else if run >= 4 {
-        out = out + month_full[month - 1]
+        out = out + month_full_name(locale.lcid, month)
       } else if run == 3 {
-        out = out + month_abbr[month - 1]
+        out = out + month_abbr_name(locale.lcid, month)
       } else if run == 2 {
         out = out + pad_num(month, 2)
       } else {
@@ -1165,9 +1697,9 @@ fn render_date_time(
     } else if c == 'd' || c == 'D' {
       let run = run_length(chars, i, 'd')
       if run >= 4 {
-        out = out + day_full[wd]
+        out = out + day_full_name(locale.lcid, wd)
       } else if run == 3 {
-        out = out + day_abbr[wd]
+        out = out + day_abbr_name(locale.lcid, wd)
       } else if run == 2 {
         out = out + pad_num(day, 2)
       } else {
@@ -1193,7 +1725,21 @@ fn render_date_time(
       seen_time = true
       i += run
     } else if c == 'a' || c == 'A' {
-      return Err(XlError::Value)
+      let run = run_length(chars, i, 'a')
+      if run >= 4 {
+        out = out + day_full_name(if locale.lcid == 0 { 0x804 } else { locale.lcid }, wd)
+      } else if run == 3 {
+        out = out + (
+          if locale.lcid == 0 {
+            day_a_zh[wd]
+          } else {
+            day_abbr_name(locale.lcid, wd)
+          }
+        )
+      } else {
+        return Err(XlError::Value)
+      }
+      i += run
     } else {
       out = out + c.to_string()
       i += 1

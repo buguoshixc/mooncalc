@@ -451,3 +451,46 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `probes/f1_solver_clarify.results.json` | `b1c464345d87672e5452837021609660fe49ca75cb5458127abd71925ef717d3` |
 | `probes/f1_solver_clarify.results.json.meta.json` | `fe3b1cad4c3382cd03812aed245bf1f962dbef68710278e286f63ec112a5f10a` |
 | `probes/f1_solver_clarify.tsv` | `4962a5687e8c69ef9686f2af338391dbf1744db1015b359c194f80e90a134315` |
+
+### M15 引用/TEXT 单元格公式批（2026-11-26）
+
+- 运行器 `run_probes3.ps1 v5.1`；全部 meta 实测为 Excel Build 20625 /
+  16.0.20625.20108。最终 `m15_cell_text` 批 224 条探针，223 条转答案键，1 条拒录；
+  独立审查补充 `m15_review` 批 30 条全部转答案键。
+- 研究批 1–5 使用 `evaluate` 模式裁定边界；批 6 发现颜色码在 `Application.Evaluate`
+  与单元格 `Formula/Formula2` 间行为不同。最终主分母只收 normal/dynamic 单元格公式批，
+  研究结果保留但不重复计入分母。
+- `m15-refb-005`（`=2024 Data!A1`）被 Excel 以 `0x800A03EC` 拒绝，见
+  `m15_cell_text.skipped.txt`；未静默移出任何已产生答案值的探针。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m15_text_reference.tsv` | `e61a723aeddcf8de8246faa09ae86be51fe0b1931d8524e6d3d8e6268a27b66d` |
+| `m15_text_reference.results.json` | `975c9bb60e0911392fa4413787ca879fd8cd4c9db2b193da41a9e8c176ec9b8f` |
+| `m15_text_reference.results.json.meta.json` | `530937b1e8cb7bd7da72fcc0103bd8ed5a6ebffaf9ef84285cb01fa3c3e4f6cb` |
+| `m15_text_reference2.tsv` | `29c26207bd6167541d5021ea967bdb725e4eb58c1c41ab0a91ba6832cbfc484f` |
+| `m15_text_reference2.results.json` | `5b0e986729566b85d22f79a374c4cc5fa05b904bb71ca61fa1800b57d746e20c` |
+| `m15_text_reference2.results.json.meta.json` | `d983adc1543bf0bb19762730758cee9d348736ffd298165959b111114cc11e42` |
+| `m15_text_reference3.tsv` | `18f101fd33bd4f54ef2fbbe20b281f6688685914518792526ee05a7a266ea9de` |
+| `m15_text_reference3.results.json` | `dbedc470a806596eca3e17e8fc282a7710ebf6b6f97e36de639605dc825ac8d5` |
+| `m15_text_reference3.results.json.meta.json` | `f8222070c47683e2e7eb04e46fcc1003c737c3d78b37b57ab35d514c9febd42f` |
+| `m15_text_reference4.tsv` | `fcb88613c632e82bb4e6069751ab8a7d649c46afa4a6e6792a0bb8d880a62641` |
+| `m15_text_reference4.results.json` | `b47621d4c7cdf5d13636d5a630200d2a1b9865d8a86d08eab780ece4ac654887` |
+| `m15_text_reference4.results.json.meta.json` | `c91df0aefaa5a31c2d6d9fe38ce2684219beb1943088c0eeaf8e5f3b9375ba8e` |
+| `m15_text_reference5.tsv` | `bef7c41055650584ac1ba8eb1b7f526626bc3d334847807580929b6a8bc12728` |
+| `m15_text_reference5.results.json` | `ece26db2d06b75af4ac6a952d06fa5c2cd2b85d011a598c512b2573c626e5198` |
+| `m15_text_reference5.results.json.meta.json` | `273363bf8a33994894a9e46fc8ae6c91429366624ddccee4f22bb52efc2d55c3` |
+| `m15_text_reference6.tsv` | `e551472a664a2a2e69d44156434e0eec95c88598e41da9b2ba720401f8c45cda` |
+| `m15_text_reference6.results.json` | `adeb9b1850f07ba37318f28851c49b2d12611275c5978402b43299aee0937677` |
+| `m15_text_reference6.results.json.meta.json` | `eb17368452116712cf5e261d4ad2dc4ad461df0ce7c64ff235657cabc79090dc` |
+| `m15_cell_text.tsv` | `79d345da82b184e5bae3cdf2401245f2ccfd0413df0c0de595560ebec3a4eed0` |
+| `m15_cell_text.results.json` | `e35de199b11834d3ccdd39d657cbdb18793dd59342ce3aefa04a72fb9c346140` |
+| `m15_cell_text.results.json.meta.json` | `14eb26ec69fbabdd730acb27557d5f17af2bda0d2a0fb959f155ec139286c03e` |
+| `m15_to_corpus.py` | `9154d84ff0a570379534c825a594163a39ca9b6ce8ef1a2da0a9a4dc7f54e410` |
+| `m15_cell_text.json` | `ab493cc55b5af9bf718ad68a5d39402189330c104c2b631f40c87724cedc4171` |
+| `m15_cell_text.skipped.txt` | `dacfc9a587fb1cc8968c53d076f57ca9b9733559a60bf822095de8413c306a1e` |
+| `m15_review.tsv` | `afe97f770ed2e94a81c57140b69996786737d306e437ef65d0a32afdfb50fac9` |
+| `m15_review.results.json` | `ac0f0184c4ee8233a33626aa62eeef4a9a78d1cec0f18e8c4aa83ecea3487aaf` |
+| `m15_review.results.json.meta.json` | `6b2e9ae5508bbda717f5c4bc61c98f58be418103275ce24a472d2809ea99b220` |
+| `m15_review.json` | `e2ca6c92e3947b1f76e7c596b92271e1e3b50ce433207b9ae997063bb5495db0` |
+| `m15_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

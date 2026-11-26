@@ -1,8 +1,8 @@
 # 函数/语义支持矩阵（497 已实现 + 12 书面降级）
 
-状态截至 2026-11-25（M10/M13/M14 收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
+状态截至 2026-11-26（M15 引用/TEXT 缺口收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
 
-**权威语料**：`corpus/cases/` **9,598/9,598（100%）**；桶计数：match 8669 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。报告：`corpus/reports/real.json`。
+**权威语料**：`corpus/cases/` **9,851/9,851（100%）**；桶计数：match 8922 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。报告：`corpus/reports/real.json`。
 
 - 目录 × registry × 矩阵：**509 注册 = 497 已实现 + 12 书面降级**；官方 520 候选中 11 项在钉死版本未注册。
 - 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。
@@ -238,7 +238,7 @@
 | SQRT | 已实现 | 16 | 18/18 | — |
 | SQRTPI | 已实现 | 0 | 19/19 | — |
 | SUBTOTAL | 已实现 | 0 | 38/38 | — |
-| SUM | 已实现 | 49 | 183/183 | — |
+| SUM | 已实现 | 49 | 185/185 | — |
 | SUMIF | 已实现 | 44 | 46/46 | — |
 | SUMIFS | 已实现 | 0 | 30/30 | — |
 | SUMPRODUCT | 已实现 | 16 | 23/23 | — |
@@ -303,7 +303,7 @@
 | SEARCHB | 已实现 | 0 | 17/17 | — |
 | SUBSTITUTE | 已实现 | 15 | 15/15 | — |
 | T | 已实现 | 0 | 17/17 | — |
-| TEXT | 已实现 | 83 | 309/309 | 日期格式遵循 Grid.date1904 |
+| TEXT | 已实现 | 83 | 547/547 | 1900/1904、分数、locale/货币前缀与条件 General 回退；单元格公式颜色码 #VALUE! |
 | TEXTAFTER | 已实现 | 0 | 15/15 | — |
 | TEXTBEFORE | 已实现 | 0 | 15/15 | — |
 | TEXTJOIN | 已实现 | 21 | 21/21 | — |
@@ -623,6 +623,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **304/304**（native + wasm-gc）。
-- 权威语料 **9,598/9,598（100%）**：match 8669 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。
-- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口。旧 11 个答案键文件保持字节冻结。
+- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **308/308**（native + wasm-gc）。
+- 权威语料 **9,851/9,851（100%）**：match 8922 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。
+- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口。旧 11 个答案键文件保持字节冻结。
