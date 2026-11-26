@@ -434,3 +434,12 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M22 **656/656**；全量 **11,561/11,561**（10,632 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **323/323** native + wasm-gc。
+
+## 2026-11-26 M23：TEXT 确定性差分审计
+
+- 组合 240 组数字、日期、分段、缩放、DBNum 与 locale 格式，全部转答案键。
+- 首轮 226/240，14 条差异均为 `0#`/`0?` 整数占位顺序；改为按原始占位符模式渲染，
+  非零补零、零值尾空格、`?0` 前导空格，修复后 240/240。
+- 验证：M23 **240/240**；全量 **11,801/11,801**（10,872 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **324/324** native + wasm-gc。

@@ -658,3 +658,16 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m22_locale_names.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m22_ampm.json` | `986ccd09ee40734ee6b0871517bab3331999663f6fbb56545e99eb047600c413` |
 | `m22_ampm.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M23 TEXT 确定性差分批（2026-11-26）
+
+- 240 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m23_text_diff.tsv` | `cb18e996b56d3020d6f2f01058620379a4c66c5399df4b3ff472075f167ac7b1` |
+| `m23_text_diff.results.json` | `a303eeaaa4be4dd86013fd0d77010cb695f3907b062a2c33109ab7863d6c7213` |
+| `m23_text_diff.results.json.meta.json` | `624c9e50b12614e705b91932a73d4bc489ad54e299ec16b5bdd310e3b3c2fd46` |
+| `m23_to_corpus.py` | `81859b4c02263f3bbb546eecc75e12407b8d7161ce1a3cdfd2e16745a35fc23b` |
+| `m23_text_diff.json` | `46fe8f386c4042c7c11e0c8c0ea4cd570fa01b8759f35fa3230c5c593f6dd069` |
+| `m23_text_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

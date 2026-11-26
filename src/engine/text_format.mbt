@@ -162,24 +162,42 @@ fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
 }
 
 ///|
+fn digit_pattern(toks : Array[FmtTok], start : Int, end : Int) -> String {
+  let mut out = ""
+  for i in start..<end {
+    match toks[i] {
+      Zero => out = out + "0"
+      Hash => out = out + "#"
+      Quest => out = out + "?"
+      _ => ()
+    }
+  }
+  out
+}
+
 fn render_int(
   int_str : String,
-  int_zeros : Int32,
-  int_digits : Int32,
-  has_quest : Bool,
+  pattern : String,
   grouping : Bool,
 ) -> String {
+  let mut zeros = 0
+  let mut quests = 0
+  for c in pattern.iter() {
+    if c == '0' {
+      zeros += 1
+    } else if c == '?' {
+      quests += 1
+    }
+  }
   let mut s = int_str
-  if s == "0" && int_zeros == 0 {
+  if s == "0" && zeros == 0 {
     let mut out = ""
-    if has_quest {
-      for _ in 0..<int_digits {
-        out = out + " "
-      }
+    for _ in 0..<quests {
+      out = out + " "
     }
     return out
   }
-  while s.length() < int_zeros {
+  while s.length() < zeros {
     s = "0" + s
   }
   if grouping {
@@ -194,9 +212,25 @@ fn render_int(
     }
     s = g
   }
-  if has_quest {
-    while s.length() < int_digits {
-      s = " " + s
+  if s.length() < pattern.length() {
+    if s == "0" && pattern.has_suffix("?") {
+      while s.length() < pattern.length() {
+        s = s + " "
+      }
+    } else if s == "0" && pattern.contains("#") {
+      ()
+    } else if pattern.has_prefix("0") {
+      while s.length() < pattern.length() {
+        s = "0" + s
+      }
+    } else if pattern.has_prefix("?") {
+      while s.length() < pattern.length() {
+        s = " " + s
+      }
+    } else if pattern.has_suffix("?") {
+      while s.length() < pattern.length() {
+        s = s + " "
+      }
     }
   }
   s
@@ -849,25 +883,7 @@ fn render_fraction(
   }
   let num_toks = toks[num_start:slash]
   let den_toks = toks[slash + 1:den_end]
-  let mut has_integer = false
-  let mut int_zeros = 0
-  let mut int_digits = 0
-  let mut int_quest = false
-  for i in 0..<num_start {
-    match toks[i] {
-      Zero | Hash | Quest => {
-        has_integer = true
-        int_digits += 1
-        if toks[i] is Zero {
-          int_zeros += 1
-        }
-        if toks[i] is Quest {
-          int_quest = true
-        }
-      }
-      _ => ()
-    }
-  }
+  let has_integer = digit_pattern(toks, 0, num_start).length() > 0
   let mut fixed_den = false
   for t in den_toks {
     if t is Zero {
@@ -898,7 +914,7 @@ fn render_fraction(
       "0"
     } else {
       render_int(
-        whole.to_int64().to_string(), int_zeros, int_digits, int_quest, false,
+        whole.to_int64().to_string(), digit_pattern(toks, 0, num_start), false,
       )
     }
   } else {
@@ -1089,10 +1105,7 @@ pub fn text_format_system(
     }
   }
   let mut dot_pos = -1
-  let mut int_zeros = 0
-  let mut int_digits = 0
   let mut frac_digits = 0
-  let mut int_quest = false
   let mut percents = 0
   let mut trailing_commas = 0
   let mut grouping = false
@@ -1101,13 +1114,7 @@ pub fn text_format_system(
     match toks[i] {
       Zero | Hash | Quest =>
         if dot_pos < 0 {
-          int_digits += 1
-          if toks[i] is Zero {
-            int_zeros += 1
-          }
-          if toks[i] is Quest {
-            int_quest = true
-          }
+          ()
         } else {
           frac_digits += 1
           frac_toks.push(toks[i])
@@ -1172,8 +1179,11 @@ pub fn text_format_system(
       frac_str = frac_str + "0"
     }
   }
+  let int_pattern = digit_pattern(
+    toks, 0, if dot_pos >= 0 { dot_pos } else { mantissa_end },
+  )
   let int_rendered = apply_dbnum(
-    render_int(int_str, int_zeros, int_digits, int_quest, grouping),
+    render_int(int_str, int_pattern, grouping),
     sections[selected].locale.dbnum,
   )
   let frac_rendered = if frac_digits > 0 {
