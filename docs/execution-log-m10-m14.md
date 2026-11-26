@@ -454,3 +454,13 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M24 **300/300**；全量 **12,101/12,101**（11,172 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **325/325** native + wasm-gc。
+
+## 2026-11-26 M25：TEXT 舍入与非法格式边界
+
+- 新增 300 条探针，覆盖十进制舍入临界、极大/极小数、日期序列边界、DBNum 日期与
+  非法格式拒绝，全部入库。
+- 首轮 296/300，4 条均为负数舍入到零的负号处理；普通数字/固定分母省略负号，可选
+  分数整体省略时保留负号。修复后 300/300。
+- 验证：M25 **300/300**；全量 **12,401/12,401**（11,472 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **326/326** native + wasm-gc。

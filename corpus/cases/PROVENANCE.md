@@ -684,3 +684,16 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m24_to_corpus.py` | `6db0f3c1e9c9b1a2b0985f8258b3769e65b5ae346503d9a6123ea4c429d3590f` |
 | `m24_text_diff.json` | `68977fc074af7399996ed43dae1a69fed7bf3da5e62561b27a803c44488e1283` |
 | `m24_text_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M25 TEXT 边界差分批（2026-11-26）
+
+- 300 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m25_text_edges.tsv` | `b4c6651e2aa460d1e5f611550dbf2d707f5dfd8f73de8f6fde2062ec825974ee` |
+| `m25_text_edges.results.json` | `3c0960d50283bdf116d960a86aba131cfc022fdf8a4b99ae55b5b4e19a885b54` |
+| `m25_text_edges.results.json.meta.json` | `770a717bb5794c5e9f582a8cdd4027142109190c57a83305ea46044c0c2a2e0e` |
+| `m25_to_corpus.py` | `4f535e3fe64e9fbc8957c14fcced79830705b32e3856b09a64541c1800f9a690` |
+| `m25_text_edges.json` | `0b5cff85930abaa08fb5984d2b3f0ef40ef96d26e8f211db6538db3228ef430b` |
+| `m25_text_edges.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

@@ -939,7 +939,9 @@ fn render_fraction(
       Dot | Comma | Percent | Exp(_) => return Some(Err(XlError::Value))
     }
   }
-  Some(Ok(if show_auto_minus { "-" + out } else { out }))
+  let show_sign = show_auto_minus &&
+    (!show_fraction || whole != 0.0 || num != 0)
+  Some(Ok(if show_sign { "-" + out } else { out }))
 }
 
 fn render_accounting(
@@ -1209,7 +1211,7 @@ pub fn text_format_system(
   // Automatic negative sign: shown for single-section formats and for
   // non-sign-marker conditional sections; suppressed by sign markers and by
   // multi-section negative sections (which carry their own sign rules).
-  if show_auto_minus && !selected_body.has_prefix("-") &&
+  if show_auto_minus && rounded != 0.0 && !selected_body.has_prefix("-") &&
     (selected_body.length() == 0 || body_has_digit_placeholder(selected_body)) {
     out = "-" + out
   }
