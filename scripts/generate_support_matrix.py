@@ -37,6 +37,7 @@ NOTES = {
     "TEXT": "1900/1904、分数、毫秒/日本 era、DBNum、会计格式、完整整数占位/舍入零、分段/缩放、40 种 locale；颜色码 #VALUE!",
     "TIME": "分量截断、负分量/超大总秒数 `#NUM!`",
     "TIMEVALUE": "保留 Excel serial 加减舍入尾差",
+    "MROUND": "被乘数为 0 时先返回 0；异号非零 #NUM!",
     "TINV": "44 条实机澄清键；与 T.INV.2T 尾部一致",
     "WEBSERVICE": "宿主 URL→文本注入；未命中按实机 `#VALUE!`",
     "GETPIVOTDATA": "宿主透视缓存注入；普通网格与活透视证据合并",
@@ -111,7 +112,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 12795
+    assert report["total"] == report["passed"] == 13048
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -127,7 +128,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M27 查找/日期差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M28 数学/工程/复数差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -176,7 +177,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **327/327**"
+        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **328/328**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -192,7 +193,8 @@ def main():
         "M24 300 组深度差分收口完整整数占位对齐与分组首段；"
         "M25 300 组舍入/日期/非法格式边界收口；"
         "M26 300 组标量算术/比较/聚合/惰性差分全过；"
-        "M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP。"
+        "M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；"
+        "M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

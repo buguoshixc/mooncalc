@@ -1,0 +1,3544 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(0,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(2.5,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(2.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-2.5,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-2.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1.005,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1.005,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1.005,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1.005,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1235,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1234.567,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1234.567,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1235,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1234.567,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1234.567,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(TRUE,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(TRUE,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(\"3\",0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(\"3\",0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROUND(\"abc\",0)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(\"abc\",0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(0,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(0,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(2.5,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(2.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-2.5,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-2.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.01,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1.005,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1.005,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1.01,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1.005,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1.005,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.57,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1234.567,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1234.567,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-021",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1234.57,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1234.567,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1234.567,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-022",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(TRUE,2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(TRUE,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-023",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(\"3\",2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(\"3\",2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-024",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROUND(\"abc\",2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(\"abc\",2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-025",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(0,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(0,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-026",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-027",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-028",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(2.5,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(2.5,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-029",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-2.5,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-2.5,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-030",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1.005,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1.005,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-031",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1.005,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1.005,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-032",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1200,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(1234.567,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(1234.567,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-033",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1200,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(-1234.567,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(-1234.567,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-034",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(TRUE,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(TRUE,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-035",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUND(\"3\",-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(\"3\",-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-036",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROUND(\"abc\",-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUND(\"abc\",-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-037",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(0,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-038",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(1,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-039",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-1,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-040",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(2.5,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(2.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-041",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-2.5,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-2.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-042",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(1.005,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(1.005,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-043",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-1.005,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-1.005,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-044",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1235,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(1234.567,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(1234.567,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-045",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1235,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-1234.567,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-1234.567,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-046",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(TRUE,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(TRUE,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-047",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(\"3\",0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(\"3\",0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-048",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROUNDUP(\"abc\",0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(\"abc\",0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-049",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(0,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(0,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-050",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(1,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(1,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-051",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-1,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-1,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-052",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(2.5,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(2.5,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-053",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-2.5,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-2.5,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-054",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(1.005,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(1.005,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-055",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-1.005,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-1.005,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-056",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1300,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(1234.567,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(1234.567,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-057",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1300,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(-1234.567,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(-1234.567,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-058",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(TRUE,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(TRUE,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-059",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDUP(\"3\",-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(\"3\",-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-060",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROUNDUP(\"abc\",-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDUP(\"abc\",-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-061",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(0,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-062",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(1,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-063",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-1,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-064",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(2.5,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(2.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-065",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-2.5,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-2.5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-066",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(1.005,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(1.005,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-067",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-1.005,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-1.005,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-068",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(1234.567,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(1234.567,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-069",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1234,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-1234.567,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-1234.567,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-070",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(TRUE,0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(TRUE,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-071",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(\"3\",0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(\"3\",0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-072",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROUNDDOWN(\"abc\",0)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(\"abc\",0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-073",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(0,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(0,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-074",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(1,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(1,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-075",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-1,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-1,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-076",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(2.5,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(2.5,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-077",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-2.5,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-2.5,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-078",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(1.005,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(1.005,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-079",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-1.005,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-1.005,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-080",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1200,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(1234.567,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(1234.567,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-081",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1200,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(-1234.567,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(-1234.567,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-082",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(TRUE,-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(TRUE,-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-083",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ROUNDDOWN(\"3\",-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(\"3\",-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-084",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ROUNDDOWN(\"abc\",-2)",
+        "anchor":  "F1",
+        "entered":  "=ROUNDDOWN(\"abc\",-2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-085",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(0)",
+        "anchor":  "F1",
+        "entered":  "=INT(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-086",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(1)",
+        "anchor":  "F1",
+        "entered":  "=INT(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-087",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(-1)",
+        "anchor":  "F1",
+        "entered":  "=INT(-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-088",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(2.5)",
+        "anchor":  "F1",
+        "entered":  "=INT(2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-089",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(-2.5)",
+        "anchor":  "F1",
+        "entered":  "=INT(-2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-090",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(1.005)",
+        "anchor":  "F1",
+        "entered":  "=INT(1.005)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-091",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(-1.005)",
+        "anchor":  "F1",
+        "entered":  "=INT(-1.005)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-092",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(1234.567)",
+        "anchor":  "F1",
+        "entered":  "=INT(1234.567)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-093",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1235,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(-1234.567)",
+        "anchor":  "F1",
+        "entered":  "=INT(-1234.567)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-094",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=INT(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-095",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=INT(\"3\")",
+        "anchor":  "F1",
+        "entered":  "=INT(\"3\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-096",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INT(\"abc\")",
+        "anchor":  "F1",
+        "entered":  "=INT(\"abc\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-097",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(0,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(0,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-098",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(1,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-099",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(-1,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(-1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-100",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(2.5,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(2.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-101",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(-2.5,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(-2.5,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-102",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(1.005,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(1.005,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-103",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(-1.005,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(-1.005,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-104",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.56,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(1234.567,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(1234.567,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-105",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1234.56,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(-1234.567,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(-1234.567,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-106",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(TRUE,2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(TRUE,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-107",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=TRUNC(\"3\",2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(\"3\",2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-108",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TRUNC(\"abc\",2)",
+        "anchor":  "F1",
+        "entered":  "=TRUNC(\"abc\",2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-109",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(0,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(0,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-110",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(1,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(1,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-111",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(-1,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(-1,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-112",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(2.5,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-113",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.5,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(-2.5,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(-2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-114",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.005,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(1.005,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(1.005,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-115",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.995,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(-1.005,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(-1.005,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-116",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.5670000000000073,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(1234.567,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(1234.567,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-117",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.4329999999999927,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(-1234.567,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(-1234.567,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-118",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(TRUE,3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(TRUE,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-119",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MOD(\"3\",3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(\"3\",3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-120",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MOD(\"abc\",3)",
+        "anchor":  "F1",
+        "entered":  "=MOD(\"abc\",3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-121",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(0,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(0,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-122",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(1,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(1,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-123",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(-1,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(-1,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-124",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(2.5,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-125",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(-2.5,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(-2.5,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-126",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(1.005,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(1.005,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-127",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(-1.005,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(-1.005,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-128",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  411,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(1234.567,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(1234.567,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-129",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -411,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(-1234.567,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(-1234.567,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-130",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=QUOTIENT(TRUE,3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(TRUE,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-131",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=QUOTIENT(\"3\",3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(\"3\",3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-132",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=QUOTIENT(\"abc\",3)",
+        "anchor":  "F1",
+        "entered":  "=QUOTIENT(\"abc\",3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-133",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(0)",
+        "anchor":  "F1",
+        "entered":  "=ABS(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-134",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(1)",
+        "anchor":  "F1",
+        "entered":  "=ABS(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-135",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(-1)",
+        "anchor":  "F1",
+        "entered":  "=ABS(-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-136",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(2.5)",
+        "anchor":  "F1",
+        "entered":  "=ABS(2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-137",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(-2.5)",
+        "anchor":  "F1",
+        "entered":  "=ABS(-2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-138",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.005,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(1.005)",
+        "anchor":  "F1",
+        "entered":  "=ABS(1.005)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-139",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1.005,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(-1.005)",
+        "anchor":  "F1",
+        "entered":  "=ABS(-1.005)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-140",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.567,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(1234.567)",
+        "anchor":  "F1",
+        "entered":  "=ABS(1234.567)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-141",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234.567,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(-1234.567)",
+        "anchor":  "F1",
+        "entered":  "=ABS(-1234.567)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-142",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ABS(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-143",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ABS(\"3\")",
+        "anchor":  "F1",
+        "entered":  "=ABS(\"3\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-144",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=ABS(\"abc\")",
+        "anchor":  "F1",
+        "entered":  "=ABS(\"abc\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-145",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(0)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-146",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(1)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-147",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(-1)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-148",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(2.5)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-149",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(-2.5)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(-2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-150",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(1.005)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(1.005)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-151",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(-1.005)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(-1.005)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-152",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(1234.567)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(1234.567)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-153",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(-1234.567)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(-1234.567)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-154",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=SIGN(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-155",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SIGN(\"3\")",
+        "anchor":  "F1",
+        "entered":  "=SIGN(\"3\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-156",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SIGN(\"abc\")",
+        "anchor":  "F1",
+        "entered":  "=SIGN(\"abc\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-157",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-158",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(-2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(-2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-159",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(3,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-160",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(-3,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(-3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-161",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(0,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-162",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=CEILING(2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-163",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(-2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(-2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-164",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=CEILING(3,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-165",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(-3,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(-3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-166",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING(0,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING(0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-167",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-168",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(-2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(-2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-169",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(3,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-170",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(-3,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(-3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-171",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(0,1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-172",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-173",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(-2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(-2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-174",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(3,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-175",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(-3,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(-3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-176",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=CEILING.MATH(0,-1)",
+        "anchor":  "F1",
+        "entered":  "=CEILING.MATH(0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-177",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-178",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(-2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(-2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-179",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(3,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-180",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(-3,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(-3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-181",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(0,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-182",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=FLOOR(2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-183",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -2,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(-2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(-2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-184",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=FLOOR(3,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-185",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(-3,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(-3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-186",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR(0,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR(0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-187",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-188",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(-2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(-2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-189",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(3,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-190",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(-3,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(-3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-191",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(0,1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-192",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-193",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(-2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(-2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-194",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(3,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-195",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(-3,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(-3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-196",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=FLOOR.MATH(0,-1)",
+        "anchor":  "F1",
+        "entered":  "=FLOOR.MATH(0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-197",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-198",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=MROUND(-2.5,1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(-2.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-199",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(3,1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-200",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=MROUND(-3,1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(-3,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-201",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(0,1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-202",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=MROUND(2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-203",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(-2.5,-1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(-2.5,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-204",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=MROUND(3,-1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-205",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(-3,-1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(-3,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-206",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MROUND(0,-1)",
+        "anchor":  "F1",
+        "entered":  "=MROUND(0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-207",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=EVEN(2.5)",
+        "anchor":  "F1",
+        "entered":  "=EVEN(2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-208",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -4,
+                      "t":  "number"
+                  },
+        "formula":  "=EVEN(-2.5)",
+        "anchor":  "F1",
+        "entered":  "=EVEN(-2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-209",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=EVEN(3)",
+        "anchor":  "F1",
+        "entered":  "=EVEN(3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-210",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -4,
+                      "t":  "number"
+                  },
+        "formula":  "=EVEN(-3)",
+        "anchor":  "F1",
+        "entered":  "=EVEN(-3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-211",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=EVEN(0)",
+        "anchor":  "F1",
+        "entered":  "=EVEN(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-212",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ODD(2.5)",
+        "anchor":  "F1",
+        "entered":  "=ODD(2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-213",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=ODD(-2.5)",
+        "anchor":  "F1",
+        "entered":  "=ODD(-2.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-214",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=ODD(3)",
+        "anchor":  "F1",
+        "entered":  "=ODD(3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-215",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -3,
+                      "t":  "number"
+                  },
+        "formula":  "=ODD(-3)",
+        "anchor":  "F1",
+        "entered":  "=ODD(-3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-216",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ODD(0)",
+        "anchor":  "F1",
+        "entered":  "=ODD(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-217",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1010",
+                      "t":  "text"
+                  },
+        "formula":  "=DEC2BIN(10)",
+        "anchor":  "F1",
+        "entered":  "=DEC2BIN(10)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-218",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1111110110",
+                      "t":  "text"
+                  },
+        "formula":  "=DEC2BIN(-10)",
+        "anchor":  "F1",
+        "entered":  "=DEC2BIN(-10)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-219",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=DEC2BIN(512)",
+        "anchor":  "F1",
+        "entered":  "=DEC2BIN(512)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-220",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "FF",
+                      "t":  "text"
+                  },
+        "formula":  "=DEC2HEX(255)",
+        "anchor":  "F1",
+        "entered":  "=DEC2HEX(255)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-221",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "FFFFFFFFFF",
+                      "t":  "text"
+                  },
+        "formula":  "=DEC2HEX(-1)",
+        "anchor":  "F1",
+        "entered":  "=DEC2HEX(-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-222",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "10",
+                      "t":  "text"
+                  },
+        "formula":  "=DEC2OCT(8)",
+        "anchor":  "F1",
+        "entered":  "=DEC2OCT(8)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-223",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=BIN2DEC(\"1010\")",
+        "anchor":  "F1",
+        "entered":  "=BIN2DEC(\"1010\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-224",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  -1,
+                      "t":  "number"
+                  },
+        "formula":  "=BIN2DEC(\"1111111111\")",
+        "anchor":  "F1",
+        "entered":  "=BIN2DEC(\"1111111111\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-225",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  255,
+                      "t":  "number"
+                  },
+        "formula":  "=HEX2DEC(\"FF\")",
+        "anchor":  "F1",
+        "entered":  "=HEX2DEC(\"FF\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-226",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=HEX2DEC(\"FFFFFFFFFFFFFFFF\")",
+        "anchor":  "F1",
+        "entered":  "=HEX2DEC(\"FFFFFFFFFFFFFFFF\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-227",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=OCT2DEC(\"10\")",
+        "anchor":  "F1",
+        "entered":  "=OCT2DEC(\"10\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-228",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "FF",
+                      "t":  "text"
+                  },
+        "formula":  "=BASE(255,16)",
+        "anchor":  "F1",
+        "entered":  "=BASE(255,16)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-229",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "11111111",
+                      "t":  "text"
+                  },
+        "formula":  "=BASE(255,2)",
+        "anchor":  "F1",
+        "entered":  "=BASE(255,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-230",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  255,
+                      "t":  "number"
+                  },
+        "formula":  "=DECIMAL(\"FF\",16)",
+        "anchor":  "F1",
+        "entered":  "=DECIMAL(\"FF\",16)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-231",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "4+6i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMSUM(\"1+2i\",\"3+4i\")",
+        "anchor":  "F1",
+        "entered":  "=IMSUM(\"1+2i\",\"3+4i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-232",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-2-2i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMSUB(\"1+2i\",\"3+4i\")",
+        "anchor":  "F1",
+        "entered":  "=IMSUB(\"1+2i\",\"3+4i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-233",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=IMMULT(\"1+2i\",\"3+4i\")",
+        "anchor":  "F1",
+        "entered":  "=IMMULT(\"1+2i\",\"3+4i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-234",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.44+0.08i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMDIV(\"1+2i\",\"3+4i\")",
+        "anchor":  "F1",
+        "entered":  "=IMDIV(\"1+2i\",\"3+4i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-235",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=IMABS(\"3+4i\")",
+        "anchor":  "F1",
+        "entered":  "=IMABS(\"3+4i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-236",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.78539816339744828,
+                      "t":  "number"
+                  },
+        "formula":  "=IMARGUMENT(\"1+1i\")",
+        "anchor":  "F1",
+        "entered":  "=IMARGUMENT(\"1+1i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-237",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1-2i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMCONJUGATE(\"1+2i\")",
+        "anchor":  "F1",
+        "entered":  "=IMCONJUGATE(\"1+2i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-238",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=IMREAL(\"1+2i\")",
+        "anchor":  "F1",
+        "entered":  "=IMREAL(\"1+2i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-239",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=IMAGINARY(\"1+2i\")",
+        "anchor":  "F1",
+        "entered":  "=IMAGINARY(\"1+2i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-240",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "6.1257422745431E-17+i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMSQRT(\"-1\")",
+        "anchor":  "F1",
+        "entered":  "=IMSQRT(\"-1\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-241",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.22514845490862E-16+2i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMPOWER(\"1+1i\",2)",
+        "anchor":  "F1",
+        "entered":  "=IMPOWER(\"1+1i\",2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-242",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.46869393991589+2.28735528717884i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMEXP(\"1+1i\")",
+        "anchor":  "F1",
+        "entered":  "=IMEXP(\"1+1i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-243",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.346573590279973+0.785398163397448i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMLN(\"1+1i\")",
+        "anchor":  "F1",
+        "entered":  "=IMLN(\"1+1i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-244",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2",
+                      "t":  "text"
+                  },
+        "formula":  "=IMLOG10(\"100\")",
+        "anchor":  "F1",
+        "entered":  "=IMLOG10(\"100\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-245",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1.29845758141598+0.634963914784736i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMSIN(\"1+1i\")",
+        "anchor":  "F1",
+        "entered":  "=IMSIN(\"1+1i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-246",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "0.833730025131149-0.988897705762865i",
+                      "t":  "text"
+                  },
+        "formula":  "=IMCOS(\"1+1i\")",
+        "anchor":  "F1",
+        "entered":  "=IMCOS(\"1+1i\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-247",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=t:apple;B2=t:APPLE;B3=t:banana;B4=blank",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTIF(A1:A4,\"\u003e=2\")",
+        "anchor":  "F1",
+        "entered":  "=COUNTIF(A1:A4,\"\u003e=2\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-248",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=t:apple;B2=t:APPLE;B3=t:banana;B4=blank",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTIF(A1:A4,\"\u003c\u003e2\")",
+        "anchor":  "F1",
+        "entered":  "=COUNTIF(A1:A4,\"\u003c\u003e2\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-249",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=t:apple;B2=t:APPLE;B3=t:banana;B4=blank",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTIF(B1:B4,\"app*\")",
+        "anchor":  "F1",
+        "entered":  "=COUNTIF(B1:B4,\"app*\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-250",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=t:apple;B2=t:APPLE;B3=t:banana;B4=blank",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTIF(B1:B4,\"APPLE\")",
+        "anchor":  "F1",
+        "entered":  "=COUNTIF(B1:B4,\"APPLE\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-251",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=t:apple;B2=t:APPLE;B3=t:banana;B4=blank",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUMIFS(A1:A4,A1:A4,\"\u003e=2\",B1:B4,\"\u003c\u003ebanana\")",
+        "anchor":  "F1",
+        "entered":  "=SUMIFS(A1:A4,A1:A4,\"\u003e=2\",B1:B4,\"\u003c\u003ebanana\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-252",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=t:apple;B2=t:APPLE;B3=t:banana;B4=blank",
+        "value":  {
+                      "v":  2.5,
+                      "t":  "number"
+                  },
+        "formula":  "=AVERAGEIFS(A1:A4,A1:A4,\"\u003e1\",A1:A4,\"\u003c4\")",
+        "anchor":  "F1",
+        "entered":  "=AVERAGEIFS(A1:A4,A1:A4,\"\u003e1\",A1:A4,\"\u003c4\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m28-253",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=t:apple;B2=t:APPLE;B3=t:banana;B4=blank",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTIFS(A1:A4,\"\u003e1\",B1:B4,\"*a*\")",
+        "anchor":  "F1",
+        "entered":  "=COUNTIFS(A1:A4,\"\u003e1\",B1:B4,\"*a*\")"
+    }
+]

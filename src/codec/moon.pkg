@@ -1,5 +1,6 @@
 import {
   "moonbitlang/core/json" @json,
+  "moonbitlang/core/string" @string,
   "buguoshixc/mooncalc" @facade,
   "buguoshixc/mooncalc/src/value" @value,
   "buguoshixc/mooncalc/src/syntax" @syntax,

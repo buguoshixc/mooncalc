@@ -249,5 +249,6 @@ R1C1 的增量/explain 使用显式全量回退/`oversized` 披露；其余新�
 - **clock-tolerance**（通过、单列披露）：带 `clock` 标签的用例且数值**绝对差** ≤
   `--clock-tol`（默认 1e-6 天）。`now` 由生成器在同一重算中捕获，派生运算的尾差在容差内。
 - **financial-solver-tolerance**（通过、单列披露）：仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 标签，数值绝对差 ≤ 1e-8，用于 Excel 迭代财务求解器的实机精度；不放宽其他函数或容差外差异。
+- **complex-precision**（通过、单列披露）：仅 `IM*` 复数函数文本，实部与虚部绝对差均 ≤1e-12；用于近零分量的跨库尾差，不放宽普通文本或实数比较（ADR 0013）。
 - **numeric-tolerance**（失败）：相对差介于 1e-14 与 `--tol`（默认 1e-9）之间，单独归因。
 - 报告披露各桶计数与逐条失败（expected/actual）。

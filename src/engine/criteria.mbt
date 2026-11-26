@@ -140,6 +140,7 @@ fn criteria_match_typed(
         }
       }
       match cell {
+        Blank => crit.op == "<>"
         Text(s) => {
           let lt = @value.ascii_lower(s)
           let lp = @value.ascii_lower(t)

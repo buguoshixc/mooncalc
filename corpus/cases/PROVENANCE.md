@@ -723,3 +723,18 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m27_to_corpus.py` | `dea56ce31f5f21e0d25e91c1dbeacd65a4e016c432342f61558adc405466075d` |
 | `m27_lookup_date.json` | `9f2796a7d0017a74492683d2175f7260f36b63095fb84982fc79e9f32bac8a90` |
 | `m27_lookup_date.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M28 数学/工程/复数差分批（2026-11-26）
+
+- 253 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+- `IMPOWER("1+1i",2)` 的近零实部尾差按 ADR 0013 单列 `complex-precision`，不混入 match。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m28_math_diff.tsv` | `066b73ec852c6ee0cf093b544543bca6fd36d051f2ab7501de37fd3b3bfd2a6c` |
+| `m28_math_diff.results.json` | `4b923e2398f2fc9e60515ae47a9ca78f25af659d11ca64f143b766304dda26c4` |
+| `m28_math_diff.results.json.meta.json` | `fdfbcd473858faaf4f39c23bb909f2e3e059c75c9b77a78d5b4967ae8bee6b26` |
+| `m28_to_corpus.py` | `916583be055459755866bb30e417663b7684b3c8842b496c4a1bf789b78abbea` |
+| `m28_math_diff.json` | `8429d755842eec7f270ee171675c86166dcb9046801be1cb2b70658ff8570335` |
+| `m28_math_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/adr/0013-complex-precision-bucket.md` | `56e0a29f22a67abfecab346ff415a028edd5c7b8a798c2c964ea26c388856081` |

@@ -57,6 +57,7 @@ fn bump(m : Map[String, (Int, Int)], key : String, passed : Bool) -> Unit {
 // artefact (15-digit round-trip), not a behavioural difference.
 let excel_precision_tol : Double = 1.0e-14
 let financial_solver_tol : Double = 1.0e-8
+let complex_precision_tol : Double = 1.0e-12
 
 fn financial_solver_case(tags : Array[String]) -> Bool {
   for tag in tags {
@@ -79,6 +80,65 @@ fn rel_diff(a : Double, b : Double) -> Double {
   let ab = b.abs()
   let scale = if aa > ab { aa } else { ab }
   if scale == 0.0 { 0.0 } else { (a - b).abs() / scale }
+}
+
+fn parse_double_opt(s : String) -> Double? {
+  let d = @string.parse_double(s[:]) catch { _ => return None }
+  Some(d)
+}
+
+fn parse_complex_text(s : String) -> (Double, Double)? {
+  let chars = Array::from_iter(s.trim().iter())
+  if chars.length() == 0 {
+    return None
+  }
+  let mut end = chars.length()
+  let last = chars[end - 1]
+  if last == 'i' || last == 'j' {
+    end -= 1
+  }
+  if end == 0 {
+    return None
+  }
+  let mut split = -1
+  for i in 1..<end {
+    if (chars[i] == '+' || chars[i] == '-') && chars[i - 1] != 'e' && chars[i - 1] != 'E' {
+      split = i
+    }
+  }
+  if split >= 0 {
+    let re_text = String::from_array(chars[:split])
+    let im_text = String::from_array(chars[split:end])
+    let re = match parse_double_opt(re_text) {
+      Some(d) => d
+      None => return None
+    }
+    let im = match parse_double_opt(im_text) {
+      Some(d) => d
+      None => return None
+    }
+    Some((re, im))
+  } else {
+    let text = String::from_array(chars[:end])
+    match parse_double_opt(text) {
+      Some(d) => Some((d, 0.0))
+      None => {
+        let im = match parse_double_opt(text) {
+          Some(d) => d
+          None => return None
+        }
+        Some((0.0, im))
+      }
+    }
+  }
+}
+
+fn complex_text_close(a : String, b : String) -> Bool {
+  match (parse_complex_text(a), parse_complex_text(b)) {
+    (Some((ar, ai)), Some((br, bi))) =>
+      (ar - br).abs() <= complex_precision_tol && (ai - bi).abs() <= complex_precision_tol
+    _ => false
+  }
 }
 
 fn optional_double_json(v : Double?) -> Json {
@@ -198,7 +258,8 @@ fn compare_scalar(
   tol : Double,
   clock_tol : Double,
   is_clock : Bool,
-  financial_solver : Bool
+  financial_solver : Bool,
+  complex_precision : Bool
 ) -> (Bool, String, String) {
   match (expected, actual) {
     (Num(a), Num(b)) =>
@@ -231,6 +292,12 @@ fn compare_scalar(
           true,
           "surrogate-representation",
           "lone surrogate serialized as U+FFFD by the VBA answer key",
+        )
+      } else if complex_precision && complex_text_close(a, b) {
+        (
+          true,
+          "complex-precision",
+          "within absolute complex-component tolerance 1e-12",
         )
       } else {
         (false, "value-mismatch", "")
@@ -330,6 +397,7 @@ fn compare_actual(
     None => ()
   }
   let financial_solver = financial_solver_case(rec.tags)
+  let complex_precision = @value.ascii_upper(rec.formula).trim().to_string().has_prefix("=IM")
   let (passed, bucket, detail) = match (rec.expected, actual) {
     (Range(e), Range(a)) => {
       if e.rows != a.rows || e.cols != a.cols {
@@ -347,6 +415,7 @@ fn compare_actual(
         for i in 0..<e.cells.length() {
           let (p, b, d) = compare_scalar(
             e.cells[i], a.cells[i], tol, clock_tol, is_clock, financial_solver,
+            complex_precision,
           )
           if !p {
             ok = false
@@ -363,6 +432,7 @@ fn compare_actual(
     }
     _ => compare_scalar(
       rec.expected, actual, tol, clock_tol, is_clock, financial_solver,
+      complex_precision,
     )
   }
   { ..base, passed, bucket, actual: value_to_json(actual), detail }

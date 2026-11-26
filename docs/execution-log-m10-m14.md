@@ -483,3 +483,13 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M27 **94/94**；全量 **12,795/12,795**（11,866 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **327/327** native + wasm-gc。
+
+## 2026-11-26 M28：数学/工程/复数差分
+
+- 新增 253 条探针，覆盖负位舍入、取整符号、MROUND、进制转换、复数运算与条件聚合。
+- 修复 `MROUND(0,-1)=0`；非空文本的 `<>x` 条件现在包含空白格。`IMPOWER` 的近零实部
+  跨库尾差按 ADR 0013 使用 `complex-precision` 绝对分量桶，仅限 `IM*` 文本。
+- 验证：M28 **253/253**（252 match＋1 complex-precision）；全量 **13,048/13,048**
+  （12,118 match + 839 excel-precision + 48 financial-solver-tolerance +
+  38 random-property + 3 clock-tolerance + 1 surrogate-representation +
+  1 complex-precision）；门禁 **328/328** native + wasm-gc。

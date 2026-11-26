@@ -989,7 +989,7 @@ fn fn_mround(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(d) => d
     Err(e) => return Value::Err(e)
   }
-  if m == 0.0 {
+  if m == 0.0 || x == 0.0 {
     return Value::Num(0.0)
   }
   if (x < 0.0) != (m < 0.0) {
