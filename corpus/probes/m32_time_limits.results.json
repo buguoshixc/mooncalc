@@ -1,0 +1,254 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.29166666666674246,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(32767,0,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(32767,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(32768,0,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(32768,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.75486111111111143,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,32767,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,32767,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(0,32768,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,32768,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.3792476851851852,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,0,32767)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,32767)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(0,0,32768)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,32768)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  23,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.99999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.99999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  23,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.9999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.9999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  23,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(1.99999)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(1.99999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(1.9999)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(1.9999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(1.99999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(1.99999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  51,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(1.9999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(1.9999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(1.999999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(1.999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  23,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(0.99999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(0.99999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  23,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(0.9999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(0.9999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(0.99999)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(0.99999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-time-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(0.99999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(0.99999)"
+    }
+]

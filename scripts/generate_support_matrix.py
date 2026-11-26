@@ -43,6 +43,11 @@ NOTES = {
     "KURT": "样本标准差四次矩与 Excel 运算顺序一致",
     "TREND": "known_x 可为标量或区域",
     "BINOM.INV": "返回累积概率达到 alpha 的最小 k",
+    "TIME": "每个分量上限 32767；按总秒数取模",
+    "TIMEVALUE": "允许超限时分秒并按日取模",
+    "HOUR": "按最近秒归一化后取小时",
+    "MINUTE": "按最近秒归一化后取分钟",
+    "SECOND": "按最近秒归一化；半秒并列向下",
     "TINV": "44 条实机澄清键；与 T.INV.2T 尾部一致",
     "WEBSERVICE": "宿主 URL→文本注入；未命中按实机 `#VALUE!`",
     "GETPIVOTDATA": "宿主透视缓存注入；普通网格与活透视证据合并",
@@ -117,7 +122,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 13410
+    assert report["total"] == report["passed"] == 13530
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -133,7 +138,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M31 统计函数差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M32 日期/时间差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -182,7 +187,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **330/330**"
+        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **331/331**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -202,7 +207,8 @@ def main():
         "M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；"
         "M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；"
         "M30 逻辑/信息/数据库 155 条有效差分全过；"
-        "M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV。"
+        "M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；"
+        "M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

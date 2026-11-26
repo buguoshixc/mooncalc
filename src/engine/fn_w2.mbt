@@ -1481,6 +1481,9 @@ fn fn_time(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let hours = h.trunc()
   let minutes = m.trunc()
   let seconds = s.trunc()
+  if hours > 32767.0 || minutes > 32767.0 || seconds > 32767.0 {
+    return Value::Err(XlError::Num)
+  }
   let total_seconds = hours * 3600.0 + minutes * 60.0 + seconds
   if total_seconds > 2147483647.0 {
     return Value::Err(XlError::Num)

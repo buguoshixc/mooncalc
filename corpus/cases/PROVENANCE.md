@@ -789,3 +789,26 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m31_to_corpus.py` | `77fd57e83a12cf0049e0a98d054cbeadfbe0d45ec405371e303e30f6c5fe521e` |
 | `m31_stat_diff.json` | `4693c98de450c0b11b473d4a995f4c5deda79ca260e0914ae620477cbf2598b6` |
 | `m31_stat_diff.skipped.txt` | `32de6030053c66d6f77a24186701cdbda31a9a2e86543ab6ffadd94ba7202a1a` |
+
+### M32 日期/时间差分批（2026-11-26）
+
+- 三批探针共 120 条全部转答案键；meta 均为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m32_date_diff.tsv` | `da2555c3e1bdd0b316efbd38294457e2cdf68a45898e0dd76f35fe0976edf42d` |
+| `m32_date_diff.results.json` | `37d1cd1fa02d21eebce61cb3439626fc4b30232e5167af965d89a0aef577f7b3` |
+| `m32_date_diff.results.json.meta.json` | `09b4dc0b2bf336fe81b8056e7341d89f1f09c8aa147d21870386489efe8e3033` |
+| `m32_time_review.tsv` | `ab306b37d98886ea3d325db15c86d5f365078fe86a63828037644006f00b3e21` |
+| `m32_time_review.results.json` | `d0cc5ae6547acd85fb4ca33e3b29deb7814a87ced7de6272b42a85314b7eaed9` |
+| `m32_time_review.results.json.meta.json` | `476946858cd0d6bf87de888bdb2253b34c0505592d4e23e0ed210e78fd58d2e8` |
+| `m32_time_limits.tsv` | `32ce1dae1e77d59d958b3c0e5d40262717a7d012dad636443b4462b0cff9cb93` |
+| `m32_time_limits.results.json` | `69d4cbcce69669c2dd643626933af40c1de61fef696a11a44dc06b4e53f3f69e` |
+| `m32_time_limits.results.json.meta.json` | `1b50b254bcae72dd107069fb496225dd48ee4b063e825f4ba895c41027f80569` |
+| `m32_to_corpus.py` | `0ea9644f13777b57043ed7ce37a1945ce0ebde1e19cbabb3e8eda35591c09d36` |
+| `m32_date_diff.json` | `4f3fbddd1bcf0b2356e4a983155d1930178e89a389cfeeecf056293c712af4ab` |
+| `m32_date_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m32_time_review.json` | `f50aa7f1e924bbfff910537463335d0363c3fd1e2e0397ab63019558ce2236a7` |
+| `m32_time_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m32_time_limits.json` | `0ed03b42c3037095eb99a64e171600ec73dbcc933c4f1ea2ab9576c32a1acd42` |
+| `m32_time_limits.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

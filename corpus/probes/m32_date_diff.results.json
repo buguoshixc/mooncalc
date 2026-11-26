@@ -1,0 +1,1010 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(0,1,1)",
+        "anchor":  "F1",
+        "entered":  "=DATE(0,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  693962,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1899,12,31)",
+        "anchor":  "F1",
+        "entered":  "=DATE(1899,12,31)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1900,1,1)",
+        "anchor":  "F1",
+        "entered":  "=DATE(1900,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  60,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1900,2,29)",
+        "anchor":  "F1",
+        "entered":  "=DATE(1900,2,29)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  60,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(1900,3,0)",
+        "anchor":  "F1",
+        "entered":  "=DATE(1900,3,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2024,2,29)",
+        "anchor":  "F1",
+        "entered":  "=DATE(2024,2,29)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45658,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2024,13,1)",
+        "anchor":  "F1",
+        "entered":  "=DATE(2024,13,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45291,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(2024,1,0)",
+        "anchor":  "F1",
+        "entered":  "=DATE(2024,1,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2958465,
+                      "t":  "number"
+                  },
+        "formula":  "=DATE(9999,12,31)",
+        "anchor":  "F1",
+        "entered":  "=DATE(9999,12,31)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=DATE(10000,1,1)",
+        "anchor":  "F1",
+        "entered":  "=DATE(10000,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=EDATE(DATE(2024,1,31),1)",
+        "anchor":  "F1",
+        "entered":  "=EDATE(DATE(2024,1,31),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45716,
+                      "t":  "number"
+                  },
+        "formula":  "=EDATE(DATE(2024,2,29),12)",
+        "anchor":  "F1",
+        "entered":  "=EDATE(DATE(2024,2,29),12)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=EDATE(DATE(2024,3,31),-1)",
+        "anchor":  "F1",
+        "entered":  "=EDATE(DATE(2024,3,31),-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=EOMONTH(DATE(2024,2,1),0)",
+        "anchor":  "F1",
+        "entered":  "=EOMONTH(DATE(2024,2,1),0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  59,
+                      "t":  "number"
+                  },
+        "formula":  "=EOMONTH(DATE(1900,2,1),0)",
+        "anchor":  "F1",
+        "entered":  "=EOMONTH(DATE(1900,2,1),0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"Y\")",
+        "anchor":  "F1",
+        "entered":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"Y\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"YM\")",
+        "anchor":  "F1",
+        "entered":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"YM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  14,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"MD\")",
+        "anchor":  "F1",
+        "entered":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"MD\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"X\")",
+        "anchor":  "F1",
+        "entered":  "=DATEDIF(DATE(2024,1,1),DATE(2025,3,15),\"X\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),1)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-021",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),2)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-022",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),3)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-023",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),11)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),11)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-024",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),12)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),12)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-025",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),13)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),13)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-026",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),14)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),14)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-027",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),15)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),15)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-028",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),16)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),16)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-029",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKDAY(DATE(2024,2,29),17)",
+        "anchor":  "F1",
+        "entered":  "=WEEKDAY(DATE(2024,2,29),17)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-030",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),1)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-031",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),2)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-032",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),11)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),11)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-033",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),12)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),12)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-034",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),13)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),13)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-035",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),14)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),14)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-036",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),15)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),15)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-037",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),16)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),16)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-038",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),17)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),17)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-039",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=WEEKNUM(DATE(2024,2,29),21)",
+        "anchor":  "F1",
+        "entered":  "=WEEKNUM(DATE(2024,2,29),21)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-040",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  53,
+                      "t":  "number"
+                  },
+        "formula":  "=ISOWEEKNUM(DATE(2021,1,1))",
+        "anchor":  "F1",
+        "entered":  "=ISOWEEKNUM(DATE(2021,1,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-041",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ISOWEEKNUM(DATE(2021,1,4))",
+        "anchor":  "F1",
+        "entered":  "=ISOWEEKNUM(DATE(2021,1,4))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-042",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=ISOWEEKNUM(DATE(2024,12,30))",
+        "anchor":  "F1",
+        "entered":  "=ISOWEEKNUM(DATE(2024,12,30))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-043",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.16111111111111112,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),0)",
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-044",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.16120218579234974,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),1)",
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-045",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.16388888888888889,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),2)",
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-046",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.16164383561643836,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),3)",
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-047",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.16111111111111112,
+                      "t":  "number"
+                  },
+        "formula":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),4)",
+        "anchor":  "F1",
+        "entered":  "=YEARFRAC(DATE(2024,1,1),DATE(2024,2,29),4)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-048",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=WORKDAY(DATE(2024,2,28),1)",
+        "anchor":  "F1",
+        "entered":  "=WORKDAY(DATE(2024,2,28),1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-049",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=WORKDAY.INTL(DATE(2024,2,28),1,1)",
+        "anchor":  "F1",
+        "entered":  "=WORKDAY.INTL(DATE(2024,2,28),1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-050",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=WORKDAY.INTL(DATE(2024,2,28),1,11)",
+        "anchor":  "F1",
+        "entered":  "=WORKDAY.INTL(DATE(2024,2,28),1,11)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-051",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=NETWORKDAYS(DATE(2024,2,26),DATE(2024,3,1))",
+        "anchor":  "F1",
+        "entered":  "=NETWORKDAYS(DATE(2024,2,26),DATE(2024,3,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-052",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=NETWORKDAYS.INTL(DATE(2024,2,26),DATE(2024,3,1),11)",
+        "anchor":  "F1",
+        "entered":  "=NETWORKDAYS.INTL(DATE(2024,2,26),DATE(2024,3,1),11)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-053",
+        "hasSpill":  false,
+        "setup":  "A1=n:45292;A2=n:45293",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=WORKDAY(DATE(2024,2,28),1,A1:A2)",
+        "anchor":  "F1",
+        "entered":  "=WORKDAY(DATE(2024,2,28),1,A1:A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-054",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,0,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-055",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.999988425925926,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(23,59,59)",
+        "anchor":  "F1",
+        "entered":  "=TIME(23,59,59)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-056",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(24,0,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(24,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-057",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.043090277777777776,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(1.9,2.9,3.9)",
+        "anchor":  "F1",
+        "entered":  "=TIME(1.9,2.9,3.9)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-058",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(-1,0,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(-1,0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-059",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(0,0,86400)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,86400)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-060",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  18,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(0.75)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(0.75)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-061",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(0.75)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(0.75)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-062",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(0.75)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(0.75)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-063",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.999999999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-064",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(1.999999999)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(1.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-065",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(1.999999999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(1.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-066",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024年2月29日\")",
+        "anchor":  "F1",
+        "entered":  "=DATEVALUE(\"2024年2月29日\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-067",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024-02-29\")",
+        "anchor":  "F1",
+        "entered":  "=DATEVALUE(\"2024-02-29\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-068",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  45351,
+                      "t":  "number"
+                  },
+        "formula":  "=DATEVALUE(\"2024/02/29\")",
+        "anchor":  "F1",
+        "entered":  "=DATEVALUE(\"2024/02/29\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-069",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=DATEVALUE(\"2024-02-30\")",
+        "anchor":  "F1",
+        "entered":  "=DATEVALUE(\"2024-02-30\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-070",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.52425925925925931,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"12:34:56\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"12:34:56\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-071",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.52425925925925931,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"12:34:56 PM\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"12:34:56 PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-072",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.041666666666666741,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"25:00:00\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"25:00:00\")"
+    }
+]

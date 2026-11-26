@@ -520,3 +520,12 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M31 **67/67**；全量 **13,410/13,410**（12,470 match + 849 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation + 1 complex-precision）；门禁 **330/330** native + wasm-gc。
+
+## 2026-11-26 M32：日期/时间差分
+
+- 新增 120 条答案键，覆盖 DATE/EDATE/EOMONTH、周类型、YEARFRAC、工作日与时间边界。
+- 修复 TIME 分量上限 32767、TIMEVALUE 超限时分秒与多日取模；HOUR/MINUTE/SECOND
+  统一按最近秒归一化，半秒并列向下，保留既有 SECOND 答案键。
+- 验证：M32 **120/120**；全量 **13,530/13,530**（12,590 match + 849 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation + 1 complex-precision）；门禁 **331/331** native + wasm-gc。

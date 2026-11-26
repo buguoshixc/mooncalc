@@ -610,14 +610,11 @@ fn w4_time_text_system(
   if am && hh == 12.0 {
     hh = 0.0
   }
-  if hh < 0.0 || hh > 24.0 || m < 0.0 || m >= 60.0 || sec < 0.0 || sec >= 60.0 {
-    return None
-  }
-  if hh == 24.0 && (m != 0.0 || sec != 0.0) {
+  if hh < 0.0 || m < 0.0 || sec < 0.0 {
     return None
   }
   let frac = (hh * 3600.0 + m.trunc() * 60.0 + sec) / 86400.0
-  let frac = if frac >= 1.0 { frac - 1.0 } else { frac }
+  let frac = frac - frac.floor()
   if with_date && date_serial > 0 {
     Some(date_serial.to_double() + frac - date_serial.to_double())
   } else {
@@ -696,16 +693,17 @@ fn w4_clock_part(v : Value, part : Int32) -> Value {
     Err(e) => return Value::Err(e)
   }
   let frac = d - d.floor()
+  let raw_seconds = frac * 86400.0
+  let whole_seconds = (raw_seconds + 1.0e-7).floor().to_int()
+  let fraction = raw_seconds - whole_seconds.to_double()
+  let rounded = if fraction > 0.5000001 { whole_seconds + 1 } else { whole_seconds }
+  let seconds = w4_mod(rounded, 86400)
   let n = if part == 0 {
-    (frac * 24.0).floor().to_int()
+    seconds / 3600
   } else if part == 1 {
-    (frac * 1440.0).floor().to_int() % 60
+    seconds % 3600 / 60
   } else {
-    let seconds = frac * 86400.0
-    let whole = (seconds + 1.0e-7).floor().to_int()
-    let fraction = seconds - whole.to_double()
-    let rounded = if fraction > 0.5 { whole + 1 } else { whole }
-    w4_mod(rounded, 60)
+    seconds % 60
   }
   Value::Num(n.to_double())
 }

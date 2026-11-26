@@ -1,0 +1,422 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.00068287037037037036,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,0,59)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,59)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.00069444444444444447,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,0,60)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,60)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.041655092592592591,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,0,3599)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,3599)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.041666666666666664,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,0,3600)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,3600)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(0,0,86399)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,86399)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIME(0,0,86400)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,0,86400)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.041666666666666664,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,60,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,60,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(0,1440,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(0,1440,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=TIME(23,60,0)",
+        "anchor":  "F1",
+        "entered":  "=TIME(23,60,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"24:00:00\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"24:00:00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.041666666666666741,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"25:00:00\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"25:00:00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.020833333333333481,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"48:30:00\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"48:30:00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.54166666666666663,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"12:60:00\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"12:60:00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.50069444444444444,
+                      "t":  "number"
+                  },
+        "formula":  "=TIMEVALUE(\"12:00:60\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"12:00:60\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TIMEVALUE(\"-1:00:00\")",
+        "anchor":  "F1",
+        "entered":  "=TIMEVALUE(\"-1:00:00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.999999999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.99999999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.99999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.9999999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.9999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.999999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(1.999999999)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(1.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-021",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(1.999999999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(1.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-022",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(0.999999999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(0.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-023",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(0.999999999)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(0.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-024",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(0.999999999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(0.999999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-025",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(1.0000000001)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(1.0000000001)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-026",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(1.0000000001)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(1.0000000001)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-027",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(1.0000000001)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(1.0000000001)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-028",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HOUR(0.9999999)",
+        "anchor":  "F1",
+        "entered":  "=HOUR(0.9999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-029",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MINUTE(0.9999999)",
+        "anchor":  "F1",
+        "entered":  "=MINUTE(0.9999999)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m32-review-030",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SECOND(0.9999999)",
+        "anchor":  "F1",
+        "entered":  "=SECOND(0.9999999)"
+    }
+]

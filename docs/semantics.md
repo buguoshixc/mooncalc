@@ -242,6 +242,8 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 - **文本日期**：`YEAR/MONTH/DAY` 等数值参数走 to_number，因此接受 ISO 日期文本（`YEAR("2026-11-14")=2026`）与 zh-CN `YYYY年M月D日`（`DATEVALUE("2024年2月29日")=45351`）；日期文本必须能按当前纪元历往返（1900 下 `"1900-02-29"` 接受，`"2026-02-30"` → `#VALUE!`）。
 - 负 serial / ≥2958466 → `#NUM!`。
 - **时钟注入契约**：`EvalOptions { now : Double? }`（序列日含小数）。TODAY=INT(now)、NOW=now；**未注入 → `#NUM!`**（核心不读系统时钟，CLI `--now` 在壳层转换 ISO/serial）。
+- **TIME/TIMEVALUE（M32）**：TIME 每个分量上限 32767，按总秒数取模；TIMEVALUE 允许超限小时/分/秒并归一化到一天内（`25:00:00→1/24`、`48:30:00→0.5/24`）。
+- **HOUR/MINUTE/SECOND**：先按最近秒归一化，半秒并列向下，再取时/分/秒；因此 `HOUR(1.999999)=0`，`SECOND(TIME(13,45,59)+0.5/86400)=59`。
 
 ## TEXT 子集（src/engine/text_format.mbt，M6 加深并由 Excel 2024 裁定）
 
