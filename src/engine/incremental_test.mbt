@@ -232,3 +232,56 @@ test "incremental fuzz: error-free fast path (200 rounds)" {
     "=C1+D1", "=A1", "=ROUND(A1,2)", "=MEDIAN(A1:D4)",
   ])
 }
+
+///|
+test "incremental fuzz: 3d names external and r1c1 shapes (100 rounds)" {
+  let mut s = 0x3D11E7E5U
+  for _ in 0..<100 {
+    let g = @engine.new_grid()
+    g.sheet_order = ["ZETA", "ALPHA", "MID"]
+    g.names["S1!LOCAL"] = "ZETA!$A$1"
+    for key in ["ZETA!A1", "ALPHA!A1", "MID!A1", "[BOOK.XLSX]DATA!A1"] {
+      s = xorshift(s)
+      g.cells[key] = lit((s % 1000U).reinterpret_as_int().to_double())
+    }
+    g.cells["F1"] = f("=SUM(ZETA:MID!A1)")
+    g.cells["F2"] = f("=[Book.xlsx]Data!A1")
+    g.cells["F3"] = f("=F1+F2")
+    g.cells["S1!F1"] = f("=S1!Local")
+    let (state, init) = recalc_init(g, { now: None, })
+    assert_recalc_eq(init, recalc(g, { now: None, }))
+    let changed = ["ZETA!A1", "ALPHA!A1", "[BOOK.XLSX]DATA!A1"]
+    for key in changed {
+      s = xorshift(s)
+      g.cells[key] = lit((s % 1000U).reinterpret_as_int().to_double())
+    }
+    let (out, report) = @engine.recalc_update_report(
+      state, g, changed, { now: None, },
+    )
+    assert_false(report.full_fallback)
+    assert_recalc_eq(out, recalc(g, { now: None, }))
+
+    let r = @engine.new_grid()
+    r.reference_style = "r1c1"
+    for key in ["A1", "B1", "C1", "A2", "B2", "C2", "A3", "B3", "C3"] {
+      s = xorshift(s)
+      r.cells[key] = lit((s % 100U).reinterpret_as_int().to_double())
+    }
+    r.cells["F5"] = f("=SUM(R1C1:R3C3)")
+    r.cells["F6"] = f("=R[1]C[1]")
+    r.cells["F7"] = f("=SUM(R1)")
+    r.cells["F8"] = f("=SUM(C1)")
+    let (rstate, rinit) = recalc_init(r, { now: None, })
+    assert_recalc_eq(rinit, recalc(r, { now: None, }))
+    let rchanged = ["A1", "B2", "C3"]
+    for key in rchanged {
+      s = xorshift(s)
+      r.cells[key] = lit((s % 100U).reinterpret_as_int().to_double())
+    }
+    let (rout, rreport) = @engine.recalc_update_report(
+      rstate, r, rchanged, { now: None, },
+    )
+    assert_true(rreport.full_fallback)
+    assert_recalc_eq(rout, recalc(r, { now: None, }))
+  }
+}

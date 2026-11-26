@@ -623,6 +623,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **303/303**（native + wasm-gc）。
+- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **304/304**（native + wasm-gc）。
 - 权威语料 **9,598/9,598（100%）**：match 8669 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。
 - M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口。旧 11 个答案键文件保持字节冻结。

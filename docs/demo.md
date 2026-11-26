@@ -10,7 +10,7 @@ bash scripts/run-bench.sh    # 权威语料跑分（默认 corpus/cases）
 node scripts/smoke.mjs       # headless Chromium 冒烟（39 断言）
 ```
 
-预期：`ALL CHECKS PASS`（303 项单测，native + wasm-gc）；`9598/9598 passed (100%)`（真实 Excel 语料，32 个 JSON 文件）；`SMOKE PASS`。
+预期：`ALL CHECKS PASS`（304 项单测，native + wasm-gc）；`9598/9598 passed (100%)`（真实 Excel 语料，32 个 JSON 文件）；`SMOKE PASS`。
 
 ## 1. CLI：互引 + 错误 + 循环的网格
 

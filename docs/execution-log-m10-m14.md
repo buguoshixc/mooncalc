@@ -265,4 +265,57 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
   8,669 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property +
   3 clock-tolerance + 1 surrogate-representation。
 - 验证：`audit-corpus.py` coverage_gaps 为空；目录×registry×矩阵 509 个名字精确相等；
-  全量 100%、门禁 303/303。
+  全量 100%、门禁 303/303（F5 时点；F6 新增参考形态 fuzz 后为 304/304）。
+
+## R2–R8 检查点台账（2026-11-25 最终复核）
+
+| 检查点 | 范围 | 结果 | 提交 |
+| --- | --- | --- | --- |
+| R2 | W3 数学/工程 390、W6 数据库/兼容 51 失败 | 逐键修复，W3 2,614/2,614、W6 766/766 | `658176c`（历史 WIP 保全提交） |
+| R3 | TINV 分母、3 条瞬态键、PHONETIC/RANDBETWEEN/dynamic/refs 证据卫生 | TINV 44 键、瞬态键移出、dynamic 135 键、refs 回收 | `658176c` |
+| R4 | 14 个宿主依赖候选复审 | WEBSERVICE/GETPIVOTDATA 改注入实现；12 项书面降级，32 条稳定离线键 | `658176c` |
+| R5 | 5 条历史 refs 排除项 | 重探针全部回收，旧 refs/excluded 字节冻结 | `658176c` |
+| R6 / F5 | M10 函数广度与对外账目 | 509 注册＝497 已实现＋12 降级；矩阵/目录/registry 一致 | `3ad5e9a` |
+| R7 / F2–F3 | M13 1904/locale/Unicode/迭代易失 | date1904 35、locale 29、非 BMP 21、迭代易失 20 全过 | `9326415`、`47c7a95` |
+| R8 / F6 | M14 全量复核 | 9,598/9,598、304/304、demo/smoke/fuzz/SHA 全绿 | 本次最终提交 |
+
+R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实；本轮 F1–F6 已拆成独立小提交，
+后续不再重复“一锅烩”。执行日志保留历史，不用新提交倒写旧历史。
+
+## 最终报告（M14 收口）
+
+- **函数**：官方候选 520；钉死版本注册 509＝497 已实现＋12 书面降级；未注册 11。
+- **答案键**：9,598 条，9,598/9,598（100%）；旧 11 个 cases 文件字节冻结。
+- **桶计数**：match 8,669；excel-precision 839；financial-solver-tolerance 48；
+  random-property 38；clock-tolerance 3；surrogate-representation 1。
+- **门禁**：`bash scripts/check.sh` 全绿，native + wasm-gc 共 304/304，零 IO 守卫通过。
+- **端到端**：xlsx-demo 65/65；array-demo 56/56；headless smoke 39 项全过。
+- **增量等价 fuzz**：原 300 轮 mixed＋200 轮 fast-path；新增 100 轮参考形态
+  （每轮同时验证 3D/作用域名称/外部簿与 R1C1 全量回退），全部与全量重算逐字段一致。
+- **证据**：PROVENANCE 新登记 20 个文件 SHA-256 实测匹配；`audit-corpus.py`
+  meta 指纹无错误、coverage_gaps 为空；目录×registry×矩阵 509 个名字精确相等。
+- **降级清单**：CALL、REGISTER.ID、CUBEKPIMEMBER、CUBEMEMBER、CUBEMEMBERPROPERTY、
+  CUBERANKEDMEMBER、CUBESET、CUBESETCOUNT、CUBEVALUE、RTD、IMAGE、STOCKHISTORY。
+  WEBSERVICE/GETPIVOTDATA 是宿主注入实现，不计入降级。
+- **未注册 11 项**：DETECTLANGUAGE、EUROCONVERT、GROUPBY、JIS、PERCENTOF、PIVOTBY、
+  REGEXEXTRACT、REGEXREPLACE、REGEXTEST、TRANSLATE、TRIMRANGE；实机 `=NAME()` 已裁定。
+
+### 审计发现 × 修复提交
+
+| 审计发现 | 修复/收口提交 |
+| --- | --- |
+| W4 89 失败＋2 单测：摊还时序、布尔 pv、per/负利率、债券 schedule、TIME、求解器 | `e7503ef` |
+| date1904 27 失败 | `9326415` |
+| zh-CN DATEVALUE 1 失败与语义披露 | `47c7a95` |
+| PROVENANCE 漏登 11 文件与 v5/v5.1 字节歧义 | `4bb4bb9` |
+| 对外 69/1,812/100% 旧账与 catalog 422 项未翻 | `3ad5e9a` |
+| R2–R5 历史数值/证据/降级/refs 缺口 | `658176c` |
+| M14 参考形态 fuzz、最终数字与日志 | 本次最终提交 |
+
+### 更正记录：摊还族“假绿”误判已证伪
+
+`IPMT(rate, per, nper, pv)` 的真实参数顺序是 rate→per→nper→pv；
+`=IPMT(0.05/12,360,200000,1)` 的极小负值与 `=IPMT(0.05/12,1,360,200000)` 的
+-833.33 均由现有答案键和实机探针支持。答案键可信，未重生成 W4 键；修复的是引擎边界、
+期初时序、schedule 与迭代精度。TIMEVALUE 的 `ds+frac-ds` 同样按实机舍入尾差保留，
+不以数学恒等式覆盖 Excel 行为。

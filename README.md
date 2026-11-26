@@ -27,7 +27,7 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
 
-# 全量验证：双目标构建 + 303 项单测 + 零 IO 守卫
+# 全量验证：双目标构建 + 304 项单测 + 零 IO 守卫
 bash scripts/check.sh
 
 # CLI：求值一个含引用链/错误传播/循环引用的网格
@@ -120,7 +120,7 @@ fn main {
 
 | 层 | 数字 | 性质 |
 |---|---|---|
-| 单元/快照测试 | 303/303（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数/引用完整性/1904/财务边界） |
+| 单元/快照测试 | 304/304（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数/引用完整性/1904/财务边界） |
 | 过渡语料 bench | 34/34（100%） | source: manual，**非权威**，仅证明流程 |
 | 用例规格 | 旧 1,277 条 + M9 238 + spill 25 + SEQUENCE 75 + M12 140 + M11 82 + M10–M14 各新批 | 权威答案键 9,598 条；拒录/排除逐条保留在对应 `*.skipped.txt` 与 PROVENANCE |
 | **真实 Excel 语料** | **9,598/9,598（100%）** | 8,669 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation，0 条未归因失败，见 `corpus/reports/real.json` |
@@ -204,7 +204,7 @@ WEBSERVICE/GETPIVOTDATA 为宿主注入实现。逐函数状态与用例数：[d
 - [x] M11（2026-11-24）：3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in 与省略实参通用语法；82 条探针转 81 条答案键；全量 1,812/1,812、`moon test` 202/202
 - [x] M10（2026-11-25）：440 个新增函数收口；509 注册＝497 已实现＋12 书面降级，目录/registry/矩阵一致
 - [x] M13（2026-11-25）：1904 双纪元、zh-CN 日期解析、非 BMP 大小写、迭代×易失边界收口
-- [x] M14（2026-11-25）：全量 9,598/9,598、门禁 303/303、证据 SHA 与对外账目收口
+- [x] M14（2026-11-25）：全量 9,598/9,598、门禁 304/304、证据 SHA 与对外账目收口
 
 ## 语料生成（用户侧动作）
 
