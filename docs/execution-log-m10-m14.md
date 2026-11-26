@@ -464,3 +464,12 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M25 **300/300**；全量 **12,401/12,401**（11,472 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **326/326** native + wasm-gc。
+
+## 2026-11-26 M26：标量语义差分
+
+- 新增 300 条标量探针，覆盖空白/文本型数字/布尔/错误参与算术、比较、拼接，混合区域
+  聚合与 IF/IFERROR/N/T/VALUE/IS*/TYPE/AND/OR 惰性求值，首轮 300/300。
+- 本批未修改引擎；作为跨函数类型强制与错误传播的独立回归证据入库。
+- 验证：M26 **300/300**；全量 **12,701/12,701**（11,772 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **326/326** native + wasm-gc。

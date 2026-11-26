@@ -109,7 +109,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 12401
+    assert report["total"] == report["passed"] == 12701
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -125,7 +125,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M25 TEXT 舍入与边界收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M26 标量语义差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -188,7 +188,8 @@ def main():
         "M22 再新增 16 种 locale 的月份/星期与 AM/PM；"
         "M23 240 组差分审计并修复有序整数占位；"
         "M24 300 组深度差分收口完整整数占位对齐与分组首段；"
-        "M25 300 组舍入/日期/非法格式边界收口。"
+        "M25 300 组舍入/日期/非法格式边界收口；"
+        "M26 300 组标量算术/比较/聚合/惰性差分全过。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

@@ -697,3 +697,16 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m25_to_corpus.py` | `4f535e3fe64e9fbc8957c14fcced79830705b32e3856b09a64541c1800f9a690` |
 | `m25_text_edges.json` | `0b5cff85930abaa08fb5984d2b3f0ef40ef96d26e8f211db6538db3228ef430b` |
 | `m25_text_edges.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M26 标量语义差分批（2026-11-26）
+
+- 300 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m26_scalar_diff.tsv` | `c0ea3e7c01a7ff8884b21d92fb64592b76009bb4a9927d64f00fa4fa40bfbe27` |
+| `m26_scalar_diff.results.json` | `f8405ef1181912010d1a1763b8cc48388c869c76a1ec98704d79eda456240942` |
+| `m26_scalar_diff.results.json.meta.json` | `bbdf22eada39295679e8950d83425929960cedbde65f059bf742b68eeda9cfec` |
+| `m26_to_corpus.py` | `ebaa2e578410595b4a4aedaeb75840cb30786869f8fec67fc9cfe2b34aaffaad` |
+| `m26_scalar_diff.json` | `ef857a17ef69607d5f76770a87c9374ae3e2a01da88c105f4b274e331de35c4f` |
+| `m26_scalar_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
