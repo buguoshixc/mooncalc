@@ -123,9 +123,26 @@ fn tokenize_section(s : String) -> Result[Array[FmtTok], XlError] {
       }
       toks.push(Lit(if c == '_' { " " } else { chars[i + 1].to_string() }))
       i += 2
+    } else if c == '[' {
+      let mut j = i + 1
+      while j < chars.length() && chars[j] != ']' {
+        j += 1
+      }
+      if j >= chars.length() {
+        return Err(XlError::Value)
+      }
+      let inner = String::from_array(chars[i + 1:j])
+      match parse_locale_tag(inner) {
+        Some(locale) => {
+          if locale.currency.length() > 0 {
+            toks.push(Lit(locale.currency))
+          }
+          i = j + 1
+        }
+        None => return Err(XlError::Value)
+      }
     } else if (c >= 'a' && c <= 'z') ||
       (c >= 'A' && c <= 'Z') ||
-      c == '[' ||
       c == ']' {
       return Err(XlError::Value)
     } else {
@@ -437,7 +454,7 @@ fn select_section(
       } else {
         0
       }
-    } else if n == 3 {
+    } else if n >= 3 {
       2
     } else {
       0
@@ -888,6 +905,41 @@ fn render_fraction(
   Some(Ok(if show_auto_minus { "-" + out } else { out }))
 }
 
+fn render_accounting(
+  body : String,
+  d : Double,
+  currency : String,
+  show_auto_minus : Bool,
+) -> Result[String, XlError]? {
+  if !body.has_prefix("_(*") {
+    return None
+  }
+  if d == 0.0 && body.contains("\"-\"") {
+    return Some(Ok(" -   "))
+  }
+  let rest = body.substring(start=4)
+  let parenthesized = rest.has_prefix("(") && rest.has_suffix(")")
+  let core = if rest.has_suffix("_)") {
+    rest.substring(start=0, end=rest.length() - 2)
+  } else if parenthesized {
+    rest.substring(start=1, end=rest.length() - 1)
+  } else {
+    return None
+  }
+  match text_format_system(d.abs(), core, false) {
+    Ok(s) => {
+      let sign = if show_auto_minus && d < 0.0 { "-" } else { "" }
+      let money = if currency.length() == 0 { "" } else { currency }
+      if parenthesized {
+        Some(Ok(sign + " " + money + "(" + s + ")"))
+      } else {
+        Some(Ok(sign + money + " " + s + " "))
+      }
+    }
+    Err(e) => Some(Err(e))
+  }
+}
+
 ///|
 /// Excel TEXT()：按格式码把数字格式化为文本。支持数字段（0/#/?/千分位/百分号/
 /// 科学计数）、日期时间段（含 [h]/[m]/[s] 累计时长）、条件分段（如 `[>100]`）与
@@ -915,7 +967,8 @@ pub fn text_format_system(
   if is_date_time_format(fmt) {
     return text_format_date_time(d, raw_sections, date1904)
   }
-  if raw_sections.length() > 3 {
+  if raw_sections.length() > 4 ||
+    (raw_sections.length() == 4 && !raw_sections[3].contains("@")) {
     return Err(XlError::Value)
   }
   let sections : Array[FmtSection] = []
@@ -944,6 +997,12 @@ pub fn text_format_system(
     Err(e) => return Err(e)
   }
   let selected_body = sections[selected].body
+  match render_accounting(
+    selected_body, d, sections[selected].locale.currency, show_auto_minus,
+  ) {
+    Some(out) => return out
+    None => ()
+  }
   let toks = match tokenize_section(selected_body) {
     Ok(t) => t
     Err(e) => return Err(e)
@@ -1147,6 +1206,51 @@ let day_abbr_ko : Array[String] = ["토", "일", "월", "화", "수", "목", "�
 let day_full_ko : Array[String] = [
   "토요일", "일요일", "월요일", "화요일", "수요일", "목요일", "금요일",
 ]
+let month_abbr_de : Array[String] = [
+  "Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez",
+]
+let month_full_de : Array[String] = [
+  "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+  "Oktober", "November", "Dezember",
+]
+let day_abbr_de : Array[String] = ["Sa", "So", "Mo", "Di", "Mi", "Do", "Fr"]
+let day_full_de : Array[String] = [
+  "Samstag", "Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag",
+]
+let month_abbr_it : Array[String] = [
+  "gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic",
+]
+let month_full_it : Array[String] = [
+  "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
+  "settembre", "ottobre", "novembre", "dicembre",
+]
+let day_abbr_it : Array[String] = ["sab", "dom", "lun", "mar", "mer", "gio", "ven"]
+let day_full_it : Array[String] = [
+  "sabato", "domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì",
+]
+let month_abbr_fr : Array[String] = [
+  "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.",
+  "nov.", "déc.",
+]
+let month_full_fr : Array[String] = [
+  "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+  "octobre", "novembre", "décembre",
+]
+let day_abbr_fr : Array[String] = ["sam.", "dim.", "lun.", "mar.", "mer.", "jeu.", "ven."]
+let day_full_fr : Array[String] = [
+  "samedi", "dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi",
+]
+let month_abbr_ru : Array[String] = [
+  "янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек",
+]
+let month_full_ru : Array[String] = [
+  "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь",
+  "Октябрь", "Ноябрь", "Декабрь",
+]
+let day_abbr_ru : Array[String] = ["сб", "вс", "пн", "вт", "ср", "чт", "пт"]
+let day_full_ru : Array[String] = [
+  "суббота", "воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница",
+]
 
 fn english_locale(lcid : Int) -> Bool {
   lcid == 0 || lcid == 0x409 || lcid == 0x809
@@ -1155,6 +1259,14 @@ fn english_locale(lcid : Int) -> Bool {
 fn month_abbr_name(lcid : Int, month : Int) -> String {
   if english_locale(lcid) {
     month_abbr[month - 1]
+  } else if lcid == 0x407 {
+    month_abbr_de[month - 1]
+  } else if lcid == 0x410 {
+    month_abbr_it[month - 1]
+  } else if lcid == 0x40c {
+    month_abbr_fr[month - 1]
+  } else if lcid == 0x419 {
+    month_abbr_ru[month - 1]
   } else if lcid == 0x411 {
     month.to_string()
   } else if lcid == 0x412 {
@@ -1167,6 +1279,14 @@ fn month_abbr_name(lcid : Int, month : Int) -> String {
 fn month_full_name(lcid : Int, month : Int) -> String {
   if english_locale(lcid) {
     month_full[month - 1]
+  } else if lcid == 0x407 {
+    month_full_de[month - 1]
+  } else if lcid == 0x410 {
+    month_full_it[month - 1]
+  } else if lcid == 0x40c {
+    month_full_fr[month - 1]
+  } else if lcid == 0x419 {
+    month_full_ru[month - 1]
   } else if lcid == 0x411 {
     month.to_string() + "月"
   } else if lcid == 0x412 {
@@ -1179,6 +1299,14 @@ fn month_full_name(lcid : Int, month : Int) -> String {
 fn day_abbr_name(lcid : Int, wd : Int) -> String {
   if english_locale(lcid) {
     day_abbr[wd]
+  } else if lcid == 0x407 {
+    day_abbr_de[wd]
+  } else if lcid == 0x410 {
+    day_abbr_it[wd]
+  } else if lcid == 0x40c {
+    day_abbr_fr[wd]
+  } else if lcid == 0x419 {
+    day_abbr_ru[wd]
   } else if lcid == 0x411 {
     day_abbr_ja[wd]
   } else if lcid == 0x412 {
@@ -1191,6 +1319,14 @@ fn day_abbr_name(lcid : Int, wd : Int) -> String {
 fn day_full_name(lcid : Int, wd : Int) -> String {
   if english_locale(lcid) {
     day_full[wd]
+  } else if lcid == 0x407 {
+    day_full_de[wd]
+  } else if lcid == 0x410 {
+    day_full_it[wd]
+  } else if lcid == 0x40c {
+    day_full_fr[wd]
+  } else if lcid == 0x419 {
+    day_full_ru[wd]
   } else if lcid == 0x411 {
     day_full_ja[wd]
   } else if lcid == 0x412 {
@@ -1213,7 +1349,11 @@ fn is_fmt_letter(c : Char) -> Bool {
   c == 's' ||
   c == 'S' ||
   c == 'a' ||
-  c == 'A'
+  c == 'A' ||
+  c == 'g' ||
+  c == 'G' ||
+  c == 'e' ||
+  c == 'E'
 }
 
 ///|
@@ -1293,6 +1433,21 @@ fn is_date_time_format(fmt : String) -> Bool {
       } else {
         return false
       }
+    } else if (c == 'e' || c == 'E') &&
+      i > 0 &&
+      (@value.is_ascii_digit(chars[i - 1]) || chars[i - 1] == '.' || chars[i - 1] == '#') {
+      return false
+    } else if (c == 'e' || c == 'E') &&
+      i + 1 < n &&
+      (chars[i + 1] == '+' || chars[i + 1] == '-') {
+      i += 2
+      while i < n && @value.is_ascii_digit(chars[i]) {
+        i += 1
+      }
+    } else if (c == 'g' || c == 'G') && i > 0 &&
+      chars[i - 1] != 'g' && chars[i - 1] != 'G' &&
+      chars[i - 1] != ' ' && chars[i - 1] != ']' {
+      return false
     } else if is_fmt_letter(c) {
       return true
     } else {
@@ -1303,6 +1458,11 @@ fn is_date_time_format(fmt : String) -> Bool {
 }
 
 ///|
+fn first_char(s : String) -> String {
+  let chars = Array::from_iter(s.iter())
+  if chars.length() == 0 { "" } else { chars[0].to_string() }
+}
+
 fn pad_num(v : Int32, width : Int32) -> String {
   let mut s = v.to_string()
   while s.length() < width {
@@ -1348,7 +1508,8 @@ fn ampm_lower(fmt : String) -> Bool {
 }
 
 fn ampm_text(lcid : Int, afternoon : Bool, lower : Bool) -> String {
-  if lcid == 0 || lcid == 0x409 || lcid == 0x809 {
+  if lcid == 0 || lcid == 0x409 || lcid == 0x809 ||
+    lcid == 0x407 || lcid == 0x410 || lcid == 0x40c || lcid == 0x419 {
     let s = if afternoon { "PM" } else { "AM" }
     if lower { lower_text(s) } else { s }
   } else if lcid == 0x411 {
@@ -1509,6 +1670,39 @@ fn text_format_date_time(
 }
 
 ///|
+fn fractional_second_digits(fmt : String) -> Result[Int, XlError] {
+  let chars = Array::from_iter(fmt.iter())
+  let mut max_digits = 0
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '"' {
+      i += 1
+      while i < chars.length() && chars[i] != '"' {
+        i += 1
+      }
+      i += 1
+    } else if chars[i] == '\\' || chars[i] == '_' {
+      i += 2
+    } else if chars[i] == '.' {
+      let mut j = i + 1
+      while j < chars.length() && chars[j] == '0' {
+        j += 1
+      }
+      let digits = j - i - 1
+      if digits > 3 {
+        return Err(XlError::Value)
+      }
+      if digits > max_digits {
+        max_digits = digits
+      }
+      i = j
+    } else {
+      i += 1
+    }
+  }
+  Ok(max_digits)
+}
+
 fn render_date_time(
   d : Double,
   fmt : String,
@@ -1558,7 +1752,8 @@ fn render_date_time(
             c
           }
           if lower != 'y' && lower != 'm' && lower != 'd' &&
-            lower != 'h' && lower != 's' && lower != 'a' {
+            lower != 'h' && lower != 's' && lower != 'a' &&
+            lower != 'g' && lower != 'e' {
             return Err(XlError::Value)
           }
         }
@@ -1568,24 +1763,40 @@ fn render_date_time(
   }
   let chars = Array::from_iter(fmt.iter())
   let n = chars.length()
+  let frac_digits = match fractional_second_digits(fmt) {
+    Ok(v) => v
+    Err(e) => return Err(e)
+  }
   let mut whole = d.trunc()
   let mut ymd = match serial_to_ymd_system(whole, date1904) {
     Err(_) => return Err(XlError::Value)
     Ok(v) => v
   }
-  let mut total_secs = ((d - whole) * 86400.0).round().to_int()
-  if total_secs >= 86400 {
-    total_secs -= 86400
+  let mut total_millis = ((d - whole) * 86_400_000.0).round().to_int()
+  let unit = if frac_digits == 0 {
+    1000.0
+  } else {
+    let mut u = 1.0
+    for _ in 0..<(3 - frac_digits) {
+      u *= 10.0
+    }
+    u
+  }
+  total_millis = ((total_millis.to_double() / unit).round() * unit).to_int()
+  if total_millis >= 86_400_000 {
+    total_millis -= 86_400_000
     whole += 1.0
     ymd = match serial_to_ymd_system(whole, date1904) {
       Err(_) => return Err(XlError::Value)
       Ok(v) => v
     }
   }
-  if total_secs < 0 {
+  if total_millis < 0 {
     return Err(XlError::Value)
   }
   let (year, month, day) = ymd
+  let total_secs = total_millis / 1000
+  let millis = total_millis % 1000
   let hour24 = total_secs / 3600
   let minute = total_secs % 3600 / 60
   let second = total_secs % 60
@@ -1647,6 +1858,14 @@ fn render_date_time(
       let tok = is_ampm_at(chars, i)
       out = out + ampm_text(locale.lcid, hour24 >= 12, lower_ampm)
       i += tok
+    } else if c == 'g' || c == 'G' || c == 'e' || c == 'E' {
+      let mut run = run_length(chars, i, if c == 'g' || c == 'G' { 'g' } else { 'e' })
+      if (c == 'g' || c == 'G') && i + run < n &&
+        (chars[i + run] == 'e' || chars[i + run] == 'E') {
+        run += 1
+      }
+      out = out + year.to_string()
+      i += run
     } else if c == 'y' || c == 'Y' {
       let run = run_length(chars, i, 'y')
       if run >= 3 {
@@ -1684,6 +1903,8 @@ fn render_date_time(
         } else {
           out = out + minute.to_string()
         }
+      } else if run >= 5 {
+        out = out + first_char(month_full_name(locale.lcid, month))
       } else if run >= 4 {
         out = out + month_full_name(locale.lcid, month)
       } else if run == 3 {
@@ -1724,6 +1945,24 @@ fn render_date_time(
       }
       seen_time = true
       i += run
+    } else if c == '.' && seen_time {
+      let mut j = i + 1
+      while j < n && chars[j] == '0' {
+        j += 1
+      }
+      let digits = j - i - 1
+      if digits == 0 {
+        out = out + "."
+        i += 1
+      } else {
+        let frac = pad_num(millis, 3)
+        let kept = if digits < 3 { digits } else { 3 }
+        out = out + "." + frac.substring(start=0, end=kept)
+        for _ in 3..<digits {
+          out = out + "0"
+        }
+        i = j
+      }
     } else if c == 'a' || c == 'A' {
       let run = run_length(chars, i, 'a')
       if run >= 4 {

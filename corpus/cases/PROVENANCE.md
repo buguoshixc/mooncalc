@@ -542,3 +542,22 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m16_array_order4.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m16_array_review.json` | `bea787ae70d521bfaf902b7c6ca4ac696af76acfe45fba4fefe860ae8dc28a0d` |
 | `m16_array_review.skipped.txt` | `d02855350cc4a75bae8ca0a5f989e5274c494e10754f83417c84b16f5fee16b3` |
+
+### M17 TEXT 格式审计批（2026-11-26）
+
+- 主批 80 条全部入库；独立复审批 20 条中 17 条入库，3 条被 Excel 拒录的会计零格式
+  记入 skipped。全部 meta 为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m17_text_formats.tsv` | `b99dbf4f851f6c0ddb819c010287f524066c7b0ad00f5a0215cb7ff0ea9d59d7` |
+| `m17_text_formats.results.json` | `d26973e7b15c2a2acda8ee4ecbe4e605b36df5600478e142237241bf96d59002` |
+| `m17_text_formats.results.json.meta.json` | `774052b934c4244476881ddc4103cb336a417d3da9eb920505acbb7b80ef2268` |
+| `m17_text_review.tsv` | `9beacb2e9362ad549d4000b339fce0db2954de876e4c8d2d528b543e5c1b1b7d` |
+| `m17_text_review.results.json` | `a80d53904b16eace77cfb22e1cf244441bedf52c7987c3cb65c495ec774cb35c` |
+| `m17_text_review.results.json.meta.json` | `3c060d3a7a92059989cf61ee0135480765d2dbaedf08cc096b25a90640cd1b57` |
+| `m17_to_corpus.py` | `128c93e8b24b22f72410fb909610aeaf8cdbb1d75c3f356d9ff18c003aeb8e06` |
+| `m17_text_formats.json` | `ece2295e23db22fdb88ab2e34991b043eec039a4489eb25c3187334ada207b01` |
+| `m17_text_formats.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m17_text_review.json` | `68cf8405cc527e8598209ff33eab3c89f7aebdd91491df75bcd63d954fc72ce8` |
+| `m17_text_review.skipped.txt` | `644ab1961a51e01cfe40de10e937d920b0a2a14397c01864deff4ef723593db2` |

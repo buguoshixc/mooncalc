@@ -1,0 +1,270 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-409]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-409]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "46.7",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789,\"ss.0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"ss.0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "46.67",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789,\"ss.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"ss.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(0.123456789,\"ss.0000\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"ss.0000\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "00:00:00.0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.9999999999,\"hh:mm:ss.0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.9999999999,\"hh:mm:ss.0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1900-01-01 00:00:00.0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.9999999999,\"yyyy-mm-dd hh:mm:ss.0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.9999999999,\"yyyy-mm-dd hh:mm:ss.0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "€ 1,234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"[$€-407]_(* #,##0.00_);_(* (#,##0.00);_(* \"\"-\"\"??_);_(@_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"[$€-407]_(* #,##0.00_);_(* (#,##0.00);_(* \"\"-\"\"??_);_(@_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  " (1,234.50)",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234.5,\"[$€-407]_(* #,##0.00_);_(* (#,##0.00);_(* \"\"-\"\"??_);_(@_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234.5,\"[$€-407]_(* #,##0.00_);_(* (#,##0.00);_(* \"\"-\"\"??_);_(@_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  " -   ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"[$€-407]_(* #,##0.00_);_(* (#,##0.00);_(* \"\"-\"\"??_);_(@_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"[$€-407]_(* #,##0.00_);_(* (#,##0.00);_(* \"\"-\"\"??_);_(@_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  " 1,234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234.5,\"[\u003c0]_(* #,##0.00_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234.5,\"[\u003c0]_(* #,##0.00_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  " 1,234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"[\u003e=0]_(* #,##0.00_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"[\u003e=0]_(* #,##0.00_)\")"
+    },
+    {
+        "mode":  "normal",
+        "id":  "m17-review-013",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXT(0,\"_(* \"\"-\"_)\")",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  " -   ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"_(* \"\"-\"\"??_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"_(* \"\"-\"\"??_)\")"
+    },
+    {
+        "mode":  "normal",
+        "id":  "m17-review-015",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXT(1234.5,\"_(* \"\"-\"_)\")",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m17-review-016",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=TEXT(-1234.5,\"_(* \"\"-\"_)\")",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "€ 1,234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.5,\"[$€-407]_(* #,##0.00_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.5,\"[$€-407]_(* #,##0.00_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-€ 1,234.50 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234.5,\"[$€-407]_(* #,##0.00_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234.5,\"[$€-407]_(* #,##0.00_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "24:00:00.0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.9999999999,\"[h]:mm:ss.0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.9999999999,\"[h]:mm:ss.0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m17-review-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "00.0",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.0000000001,\"ss.0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.0000000001,\"ss.0\")"
+    }
+]

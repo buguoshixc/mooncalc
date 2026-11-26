@@ -367,3 +367,17 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M16 合计 **133/133**；全量 **9,984/9,984**（9,055 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **313/313** native + wasm-gc。
+
+## 2026-11-26 M17：TEXT 格式审计
+
+- 新增 97 条答案键：常见日期/数字格式、毫秒、era 年、会计格式、德/意/法/俄 locale
+  日期名称、货币前缀/后缀与条件段边界。
+- 毫秒按 `.0/.00/.000` 精度舍入并处理分/时/日进位；超过 3 位小秒返回 `#VALUE!`。
+  `mmmmm` 输出本地化月份首字，`e/ggge` 输出公历年。
+- 四段数字格式仅在第四段含 `@` 时合法；会计格式按所选段语法输出括号/空格/零短横线，
+  货币前缀只属于该段。locale 名称新增德、意、法、俄，未知 locale 仍回退简中。
+- 独立复审补充 20 条探针，17 条入库；3 条不含数字占位符的会计零格式被 Excel 拒录，
+  记入 `m17_text_review.skipped.txt`。
+- 验证：M17 **97/97**；全量 **10,081/10,081**（9,152 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **317/317** native + wasm-gc。
