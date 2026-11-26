@@ -1,0 +1,2082 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=NOT(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=NOT(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(TRUE,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(TRUE,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=OR(TRUE,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(TRUE,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=XOR(TRUE,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(TRUE,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=N(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=N(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=T(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=T(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ISERR(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ISNA(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=TYPE(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=ERROR.TYPE(TRUE)",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=NOT(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=NOT(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(FALSE,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(FALSE,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=OR(FALSE,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(FALSE,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=XOR(FALSE,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(FALSE,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=N(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=N(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-021",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=T(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=T(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-022",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-023",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-024",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-025",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-026",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-027",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ISERR(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-028",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ISNA(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-029",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=TYPE(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-030",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=ERROR.TYPE(FALSE)",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-031",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=NOT(0)",
+        "anchor":  "F1",
+        "entered":  "=NOT(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-032",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(0,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(0,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-033",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=OR(0,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(0,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-034",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=XOR(0,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(0,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-035",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=N(0)",
+        "anchor":  "F1",
+        "entered":  "=N(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-036",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=T(0)",
+        "anchor":  "F1",
+        "entered":  "=T(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-037",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(0)",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-038",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(0)",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-039",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(0)",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-040",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(0)",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-041",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(0)",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-042",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(0)",
+        "anchor":  "F1",
+        "entered":  "=ISERR(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-043",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(0)",
+        "anchor":  "F1",
+        "entered":  "=ISNA(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-044",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(0)",
+        "anchor":  "F1",
+        "entered":  "=TYPE(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-045",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=ERROR.TYPE(0)",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-046",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=NOT(1)",
+        "anchor":  "F1",
+        "entered":  "=NOT(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-047",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-048",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=OR(1,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(1,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-049",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=XOR(1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-050",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=N(1)",
+        "anchor":  "F1",
+        "entered":  "=N(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-051",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=T(1)",
+        "anchor":  "F1",
+        "entered":  "=T(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-052",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(1)",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-053",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(1)",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-054",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(1)",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-055",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(1)",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-056",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(1)",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-057",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(1)",
+        "anchor":  "F1",
+        "entered":  "=ISERR(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-058",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(1)",
+        "anchor":  "F1",
+        "entered":  "=ISNA(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-059",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(1)",
+        "anchor":  "F1",
+        "entered":  "=TYPE(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-060",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=ERROR.TYPE(1)",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-061",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NOT(\"\")",
+        "anchor":  "F1",
+        "entered":  "=NOT(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-062",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(\"\",TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(\"\",TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-063",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=OR(\"\",FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(\"\",FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-064",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=XOR(\"\",TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(\"\",TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-065",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=N(\"\")",
+        "anchor":  "F1",
+        "entered":  "=N(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-066",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=T(\"\")",
+        "anchor":  "F1",
+        "entered":  "=T(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-067",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-068",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-069",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-070",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-071",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-072",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ISERR(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-073",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ISNA(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-074",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(\"\")",
+        "anchor":  "F1",
+        "entered":  "=TYPE(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-075",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=ERROR.TYPE(\"\")",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(\"\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-076",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NOT(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=NOT(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-077",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=AND(\"x\",TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(\"x\",TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-078",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=OR(\"x\",FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(\"x\",FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-079",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=XOR(\"x\",TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(\"x\",TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-080",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=N(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=N(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-081",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "x",
+                      "t":  "text"
+                  },
+        "formula":  "=T(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=T(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-082",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-083",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-084",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-085",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-086",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-087",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ISERR(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-088",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ISNA(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-089",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=TYPE(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-090",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=ERROR.TYPE(\"x\")",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(\"x\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-091",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=NOT(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=NOT(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-092",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=AND(#N/A,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(#N/A,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-093",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=OR(#N/A,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(#N/A,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-094",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=XOR(#N/A,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(#N/A,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-095",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=N(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=N(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-096",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=T(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=T(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-097",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-098",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-099",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-100",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-101",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-102",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ISERR(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-103",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ISNA(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-104",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  16,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=TYPE(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-105",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=ERROR.TYPE(#N/A)",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(#N/A)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-106",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=NOT(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=NOT(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-107",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=AND(#DIV/0!,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=AND(#DIV/0!,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-108",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=OR(#DIV/0!,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=OR(#DIV/0!,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-109",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=XOR(#DIV/0!,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=XOR(#DIV/0!,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-110",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=N(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=N(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-111",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=T(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=T(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-112",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-113",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNUMBER(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ISNUMBER(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-114",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISTEXT(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ISTEXT(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-115",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISLOGICAL(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ISLOGICAL(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-116",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERROR(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ISERROR(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-117",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISERR(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ISERR(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-118",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISNA(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ISNA(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-119",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  16,
+                      "t":  "number"
+                  },
+        "formula":  "=TYPE(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=TYPE(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-120",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=ERROR.TYPE(#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=ERROR.TYPE(#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-121",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(TRUE,1,1/0)",
+        "anchor":  "F1",
+        "entered":  "=IF(TRUE,1,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-122",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=IF(FALSE,1/0,2)",
+        "anchor":  "F1",
+        "entered":  "=IF(FALSE,1/0,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-123",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=IF(1/0,1,2)",
+        "anchor":  "F1",
+        "entered":  "=IF(1/0,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-124",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=IFERROR(1/0,9)",
+        "anchor":  "F1",
+        "entered":  "=IFERROR(1/0,9)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-125",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=IFERROR(5,1/0)",
+        "anchor":  "F1",
+        "entered":  "=IFERROR(5,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-126",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=IFS(TRUE,1,FALSE,2)",
+        "anchor":  "F1",
+        "entered":  "=IFS(TRUE,1,FALSE,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-127",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=IFS(FALSE,1,TRUE,2)",
+        "anchor":  "F1",
+        "entered":  "=IFS(FALSE,1,TRUE,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-128",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=IFS(FALSE,1,FALSE,2)",
+        "anchor":  "F1",
+        "entered":  "=IFS(FALSE,1,FALSE,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-129",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "b",
+                      "t":  "text"
+                  },
+        "formula":  "=SWITCH(2,1,\"a\",2,\"b\",\"c\")",
+        "anchor":  "F1",
+        "entered":  "=SWITCH(2,1,\"a\",2,\"b\",\"c\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-130",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=SWITCH(3,1,\"a\",2,\"b\")",
+        "anchor":  "F1",
+        "entered":  "=SWITCH(3,1,\"a\",2,\"b\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-131",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=SWITCH(1/0,1,\"a\",2,\"b\")",
+        "anchor":  "F1",
+        "entered":  "=SWITCH(1/0,1,\"a\",2,\"b\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-132",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=AND(TRUE,1/0)",
+        "anchor":  "F1",
+        "entered":  "=AND(TRUE,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-133",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=OR(FALSE,1/0)",
+        "anchor":  "F1",
+        "entered":  "=OR(FALSE,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-134",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=IF(TRUE,#N/A,#DIV/0!)",
+        "anchor":  "F1",
+        "entered":  "=IF(TRUE,#N/A,#DIV/0!)"
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-135",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DSUM(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-136",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DAVERAGE(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-137",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DCOUNT(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-138",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DCOUNTA(A1:C3,\"C\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-139",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DGET(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-140",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DMAX(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-141",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DMIN(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-142",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DPRODUCT(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-143",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DSTDEV(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-144",
+        "error":  "无法将值“\u003e1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e1;C5=t:x",
+        "formula":  "=DVAR(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-145",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:2;C5=t:x",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=DGET(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DGET(A1:C3,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-146",
+        "error":  "无法将值“\u003e10”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:10;B2=n:20;B3=n:30;C1=t:x;C2=t:y;C3=t:x;A5=n:\u003e10;C5=t:x",
+        "formula":  "=DGET(A1:C3,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "stage":  "setup",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-147",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==SHEET()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-148",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==SHEETS()",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-149",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==SHEET(A1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-150",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==ISREF(A1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-151",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==ISFORMULA(A1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-152",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==FORMULATEXT(A1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-153",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==CELL(\"address\",A1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "m30-154",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1",
+        "formula":  "==CELL(\"type\",A1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    }
+]

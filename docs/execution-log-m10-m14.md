@@ -503,3 +503,11 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M29 **140/140**；全量 **13,188/13,188**（12,258 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation + 1 complex-precision）；门禁 **329/329** native + wasm-gc。
+
+## 2026-11-26 M30：逻辑/信息/数据库差分
+
+- 新增 155 条有效答案键，覆盖逻辑急切/惰性错误、IS*/TYPE/ERROR.TYPE、SHEET/SHEETS、
+  FORMULATEXT/CELL 与数据库函数 criteria。
+- 首批 19 条因探针 setup 错误被 Excel 拒录；修正表头、criteria 文本和公式等号后
+  全部重跑入库，拒录原因保留在 `m30_logic_db.skipped.txt`。
+- 本批未修改引擎，155/155 首轮全过；全量 **13,343/13,343**、门禁 **329/329**。

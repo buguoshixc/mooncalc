@@ -756,3 +756,22 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m29_text_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m29_text_review.json` | `64d3b1598b3efcf5a75a6232a7557826330ecf2db81f948506e918483980e28d` |
 | `m29_text_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M30 逻辑/数据库差分批（2026-11-26）
+
+- 主批 135 条有效记录，19 条探针 setup 错误拒录并保留；修正后复跑 20 条全部入库。
+  meta 均为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m30_logic_db.tsv` | `e7ba4345f97ac07b2c98857a648a3f41c34f9f7f897ec773eaf86fa1c0a9671d` |
+| `m30_logic_db.results.json` | `c2bb066487242b14230c57113dab26bcee507eb7cff60fd12ad78567a5715145` |
+| `m30_logic_db.results.json.meta.json` | `97f6bfba47b1fafcda9bd35ccca31c3f44d5cd6c4982b90a6caef3c29a4cb3d2` |
+| `m30_review.tsv` | `25fa57f78af276b9c7e971502f328886c15675580d910de53b9cbdbd78bd3ed4` |
+| `m30_review.results.json` | `a059c11f0deecefda8ce11f7ebd641d8995347e239f5542472c7790a0d149119` |
+| `m30_review.results.json.meta.json` | `b3f14ff270dcf87d81b4e4330bd18aff3d568ae4a1aaa3c16f24fd99535d1471` |
+| `m30_to_corpus.py` | `d484634b7bbf15ef31827a24cc3ca4da646d62194d10c945beec412243072a2d` |
+| `m30_logic_db.json` | `2a628335684a277b30bdbb2c36afce1da4899d9c4c7a9a3ec9997b1e9cad21b5` |
+| `m30_logic_db.skipped.txt` | `f140c90df8fa48b1e8a1eb665be9b6ca331ff174ba5cb16c8f0f805b840bac70` |
+| `m30_review.json` | `cb7d2701b45977b42c936fa609ac1f3c7482e1f997647065b0dc8f0c05884bab` |
+| `m30_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

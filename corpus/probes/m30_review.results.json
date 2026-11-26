@@ -1,0 +1,282 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-001",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=DSUM(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DSUM(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-002",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=DAVERAGE(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DAVERAGE(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-003",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DCOUNT(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DCOUNT(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-004",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=DCOUNTA(A1:C4,\"C\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DCOUNTA(A1:C4,\"C\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-005",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=DGET(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DGET(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-006",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=DMAX(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DMAX(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-007",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=DMIN(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DMIN(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-008",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=DPRODUCT(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DPRODUCT(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-009",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=DSTDEV(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DSTDEV(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-010",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e1;C6=t:x",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=DVAR(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DVAR(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-011",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=n:2;C6=t:x",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=DGET(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DGET(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-012",
+        "hasSpill":  false,
+        "setup":  "A1=t:A;B1=t:B;C1=t:C;A2=n:1;B2=n:10;C2=t:x;A3=n:2;B3=n:20;C3=t:y;A4=n:3;B4=n:30;C4=t:x;A5=t:A;C5=t:C;A6=t:\u003e10;C6=t:x",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=DGET(A1:C4,\"B\",A5:C6)",
+        "anchor":  "F1",
+        "entered":  "=DGET(A1:C4,\"B\",A5:C6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-013",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SHEET()",
+        "anchor":  "F1",
+        "entered":  "=SHEET()"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-014",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SHEETS()",
+        "anchor":  "F1",
+        "entered":  "=SHEETS()"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-015",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SHEET(A1)",
+        "anchor":  "F1",
+        "entered":  "=SHEET(A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-016",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISREF(A1)",
+        "anchor":  "F1",
+        "entered":  "=ISREF(A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISFORMULA(A1)",
+        "anchor":  "F1",
+        "entered":  "=ISFORMULA(A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-018",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=FORMULATEXT(A1)",
+        "anchor":  "F1",
+        "entered":  "=FORMULATEXT(A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-019",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  "$A$1",
+                      "t":  "text"
+                  },
+        "formula":  "=CELL(\"address\",A1)",
+        "anchor":  "F1",
+        "entered":  "=CELL(\"address\",A1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m30-review-020",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  "v",
+                      "t":  "text"
+                  },
+        "formula":  "=CELL(\"type\",A1)",
+        "anchor":  "F1",
+        "entered":  "=CELL(\"type\",A1)"
+    }
+]

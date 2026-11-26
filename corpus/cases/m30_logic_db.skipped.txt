@@ -1,0 +1,19 @@
+m30-135	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-136	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-137	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-138	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-139	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-140	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-141	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-142	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-143	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-144	excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-146	excel-rejected: 无法将值“>10”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”
+m30-147	excel-rejected: 异常来自 HRESULT:0x800A03EC
+m30-148	excel-rejected: 异常来自 HRESULT:0x800A03EC
+m30-149	excel-rejected: 异常来自 HRESULT:0x800A03EC
+m30-150	excel-rejected: 异常来自 HRESULT:0x800A03EC
+m30-151	excel-rejected: 异常来自 HRESULT:0x800A03EC
+m30-152	excel-rejected: 异常来自 HRESULT:0x800A03EC
+m30-153	excel-rejected: 异常来自 HRESULT:0x800A03EC
+m30-154	excel-rejected: 异常来自 HRESULT:0x800A03EC
