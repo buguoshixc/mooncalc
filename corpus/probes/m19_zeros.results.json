@@ -1,0 +1,86 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-zero-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"[DBNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"[DBNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-zero-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"[DBNum1][$-804]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"[DBNum1][$-804]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-zero-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "一○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(10,\"[DBNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(10,\"[DBNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-zero-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "一○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(10,\"[DBNum1][$-804]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(10,\"[DBNum1][$-804]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-zero-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "零",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"[DBNum2]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"[DBNum2]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-zero-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "壹零",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(10,\"[DBNum2]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(10,\"[DBNum2]0\")"
+    }
+]

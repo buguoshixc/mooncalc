@@ -392,3 +392,15 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M18 **608/608**；全量 **10,689/10,689**（9,760 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **318/318** native + wasm-gc。
+
+## 2026-11-26 M19：高级 locale 与 DBNum 格式
+
+- 新增 94 条答案键，覆盖日本 era 分界、`[DBNum1]`–`[DBNum4]` 数字/日期/时间/累计字段、
+  零字符、十位中文、字面量数字、混合分段状态与科学/分数/百分比拒绝路径。
+- 日本 era 实现明治、大正、昭和、平成、令和分界；DBNum 时间字段按格式宽度输出
+  `○/○○`、`零/零零` 或全角数字，日期月份/日期使用中文数十位规则。
+- 混合日期/数字分段递归时继承所选段 locale/DBNum/货币前缀，不再丢失状态；DBNum
+  科学计数、百分比、分数返回 `#VALUE!`，与实机一致。
+- 验证：M19 **94/94**；全量 **10,783/10,783**（9,854 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **320/320** native + wasm-gc。

@@ -1,0 +1,6 @@
+m19-zero-001	F1	normal	1	1	=TEXT(0,"[DBNum1]0")	
+m19-zero-002	F1	normal	1	1	=TEXT(0,"[DBNum1][$-804]0")	
+m19-zero-003	F1	normal	1	1	=TEXT(10,"[DBNum1]0")	
+m19-zero-004	F1	normal	1	1	=TEXT(10,"[DBNum1][$-804]0")	
+m19-zero-005	F1	normal	1	1	=TEXT(0,"[DBNum2]0")	
+m19-zero-006	F1	normal	1	1	=TEXT(10,"[DBNum2]0")	

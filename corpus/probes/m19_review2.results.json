@@ -1,0 +1,282 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "明治33",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1,\"[$-411]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1,\"[$-411]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "明治45",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(4594,\"[$-411]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(4594,\"[$-411]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "大正1",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(4595,\"[$-411]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(4595,\"[$-411]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "十八时○分○秒",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[DBNum1]h时m分s秒\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[DBNum1]h时m分s秒\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "壹拾捌时零分零秒",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[DBNum2]h时m分s秒\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[DBNum2]h时m分s秒\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "１８时０分０秒",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[DBNum3]h时m分s秒\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[DBNum3]h时m分s秒\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "三十六:○○:○○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.5,\"[DBNum1][h]:mm:ss\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.5,\"[DBNum1][h]:mm:ss\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "四十六.六六七",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789,\"[DBNum1]ss.000\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"[DBNum1]ss.000\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "一二三四",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234,\"yyyy;[DBNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234,\"yyyy;[DBNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0,\"0;0;[DBNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0,\"0;0;[DBNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(-1234,\"yyyy;[DBNum1]0.0E+00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234,\"yyyy;[DBNum1]0.0E+00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  " 一,二三四.○○ ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234,\"yyyy;[DBNum1]_(* #,##0.00_)\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234,\"yyyy;[DBNum1]_(* #,##0.00_)\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "€ 1,234.00 ",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234,\"yyyy;[$€-407]_(* #,##0.00_);[DBNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234,\"yyyy;[$€-407]_(* #,##0.00_);[DBNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "18时0分0秒",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[DBNum4]h时m分s秒\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[DBNum4]h时m分s秒\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "叁拾陆:零零:零零",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1.5,\"[DBNum2][h]:mm:ss\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1.5,\"[DBNum2][h]:mm:ss\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "肆拾陆.陆陆柒",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789,\"[DBNum2]ss.000\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"[DBNum2]ss.000\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "４６.６６７",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789,\"[DBNum3]ss.000\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"[DBNum3]ss.000\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "十八:○○:○○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[DBNum1]hh:mm:ss\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[DBNum1]hh:mm:ss\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "壹拾捌:零零:零零",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[DBNum2]hh:mm:ss\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[DBNum2]hh:mm:ss\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-review2-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "１８:００:００",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[DBNum3]hh:mm:ss\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[DBNum3]hh:mm:ss\")"
+    }
+]

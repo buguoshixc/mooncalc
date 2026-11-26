@@ -37,7 +37,7 @@ MoonCalc 的最终验收终点是：**对上述目标标准中的公式语言与
 
 | 项 | 当前状态 | 证据 |
 | --- | --- | --- |
-| 真实 Excel 答案键 | **10,689/10,689（100%）**：M10–M15 全部批次；9,760 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation | `corpus/cases/`、`corpus/reports/real.json` |
+| 真实 Excel 答案键 | **10,783/10,783（100%）**：M10–M15 全部批次；9,854 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation | `corpus/cases/`、`corpus/reports/real.json` |
 | 交集/并集/`@`/隐式交集 | 已实现；空交集 `#NULL!`、单格/多格交集、并集聚合、`@`、行/列/二维隐式交集均有答案键；`D4#` 为引用通道 | `corpus/cases/arrays.json`（261 条）、`docs/semantics.md` M9/M9.1 节 |
 | 数组字面量/逐元素运算/广播 | 已实现；`{1,2;3,4}`、标量/单行/单列广播、越界 `#N/A` 有答案键 | 同上 |
 | CSE 多格公式 | 已实现：选区填充/截断/广播/`#N/A`/标量填充；`ArrayLayout` 侧契约 | `examples/array-demo`、`src/engine/array_test.mbt` |
@@ -65,12 +65,13 @@ MoonCalc 的最终验收终点是：**对上述目标标准中的公式语言与
 | M16（已完成，2026-11-26） | 剩余引用/数组语义 | 空工作表、整轴 INDEX、CSE/动态拓扑依赖、spill follower 与循环；133 条新答案键，9,984/9,984、313/313 |
 | M17（已完成，2026-11-26） | TEXT 格式审计 | 毫秒舍入、era 年、会计格式、多 locale 日期名称与货币后缀；97 条新答案键，10,081/10,081、317/317 |
 | M18（已完成，2026-11-26） | locale 日期名称扩展 | 新增 16 种语言的月份/星期全称与缩写；608 条新答案键，10,689/10,689、318/318 |
+| M19（已完成，2026-11-26） | 高级 locale/DBNum 格式 | 日本 era、DBNum1–4 数字/日期/时间与混合分段；94 条新答案键，10,783/10,783、320/320 |
 
 里程碑可以并行/调整顺序，但**不得把未完成项从验收分母移出**；未通过项必须作为公开缺口列出。
 
 ### 5. 证据与可复现性
 
-- 历史答案键由真实桌面 Excel 2610 生成；M10–M18 新批由钉死的 2611 / 16.0.20625.20108 生成，均带版本指纹、生成脚本、SHA-256 与排除理由（`corpus/cases/PROVENANCE.md`）。
+- 历史答案键由真实桌面 Excel 2610 生成；M10–M19 新批由钉死的 2611 / 16.0.20625.20108 生成，均带版本指纹、生成脚本、SHA-256 与排除理由（`corpus/cases/PROVENANCE.md`）。
 - 探针先行：未知语义先在真实 Excel 上跑探针，语义以探针结果为准；探针与答案键分离（`corpus/probes/`）。
 - 通过率只来自实跑；不得手写期望值，不得把失败用例悄悄移出分母。
 - 对比报告（mbtexcel 等）标注其覆盖的语料版本，不把旧分母数字冒充新分母。

@@ -577,3 +577,31 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `src/engine/locale_names.mbt` | `4d0e1d698aba35d456e8368079fb6da69c9f61fd4e11d1deb492ce1e1af16499` |
 | `m18_locale_names.json` | `d7f64e37b657cdb3b099c2e54bc5a089769dd962128eca6dca034cdb7f1a6036` |
 | `m18_locale_names.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M19 高级 locale/DBNum 格式批（2026-11-26）
+
+- 四批探针共 94 条全部转答案键；meta 均为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m19_advanced_formats.tsv` | `ef17e5de5dcac4c12e6bd5d67a8c30d782030499fd21abc841fd3deb22e120f2` |
+| `m19_advanced_formats.results.json` | `b75352445607350c44eb5abcc7013f1ee325e611816af4c92695fcac92d96b59` |
+| `m19_advanced_formats.results.json.meta.json` | `9cbdf74083f925b5fbcf25ee80f9b090213a02e3f982fa9139f417073840e948` |
+| `m19_zeros.tsv` | `f73c6ab7acc672d7932f5dbb01235a128bd54f301e3d721d469657155c1b23cb` |
+| `m19_zeros.results.json` | `0be85498f3881f3208d4ced01c373f023147942ef7a077e40fd19a7573ebad72` |
+| `m19_zeros.results.json.meta.json` | `61621edaa1b638864c0d54ae3c549636009d6b97b8e2b26557ab16e6645fa359` |
+| `m19_review.tsv` | `c7540596364dbcdc14a956f34005b0520dbb0ce43c3d4c6ed1392083b03c7f62` |
+| `m19_review.results.json` | `edcc81df2d7d407e0fd593b4d0797ed3d87b07aaeb3e267972222eb069afda7c` |
+| `m19_review.results.json.meta.json` | `288265484460c73d231d600b7c40bb6fa8e2c36af6d167264387c6a54bf4e344` |
+| `m19_review2.tsv` | `bacf272043996d7f2a5fd82daf968e2296466fcd5ccbb86d16bc958c58485269` |
+| `m19_review2.results.json` | `a345f838c9a0ef9d535ad2d24581599c955b5dcf359dec37dcf3f6ea4807aede` |
+| `m19_review2.results.json.meta.json` | `ddfb77a5b5b4534b1b559c90cf9fdb2760880cef0a6c939f102c793d8c8f43ac` |
+| `m19_to_corpus.py` | `dd7fb676b3cfecd243c59299ab06959d55cc180524889d2af3f26106742b1614` |
+| `m19_advanced_formats.json` | `aaf2f8d6451b3aaf297ace6e54eeb7a8d79778861e66877ddfe58d88952914f7` |
+| `m19_advanced_formats.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m19_zeros.json` | `48d764dc142d6d617caa3e2e65f300c5d62f803ceef39f862f2c8891420e53a3` |
+| `m19_zeros.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m19_review.json` | `f1f2c55cddb376dd8d61dc5c084b21f0fe9034addee27cbe24bb434fa56cb597` |
+| `m19_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m19_review2.json` | `489dd26064e0a2253eee19e5f128dedd7f7d9f38cdd479d84110145072d15b83` |
+| `m19_review2.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

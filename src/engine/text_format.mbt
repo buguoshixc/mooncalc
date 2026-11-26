@@ -237,6 +237,7 @@ struct FmtLocale {
   lcid : Int
   system : Int
   currency : String
+  dbnum : Int
 }
 
 struct FmtSection {
@@ -246,7 +247,7 @@ struct FmtSection {
 }
 
 fn no_locale() -> FmtLocale {
-  { lcid: 0, system: 0, currency: "", }
+  { lcid: 0, system: 0, currency: "", dbnum: 0, }
 }
 
 ///|
@@ -317,6 +318,21 @@ fn is_color_tag(inner : String) -> Bool {
   n >= 1 && n <= 56
 }
 
+fn dbnum_kind(inner : String) -> Int {
+  let lower = @value.ascii_lower(inner)
+  if lower == "dbnum1" {
+    1
+  } else if lower == "dbnum2" {
+    2
+  } else if lower == "dbnum3" {
+    3
+  } else if lower == "dbnum4" {
+    4
+  } else {
+    0
+  }
+}
+
 fn hex_digit(c : Char) -> Int? {
   if c >= '0' && c <= '9' {
     Some(c.to_int() - '0'.to_int())
@@ -337,10 +353,10 @@ fn parse_locale_tag(inner : String) -> FmtLocale? {
   let rest = chars[1:]
   let lower = @value.ascii_lower(String::from_array(rest))
   if lower == "-f800" || lower == "-x-sysdate" {
-    return Some({ lcid: 0x804, system: 1, currency: "", })
+    return Some({ lcid: 0x804, system: 1, currency: "", dbnum: 0, })
   }
   if lower == "-f400" {
-    return Some({ lcid: 0x804, system: 2, currency: "", })
+    return Some({ lcid: 0x804, system: 2, currency: "", dbnum: 0, })
   }
   let mut split = rest.length()
   for i in 0..<rest.length() {
@@ -355,7 +371,7 @@ fn parse_locale_tag(inner : String) -> FmtLocale? {
     return if currency.length() == 0 {
       None
     } else {
-      Some({ lcid: 0, system: 0, currency, })
+      Some({ lcid: 0, system: 0, currency, dbnum: 0, })
     }
   }
   let mut lcid = 0
@@ -365,7 +381,7 @@ fn parse_locale_tag(inner : String) -> FmtLocale? {
       None => return None
     }
   }
-  Some({ lcid, system: 0, currency, })
+  Some({ lcid, system: 0, currency, dbnum: 0, })
 }
 
 fn is_locale_tag(inner : String) -> Bool {
@@ -382,6 +398,7 @@ fn parse_section_prefix(section : String) -> Result[FmtSection, XlError] {
   let mut cond : FmtCond? = None
   let mut locale = no_locale()
   let mut locales = 0
+  let mut dbnums = 0
   while offset < chars.length() && chars[offset] == '[' {
     let mut close = offset + 1
     while close < chars.length() && chars[close] != ']' {
@@ -402,12 +419,19 @@ fn parse_section_prefix(section : String) -> Result[FmtSection, XlError] {
       }
     } else if is_color_tag(inner) {
       return Err(XlError::Value)
+    } else if dbnum_kind(inner) != 0 {
+      dbnums += 1
+      if dbnums > 1 {
+        return Err(XlError::Value)
+      }
+      locale = { ..locale, dbnum: dbnum_kind(inner), }
     } else if is_locale_tag(inner) {
       locales += 1
       if locales > 1 {
         return Err(XlError::Value)
       }
-      locale = parse_locale_tag(inner).unwrap()
+      let parsed = parse_locale_tag(inner).unwrap()
+      locale = { ..parsed, dbnum: locale.dbnum, }
     } else {
       break
     }
@@ -772,6 +796,7 @@ fn render_fraction(
   v : Double,
   show_auto_minus : Bool,
   currency : String,
+  dbnum : Int,
 ) -> Result[String, XlError]? {
   let mut slash = -1
   for i in 0..<toks.length() {
@@ -787,6 +812,9 @@ fn render_fraction(
   }
   if slash < 0 {
     return None
+  }
+  if dbnum != 0 {
+    return Some(Err(XlError::Value))
   }
   for t in toks {
     match t {
@@ -910,6 +938,7 @@ fn render_accounting(
   d : Double,
   currency : String,
   show_auto_minus : Bool,
+  dbnum : Int,
 ) -> Result[String, XlError]? {
   if !body.has_prefix("_(*") {
     return None
@@ -926,7 +955,12 @@ fn render_accounting(
   } else {
     return None
   }
-  match text_format_system(d.abs(), core, false) {
+  let core_fmt = if dbnum == 0 {
+    core
+  } else {
+    "[DBNum" + dbnum.to_string() + "]" + core
+  }
+  match text_format_system(d.abs(), core_fmt, false) {
     Ok(s) => {
       let sign = if show_auto_minus && d < 0.0 { "-" } else { "" }
       let money = if currency.length() == 0 { "" } else { currency }
@@ -999,6 +1033,7 @@ pub fn text_format_system(
   let selected_body = sections[selected].body
   match render_accounting(
     selected_body, d, sections[selected].locale.currency, show_auto_minus,
+    sections[selected].locale.dbnum,
   ) {
     Some(out) => return out
     None => ()
@@ -1007,7 +1042,10 @@ pub fn text_format_system(
     Ok(t) => t
     Err(e) => return Err(e)
   }
-  match render_fraction(toks, d.abs(), show_auto_minus, sections[selected].locale.currency) {
+  match render_fraction(
+    toks, d.abs(), show_auto_minus, sections[selected].locale.currency,
+    sections[selected].locale.dbnum,
+  ) {
     Some(out) => return out
     None => ()
   }
@@ -1095,6 +1133,9 @@ pub fn text_format_system(
       }
     }
   }
+  if sections[selected].locale.dbnum != 0 && percents > 0 {
+    return Err(XlError::Value)
+  }
   let mut v = d.abs()
   for _ in 0..<percents {
     v *= 100.0
@@ -1103,6 +1144,9 @@ pub fn text_format_system(
     v /= 1000.0
   }
   if exp_pos >= 0 {
+    if sections[selected].locale.dbnum != 0 {
+      return Err(XlError::Value)
+    }
     let out = sections[selected].locale.currency +
       render_scientific(toks, exp_pos, v, frac_digits, exp_width)
     return Ok(if show_auto_minus { "-" + out } else { out })
@@ -1119,11 +1163,12 @@ pub fn text_format_system(
       frac_str = frac_str + "0"
     }
   }
-  let int_rendered = render_int(
-    int_str, int_zeros, int_digits, int_quest, grouping,
+  let int_rendered = apply_dbnum(
+    render_int(int_str, int_zeros, int_digits, int_quest, grouping),
+    sections[selected].locale.dbnum,
   )
   let frac_rendered = if frac_digits > 0 {
-    render_frac(frac_str, frac_toks)
+    apply_dbnum(render_frac(frac_str, frac_toks), sections[selected].locale.dbnum)
   } else {
     ""
   }
@@ -1435,7 +1480,9 @@ fn is_date_time_format(fmt : String) -> Bool {
       if is_elapsed_token(inner) {
         return true
       }
-      if is_locale_tag(inner) {
+      if dbnum_kind(inner) != 0 {
+        i = j + 1
+      } else if is_locale_tag(inner) {
         match parse_locale_tag(inner) {
           Some(loc) =>
             if loc.system != 0 {
@@ -1474,6 +1521,109 @@ fn is_date_time_format(fmt : String) -> Bool {
 }
 
 ///|
+fn map_ascii_digits(s : String, digits : Array[String]) -> String {
+  let mut out = ""
+  for c in s.iter() {
+    if c >= '0' && c <= '9' {
+      out = out + digits[c.to_int() - '0'.to_int()]
+    } else {
+      out = out + c.to_string()
+    }
+  }
+  out
+}
+
+fn dbnum_digits(kind : Int, zero : String) -> Array[String] {
+  if kind == 1 {
+    [zero, "一", "二", "三", "四", "五", "六", "七", "八", "九"]
+  } else if kind == 2 {
+    ["零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"]
+  } else if kind == 3 {
+    ["０", "１", "２", "３", "４", "５", "６", "７", "８", "９"]
+  } else {
+    ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+  }
+}
+
+fn apply_dbnum(s : String, kind : Int) -> String {
+  if kind == 0 { s } else { map_ascii_digits(s, dbnum_digits(kind, "○")) }
+}
+
+fn chinese_number(n : Int, financial : Bool) -> String {
+  let digits = if financial {
+    ["零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"]
+  } else {
+    ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
+  }
+  if n < 10 {
+    return digits[n]
+  }
+  let ten = if financial { "壹拾" } else { "十" }
+  if n < 20 {
+    return if n == 10 { ten } else { ten + digits[n % 10] }
+  }
+  let tens = n / 10
+  let ones = n % 10
+  let suffix = if financial { "拾" } else { "十" }
+  digits[tens] + suffix + (if ones == 0 { "" } else { digits[ones] })
+}
+
+fn format_dbnum_int(value : Int, kind : Int, width : Int32) -> String {
+  if kind == 1 {
+    if value == 0 {
+      if width >= 2 { "○○" } else { "○" }
+    } else {
+      chinese_number(value, false)
+    }
+  } else if kind == 2 {
+    if value == 0 && width >= 2 { "零零" } else { chinese_number(value, true) }
+  } else if kind == 3 {
+    let text = if width >= 2 { pad_num(value, width) } else { value.to_string() }
+    map_ascii_digits(text, dbnum_digits(3, "０"))
+  } else {
+    if width >= 2 { pad_num(value, width) } else { value.to_string() }
+  }
+}
+
+fn hex_string(value : Int) -> String {
+  if value == 0 {
+    return "0"
+  }
+  let digits = "0123456789ABCDEF"
+  let mut n = value
+  let mut out = ""
+  while n > 0 {
+    out = digits[n % 16].to_string() + out
+    n = n / 16
+  }
+  out
+}
+
+fn locale_format_prefix(locale : FmtLocale) -> String {
+  let mut out = ""
+  if locale.currency.length() > 0 {
+    out = "[$" + locale.currency + "-" + hex_string(locale.lcid) + "]"
+  }
+  if locale.dbnum != 0 {
+    out = out + "[DBNum" + locale.dbnum.to_string() + "]"
+  }
+  out
+}
+
+fn japanese_era(year : Int, month : Int, day : Int) -> (String, Int) {
+  if year > 2019 || (year == 2019 && (month > 5 || (month == 5 && day >= 1))) {
+    ("令和", year - 2019 + 1)
+  } else if year > 1989 || (year == 1989 && (month > 1 || (month == 1 && day >= 8))) {
+    ("平成", year - 1989 + 1)
+  } else if year > 1926 || (year == 1926 && (month > 12 || (month == 12 && day >= 25))) {
+    ("昭和", year - 1926 + 1)
+  } else if year > 1912 || (year == 1912 && (month > 7 || (month == 7 && day >= 30))) {
+    ("大正", year - 1912 + 1)
+  } else {
+    ("明治", year - 1868 + 1)
+  }
+}
+
 fn first_char(s : String) -> String {
   let chars = Array::from_iter(s.iter())
   if chars.length() == 0 { "" } else { chars[0].to_string() }
@@ -1573,6 +1723,7 @@ fn render_elapsed(
   start : Int32,
   whole : Double,
   total_secs : Int32,
+  dbnum : Int,
 ) -> Result[(String, Char, Int32), XlError] {
   // chars[start] == '['; find the closing bracket and render the cumulative
   // value (days are NOT wrapped modulo 24 hours / 60 minutes / 60 seconds).
@@ -1591,13 +1742,15 @@ fn render_elapsed(
   let run = inner.length()
   let unit = chars[start + 1]
   let days = whole.to_int()
-  let text = if unit == 'h' || unit == 'H' {
-    pad_num(days * 24 + total_secs / 3600, if run >= 2 { 2 } else { 1 })
+  let width : Int32 = if run >= 2 { 2 } else { 1 }
+  let value = if unit == 'h' || unit == 'H' {
+    days * 24 + total_secs / 3600
   } else if unit == 'm' || unit == 'M' {
-    pad_num(days * 1440 + total_secs / 60, if run >= 2 { 2 } else { 1 })
+    days * 1440 + total_secs / 60
   } else {
-    pad_num(days * 86400 + total_secs, if run >= 2 { 2 } else { 1 })
+    days * 86400 + total_secs
   }
+  let text = format_dbnum_int(value, dbnum, width)
   Ok((text, unit, j + 1))
 }
 
@@ -1648,16 +1801,8 @@ fn text_format_date_time(
   }
   if !is_date_time_format(body) {
     // Mixed formats such as "[h];0" or "0;yyyy": the chosen section is a
-    // numeric format, so delegate with its currency prefix and sign rules.
-    let currency = sections[selected].locale.currency
-    if currency.contains("\"") {
-      return Err(XlError::Value)
-    }
-    let numeric_fmt = if currency.length() == 0 {
-      body
-    } else {
-      "\"" + currency + "\"" + body
-    }
+    // numeric format, so preserve its locale/DBNum/currency prefix.
+    let numeric_fmt = locale_format_prefix(sections[selected].locale) + body
     return if d < 0.0 && signed_numeric {
       text_format_system(d, numeric_fmt, date1904)
     } else {
@@ -1860,7 +2005,7 @@ fn render_date_time(
       }
       i = j + 1
     } else if c == '[' {
-      match render_elapsed(chars, i, whole, total_secs) {
+      match render_elapsed(chars, i, whole, total_secs, locale.dbnum) {
         Err(e) => return Err(e)
         Ok((text, unit, next)) => {
           out = out + text
@@ -1880,17 +2025,33 @@ fn render_date_time(
         (chars[i + run] == 'e' || chars[i + run] == 'E') {
         run += 1
       }
-      out = out + year.to_string()
+      if locale.lcid == 0x411 {
+        let (era_name, era_year) = japanese_era(year, month, day)
+        out = out + (if c == 'g' || c == 'G' {
+          era_name + era_year.to_string()
+        } else {
+          era_year.to_string()
+        })
+      } else {
+        out = out + year.to_string()
+      }
       i += run
     } else if c == 'y' || c == 'Y' {
       let run = run_length(chars, i, 'y')
-      if run >= 3 {
-        out = out + pad_num(year, 4)
+      let year_text = if run >= 3 {
+        pad_num(year, 4)
       } else if run == 2 {
-        out = out + pad_num(year % 100, 2)
+        pad_num(year % 100, 2)
       } else {
-        out = out + (year % 100).to_string()
+        (year % 100).to_string()
       }
+      out = out + (if locale.dbnum == 0 {
+        year_text
+      } else {
+        map_ascii_digits(
+          year_text, dbnum_digits(locale.dbnum, if locale.dbnum == 1 { "○" } else { "〇" }),
+        )
+      })
       i += run
     } else if c == 'm' || c == 'M' {
       let run = run_length(chars, i, 'm')
@@ -1914,17 +2075,22 @@ fn render_date_time(
         }
       }
       if is_minute {
-        if run >= 2 {
-          out = out + pad_num(minute, 2)
-        } else {
-          out = out + minute.to_string()
-        }
-      } else if run >= 5 {
+        out = out + format_dbnum_int(minute, locale.dbnum, if run >= 2 { 2 } else { 1 })
+      } else if run >= 6 {
+        out = out + month_full_name(locale.lcid, month)
+      } else if run == 5 {
         out = out + first_char(month_full_name(locale.lcid, month))
       } else if run >= 4 {
         out = out + month_full_name(locale.lcid, month)
       } else if run == 3 {
         out = out + month_abbr_name(locale.lcid, month)
+      } else if locale.dbnum == 1 || locale.dbnum == 2 {
+        out = out + chinese_number(month, locale.dbnum == 2)
+      } else if locale.dbnum == 3 {
+        out = out + map_ascii_digits(
+          if run == 2 { pad_num(month, 2) } else { month.to_string() },
+          dbnum_digits(3, "０"),
+        )
       } else if run == 2 {
         out = out + pad_num(month, 2)
       } else {
@@ -1937,6 +2103,13 @@ fn render_date_time(
         out = out + day_full_name(locale.lcid, wd)
       } else if run == 3 {
         out = out + day_abbr_name(locale.lcid, wd)
+      } else if locale.dbnum == 1 || locale.dbnum == 2 {
+        out = out + chinese_number(day, locale.dbnum == 2)
+      } else if locale.dbnum == 3 {
+        out = out + map_ascii_digits(
+          if run == 2 { pad_num(day, 2) } else { day.to_string() },
+          dbnum_digits(3, "０"),
+        )
       } else if run == 2 {
         out = out + pad_num(day, 2)
       } else {
@@ -1945,20 +2118,12 @@ fn render_date_time(
       i += run
     } else if c == 'h' || c == 'H' {
       let run = run_length(chars, i, 'h')
-      if run >= 2 {
-        out = out + pad_num(hour, 2)
-      } else {
-        out = out + hour.to_string()
-      }
+      out = out + format_dbnum_int(hour, locale.dbnum, if run >= 2 { 2 } else { 1 })
       seen_time = true
       i += run
     } else if c == 's' || c == 'S' {
       let run = run_length(chars, i, 's')
-      if run >= 2 {
-        out = out + pad_num(second, 2)
-      } else {
-        out = out + second.to_string()
-      }
+      out = out + format_dbnum_int(second, locale.dbnum, if run >= 2 { 2 } else { 1 })
       seen_time = true
       i += run
     } else if c == '.' && seen_time {
@@ -1973,7 +2138,12 @@ fn render_date_time(
       } else {
         let frac = pad_num(millis, 3)
         let kept = if digits < 3 { digits } else { 3 }
-        out = out + "." + frac.substring(start=0, end=kept)
+        let text = frac.substring(start=0, end=kept)
+        out = out + "." + (if locale.dbnum == 0 {
+          text
+        } else {
+          map_ascii_digits(text, dbnum_digits(locale.dbnum, "○"))
+        })
         for _ in 3..<digits {
           out = out + "0"
         }

@@ -1,0 +1,702 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026-11-14",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-411]yyyy-mm-dd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-411]yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "令和8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-411]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-411]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "8",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-411]e\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-411]e\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "土曜日",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-411]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-411]aaaa\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026-11-14",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-401]yyyy-mm-dd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-401]yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-401]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-401]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "السبت",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-401]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-401]aaaa\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026-11-14",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-40D]yyyy-mm-dd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-40D]yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-40D]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-40D]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "שבת",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-40D]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-40D]aaaa\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026-11-14",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-41E]yyyy-mm-dd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-41E]yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-41E]ggge\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-41E]ggge\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "เสาร์",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-41E]aaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-41E]aaaa\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026-11-14",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-422]yyyy-mm-dd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-422]yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026-11-14",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-407]yyyy-mm-dd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-407]yyyy-mm-dd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "一二三四.五六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum1]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum1]0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "壹贰叁肆.伍陆",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum2]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum2]0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "１２３４.５６",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum3]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum3]0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-019",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1234.56",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum4]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum4]0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-020",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "-一二三四.五六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(-1234.56,\"[DBNum1]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(-1234.56,\"[DBNum1]0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-021",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "一二三四五六七八九",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(123456789,\"[DBNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(123456789,\"[DBNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-022",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "一二三四.○○",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234,\"[DBNum1][$-804]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234,\"[DBNum1][$-804]0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-023",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "二○二六年十一月十四日",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804][DBNum1]yyyy年m月d日\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804][DBNum1]yyyy年m月d日\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-024",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "贰零贰陆年壹拾壹月壹拾肆日",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804][DBNum2]yyyy年m月d日\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804][DBNum2]yyyy年m月d日\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-025",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234,\"[$-411][NatNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234,\"[$-411][NatNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-026",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234,\"[$-401][NatNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234,\"[$-401][NatNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-027",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234,\"[$-40D][NatNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234,\"[$-40D][NatNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-028",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234,\"[$-41E][NatNum1]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234,\"[$-41E][NatNum1]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-029",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234,\"[$-411][NatNum2]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234,\"[$-411][NatNum2]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-030",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234,\"[$-401][NatNum2]0\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234,\"[$-401][NatNum2]0\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-031",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "November",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"mmmmmm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"mmmmmm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-032",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "十一月",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804]mmmmmm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804]mmmmmm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-033",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "47",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789,\"ssss\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"ssss\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-034",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "47",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.123456789,\"sssss\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.123456789,\"sssss\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-035",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "2026",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"yyyyy\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"yyyyy\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-036",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"aaaaa\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"aaaaa\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-037",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "Saturday",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"ddddd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"ddddd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-038",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "18",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"hhhh\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"hhhh\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-039",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "18",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"hhhhh\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"hhhhh\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-040",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1,234.56",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[$-401]#,##0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[$-401]#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-041",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1,234.56",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[$-41E]#,##0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[$-41E]#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-042",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(46340,\"[$-411][$-F800]\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-411][$-F800]\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-043",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-411][$-F400]\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-411][$-F400]\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-044",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "一,二三四.五六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum1]#,##0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum1]#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-045",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "壹,贰叁肆.伍陆",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum2]#,##0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum2]#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-046",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "１,２３４.５６",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum3]#,##0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum3]#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-047",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "1,234.56",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum4]#,##0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum4]#,##0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-048",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXT(1234.56,\"[DBNum1]0.00;[Red]-[DBNum1]0.00\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(1234.56,\"[DBNum1]0.00;[Red]-[DBNum1]0.00\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-049",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804][DBNum1]dddd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804][DBNum1]dddd\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m19-adv-050",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "星期六",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(46340,\"[$-804][DBNum2]dddd\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(46340,\"[$-804][DBNum2]dddd\")"
+    }
+]
