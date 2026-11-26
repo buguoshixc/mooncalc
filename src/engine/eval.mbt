@@ -79,12 +79,13 @@ pub(all) struct CseSpec {
 pub(all) struct ArrayLayout {
   cse : Map[String, CseSpec]
   dynamic : Map[String, String]
+  priv order : Array[String]
 }
 
 ///|
 /// 创建一个空的数组公式布局。
 pub fn new_array_layout() -> ArrayLayout {
-  { cse: Map::new(), dynamic: Map::new(), }
+  { cse: Map::new(), dynamic: Map::new(), order: [], }
 }
 
 ///|
@@ -1872,6 +1873,9 @@ pub fn ArrayLayout::set_cse(
   cols : Int32,
 ) -> Unit {
   self.cse[key] = { formula, rows, cols, }
+  if !self.order.contains(key) {
+    self.order.push(key)
+  }
 }
 
 ///|
@@ -1882,6 +1886,9 @@ pub fn ArrayLayout::set_dynamic(
   formula : String,
 ) -> Unit {
   self.dynamic[key] = formula
+  if !self.order.contains(key) {
+    self.order.push(key)
+  }
 }
 
 ///|
@@ -1920,7 +1927,12 @@ fn cell_scalar_at(ctx : Ctx, key : String) -> Value {
 }
 
 ///|
-fn eval_layout_formula(ctx : Ctx, key : String, formula : String) -> Value {
+fn eval_layout_formula(
+  ctx : Ctx,
+  key : String,
+  formula : String,
+  cse_spec : CseSpec?,
+) -> Value {
   let expr = match parse_layout_formula(ctx, key, formula) {
     Some(e) => e
     None => return Value::Err(XlError::Value)
@@ -1943,11 +1955,51 @@ fn eval_layout_formula(ctx : Ctx, key : String, formula : String) -> Value {
     }
   }
   ctx.mode = Array
-  let v = eval_expr(ctx, expr)
+  let cse_followers : Array[String] = []
+  match cse_spec {
+    Some(spec) => {
+      let (sheet, host_opt) = sheet_of_key(key)
+      match host_opt {
+        Some(host) =>
+          for dr in 0..<spec.rows {
+            for dc in 0..<spec.cols {
+              if dr != 0 || dc != 0 {
+                cse_followers.push(offset_key(sheet, host, dr, dc))
+              }
+            }
+          }
+        None => ()
+      }
+    }
+    None => ()
+  }
+  ctx.stack.push(key)
+  ctx.on_stack[key] = true
+  for follower in cse_followers {
+    ctx.stack.push(follower)
+    ctx.on_stack[follower] = true
+  }
+  let mut v = eval_expr(ctx, expr)
+  for _ in cse_followers {
+    let follower = ctx.stack.pop().unwrap()
+    let _ = ctx.on_stack.remove(follower)
+  }
+  let _ = ctx.stack.pop()
+  let _ = ctx.on_stack.remove(key)
   ctx.current_sheet = saved_sheet
   ctx.host_row = saved_row
   ctx.host_col = saved_col
   ctx.mode = saved_mode
+  let mut circular = ctx.circular.contains(key)
+  for follower in cse_followers {
+    if ctx.circular.contains(follower) {
+      circular = true
+    }
+  }
+  if circular {
+    ctx.circular[key] = true
+    v = Value::Num(0.0)
+  }
   v
 }
 
@@ -2024,7 +2076,7 @@ fn in_layout(layout : ArrayLayout, key : String) -> Bool {
 
 ///|
 /// 判断某格是否落在任一 CSE 选区内（含锚点）。
-fn cse_area_contains(layout : ArrayLayout, key : String) -> Bool {
+fn cse_anchor_for_key(layout : ArrayLayout, key : String) -> String? {
   for anchor, spec in layout.cse {
     let (sheet, host_opt) = sheet_of_key(anchor)
     match host_opt {
@@ -2032,14 +2084,18 @@ fn cse_area_contains(layout : ArrayLayout, key : String) -> Bool {
         for dr in 0..<spec.rows {
           for dc in 0..<spec.cols {
             if offset_key(sheet, host, dr, dc) == key {
-              return true
+              return Some(anchor)
             }
           }
         }
       None => ()
     }
   }
-  false
+  None
+}
+
+fn cse_area_contains(layout : ArrayLayout, key : String) -> Bool {
+  cse_anchor_for_key(layout, key) is Some(_)
 }
 
 ///|
@@ -2099,9 +2155,28 @@ fn collect_formula_refs(
       collect_formula_refs(host_sheet, l, out)
       collect_formula_refs(host_sheet, r, out)
     }
-    Call(_, args) =>
-      for a in args {
-        collect_formula_refs(host_sheet, a, out)
+    Call(name, args) =>
+      if name == "ROWS" || name == "COLUMNS" || name == "AREAS" || name == "ISREF" {
+        for a in args {
+          match a {
+            Spill(sub) => collect_formula_refs(host_sheet, sub, out)
+            _ => ()
+          }
+        }
+      } else if name == "CELL" &&
+        args.length() >= 2 &&
+        args[0] is Lit(Text(kind)) &&
+        @value.ascii_upper(kind) == "ADDRESS" {
+        match args[1] {
+          Spill(sub) => collect_formula_refs(host_sheet, sub, out)
+          _ => ()
+        }
+      } else if name == "SHEET" || name == "SHEETS" {
+        ()
+      } else {
+        for a in args {
+          collect_formula_refs(host_sheet, a, out)
+        }
       }
     ArrayLit(rows) =>
       for row in rows {
@@ -2128,6 +2203,83 @@ fn collect_formula_refs(
   }
 }
 
+fn collect_ref_anchor_deps(
+  ctx : Ctx,
+  grid : Grid,
+  layout : ArrayLayout,
+  ref : String,
+  out : Map[String, Bool],
+  soft : Map[String, Bool],
+  visited : Map[String, Bool],
+) -> Unit {
+  if layout.dynamic.contains(ref) {
+    out[ref] = true
+    return
+  }
+  match cse_anchor_for_key(layout, ref) {
+    Some(anchor) => {
+      out[anchor] = true
+      return
+    }
+    None => ()
+  }
+  if visited.contains(ref) {
+    return
+  }
+  visited[ref] = true
+  let lookup = if ref.has_prefix("PROBE!") && !grid.cells.contains(ref) {
+    ref.substring(start=6, end=ref.length())
+  } else {
+    ref
+  }
+  match grid.cells.get(lookup) {
+    Some(Formula(src)) => {
+      if @value.ascii_upper(src).contains("INDIRECT(") {
+        soft["*"] = true
+      }
+      match parse_layout_formula(ctx, lookup, src) {
+        Some(expr) => {
+          let refs : Array[String] = []
+          let (sheet, _) = sheet_of_key(lookup)
+          collect_formula_refs(sheet, expr, refs)
+          for child in refs {
+            collect_ref_anchor_deps(ctx, grid, layout, child, out, soft, visited)
+          }
+        }
+        None => ()
+      }
+    }
+    Some(Literal(_)) => ()
+    None => soft["*"] = true
+  }
+}
+
+fn anchor_dependencies(
+  ctx : Ctx,
+  grid : Grid,
+  layout : ArrayLayout,
+  key : String,
+  formula : String,
+) -> (Map[String, Bool], Bool) {
+  let out : Map[String, Bool] = Map::new()
+  let soft : Map[String, Bool] = Map::new()
+  match parse_layout_formula(ctx, key, formula) {
+    Some(expr) => {
+      let refs : Array[String] = []
+      let (sheet, _) = sheet_of_key(key)
+      collect_formula_refs(sheet, expr, refs)
+      let visited : Map[String, Bool] = Map::new()
+      for ref in refs {
+        collect_ref_anchor_deps(ctx, grid, layout, ref, out, soft, visited)
+      }
+    }
+    None => ()
+  }
+  let uses_indirect = @value.ascii_upper(formula).contains("INDIRECT(")
+  let _ = out.remove(key)
+  (out, soft.contains("*") || uses_indirect)
+}
+
 ///|
 /// 求值单个动态数组锚点并登记 spill / values / out。
 /// CSE 公式通过 `#` 或区域引用依赖动态锚点时，需要先触发它（探针 s07）。
@@ -2141,7 +2293,7 @@ fn eval_dynamic_anchor(
   out : Map[String, EvalOutput],
 ) -> Unit {
   let formula = layout.dynamic[key]
-  let raw = eval_layout_formula(ctx, key, formula)
+  let raw = eval_layout_formula(ctx, key, formula, None)
   let (sheet, host_opt) = sheet_of_key(key)
   let host = match host_opt {
     Some(a) => a
@@ -2222,6 +2374,217 @@ fn eval_dynamic_anchor(
   }
 }
 
+fn eval_cse_anchor(
+  ctx : Ctx,
+  grid : Grid,
+  layout : ArrayLayout,
+  key : String,
+  values : Map[String, Value],
+  ranges : Map[String, (Int32, Int32)],
+  out : Map[String, EvalOutput],
+) -> Unit {
+  let spec = layout.cse[key]
+  let raw = eval_layout_formula(ctx, key, spec.formula, Some(spec))
+  let (sheet, host_opt) = sheet_of_key(key)
+  let host = match host_opt {
+    Some(a) => a
+    None => {
+      ctx.cache[key] = Value::Err(XlError::Ref)
+      values[key] = Value::Err(XlError::Ref)
+      out[key] = { value: Value::Err(XlError::Ref), circular: false, }
+      return
+    }
+  }
+  let mut blocked = false
+  if spec.rows <= 0 ||
+    spec.cols <= 0 ||
+    host.row + spec.rows - 1 > @value.max_row ||
+    host.col + spec.cols - 1 > @value.max_col {
+    blocked = true
+  } else {
+    for dr in 0..<spec.rows {
+      for dc in 0..<spec.cols {
+        if dr == 0 && dc == 0 {
+          continue
+        }
+        let k = offset_key(sheet, host, dr, dc)
+        if grid.cells.contains(k) && !in_layout(layout, k) {
+          blocked = true
+        }
+      }
+    }
+  }
+  if blocked {
+    ctx.cache[key] = Value::Err(XlError::Spill)
+    values[key] = Value::Err(XlError::Spill)
+    out[key] = { value: Value::Err(XlError::Spill), circular: false, }
+    return
+  }
+  match raw {
+    Range(r) =>
+      if r.is_union() {
+        ctx.cache[key] = Value::Err(XlError::Value)
+        ctx.spill_ranges[key] = (spec.rows, spec.cols)
+        ranges[key] = (spec.rows, spec.cols)
+        values[key] = Value::Err(XlError::Value)
+        for dr in 0..<spec.rows {
+          for dc in 0..<spec.cols {
+            let k = offset_key(sheet, host, dr, dc)
+            values[k] = Value::Err(XlError::Value)
+            if dr != 0 || dc != 0 {
+              ctx.spill[k] = Value::Err(XlError::Value)
+            }
+          }
+        }
+        out[key] = { value: Value::Err(XlError::Value), circular: false, }
+      } else {
+        let anchor_v = cse_fill_value(r, 0, 0)
+        ctx.cache[key] = anchor_v
+        ctx.spill_ranges[key] = (spec.rows, spec.cols)
+        ranges[key] = (spec.rows, spec.cols)
+        values[key] = anchor_v
+        for dr in 0..<spec.rows {
+          for dc in 0..<spec.cols {
+            let v = cse_fill_value(r, dr, dc)
+            let k = offset_key(sheet, host, dr, dc)
+            values[k] = v
+            if dr != 0 || dc != 0 {
+              ctx.spill[k] = v
+            }
+          }
+        }
+        out[key] = { value: anchor_v, circular: ctx.circular.contains(key), }
+      }
+    v => {
+      let normalized = formula_output(v)
+      ctx.cache[key] = normalized
+      ctx.spill_ranges[key] = (spec.rows, spec.cols)
+      ranges[key] = (spec.rows, spec.cols)
+      values[key] = normalized
+      for dr in 0..<spec.rows {
+        for dc in 0..<spec.cols {
+          let k = offset_key(sheet, host, dr, dc)
+          values[k] = normalized
+          if dr != 0 || dc != 0 {
+            ctx.spill[k] = normalized
+          }
+        }
+      }
+      out[key] = { value: normalized, circular: ctx.circular.contains(key), }
+    }
+  }
+}
+
+fn dependency_path(
+  deps : Map[String, Map[String, Bool]],
+  current : String,
+  target : String,
+  visited : Map[String, Bool],
+) -> Bool {
+  if current == target {
+    return true
+  }
+  if visited.contains(current) {
+    return false
+  }
+  visited[current] = true
+  for next, _ in deps[current] {
+    if dependency_path(deps, next, target, visited) {
+      return true
+    }
+  }
+  false
+}
+
+fn anchor_in_cycle(deps : Map[String, Map[String, Bool]], key : String) -> Bool {
+  for dep, _ in deps[key] {
+    if dependency_path(deps, dep, key, Map::new()) {
+      return true
+    }
+  }
+  false
+}
+
+fn eval_cycle_anchor(
+  ctx : Ctx,
+  layout : ArrayLayout,
+  key : String,
+  values : Map[String, Value],
+  ranges : Map[String, (Int32, Int32)],
+  out : Map[String, EvalOutput],
+) -> Unit {
+  let (rows, cols) = if layout.cse.contains(key) {
+    let spec = layout.cse[key]
+    (spec.rows, spec.cols)
+  } else {
+    (1, 1)
+  }
+  let (sheet, host_opt) = sheet_of_key(key)
+  let invalid = match host_opt {
+    Some(host) => rows <= 0 || cols <= 0 ||
+      host.row + rows - 1 > @value.max_row ||
+      host.col + cols - 1 > @value.max_col ||
+      rows.to_int64() * cols.to_int64() > 16_777_216L
+    None => true
+  }
+  if invalid {
+    ctx.cache[key] = Value::Err(XlError::Spill)
+    values[key] = Value::Err(XlError::Spill)
+    out[key] = { value: Value::Err(XlError::Spill), circular: false, }
+    return
+  }
+  ctx.cache[key] = Value::Num(0.0)
+  ctx.spill_ranges[key] = (rows, cols)
+  ranges[key] = (rows, cols)
+  values[key] = Value::Num(0.0)
+  match host_opt {
+    Some(host) =>
+      for dr in 0..<rows {
+        for dc in 0..<cols {
+          let k = offset_key(sheet, host, dr, dc)
+          values[k] = Value::Num(0.0)
+          if dr != 0 || dc != 0 {
+            ctx.spill[k] = Value::Num(0.0)
+          }
+        }
+      }
+    None => ()
+  }
+  out[key] = { value: Value::Num(0.0), circular: true, }
+}
+
+fn ensure_anchor(
+  ctx : Ctx,
+  grid : Grid,
+  layout : ArrayLayout,
+  deps : Map[String, Map[String, Bool]],
+  key : String,
+  values : Map[String, Value],
+  ranges : Map[String, (Int32, Int32)],
+  out : Map[String, EvalOutput],
+  visiting : Map[String, Bool],
+) -> Unit {
+  if out.contains(key) || visiting.contains(key) {
+    return
+  }
+  visiting[key] = true
+  let dep_keys : Array[String] = []
+  for dep in layout.order {
+    if deps[key].contains(dep) {
+      dep_keys.push(dep)
+    }
+  }
+  for dep in dep_keys {
+    ensure_anchor(ctx, grid, layout, deps, dep, values, ranges, out, visiting)
+  }
+  let _ = visiting.remove(key)
+  if layout.cse.contains(key) {
+    eval_cse_anchor(ctx, grid, layout, key, values, ranges, out)
+  } else {
+    eval_dynamic_anchor(ctx, grid, layout, key, values, ranges, out)
+  }
+}
+
 ///|
 /// 带 CSE / 动态数组布局的全网格重算。
 ///
@@ -2243,151 +2606,60 @@ pub fn recalc_arrays(
   let values : Map[String, Value] = Map::new()
   let ranges : Map[String, (Int32, Int32)] = Map::new()
 
-  // 动态锚点键先收集：CSE 公式可能通过 `#` 或区域引用依赖它们。
-  let dyn_keys : Array[String] = []
+  let anchor_keys = layout.order.copy()
+  let missing_keys : Array[String] = []
   for key, _ in layout.dynamic {
-    dyn_keys.push(key)
+    if !anchor_keys.contains(key) {
+      missing_keys.push(key)
+    }
   }
-  dyn_keys.sort()
-
-  let cse_keys : Array[String] = []
   for key, _ in layout.cse {
-    cse_keys.push(key)
-  }
-  cse_keys.sort()
-
-  // 0) 依赖预求值：CSE 选区先占位，但如果 CSE 公式引用了动态锚点，
-  //    必须先登记对应 spill，否则 `=D4#*1` 会读到空区域（探针 s07）。
-  let needed : Map[String, Bool] = Map::new()
-  for key in cse_keys {
-    let spec = layout.cse[key]
-    let parsed = parse_layout_formula(ctx, key, spec.formula)
-    match parsed {
-      Some(expr) => {
-        let refs : Array[String] = []
-        let (sheet, _) = sheet_of_key(key)
-        collect_formula_refs(sheet, expr, refs)
-        for r in refs {
-          if layout.dynamic.contains(r) {
-            needed[r] = true
-          }
-        }
-      }
-      None => ()
+    if !anchor_keys.contains(key) {
+      missing_keys.push(key)
     }
   }
-  let needed_keys : Array[String] = []
-  for k, _ in needed {
-    needed_keys.push(k)
+  missing_keys.sort()
+  for key in missing_keys {
+    anchor_keys.push(key)
   }
-  needed_keys.sort()
-  for key in needed_keys {
-    eval_dynamic_anchor(ctx, grid, layout, key, values, ranges, out)
-  }
-
-  // 1) CSE：选区是公式自身的领地，先占位（依赖的动态 spill 已在上一步登记）。
-  for key in cse_keys {
-    let spec = layout.cse[key]
-    let raw = eval_layout_formula(ctx, key, spec.formula)
-    let (sheet, host_opt) = sheet_of_key(key)
-    let host = match host_opt {
-      Some(a) => a
-      None => {
-        ctx.cache[key] = Value::Err(XlError::Ref)
-        values[key] = Value::Err(XlError::Ref)
-        out[key] = { value: Value::Err(XlError::Ref), circular: false, }
-        continue
-      }
-    }
-    // 选区被其它网格内容占用：Excel 无法录入这样一块 CSE，按 #SPILL! 拒绝。
-    let mut blocked = false
-    if spec.rows <= 0 ||
-      spec.cols <= 0 ||
-      host.row + spec.rows - 1 > @value.max_row ||
-      host.col + spec.cols - 1 > @value.max_col {
-      blocked = true
+  let deps : Map[String, Map[String, Bool]] = Map::new()
+  let soft_deps : Map[String, Bool] = Map::new()
+  for key in anchor_keys {
+    let formula = if layout.dynamic.contains(key) {
+      layout.dynamic[key]
     } else {
-      for dr in 0..<spec.rows {
-        for dc in 0..<spec.cols {
-          if dr == 0 && dc == 0 {
-            continue
-          }
-          let k = offset_key(sheet, host, dr, dc)
-          if grid.cells.contains(k) && !in_layout(layout, k) {
-            blocked = true
-          }
-        }
-      }
+      layout.cse[key].formula
     }
-    if blocked {
-      ctx.cache[key] = Value::Err(XlError::Spill)
-      values[key] = Value::Err(XlError::Spill)
-      out[key] = { value: Value::Err(XlError::Spill), circular: false, }
-      continue
+    let (hard, soft) = anchor_dependencies(ctx, grid, layout, key, formula)
+    deps[key] = hard
+    soft_deps[key] = soft
+  }
+  let dynamic_candidates : Array[String] = []
+  for key in layout.order {
+    if layout.dynamic.contains(key) {
+      dynamic_candidates.push(key)
     }
-    match raw {
-      Range(r) =>
-        if r.is_union() {
-          // CSE 选区内每个格都放 #VALUE!（Excel 探针 q053：2x1 全错误）。
-          ctx.cache[key] = Value::Err(XlError::Value)
-          ctx.spill_ranges[key] = (spec.rows, spec.cols)
-          ranges[key] = (spec.rows, spec.cols)
-          values[key] = Value::Err(XlError::Value)
-          for dr in 0..<spec.rows {
-            for dc in 0..<spec.cols {
-              let k = offset_key(sheet, host, dr, dc)
-              values[k] = Value::Err(XlError::Value)
-              if dr != 0 || dc != 0 {
-                ctx.spill[k] = Value::Err(XlError::Value)
-              }
-            }
-          }
-          out[key] = { value: Value::Err(XlError::Value), circular: false, }
-        } else {
-          let anchor_v = cse_fill_value(r, 0, 0)
-          ctx.cache[key] = anchor_v
-          ctx.spill_ranges[key] = (spec.rows, spec.cols)
-          ranges[key] = (spec.rows, spec.cols)
-          values[key] = anchor_v
-          for dr in 0..<spec.rows {
-            for dc in 0..<spec.cols {
-              let v = cse_fill_value(r, dr, dc)
-              let k = offset_key(sheet, host, dr, dc)
-              values[k] = v
-              if dr != 0 || dc != 0 {
-                ctx.spill[k] = v
-              }
-            }
-          }
-          out[key] = { value: anchor_v, circular: ctx.circular.contains(key), }
+  }
+  for key in anchor_keys {
+    if soft_deps[key] {
+      for candidate in dynamic_candidates {
+        if candidate != key &&
+          !dependency_path(deps, candidate, key, Map::new()) {
+          deps[key][candidate] = true
         }
-      v => {
-        // 标量/错误填满整个选区。
-        let normalized = formula_output(v)
-        ctx.cache[key] = normalized
-        ctx.spill_ranges[key] = (spec.rows, spec.cols)
-        ranges[key] = (spec.rows, spec.cols)
-        values[key] = normalized
-        for dr in 0..<spec.rows {
-          for dc in 0..<spec.cols {
-            let k = offset_key(sheet, host, dr, dc)
-            values[k] = normalized
-            if dr != 0 || dc != 0 {
-              ctx.spill[k] = normalized
-            }
-          }
-        }
-        out[key] = { value: normalized, circular: ctx.circular.contains(key), }
       }
     }
   }
 
-  // 2) 动态数组：溢出区不得与网格、已占位 CSE 选区或其它溢出重叠。
-  for key in dyn_keys {
-    if out.contains(key) {
-      continue
+  // 0) 循环锚点按 Excel 默认返回 0；其余按拓扑求值。
+  for key in anchor_keys {
+    if anchor_in_cycle(deps, key) {
+      eval_cycle_anchor(ctx, layout, key, values, ranges, out)
     }
-    eval_dynamic_anchor(ctx, grid, layout, key, values, ranges, out)
+  }
+  let visiting : Map[String, Bool] = Map::new()
+  for key in anchor_keys {
+    ensure_anchor(ctx, grid, layout, deps, key, values, ranges, out, visiting)
   }
 
   // 3) 普通公式（布局锚点已预求值）。

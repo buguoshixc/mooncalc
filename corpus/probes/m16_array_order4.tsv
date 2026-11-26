@@ -1,0 +1,8 @@
+m16-order4-001	A1	dynamic	1	1	=A1#+1		
+m16-order4-002	A1	dynamic	1	1	=A1+1		
+m16-order4-003	D1	cse	1	2	=D1+1		
+m16-order4-004	D1	cse	1	2	=SUM(D1:E1)		
+m16-order4-005	A1	dynamic	1	1	=SUM(A1:A2)		
+m16-order4-006	C3	dynamic	1	1	=INDEX(A1:C3,0,1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	
+m16-order4-007	C3	dynamic	1	1	=INDEX(A1:C3,1,0)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	
+m16-order4-008	D1	cse	1	2	=SUM(D1:E1)	D1=n:5;E1=n:7	

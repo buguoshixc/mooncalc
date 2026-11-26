@@ -1,0 +1,193 @@
+[
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order4-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1#+1",
+        "anchor":  "A1",
+        "entered":  "=A1#+1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order4-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=A1+1",
+        "anchor":  "A1",
+        "entered":  "=A1+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order4-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=D1+1",
+        "anchor":  "D1",
+        "entered":  "=D1+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order4-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(D1:E1)",
+        "anchor":  "D1",
+        "entered":  "=SUM(D1:E1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order4-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(A1:A2)",
+        "anchor":  "A1",
+        "entered":  "=SUM(A1:A2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order4-006",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  7,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=INDEX(A1:C3,0,1)",
+        "anchor":  "C3",
+        "spillRange":  "C3:C5",
+        "entered":  "=INDEX(A1:C3,0,1)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order4-007",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=INDEX(A1:C3,1,0)",
+        "anchor":  "C3",
+        "spillRange":  "C3:E3",
+        "entered":  "=INDEX(A1:C3,1,0)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order4-008",
+        "hasSpill":  false,
+        "setup":  "D1=n:5;E1=n:7",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(D1:E1)",
+        "anchor":  "D1",
+        "entered":  "=SUM(D1:E1)"
+    }
+]

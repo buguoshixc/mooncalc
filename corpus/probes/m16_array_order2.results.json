@@ -1,0 +1,428 @@
+[
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-001",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=B2+1",
+        "anchor":  "A1",
+        "entered":  "=B2+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-002",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=B2+1",
+        "anchor":  "D1",
+        "entered":  "=B2+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-003",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(B1:B2)",
+        "anchor":  "D1",
+        "entered":  "=SUM(B1:B2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-004",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2);C1=f:=B2+1",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=C1+1",
+        "anchor":  "A1",
+        "entered":  "=C1+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-005",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2);F1=f:=B2+1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=F1+1",
+        "anchor":  "D1",
+        "entered":  "=F1+1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-006",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=INDIRECT(\"B2\")+1",
+        "anchor":  "A1",
+        "entered":  "=INDIRECT(\"B2\")+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-007",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=INDIRECT(\"B2\")+1",
+        "anchor":  "D1",
+        "entered":  "=INDIRECT(\"B2\")+1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-008",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=OFFSET(B1,1,0)+1",
+        "anchor":  "A1",
+        "entered":  "=OFFSET(B1,1,0)+1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-009",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=A1#+1",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=B1#+1",
+        "anchor":  "A1",
+        "entered":  "=B1#+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-010",
+        "hasSpill":  false,
+        "setup":  "A1=f2:=SUM(D1:E1)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=A1#+1",
+        "anchor":  "D1",
+        "entered":  "=A1#+1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-011",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2);C1=f:=B2+1",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(B1#)+C1",
+        "anchor":  "A1",
+        "entered":  "=SUM(B1#)+C1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-012",
+        "hasSpill":  false,
+        "setup":  "A1=f2:=SEQUENCE(2);C1=f:=B2+1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=A1#+C1",
+        "anchor":  "D1",
+        "entered":  "=A1#+C1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-013",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=B2",
+        "anchor":  "A1",
+        "entered":  "=B2"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-014",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=B2",
+        "anchor":  "D1",
+        "entered":  "=B2"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-015",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(INDIRECT(\"B1:B2\"))",
+        "anchor":  "A1",
+        "entered":  "=SUM(INDIRECT(\"B1:B2\"))"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-016",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(INDIRECT(\"B1:B2\"))",
+        "anchor":  "D1",
+        "entered":  "=SUM(INDIRECT(\"B1:B2\"))"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-017",
+        "hasSpill":  false,
+        "setup":  "B1=f2:=SEQUENCE(2);A2=n:9",
+        "value":  {
+                      "v":  "#SPILL!",
+                      "t":  "error"
+                  },
+        "formula":  "=B1#+1",
+        "anchor":  "A1",
+        "entered":  "=B1#+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-018",
+        "hasSpill":  false,
+        "setup":  "A1=f2:=SEQUENCE(2);D2=n:9",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=A1#+1",
+        "anchor":  "D1",
+        "entered":  "=A1#+1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m16-order2-019",
+        "hasSpill":  true,
+        "setup":  "B1=f2:=SEQUENCE(2);C1=f2:=A1#+1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=B1#+1",
+        "anchor":  "A1",
+        "spillRange":  "A1:A2",
+        "entered":  "=B1#+1"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m16-order2-020",
+        "hasSpill":  false,
+        "setup":  "A1=f2:=SEQUENCE(2);F1=f2:=D1#+1",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=A1#+1",
+        "anchor":  "D1",
+        "entered":  "=A1#+1"
+    }
+]

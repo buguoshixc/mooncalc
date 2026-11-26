@@ -353,3 +353,17 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M16 引用批 **48/48**；全量 **9,899/9,899**（8,970 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **310/310** native + wasm-gc。
+
+## 2026-11-26 M16b：CSE/动态锚点拓扑依赖
+
+- 新增 85 条数组答案键，覆盖反向键序、跨表链、普通公式前驱、CSE↔动态互依赖、
+  spill follower、嵌套 `INDIRECT`、元数据引用、软依赖假环、硬环与直接自环。
+- CSE/动态锚点改为统一依赖图拓扑求值；布局录入顺序决定无依赖溢出冲突胜者。
+  软依赖（空白 follower/INDIRECT）只在不会闭合硬依赖环时加入，字面量不产生软依赖。
+- 元数据函数 `ROWS/COLUMNS/AREAS/ISREF/CELL("address")` 不制造值依赖；CSE follower
+  与锚点一起进入环检测，循环结果 0 且 `circular:true`。循环 CSE 先校验选区边界。
+- 独立复审补充批 16 条中 15 条入库；`m16-review-016` 的 CSE 宿主选区超出工作表
+  最大列，记入 skipped，不伪装成 Grid 可寻址语义。
+- 验证：M16 合计 **133/133**；全量 **9,984/9,984**（9,055 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **313/313** native + wasm-gc。

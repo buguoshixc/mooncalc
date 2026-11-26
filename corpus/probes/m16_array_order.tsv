@@ -1,0 +1,32 @@
+m16-order-001	A1	dynamic	1	1	=B1#+1	B1=f2:=SEQUENCE(2)	
+m16-order-002	A1	dynamic	1	1	=Z1#+1	Z1=f2:=SEQUENCE(2)	
+m16-order-003	A1	dynamic	1	1	=B1#+1	B1=f2:=C1#+1;C1=f2:=SEQUENCE(2)	
+m16-order-004	A1	dynamic	1	1	=SUM(B1:C1)	B1:C1=cse:={1,2}	
+m16-order-005	D1	cse	1	2	=A1#+1	A1=f2:=SEQUENCE(2)	
+m16-order-006	D1	cse	1	2	=A1#+1	A1=f2:=Z1#+1;Z1=f2:=SEQUENCE(2)	
+m16-order-007	D1	cse	1	2	=F1+1	A1=f2:=SEQUENCE(2);F1=f:=SUM(A1#)	
+m16-order-008	A1	dynamic	1	1	=SUM(D1:E1)	D1:E1=cse:={1,2}	
+m16-order-009	D1	cse	1	2	=SUM(A1#)	A1=f2:=SEQUENCE(2)	
+m16-order-010	A1	dynamic	1	1	=B1#*2	B1=f2:=SEQUENCE(2)	
+m16-order-011	A1	dynamic	1	1	=B1#+1	B1=f2:=FILTER(D1:D3,D1:D3>1);D1=n:1;D2=n:2;D3=n:3	
+m16-order-012	A1	dynamic	1	1	=B1#+1	B1=f2:=SORT(D1:D3);D1=n:3;D2=n:1;D3=n:2	
+m16-order-013	A1	cse	1	2	=D1#*2	D1=f2:=SEQUENCE(2)	
+m16-order-014	Z1	cse	1	2	=D1#*2	D1=f2:=SEQUENCE(2)	
+m16-order-015	A1	dynamic	1	1	=SUM(Z1:AA1)	Z1:AA1=cse:={1,2}	
+m16-order-016	A1	dynamic	1	1	=Z1+AA1+1	Z1:AA1=cse:={1,2}	
+m16-order-017	A1	dynamic	1	1	=SUM(B1#)	B1=f2:=SEQUENCE(2)	
+m16-order-018	A1	dynamic	1	1	=B1#	B1=f2:=SEQUENCE(2)	
+m16-order-019	D1	cse	1	2	=A1#+F1	A1=f2:=SEQUENCE(2);F1=n:10	
+m16-order-020	A1	dynamic	1	1	=SUM(D1:E1)+F1	D1:E1=cse:={1,2};F1=n:10	
+m16-order-021	D1	cse	1	2	=A1#+1	A1=f2:=B1#+1;B1=f2:=SEQUENCE(2)	
+m16-order-022	A1	dynamic	1	1	=B1#+1	B1=f2:=C1#+1;C1=f2:=D1#+1;D1=f2:=SEQUENCE(2)	
+m16-order-023	A1	dynamic	1	1	=B1#+1	B1=f2:=NA()	
+m16-order-024	A1	dynamic	1	1	=B1#+1	B1=f2:=SEQUENCE(2);B2=n:9	
+m16-order-025	D1	cse	1	2	=A1#+1	A1=f2:=SEQUENCE(3)	
+m16-order-026	D1	cse	2	2	=A1#+1	A1=f2:=SEQUENCE(2)	
+m16-order-027	C1	dynamic	1	1	=A1#+1	A1=f2:=B1#+1;B1=f2:=SEQUENCE(2)	
+m16-order-028	D1	cse	1	2	=A1#+1	A1=f2:=B1#+1;B1=f2:=C1#+1;C1=f2:=SEQUENCE(2)	
+m16-order-029	A1	dynamic	1	1	=SUM(B1:C1)	B1:C1=cse:={1,2}	
+m16-order-030	Host!A1	dynamic	1	1	=Data!B1#+1	Data!B1=f2:=SEQUENCE(2)	{"sheets":["Host","Data"]}
+m16-order-031	Host!D1	cse	1	2	=Data!A1#+1	Data!A1=f2:=Data!Z1#+1;Data!Z1=f2:=SEQUENCE(2)	{"sheets":["Host","Data"]}
+m16-order-032	Host!A1	dynamic	1	1	=Data!B1#+1	Data!B1=f2:=Data!C1#+1;Data!C1=f2:=SEQUENCE(2)	{"sheets":["Host","Data"]}

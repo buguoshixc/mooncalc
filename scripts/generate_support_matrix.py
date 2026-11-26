@@ -109,7 +109,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 9899
+    assert report["total"] == report["passed"] == 9984
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -125,7 +125,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M16 引用缺口收口，CSE/动态顺序进行中）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M16 引用与数组依赖顺序收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -174,12 +174,12 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **310/310**"
+        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **313/313**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
         "M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；"
-        "M16 空工作表与整轴 INDEX 收口。"
+        "M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

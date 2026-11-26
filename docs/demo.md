@@ -10,7 +10,7 @@ bash scripts/run-bench.sh    # 权威语料跑分（默认 corpus/cases）
 node scripts/smoke.mjs       # headless Chromium 冒烟（39 断言）
 ```
 
-预期：`ALL CHECKS PASS`（310 项单测，native + wasm-gc）；`9899/9899 passed (100%)`（真实 Excel 语料，35 个 JSON 文件）；`SMOKE PASS`。
+预期：`ALL CHECKS PASS`（313 项单测，native + wasm-gc）；`9984/9984 passed (100%)`（真实 Excel 语料，40 个 JSON 文件）；`SMOKE PASS`。
 
 ## 1. CLI：互引 + 错误 + 循环的网格
 
@@ -42,7 +42,7 @@ fixture 看点（对应输出）：
 ... bench --corpus tests/fixtures/badcorpus --fail-under 0.95; echo "exit=$?"   # 1（有差异）
 ```
 
-看点：按 source 分栏、buckets（match / random-property / excel-precision / financial-solver-tolerance / clock-tolerance / numeric-tolerance / value-mismatch / …）、逐条 FAIL 的 expected/actual。权威语料为桌面 Excel 生成的 **9,899 条**（35 个 JSON 文件），当前 100% 通过（8,970 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation）。历史批为 2610，M10–M15 新批为 2611（ADR 0010）；拒录/排除理由见各 `*.skipped.txt` 与 PROVENANCE。
+看点：按 source 分栏、buckets（match / random-property / excel-precision / financial-solver-tolerance / clock-tolerance / numeric-tolerance / value-mismatch / …）、逐条 FAIL 的 expected/actual。权威语料为桌面 Excel 生成的 **9,984 条**（40 个 JSON 文件），当前 100% 通过（9,055 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation）。历史批为 2610，M10–M16 新批为 2611（ADR 0010）；拒录/排除理由见各 `*.skipped.txt` 与 PROVENANCE。
 
 M8 引用语义的差分探针（12 条，含定义名称、跨表环、200 格链）：
 

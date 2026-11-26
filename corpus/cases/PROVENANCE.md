@@ -505,6 +505,40 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m16_reference.tsv` | `0a4863fdf2102394b8c506f90ebdaf9446bf481e96656c8847d66dfd517c348c` |
 | `m16_reference.results.json` | `8f29e0755a404b9fff4b240a2131d35e81ee7a384dc2d38decde8c904da69a7c` |
 | `m16_reference.results.json.meta.json` | `8b5cf5d204bc888683c4139de43f2f75b7e3dc0addc62069a9d82f9daa78499c` |
-| `m16_to_corpus.py` | `fc82f51cc7a51980ed455200ea83badfbf7ca7cba1830ec460178a3b5fe67749` |
+| `m16_to_corpus.py` | `4aeed463abc932c631ac0224f5f794035a3a1eb400dc000f48b94f6bf8ce6f7b` |
 | `m16_reference.json` | `5afe611532c3598300ea416196c7e3be968066d21cd1c76999f3ea04fe76a5e3` |
 | `m16_reference.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M16 CSE/动态拓扑依赖批（2026-11-26）
+
+- 五批探针共 85 条答案键；独立复审补充批 16 条中 15 条入库，1 条超出 Grid 地址契约
+  的 CSE 宿主选区记入 `m16_array_review.skipped.txt`。全部 meta 为 Build 20625 /
+  16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m16_array_order.tsv` | `c533a396d20110e5688fede50d4776a31f3ca190688b0d73dba9215b84a5c92a` |
+| `m16_array_order.results.json` | `b69924f0e4e9fce4765d4f0d0a61a7bffe11df19d864f78eda5264fa70d4327b` |
+| `m16_array_order.results.json.meta.json` | `ad3ddbac000a7b183803ec921125972c94cc87a887635d246999e5e60caebdc6` |
+| `m16_array_order2.tsv` | `e5a99037c604ae1daf0d976510619d1b2ce7431345c732ee2bcc3d661348871d` |
+| `m16_array_order2.results.json` | `47492dd10d79bcce52531b21bd0bad89bf27db92b2493e1f9ef84ce2a0d9ca0b` |
+| `m16_array_order2.results.json.meta.json` | `e1639674fa90edd8ee1fda748d59bc63e8ce15247a9978e49e46eedb6f9075e2` |
+| `m16_array_order3.tsv` | `7817174ff6ac93a5db67497f0d91e1be0f276c0360554cc88ab3093f67f4402d` |
+| `m16_array_order3.results.json` | `0737abd91832ae4d149e3aec562831e446e1e443243ae98ab828903a68bbafc9` |
+| `m16_array_order3.results.json.meta.json` | `cbf72d641243671f38e06e3529597d1b66060f3f216d4aabd66404f214242620` |
+| `m16_array_order4.tsv` | `66b35a340978387437df70112facb0733fceb71375b28918f2ea8ec98793e611` |
+| `m16_array_order4.results.json` | `61cc2f23d699aad63130e63063ab7002e85ca2a1429bb4864ac25a50b5868fb0` |
+| `m16_array_order4.results.json.meta.json` | `acce1a94e6ed81f172c4d47889f37d6920741660738a096a1c07ab5e2425f8e7` |
+| `m16_array_review.tsv` | `348b22bd3d683365013b87b91e8b5979a21131012b946801e54cab6e8fd14ffa` |
+| `m16_array_review.results.json` | `7380f8c6aea2022a9c33941f3bedea38c1d6d03122a8f924caad13748565b069` |
+| `m16_array_review.results.json.meta.json` | `d0615d17826c1fb6cd635860e8f24d57e7fcbd4705a0a8184a86774ce53a223c` |
+| `m16_array_order.json` | `c4ffef34bdcbc8e4f127951c1f99b8b199e3deac827cd60d42db2e780773a846` |
+| `m16_array_order.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m16_array_order2.json` | `c9916622b5779e43c5c8f324544a2d78dae1e613a3a34e718d6aa589c1b1dd11` |
+| `m16_array_order2.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m16_array_order3.json` | `07103ee3aa93648bc0a1654ae6134695c05f8e1b75bac7188c2859ece2d41223` |
+| `m16_array_order3.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m16_array_order4.json` | `51eb34950912d5a411445c5117d37ea5d252f632fff52c76595205e606e9b52f` |
+| `m16_array_order4.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m16_array_review.json` | `bea787ae70d521bfaf902b7c6ca4ac696af76acfe45fba4fefe860ae8dc28a0d` |
+| `m16_array_review.skipped.txt` | `d02855350cc4a75bae8ca0a5f989e5274c494e10754f83417c84b16f5fee16b3` |

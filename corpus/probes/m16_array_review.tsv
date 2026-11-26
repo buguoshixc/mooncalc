@@ -1,0 +1,16 @@
+m16-review-001	A1	dynamic	1	1	=ROWS(B1)	B1=f2:=A1+1	
+m16-review-002	A1	dynamic	1	1	=ROWS(B1)	B1=f2:=SEQUENCE(2)	
+m16-review-003	A1	dynamic	1	1	=COLUMNS(B1:C1)	B1=f2:=SEQUENCE(1,2)	
+m16-review-004	A1	dynamic	1	1	=F1+1	B1=f2:=SEQUENCE(2);F1=f:=INDIRECT("B2")	
+m16-review-005	D1	cse	1	2	=F1+1	B1=f2:=SEQUENCE(2);F1=f:=INDIRECT("B2")	
+m16-review-006	A1	dynamic	1	1	=SEQUENCE(2,2)+Z99	B1=f2:=SEQUENCE(2,2);Z99=n:0	
+m16-review-007	A1	dynamic	1	1	=SEQUENCE(2,2)+0	B1=f2:=SEQUENCE(2,2)	
+m16-review-008	A1	dynamic	1	1	=SEQUENCE(2,2)+Z99	Z99=n:0	
+m16-review-009	D1	cse	1	2	=SUM(E1)		
+m16-review-010	D1	cse	1	2	=SUM(D1)		
+m16-review-011	D1	cse	1	2	=E1+1		
+m16-review-012	A1	dynamic	1	1	=ROWS(B1)+1	B1=f2:=A1+1	
+m16-review-013	A1	dynamic	1	1	=ISREF(B1)	B1=f2:=A1+1	
+m16-review-014	A1	dynamic	1	1	=CELL("address",B1)	B1=f2:=A1+1	
+m16-review-015	A1	dynamic	1	1	=SUM(B1)	B1=f2:=A1+1	
+m16-review-016	XFC1	cse	3	2	=SUM(XFC1)		
