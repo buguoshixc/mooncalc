@@ -238,7 +238,7 @@ fn used_bounds(ctx : Ctx, sheet : String) -> (Int32, Int32) {
 ///|
 /// 该表是否存在：默认表恒存在；其它表只要含至少一个单元格即存在。
 fn grid_sheet_exists(grid : Grid, sheet : String) -> Bool {
-  if sheet == "" {
+  if sheet == "" || sheet == "PROBE" || grid.sheet_order.contains(sheet) {
     return true
   }
   for k, _ in grid.cells {
@@ -247,6 +247,14 @@ fn grid_sheet_exists(grid : Grid, sheet : String) -> Bool {
     }
   }
   false
+}
+
+fn resolve_sheet_ref(ctx : Ctx, sheet : String) -> String? {
+  if sheet == "" || used_bounds(ctx, sheet) != (0, 0) {
+    Some(sheet)
+  } else {
+    external_sheet_fallback(ctx.grid, sheet)
+  }
 }
 
 ///|
@@ -1178,6 +1186,17 @@ fn index_number(ctx : Ctx, e : @syntax.Expr) -> Result[Int32, XlError] {
   }
 }
 
+fn whole_axis_info(
+  ctx : Ctx,
+  e : @syntax.Expr,
+) -> (String, Int, Int, Bool, Bool)? {
+  match e {
+    WholeCols(c1, _) => Some((ctx.current_sheet, 1, c1, true, false))
+    WholeRows(r1, _) => Some((ctx.current_sheet, r1, 1, false, true))
+    _ => None
+  }
+}
+
 ///|
 /// 惰性 INDEX：按引用几何先算出返回的子区域，只物化该子区域。
 /// 这样 `=INDEX(A1:C3,0,1)` 写在 C3 时不会因为读取整张 A1:C3 而误判循环。
@@ -1185,10 +1204,27 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
   if args.length() < 2 || args.length() > 4 {
     return None
   }
-  let areas = match expr_areas(ctx, args[0]) {
-    Some(a) if a.length() > 0 => a
-    _ => return None
+  let saved_sheet = ctx.current_sheet
+  let base = match args[0] {
+    Sheet(sheet, inner) =>
+      match resolve_sheet_ref(ctx, sheet) {
+        Some(target) => {
+          ctx.current_sheet = target
+          inner
+        }
+        None => return Some(Value::Err(XlError::Ref))
+      }
+    _ => args[0]
   }
+  let axis = whole_axis_info(ctx, base)
+  let areas = match expr_areas(ctx, base) {
+    Some(a) if a.length() > 0 => a
+    _ => {
+      ctx.current_sheet = saved_sheet
+      return None
+    }
+  }
+  ctx.current_sheet = saved_sheet
   let area_no = if args.length() == 4 {
     match index_number(ctx, args[3]) {
       Ok(n) => n
@@ -1200,10 +1236,24 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
   if area_no < 1 || area_no > areas.length() {
     return Some(Value::Err(XlError::Ref))
   }
-  let a = areas[area_no - 1]
+  let selected_area = areas[area_no - 1]
+  let a = match axis {
+    Some((sheet, row, col, full_height, full_width)) => ({
+      ..selected_area,
+      sheet,
+      row,
+      col,
+      rows: if full_height { @value.max_row } else { selected_area.rows },
+      cols: if full_width { @value.max_col } else { selected_area.cols },
+    })
+    None => selected_area
+  }
   let rn = match index_number(ctx, args[1]) {
     Ok(n) => n
     Err(e) => return Some(Value::Err(e))
+  }
+  if axis is Some(_) && rn < 0 {
+    return Some(Value::Err(XlError::Value))
   }
   if args.length() == 2 && a.rows == 1 && a.cols > 1 {
     if rn < 1 || rn > a.cols {
@@ -1228,6 +1278,9 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
   } else {
     1
   }
+  if axis is Some(_) && cn < 0 {
+    return Some(Value::Err(XlError::Value))
+  }
   if rn < 0 || cn < 0 || rn > a.rows || cn > a.cols {
     return Some(Value::Err(XlError::Ref))
   }
@@ -1235,15 +1288,38 @@ fn eval_index_ref(ctx : Ctx, args : Array[@syntax.Expr]) -> Value? {
   let r1 = if rn == 0 { a.rows } else { rn }
   let c0 = if cn == 0 { 1 } else { cn }
   let c1 = if cn == 0 { a.cols } else { cn }
+  let (axis_full_height, axis_full_width) = match axis {
+    Some((_, _, _, full_height, full_width)) => (full_height, full_width)
+    None => (false, false)
+  }
+  let (used_rows, used_cols) = used_bounds(ctx, a.sheet)
+  let rows = if rn == 0 && axis_full_height {
+    if used_rows == 0 { 1 } else { used_rows }
+  } else {
+    r1 - r0 + 1
+  }
+  let cols = if cn == 0 && axis_full_width {
+    if used_cols == 0 { 1 } else { used_cols }
+  } else {
+    c1 - c0 + 1
+  }
   Some(
-    materialize_area(ctx, {
+    match materialize_area(ctx, {
       sheet: a.sheet,
       row: a.row + r0 - 1,
       col: a.col + c0 - 1,
-      rows: r1 - r0 + 1,
-      cols: c1 - c0 + 1,
+      rows,
+      cols,
       cells: [],
-    }),
+    }) {
+      Range(r) =>
+        Value::Range({
+          ..r,
+          full_height: rn == 0 && axis_full_height,
+          full_width: cn == 0 && axis_full_width,
+        })
+      v => v
+    },
   )
 }
 
@@ -1294,13 +1370,9 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
     // materialized range can be shared by every formula referencing it.
     Range(lo, hi) => materialize_range(ctx, ctx.current_sheet, lo, hi)
     Sheet(sheet, inner) => {
-      let target_sheet = if sheet != "" && used_bounds(ctx, sheet) == (0, 0) {
-        match external_sheet_fallback(ctx.grid, sheet) {
-          Some(fallback) => fallback
-          None => return Value::Err(XlError::Ref)
-        }
-      } else {
-        sheet
+      let target_sheet = match resolve_sheet_ref(ctx, sheet) {
+        Some(target) => target
+        None => return Value::Err(XlError::Ref)
       }
       let saved_sheet = ctx.current_sheet
       ctx.current_sheet = target_sheet

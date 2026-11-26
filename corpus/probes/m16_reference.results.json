@@ -1,0 +1,786 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=Empty!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=Empty!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Empty!A:A)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Empty!A:A)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNT(Empty!A:A)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUNT(Empty!A:A)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(Empty!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(Empty!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=Empty!A1+1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=Empty!A1+1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1048576,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(Empty!A:A)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROWS(Empty!A:A)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  16384,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(Empty!1:1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(Empty!1:1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=NoSuch!A1",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=NoSuch!A1"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty",
+                                       "Data"
+                                   ]
+                    },
+        "id":  "m16-empty-009",
+        "hasArray":  false,
+        "setup":  "Data!A1=n:5",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Empty:Data!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Data:Empty!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty",
+                                       "Data"
+                                   ]
+                    },
+        "id":  "m16-empty-010",
+        "hasArray":  false,
+        "setup":  "Data!A1=n:5",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(Data:Empty!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(Data:Empty!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTA(Empty!A:XFD)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=COUNTA(Empty!$1:$1048576)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(Empty!A:A,5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=INDEX(Empty!A:A,5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(Empty!A:A,1048576)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=INDEX(Empty!A:A,1048576)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(Empty!A:A,1048577)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=INDEX(Empty!A:A,1048577)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-015",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=AREAS(Empty!A:A)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=AREAS(Empty!A:A)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "$A$1",
+                      "t":  "text"
+                  },
+        "formula":  "=CELL(\"address\",Empty!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=CELL(\"address\",Empty!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISREF(Empty!A1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ISREF(Empty!A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-empty-018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "blank",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(Empty!A1=\"\",\"blank\",\"not\")",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=IF(Empty!A1=\"\",\"blank\",\"not\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-001",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:A,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-002",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:A,4)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,4)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-003",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:A,1048576)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,1048576)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-004",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A:A,1048577)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,1048577)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-005",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:A,0,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-006",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  1048576,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(INDEX(A:A,0,1))",
+        "anchor":  "F1",
+        "entered":  "=ROWS(INDEX(A:A,0,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-007",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(INDEX(A:A,0,1))",
+        "anchor":  "F1",
+        "entered":  "=SUM(INDEX(A:A,0,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-008",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(1:1,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(1:1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-009",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(1:1,16384)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(1:1,16384)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-010",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(1:1,16385)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(1:1,16385)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-011",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(INDEX(1:1,0,1))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(INDEX(1:1,0,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-012",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:XFD,2,5)",
+        "anchor":  "F1",
+        "entered":  "=INDEX($1:$1048576,2,5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-013",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:XFD,1048576,16384)",
+        "anchor":  "F1",
+        "entered":  "=INDEX($1:$1048576,1048576,16384)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-014",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A:XFD,1048577,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX($1:$1048576,1048577,1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Data"
+                                   ]
+                    },
+        "id":  "m16-index-015",
+        "hasArray":  false,
+        "setup":  "Data!A1=n:7",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(Data!A:A,5)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=INDEX(Data!A:A,5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Data"
+                                   ]
+                    },
+        "id":  "m16-index-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(NoSuch!A:A,1)",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=INDEX(NoSuch!A:A,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:A,2,1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-018",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A:A,0,1)+1",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,0,1)+1"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-019",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISBLANK(INDEX(A:A,2))",
+        "anchor":  "F1",
+        "entered":  "=ISBLANK(INDEX(A:A,2))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-020",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISREF(INDEX(A:A,2))",
+        "anchor":  "F1",
+        "entered":  "=ISREF(INDEX(A:A,2))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-021",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A3=n:3",
+        "value":  {
+                      "v":  1048576,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(INDEX(A:A,0))",
+        "anchor":  "F1",
+        "entered":  "=ROWS(INDEX(A:A,0))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-022",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  16384,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(INDEX(A:XFD,0,0))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(INDEX($1:$1048576,0,0))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-023",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  1048576,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(INDEX(A:XFD,0,0))",
+        "anchor":  "F1",
+        "entered":  "=ROWS(INDEX($1:$1048576,0,0))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-024",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(INDEX(A:XFD,0,0))",
+        "anchor":  "F1",
+        "entered":  "=SUM(INDEX($1:$1048576,0,0))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-025",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A:A,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,-1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-026",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A:A,0,-1)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,0,-1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-index-027",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1048576,
+                      "t":  "number"
+                  },
+        "formula":  "=ROWS(INDEX(Empty!A:A,0,1))",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=ROWS(INDEX(Empty!A:A,0,1))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "sheets":  [
+                                       "Empty"
+                                   ]
+                    },
+        "id":  "m16-index-028",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(INDEX(Empty!A:A,0,1))",
+        "hasSpill":  false,
+        "anchor":  "F1",
+        "entered":  "=SUM(INDEX(Empty!A:A,0,1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-029",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=INDEX(A:A,0,2)",
+        "anchor":  "F1",
+        "entered":  "=INDEX(A:A,0,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m16-index-030",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B2=n:2",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=COLUMNS(INDEX(A:B,0,0))",
+        "anchor":  "F1",
+        "entered":  "=COLUMNS(INDEX(A:B,0,0))"
+    }
+]

@@ -1,8 +1,8 @@
 # 函数/语义支持矩阵（497 已实现 + 12 书面降级）
 
-状态截至 2026-11-26（M15 引用/TEXT 缺口收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
+状态截至 2026-11-26（M16 引用缺口收口，CSE/动态顺序进行中）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
 
-**权威语料**：`corpus/cases/` **9,851/9,851（100%）**；桶计数：match 8922 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。报告：`corpus/reports/real.json`。
+**权威语料**：`corpus/cases/` **9,899/9,899（100%）**；桶计数：match 8970 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。报告：`corpus/reports/real.json`。
 
 - 目录 × registry × 矩阵：**509 注册 = 497 已实现 + 12 书面降级**；官方 520 候选中 11 项在钉死版本未注册。
 - 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。
@@ -32,10 +32,10 @@
 
 | 函数 | 状态 | 规格用例 | 权威语料 | 偏差 / 说明 |
 |---|---|---:|---:|---|
-| CELL | 已实现 | 0 | 18/18 | — |
+| CELL | 已实现 | 0 | 19/19 | — |
 | ERROR.TYPE | 已实现 | 0 | 16/16 | — |
 | INFO | 已实现 | 0 | 15/15 | — |
-| ISBLANK | 已实现 | 0 | 16/16 | — |
+| ISBLANK | 已实现 | 0 | 18/18 | — |
 | ISERR | 已实现 | 0 | 15/15 | — |
 | ISERROR | 已实现 | 0 | 20/20 | — |
 | ISEVEN | 已实现 | 0 | 17/17 | — |
@@ -46,7 +46,7 @@
 | ISNUMBER | 已实现 | 0 | 19/19 | — |
 | ISODD | 已实现 | 0 | 15/15 | — |
 | ISOMITTED | 已实现 | 0 | 21/21 | — |
-| ISREF | 已实现 | 0 | 15/15 | — |
+| ISREF | 已实现 | 0 | 17/17 | — |
 | ISTEXT | 已实现 | 0 | 15/15 | — |
 | N | 已实现 | 0 | 15/15 | — |
 | NA | 已实现 | 0 | 33/33 | — |
@@ -238,7 +238,7 @@
 | SQRT | 已实现 | 16 | 18/18 | — |
 | SQRTPI | 已实现 | 0 | 19/19 | — |
 | SUBTOTAL | 已实现 | 0 | 38/38 | — |
-| SUM | 已实现 | 49 | 185/185 | — |
+| SUM | 已实现 | 49 | 191/191 | — |
 | SUMIF | 已实现 | 44 | 46/46 | — |
 | SUMIFS | 已实现 | 0 | 30/30 | — |
 | SUMPRODUCT | 已实现 | 16 | 23/23 | — |
@@ -350,12 +350,12 @@
 | 函数 | 状态 | 规格用例 | 权威语料 | 偏差 / 说明 |
 |---|---|---:|---:|---|
 | ADDRESS | 已实现 | 0 | 15/15 | — |
-| AREAS | 已实现 | 0 | 15/15 | — |
+| AREAS | 已实现 | 0 | 16/16 | — |
 | CHOOSE | 已实现 | 15 | 20/20 | — |
 | CHOOSECOLS | 已实现 | 0 | 19/19 | — |
 | CHOOSEROWS | 已实现 | 0 | 19/19 | — |
 | COLUMN | 已实现 | 0 | 17/17 | — |
-| COLUMNS | 已实现 | 0 | 23/23 | — |
+| COLUMNS | 已实现 | 0 | 27/27 | — |
 | DROP | 已实现 | 0 | 18/18 | — |
 | EXPAND | 已实现 | 0 | 19/19 | — |
 | FILTER | 已实现 | 0 | 25/25 | — |
@@ -365,13 +365,13 @@
 | HSTACK | 已实现 | 0 | 20/20 | — |
 | HYPERLINK | 已实现 | 0 | 15/15 | — |
 | IMAGE | 书面降级（ADR 0012） | 0 | 2/2 | 稳定离线行为键齐全；成功路径需宿主资源注入 |
-| INDEX | 已实现 | 19 | 64/64 | — |
+| INDEX | 已实现 | 19 | 97/97 | — |
 | INDIRECT | 已实现 | 2 | 24/24 | — |
 | LOOKUP | 已实现 | 0 | 150/150 | — |
 | MATCH | 已实现 | 31 | 33/33 | — |
 | OFFSET | 已实现 | 0 | 18/18 | — |
 | ROW | 已实现 | 0 | 18/18 | — |
-| ROWS | 已实现 | 0 | 25/25 | — |
+| ROWS | 已实现 | 0 | 30/30 | — |
 | RTD | 书面降级（ADR 0012） | 0 | 5/5 | 稳定离线行为键齐全；成功路径需宿主资源注入 |
 | SORT | 已实现 | 0 | 19/19 | — |
 | SORTBY | 已实现 | 0 | 17/17 | — |
@@ -409,8 +409,8 @@
 | CONFIDENCE.NORM | 已实现 | 0 | 15/15 | — |
 | CONFIDENCE.T | 已实现 | 0 | 15/15 | — |
 | CORREL | 已实现 | 0 | 15/15 | — |
-| COUNT | 已实现 | 23 | 43/43 | — |
-| COUNTA | 已实现 | 19 | 20/20 | — |
+| COUNT | 已实现 | 23 | 44/44 | — |
+| COUNTA | 已实现 | 19 | 21/21 | — |
 | COUNTBLANK | 已实现 | 1 | 16/16 | — |
 | COUNTIF | 已实现 | 41 | 43/43 | — |
 | COUNTIFS | 已实现 | 0 | 15/15 | — |
@@ -571,7 +571,7 @@
 | BYCOL | 已实现 | 0 | 18/18 | — |
 | BYROW | 已实现 | 0 | 19/19 | — |
 | FALSE | 已实现 | 0 | 17/17 | — |
-| IF | 已实现 | 24 | 64/64 | — |
+| IF | 已实现 | 24 | 65/65 | — |
 | IFERROR | 已实现 | 16 | 32/32 | — |
 | IFNA | 已实现 | 0 | 19/19 | — |
 | IFS | 已实现 | 16 | 15/15 | — |
@@ -623,6 +623,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **308/308**（native + wasm-gc）。
-- 权威语料 **9,851/9,851（100%）**：match 8922 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。
-- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口。旧 11 个答案键文件保持字节冻结。
+- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **310/310**（native + wasm-gc）。
+- 权威语料 **9,899/9,899（100%）**：match 8970 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1。
+- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表与整轴 INDEX 收口。旧 11 个答案键文件保持字节冻结。

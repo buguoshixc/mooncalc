@@ -494,3 +494,17 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m15_review.results.json.meta.json` | `6b2e9ae5508bbda717f5c4bc61c98f58be418103275ce24a472d2809ea99b220` |
 | `m15_review.json` | `e2ca6c92e3947b1f76e7c596b92271e1e3b50ce433207b9ae997063bb5495db0` |
 | `m15_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M16 空工作表与整轴 INDEX 批（2026-11-26）
+
+- 运行器 `run_probes3.ps1 v5.1`；Excel Build 20625 / 16.0.20625.20108。
+  48 条 normal 单元格公式探针全部转答案键，无拒录。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m16_reference.tsv` | `0a4863fdf2102394b8c506f90ebdaf9446bf481e96656c8847d66dfd517c348c` |
+| `m16_reference.results.json` | `8f29e0755a404b9fff4b240a2131d35e81ee7a384dc2d38decde8c904da69a7c` |
+| `m16_reference.results.json.meta.json` | `8b5cf5d204bc888683c4139de43f2f75b7e3dc0addc62069a9d82f9daa78499c` |
+| `m16_to_corpus.py` | `fc82f51cc7a51980ed455200ea83badfbf7ca7cba1830ec460178a3b5fe67749` |
+| `m16_reference.json` | `5afe611532c3598300ea416196c7e3be968066d21cd1c76999f3ea04fe76a5e3` |
+| `m16_reference.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

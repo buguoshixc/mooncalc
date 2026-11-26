@@ -37,7 +37,7 @@ MoonCalc 的最终验收终点是：**对上述目标标准中的公式语言与
 
 | 项 | 当前状态 | 证据 |
 | --- | --- | --- |
-| 真实 Excel 答案键 | **9,851/9,851（100%）**：M10–M15 全部批次；8,922 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation | `corpus/cases/`、`corpus/reports/real.json` |
+| 真实 Excel 答案键 | **9,899/9,899（100%）**：M10–M15 全部批次；8,970 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation | `corpus/cases/`、`corpus/reports/real.json` |
 | 交集/并集/`@`/隐式交集 | 已实现；空交集 `#NULL!`、单格/多格交集、并集聚合、`@`、行/列/二维隐式交集均有答案键；`D4#` 为引用通道 | `corpus/cases/arrays.json`（261 条）、`docs/semantics.md` M9/M9.1 节 |
 | 数组字面量/逐元素运算/广播 | 已实现；`{1,2;3,4}`、标量/单行/单列广播、越界 `#N/A` 有答案键 | 同上 |
 | CSE 多格公式 | 已实现：选区填充/截断/广播/`#N/A`/标量填充；`ArrayLayout` 侧契约 | `examples/array-demo`、`src/engine/array_test.mbt` |
@@ -62,6 +62,7 @@ MoonCalc 的最终验收终点是：**对上述目标标准中的公式语言与
 | M13（已完成，2026-11-25） | 计算模式与边界：1904 日期系统、locale 相关解析/格式、迭代/易失函数的完整交互 | date1904 35/35、locale_zhcn 29/29、非 BMP 21/21、迭代×易失 20/20；语义差异已披露 |
 | M14（已完成，2026-11-25） | 全量复核 | 509 注册无未实现项；12 项书面降级；9,598/9,598、304/304、demo/smoke/fuzz/SHA 全绿 |
 | M15（已完成，2026-11-26） | 剩余引用/TEXT 语义缺口 | 数字开头表名与 3D、TEXT 分数/locale/条件 General 回退；253 条新单元格公式答案键，9,851/9,851、308/308 |
+| M16（进行中，2026-11-26） | 剩余引用/数组语义 | 空工作表与整轴 INDEX 48/48；CSE/动态锚点依赖顺序待收口 |
 
 里程碑可以并行/调整顺序，但**不得把未完成项从验收分母移出**；未通过项必须作为公开缺口列出。
 

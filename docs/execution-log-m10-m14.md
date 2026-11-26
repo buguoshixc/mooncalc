@@ -341,3 +341,15 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
   1 surrogate-representation）；`scripts/check.sh` **308/308** native + wasm-gc；
   xlsx-demo **65/65**、array-demo **56/56**、headless smoke 通过。
 - 目录/registry/矩阵仍为 509＝497＋12；TEXT 权威记录增至 547 条，无函数低于 15 条。
+
+## 2026-11-26 M16a：空工作表与整轴 INDEX
+
+- 实机 48 条探针确认：`Grid.sheet_order` 声明的空表按空白工作表求值；未声明表仍
+  `#REF!`。3D 聚合、ISBLANK/ISREF、CELL、整列/整行维度与空表增量更新均纳入验证。
+- INDEX 的整列/整行 base 使用完整网格边界，used-range 外空白格返回 0；超过
+  1,048,576/16,384 返回 `#REF!`，整轴负索引返回 `#VALUE!`。只物化选中子区域，
+  `row=0`/`col=0` 保留 full_height/full_width 元数据，不分配整张空白网格。
+- 缺表解析与增量 `grid_sheet_exists` 统一使用“sheet_order 或网格单元格声明存在”。
+- 验证：M16 引用批 **48/48**；全量 **9,899/9,899**（8,970 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **310/310** native + wasm-gc。
