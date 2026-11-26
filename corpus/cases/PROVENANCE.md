@@ -775,3 +775,17 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m30_logic_db.skipped.txt` | `f140c90df8fa48b1e8a1eb665be9b6ca331ff174ba5cb16c8f0f805b840bac70` |
 | `m30_review.json` | `cb7d2701b45977b42c936fa609ac1f3c7482e1f997647065b0dc8f0c05884bab` |
 | `m30_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M31 统计函数差分批（2026-11-26）
+
+- 67 条有效答案键，1 条 `MODE.MULT` 普通标量探针被 Excel 拒录并保留；meta 为
+  Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m31_stat_diff.tsv` | `e8ae1ca4a7c6b9cf211efaf5bb0f5b079311482a4ad84a707ebe1845d518654d` |
+| `m31_stat_diff.results.json` | `9fefda2c59069283a99bac298df9d6f8372f67900a5b2ea0538398a0d902a382` |
+| `m31_stat_diff.results.json.meta.json` | `3c05ef41a4e3329b05eb5e0b07dc45be3db173e889a406b58f8ef0c040c0b7f4` |
+| `m31_to_corpus.py` | `77fd57e83a12cf0049e0a98d054cbeadfbe0d45ec405371e303e30f6c5fe521e` |
+| `m31_stat_diff.json` | `4693c98de450c0b11b473d4a995f4c5deda79ca260e0914ae620477cbf2598b6` |
+| `m31_stat_diff.skipped.txt` | `32de6030053c66d6f77a24186701cdbda31a9a2e86543ab6ffadd94ba7202a1a` |

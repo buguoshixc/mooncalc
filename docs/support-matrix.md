@@ -1,8 +1,8 @@
 # 函数/语义支持矩阵（497 已实现 + 12 书面降级）
 
-状态截至 2026-11-26（M30 逻辑/数据库差分收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
+状态截至 2026-11-26（M31 统计函数差分收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
 
-**权威语料**：`corpus/cases/` **13,343/13,343（100%）**；桶计数：match 12413 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
+**权威语料**：`corpus/cases/` **13,410/13,410（100%）**；桶计数：match 12470 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
 
 - 目录 × registry × 矩阵：**509 注册 = 497 已实现 + 12 书面降级**；官方 520 候选中 11 项在钉死版本未注册。
 - 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。
@@ -81,7 +81,7 @@
 | LOGNORMDIST | 已实现 | 0 | 15/15 | — |
 | MODE | 已实现 | 0 | 15/15 | — |
 | NEGBINOMDIST | 已实现 | 0 | 15/15 | — |
-| NORM.INV | 已实现 | 0 | 15/15 | — |
+| NORM.INV | 已实现 | 0 | 16/16 | — |
 | NORMDIST | 已实现 | 0 | 15/15 | — |
 | NORMSDIST | 已实现 | 0 | 15/15 | — |
 | NORMSINV | 已实现 | 0 | 15/15 | — |
@@ -239,7 +239,7 @@
 | SQRTPI | 已实现 | 0 | 19/19 | — |
 | SUBTOTAL | 已实现 | 0 | 38/38 | — |
 | SUM | 已实现 | 49 | 209/209 | — |
-| SUMIF | 已实现 | 44 | 46/46 | — |
+| SUMIF | 已实现 | 44 | 47/47 | — |
 | SUMIFS | 已实现 | 0 | 31/31 | — |
 | SUMPRODUCT | 已实现 | 16 | 23/23 | — |
 | SUMSQ | 已实现 | 1 | 19/19 | — |
@@ -392,37 +392,37 @@
 | 函数 | 状态 | 规格用例 | 权威语料 | 偏差 / 说明 |
 |---|---|---:|---:|---|
 | AVEDEV | 已实现 | 0 | 15/15 | — |
-| AVERAGE | 已实现 | 17 | 22/22 | — |
-| AVERAGEA | 已实现 | 0 | 15/15 | — |
+| AVERAGE | 已实现 | 17 | 24/24 | — |
+| AVERAGEA | 已实现 | 0 | 17/17 | — |
 | AVERAGEIF | 已实现 | 0 | 15/15 | — |
 | AVERAGEIFS | 已实现 | 0 | 16/16 | — |
-| BETA.DIST | 已实现 | 0 | 15/15 | — |
+| BETA.DIST | 已实现 | 0 | 16/16 | — |
 | BETA.INV | 已实现 | 0 | 15/15 | — |
-| BINOM.DIST | 已实现 | 0 | 15/15 | — |
+| BINOM.DIST | 已实现 | 0 | 16/16 | — |
 | BINOM.DIST.RANGE | 已实现 | 0 | 15/15 | — |
-| BINOM.INV | 已实现 | 0 | 15/15 | — |
-| CHISQ.DIST | 已实现 | 0 | 15/15 | — |
+| BINOM.INV | 已实现 | 0 | 16/16 | 返回累积概率达到 alpha 的最小 k |
+| CHISQ.DIST | 已实现 | 0 | 16/16 | — |
 | CHISQ.DIST.RT | 已实现 | 0 | 15/15 | — |
 | CHISQ.INV | 已实现 | 0 | 15/15 | — |
 | CHISQ.INV.RT | 已实现 | 0 | 15/15 | — |
-| CHISQ.TEST | 已实现 | 0 | 15/15 | — |
-| CONFIDENCE.NORM | 已实现 | 0 | 15/15 | — |
-| CONFIDENCE.T | 已实现 | 0 | 15/15 | — |
-| CORREL | 已实现 | 0 | 15/15 | — |
-| COUNT | 已实现 | 23 | 44/44 | — |
-| COUNTA | 已实现 | 19 | 21/21 | — |
+| CHISQ.TEST | 已实现 | 0 | 16/16 | — |
+| CONFIDENCE.NORM | 已实现 | 0 | 16/16 | — |
+| CONFIDENCE.T | 已实现 | 0 | 16/16 | — |
+| CORREL | 已实现 | 0 | 16/16 | — |
+| COUNT | 已实现 | 23 | 45/45 | — |
+| COUNTA | 已实现 | 19 | 22/22 | — |
 | COUNTBLANK | 已实现 | 1 | 16/16 | — |
-| COUNTIF | 已实现 | 41 | 47/47 | — |
+| COUNTIF | 已实现 | 41 | 48/48 | — |
 | COUNTIFS | 已实现 | 0 | 16/16 | — |
-| COVARIANCE.P | 已实现 | 0 | 15/15 | — |
-| COVARIANCE.S | 已实现 | 0 | 15/15 | — |
+| COVARIANCE.P | 已实现 | 0 | 16/16 | — |
+| COVARIANCE.S | 已实现 | 0 | 16/16 | — |
 | DEVSQ | 已实现 | 0 | 15/15 | — |
-| EXPON.DIST | 已实现 | 0 | 15/15 | — |
-| F.DIST | 已实现 | 0 | 15/15 | — |
+| EXPON.DIST | 已实现 | 0 | 16/16 | — |
+| F.DIST | 已实现 | 0 | 16/16 | — |
 | F.DIST.RT | 已实现 | 0 | 15/15 | — |
 | F.INV | 已实现 | 0 | 15/15 | — |
 | F.INV.RT | 已实现 | 0 | 15/15 | — |
-| F.TEST | 已实现 | 0 | 15/15 | — |
+| F.TEST | 已实现 | 0 | 16/16 | — |
 | FISHER | 已实现 | 0 | 15/15 | — |
 | FISHERINV | 已实现 | 0 | 15/15 | — |
 | FORECAST | 已实现 | 0 | 15/15 | — |
@@ -430,10 +430,10 @@
 | FORECAST.ETS.CONFINT | 已实现 | 0 | 15/15 | — |
 | FORECAST.ETS.SEASONALITY | 已实现 | 0 | 15/15 | — |
 | FORECAST.ETS.STAT | 已实现 | 0 | 15/15 | — |
-| FORECAST.LINEAR | 已实现 | 0 | 15/15 | — |
-| FREQUENCY | 已实现 | 0 | 15/15 | — |
+| FORECAST.LINEAR | 已实现 | 0 | 16/16 | — |
+| FREQUENCY | 已实现 | 0 | 16/16 | — |
 | GAMMA | 已实现 | 0 | 15/15 | — |
-| GAMMA.DIST | 已实现 | 0 | 15/15 | — |
+| GAMMA.DIST | 已实现 | 0 | 16/16 | — |
 | GAMMA.INV | 已实现 | 0 | 15/15 | — |
 | GAMMALN | 已实现 | 0 | 15/15 | — |
 | GAMMALN.PRECISE | 已实现 | 0 | 15/15 | — |
@@ -441,67 +441,67 @@
 | GEOMEAN | 已实现 | 0 | 15/15 | — |
 | GROWTH | 已实现 | 0 | 15/15 | — |
 | HARMEAN | 已实现 | 0 | 15/15 | — |
-| HYPGEOM.DIST | 已实现 | 0 | 15/15 | — |
-| INTERCEPT | 已实现 | 0 | 15/15 | — |
-| KURT | 已实现 | 0 | 15/15 | — |
+| HYPGEOM.DIST | 已实现 | 0 | 16/16 | — |
+| INTERCEPT | 已实现 | 0 | 16/16 | — |
+| KURT | 已实现 | 0 | 16/16 | 样本标准差四次矩与 Excel 运算顺序一致 |
 | LARGE | 已实现 | 0 | 18/18 | — |
 | LINEST | 已实现 | 0 | 15/15 | — |
 | LOGEST | 已实现 | 0 | 15/15 | — |
-| LOGNORM.DIST | 已实现 | 0 | 15/15 | — |
+| LOGNORM.DIST | 已实现 | 0 | 16/16 | — |
 | LOGNORM.INV | 已实现 | 0 | 15/15 | — |
-| MAX | 已实现 | 21 | 30/30 | — |
+| MAX | 已实现 | 21 | 31/31 | — |
 | MAXA | 已实现 | 0 | 15/15 | — |
 | MAXIFS | 已实现 | 0 | 15/15 | — |
-| MEDIAN | 已实现 | 15 | 15/15 | — |
-| MIN | 已实现 | 16 | 21/21 | — |
+| MEDIAN | 已实现 | 15 | 17/17 | — |
+| MIN | 已实现 | 16 | 22/22 | — |
 | MINA | 已实现 | 0 | 15/15 | — |
 | MINIFS | 已实现 | 0 | 15/15 | — |
-| MODE.MULT | 已实现 | 0 | 15/15 | — |
-| MODE.SNGL | 已实现 | 0 | 15/15 | — |
+| MODE.MULT | 已实现 | 0 | 16/16 | — |
+| MODE.SNGL | 已实现 | 0 | 16/16 | — |
 | NEGBINOM.DIST | 已实现 | 0 | 15/15 | — |
-| NORM.DIST | 已实现 | 0 | 15/15 | — |
-| NORM.S.DIST | 已实现 | 0 | 15/15 | — |
-| NORM.S.INV | 已实现 | 0 | 15/15 | — |
+| NORM.DIST | 已实现 | 0 | 17/17 | — |
+| NORM.S.DIST | 已实现 | 0 | 16/16 | — |
+| NORM.S.INV | 已实现 | 0 | 16/16 | — |
 | NORMINV | 已实现 | 0 | 15/15 | — |
 | PEARSON | 已实现 | 0 | 15/15 | — |
-| PERCENTILE.EXC | 已实现 | 0 | 15/15 | — |
-| PERCENTILE.INC | 已实现 | 0 | 15/15 | — |
+| PERCENTILE.EXC | 已实现 | 0 | 16/16 | — |
+| PERCENTILE.INC | 已实现 | 0 | 22/22 | — |
 | PERCENTRANK.EXC | 已实现 | 0 | 15/15 | — |
 | PERCENTRANK.INC | 已实现 | 0 | 15/15 | — |
 | PERMUT | 已实现 | 0 | 15/15 | — |
 | PERMUTATIONA | 已实现 | 0 | 15/15 | — |
 | PHI | 已实现 | 0 | 15/15 | — |
-| POISSON.DIST | 已实现 | 0 | 15/15 | — |
+| POISSON.DIST | 已实现 | 0 | 16/16 | — |
 | PROB | 已实现 | 0 | 15/15 | — |
-| QUARTILE.EXC | 已实现 | 0 | 15/15 | — |
-| QUARTILE.INC | 已实现 | 0 | 15/15 | — |
-| RANK.AVG | 已实现 | 0 | 15/15 | — |
-| RANK.EQ | 已实现 | 0 | 15/15 | — |
-| RSQ | 已实现 | 0 | 15/15 | — |
-| SKEW | 已实现 | 0 | 15/15 | — |
+| QUARTILE.EXC | 已实现 | 0 | 16/16 | — |
+| QUARTILE.INC | 已实现 | 0 | 16/16 | — |
+| RANK.AVG | 已实现 | 0 | 16/16 | — |
+| RANK.EQ | 已实现 | 0 | 16/16 | — |
+| RSQ | 已实现 | 0 | 16/16 | — |
+| SKEW | 已实现 | 0 | 16/16 | — |
 | SKEW.P | 已实现 | 0 | 15/15 | — |
-| SLOPE | 已实现 | 0 | 15/15 | — |
+| SLOPE | 已实现 | 0 | 16/16 | — |
 | SMALL | 已实现 | 0 | 16/16 | — |
 | STANDARDIZE | 已实现 | 0 | 15/15 | — |
-| STDEV.P | 已实现 | 0 | 15/15 | — |
-| STDEV.S | 已实现 | 0 | 15/15 | — |
+| STDEV.P | 已实现 | 0 | 16/16 | — |
+| STDEV.S | 已实现 | 0 | 17/17 | — |
 | STDEVA | 已实现 | 0 | 15/15 | — |
 | STDEVPA | 已实现 | 0 | 15/15 | — |
 | STEYX | 已实现 | 0 | 15/15 | — |
-| T.DIST | 已实现 | 0 | 15/15 | — |
+| T.DIST | 已实现 | 0 | 16/16 | — |
 | T.DIST.2T | 已实现 | 0 | 15/15 | — |
 | T.DIST.RT | 已实现 | 0 | 15/15 | — |
-| T.INV | 已实现 | 0 | 15/15 | — |
+| T.INV | 已实现 | 0 | 16/16 | — |
 | T.INV.2T | 已实现 | 0 | 23/23 | — |
-| T.TEST | 已实现 | 0 | 15/15 | 贴线复核；COM `_xlfn.T.TEST` 四参数键 |
-| TREND | 已实现 | 0 | 15/15 | — |
+| T.TEST | 已实现 | 0 | 16/16 | 贴线复核；COM `_xlfn.T.TEST` 四参数键 |
+| TREND | 已实现 | 0 | 16/16 | known_x 可为标量或区域 |
 | TRIMMEAN | 已实现 | 0 | 15/15 | — |
-| VAR.P | 已实现 | 0 | 15/15 | — |
-| VAR.S | 已实现 | 0 | 15/15 | — |
+| VAR.P | 已实现 | 0 | 16/16 | — |
+| VAR.S | 已实现 | 0 | 17/17 | — |
 | VARA | 已实现 | 0 | 15/15 | — |
 | VARPA | 已实现 | 0 | 15/15 | — |
-| WEIBULL.DIST | 已实现 | 0 | 15/15 | — |
-| Z.TEST | 已实现 | 0 | 15/15 | — |
+| WEIBULL.DIST | 已实现 | 0 | 16/16 | — |
+| Z.TEST | 已实现 | 0 | 16/16 | — |
 
 ## 财务（55）
 
@@ -623,6 +623,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **329/329**（native + wasm-gc）。
-- 权威语料 **13,343/13,343（100%）**：match 12413 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
-- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过。旧 11 个答案键文件保持字节冻结。
+- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **330/330**（native + wasm-gc）。
+- 权威语料 **13,410/13,410（100%）**：match 12470 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
+- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过；M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV。旧 11 个答案键文件保持字节冻结。

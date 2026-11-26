@@ -511,3 +511,12 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 首批 19 条因探针 setup 错误被 Excel 拒录；修正表头、criteria 文本和公式等号后
   全部重跑入库，拒录原因保留在 `m30_logic_db.skipped.txt`。
 - 本批未修改引擎，155/155 首轮全过；全量 **13,343/13,343**、门禁 **329/329**。
+
+## 2026-11-26 M31：统计函数差分
+
+- 新增 67 条答案键，覆盖矩/分位数/排名/频数、回归与分布函数边界。
+- KURT 改为样本标准差标准化四次矩的 Excel 运算顺序；TREND/GROWTH 接受标量新 X；
+  BINOM.INV 实现为累积概率首次达到 alpha 的最小 k。
+- 验证：M31 **67/67**；全量 **13,410/13,410**（12,470 match + 849 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation + 1 complex-precision）；门禁 **330/330** native + wasm-gc。

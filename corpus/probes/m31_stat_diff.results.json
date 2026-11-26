@@ -1,0 +1,950 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-001",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2.4,
+                      "t":  "number"
+                  },
+        "formula":  "=AVERAGE(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=AVERAGE(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-002",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2.4,
+                      "t":  "number"
+                  },
+        "formula":  "=AVERAGEA(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=AVERAGEA(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-003",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MEDIAN(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=MEDIAN(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-004",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MODE.SNGL(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=MODE.SNGL(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-005",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MODE.MULT(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=MODE.MULT(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-006",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  1.1401754250991378,
+                      "t":  "number"
+                  },
+        "formula":  "=STDEV.S(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=STDEV.S(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-007",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  1.019803902718557,
+                      "t":  "number"
+                  },
+        "formula":  "=STDEV.P(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=STDEV.P(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-008",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  1.2999999999999998,
+                      "t":  "number"
+                  },
+        "formula":  "=VAR.S(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=VAR.S(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-009",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  1.04,
+                      "t":  "number"
+                  },
+        "formula":  "=VAR.P(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=VAR.P(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-010",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  0.40479600891093676,
+                      "t":  "number"
+                  },
+        "formula":  "=SKEW(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=SKEW(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-011",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  -0.17751479289941052,
+                      "t":  "number"
+                  },
+        "formula":  "=KURT(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=KURT(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-012",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=PERCENTILE.INC(A1:A5,0.25)",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.INC(A1:A5,0.25)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-013",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  1.5,
+                      "t":  "number"
+                  },
+        "formula":  "=PERCENTILE.EXC(A1:A5,0.25)",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.EXC(A1:A5,0.25)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-014",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=QUARTILE.INC(A1:A5,1)",
+        "anchor":  "F1",
+        "entered":  "=QUARTILE.INC(A1:A5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-015",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  1.5,
+                      "t":  "number"
+                  },
+        "formula":  "=QUARTILE.EXC(A1:A5,1)",
+        "anchor":  "F1",
+        "entered":  "=QUARTILE.EXC(A1:A5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-016",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=RANK.EQ(2,A1:A5,0)",
+        "anchor":  "F1",
+        "entered":  "=RANK.EQ(2,A1:A5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  3.5,
+                      "t":  "number"
+                  },
+        "formula":  "=RANK.AVG(2,A1:A5,0)",
+        "anchor":  "F1",
+        "entered":  "=RANK.AVG(2,A1:A5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-018",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=FREQUENCY(A1:A5,A7:A8)",
+        "anchor":  "F1",
+        "entered":  "=FREQUENCY(A1:A5,A7:A8)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-019",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  0.97072534339415084,
+                      "t":  "number"
+                  },
+        "formula":  "=CORREL(A1:A5,B1:B5)",
+        "anchor":  "F1",
+        "entered":  "=CORREL(A1:A5,B1:B5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-020",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2.6923076923076921,
+                      "t":  "number"
+                  },
+        "formula":  "=SLOPE(B1:B5,A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=SLOPE(B1:B5,A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-021",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  -0.46153846153846079,
+                      "t":  "number"
+                  },
+        "formula":  "=INTERCEPT(B1:B5,A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=INTERCEPT(B1:B5,A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-022",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  0.94230769230769207,
+                      "t":  "number"
+                  },
+        "formula":  "=RSQ(B1:B5,A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=RSQ(B1:B5,A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-023",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  3.5,
+                      "t":  "number"
+                  },
+        "formula":  "=COVARIANCE.S(A1:A5,B1:B5)",
+        "anchor":  "F1",
+        "entered":  "=COVARIANCE.S(A1:A5,B1:B5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-024",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2.8,
+                      "t":  "number"
+                  },
+        "formula":  "=COVARIANCE.P(A1:A5,B1:B5)",
+        "anchor":  "F1",
+        "entered":  "=COVARIANCE.P(A1:A5,B1:B5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-025",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  2.4,
+                      "t":  "number"
+                  },
+        "formula":  "=FORECAST.LINEAR(6,A1:A5,B1:B5)",
+        "anchor":  "F1",
+        "entered":  "=FORECAST.LINEAR(6,A1:A5,B1:B5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-026",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  15.69230769230769,
+                      "t":  "number"
+                  },
+        "formula":  "=TREND(B1:B5,A1:A5,6)",
+        "anchor":  "F1",
+        "entered":  "=TREND(B1:B5,A1:A5,6)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-027",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  0.043536387759661288,
+                      "t":  "number"
+                  },
+        "formula":  "=T.TEST(A1:A5,B1:B5,2,2)",
+        "anchor":  "F1",
+        "entered":  "=T.TEST(A1:A5,B1:B5,2,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-028",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  0.073320548868006555,
+                      "t":  "number"
+                  },
+        "formula":  "=F.TEST(A1:A5,B1:B5)",
+        "anchor":  "F1",
+        "entered":  "=F.TEST(A1:A5,B1:B5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-029",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  0.027808893312892349,
+                      "t":  "number"
+                  },
+        "formula":  "=CHISQ.TEST(A1:A5,B1:B5)",
+        "anchor":  "F1",
+        "entered":  "=CHISQ.TEST(A1:A5,B1:B5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-030",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  0.18554668476134881,
+                      "t":  "number"
+                  },
+        "formula":  "=Z.TEST(A1:A5,2,1)",
+        "anchor":  "F1",
+        "entered":  "=Z.TEST(A1:A5,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-031",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTIF(A1:A5,\"\u003e=2\")",
+        "anchor":  "F1",
+        "entered":  "=COUNTIF(A1:A5,\"\u003e=2\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-032",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;A7=n:2;A8=n:4",
+        "value":  {
+                      "v":  28,
+                      "t":  "number"
+                  },
+        "formula":  "=SUMIF(A1:A5,\"\u003e=2\",B1:B5)",
+        "anchor":  "F1",
+        "entered":  "=SUMIF(A1:A5,\"\u003e=2\",B1:B5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-033",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=AVERAGE(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=AVERAGE(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-034",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=AVERAGEA(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=AVERAGEA(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-035",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNT(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=COUNT(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-036",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTA(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=COUNTA(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-037",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MIN(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=MIN(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-038",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MAX(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=MAX(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-039",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MEDIAN(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=MEDIAN(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-040",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=STDEV.S(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=STDEV.S(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-041",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=t:2;A3=b:1;A4=blank;A5=e:#N/A",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=VAR.S(A1:A5)",
+        "anchor":  "F1",
+        "entered":  "=VAR.S(A1:A5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-042",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NORM.DIST(0,0,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=NORM.DIST(0,0,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-043",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.3989422804014327,
+                      "t":  "number"
+                  },
+        "formula":  "=NORM.DIST(0,0,1,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=NORM.DIST(0,0,1,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-044",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.5,
+                      "t":  "number"
+                  },
+        "formula":  "=NORM.S.DIST(0,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=NORM.S.DIST(0,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-045",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=NORM.INV(0.5,0,1)",
+        "anchor":  "F1",
+        "entered":  "=NORM.INV(0.5,0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-046",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=NORM.S.INV(0.5)",
+        "anchor":  "F1",
+        "entered":  "=NORM.S.INV(0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-047",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.623046875,
+                      "t":  "number"
+                  },
+        "formula":  "=BINOM.DIST(5,10,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.DIST(5,10,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-048",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=BINOM.INV(10,0.5,0.5)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(10,0.5,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-049",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.26502591529736169,
+                      "t":  "number"
+                  },
+        "formula":  "=POISSON.DIST(3,5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=POISSON.DIST(3,5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-050",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.8646647167633873,
+                      "t":  "number"
+                  },
+        "formula":  "=EXPON.DIST(1,2,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=EXPON.DIST(1,2,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-051",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.26424111765711522,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.DIST(1,2,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.DIST(1,2,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-052",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.5,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.5,2,2,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.5,2,2,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-053",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.5,
+                      "t":  "number"
+                  },
+        "formula":  "=T.DIST(0,10,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=T.DIST(0,10,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-054",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=T.INV(0.5,10)",
+        "anchor":  "F1",
+        "entered":  "=T.INV(0.5,10)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-055",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.53488057346219953,
+                      "t":  "number"
+                  },
+        "formula":  "=F.DIST(1,5,10,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=F.DIST(1,5,10,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-056",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.68268949213708607,
+                      "t":  "number"
+                  },
+        "formula":  "=CHISQ.DIST(1,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=CHISQ.DIST(1,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-057",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.63212055882855767,
+                      "t":  "number"
+                  },
+        "formula":  "=WEIBULL.DIST(1,1,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=WEIBULL.DIST(1,1,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-058",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.5,
+                      "t":  "number"
+                  },
+        "formula":  "=LOGNORM.DIST(1,0,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=LOGNORM.DIST(1,0,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-059",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.13544891640866877,
+                      "t":  "number"
+                  },
+        "formula":  "=HYPGEOM.DIST(1,5,10,20,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=HYPGEOM.DIST(1,5,10,20,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "id":  "m31-060",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NEGBINOM.DIST(1,5,0.5)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-061",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.19599639845400538,
+                      "t":  "number"
+                  },
+        "formula":  "=CONFIDENCE.NORM(0.05,1,100)",
+        "anchor":  "F1",
+        "entered":  "=CONFIDENCE.NORM(0.05,1,100)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-062",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.19842169515864166,
+                      "t":  "number"
+                  },
+        "formula":  "=CONFIDENCE.T(0.05,1,100)",
+        "anchor":  "F1",
+        "entered":  "=CONFIDENCE.T(0.05,1,100)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-063",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=PERCENTILE.INC(A1:A5,-0.1)",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.INC(A1:A5,-0.1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-064",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=PERCENTILE.INC(A1:A5,0)",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.INC(A1:A5,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-065",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=PERCENTILE.INC(A1:A5,1)",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.INC(A1:A5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-066",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=PERCENTILE.INC(A1:A5,1.1)",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.INC(A1:A5,1.1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-067",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=PERCENTILE.INC(A1:A5,\"0.5\")",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.INC(A1:A5,\"0.5\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m31-068",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:2;A4=n:3;A5=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=PERCENTILE.INC(A1:A5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=PERCENTILE.INC(A1:A5,TRUE)"
+    }
+]

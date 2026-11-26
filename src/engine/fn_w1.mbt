@@ -1087,8 +1087,15 @@ fn w1_moment(args : Array[Thunk], mode : Int32) -> Value {
   } else if mode == 2 {
     Value::Num(m4 / (m2 * m2) - 3.0)
   } else {
-    let denom = (n - 2.0) * (n - 3.0) * m2 * m2
-    Value::Num((n - 1.0) * ((n + 1.0) * m4 - 3.0 * (n - 1.0) * m2 * m2) / denom)
+    let sample_variance = m2 * n / (n - 1.0)
+    let sample_sd = sample_variance.sqrt()
+    let mut fourth = 0.0
+    for d in ds {
+      let z = d / sample_sd
+      fourth += z * z * z * z
+    }
+    let correction = n * (n + 1.0) / ((n - 1.0) * (n - 2.0) * (n - 3.0))
+    Value::Num(correction * fourth - 3.0 * (n - 1.0) * (n - 1.0) / ((n - 2.0) * (n - 3.0)))
   }
 }
 
@@ -2385,14 +2392,34 @@ fn fn_binom_inv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   w1_dist_call(vals, [0, 0, 0], ns => {
     if ns[0] <= 0.0 ||
-      ns[0] >= 1.0 ||
+      ns[0] != ns[0].trunc() ||
       ns[1] < 0.0 ||
-      ns[1] != ns[1].trunc() ||
+      ns[1] > 1.0 ||
       ns[2] < 0.0 ||
       ns[2] > 1.0 {
       return 0.0 / 0.0
     }
-    0.0 / 0.0
+    let n = ns[0].trunc().to_int()
+    let p = ns[1]
+    let alpha = ns[2]
+    if alpha == 0.0 {
+      return 0.0
+    }
+    let mut lo = 0
+    let mut hi = n
+    while lo < hi {
+      let mid = lo + (hi - lo) / 2
+      let mut cdf = 0.0
+      for i in 0..=(mid) {
+        cdf += w1_binom_pmf(i, n, p)
+      }
+      if cdf >= alpha {
+        hi = mid
+      } else {
+        lo = mid + 1
+      }
+    }
+    lo.to_double()
   })
 }
 
@@ -3868,6 +3895,7 @@ fn w1_trend_growth(args : Array[Thunk], logarithmic : Bool) -> Value {
   let newx = if vals.length() >= 3 && vals[2] != Blank {
     match vals[2] {
       Range(r) => r
+      Num(d) => RangeValue::array(1, 1, [Value::Num(d)])
       _ => return Value::Err(XlError::Value)
     }
   } else {

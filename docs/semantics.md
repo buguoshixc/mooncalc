@@ -210,6 +210,9 @@ IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（
 
 ### 统计（7）
 AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双通道；COUNTIF 同 SUMIF criteria（含空条件/错误条件规则，语料 `stat-countif-0118/0119/0121/0125`）；MEDIAN 偶数个取中点均值。
+- **KURT** 按样本标准差的标准化四次矩求和后校正，运算顺序与 Excel 对齐（M31）。
+- **TREND/GROWTH** 的 `new_x` 可为标量或区域；标量返回 1×1 结果（M31）。
+- **BINOM.INV** 返回使二项累积概率首次达到 alpha 的最小 k（M31）。
 
 ### 文本（13）
 - **LEFT/RIGHT 按 Unicode 码点计**（`LEFT("😀abc",1)` = `"😀"`）；**MID 按 UTF-16 码元计**（`MID("a😀b",2,1)` 为孤立代理项，`LEN(...)=1`）；n<0 / start<1 → `#VALUE!`；越界裁剪不报错。
