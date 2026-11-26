@@ -561,3 +561,19 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m17_text_formats.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m17_text_review.json` | `68cf8405cc527e8598209ff33eab3c89f7aebdd91491df75bcd63d954fc72ce8` |
 | `m17_text_review.skipped.txt` | `644ab1961a51e01cfe40de10e937d920b0a2a14397c01864deff4ef723593db2` |
+
+### M18 locale 日期名称批（2026-11-26）
+
+- 608 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+  生成器只读取实机结果，不计算月份或星期名称。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m18_locale_names.tsv` | `1c15514b1465974b42e75446c10e90c4350bff5de53abe5df9e8f5ad77798408` |
+| `m18_locale_names.results.json` | `261efe207f5159b46c00412bcb17416901530bd9a91fa40498db33612f9010ea` |
+| `m18_locale_names.results.json.meta.json` | `d4356bf00507813e91ec83041f82dc96d18f119852611240f2b3156d0b19a099` |
+| `m18_to_corpus.py` | `e5be05a0f1f57295ae69897b436fcfe54355de8fdf5b5b5fd47d7a3786b9b67b` |
+| `scripts/generate_locale_names.py` | `516d0a1f9a4c765859cd758affddda478f2c52825d235d3fc075db7e01f0b2f9` |
+| `src/engine/locale_names.mbt` | `4d0e1d698aba35d456e8368079fb6da69c9f61fd4e11d1deb492ce1e1af16499` |
+| `m18_locale_names.json` | `d7f64e37b657cdb3b099c2e54bc5a089769dd962128eca6dca034cdb7f1a6036` |
+| `m18_locale_names.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

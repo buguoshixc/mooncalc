@@ -1,25 +1,25 @@
 {
-  "total": 10081,
-  "passed": 10081,
+  "total": 10689,
+  "passed": 10689,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 10081,
-      "passed": 10081,
+      "total": 10689,
+      "passed": 10689,
       "rate": 1
     }
   },
   "by_tag": {
     "probe": {
-      "total": 8897,
-      "passed": 8897,
+      "total": 9505,
+      "passed": 9505,
       "rate": 1
     },
     "normal": {
-      "total": 7909,
-      "passed": 7909,
+      "total": 8517,
+      "passed": 8517,
       "rate": 1
     },
     "w1": {
@@ -4262,6 +4262,11 @@
       "passed": 97,
       "rate": 1
     },
+    "m18": {
+      "total": 608,
+      "passed": 608,
+      "rate": 1
+    },
     "numbervalue_clarify": {
       "total": 20,
       "passed": 20,
@@ -4274,7 +4279,7 @@
     }
   },
   "buckets": {
-    "match": 9152,
+    "match": 9760,
     "excel-precision": 839,
     "random-property": 38,
     "financial-solver-tolerance": 48,

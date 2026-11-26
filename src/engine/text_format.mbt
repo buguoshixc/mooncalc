@@ -1257,82 +1257,98 @@ fn english_locale(lcid : Int) -> Bool {
 }
 
 fn month_abbr_name(lcid : Int, month : Int) -> String {
-  if english_locale(lcid) {
-    month_abbr[month - 1]
-  } else if lcid == 0x407 {
-    month_abbr_de[month - 1]
-  } else if lcid == 0x410 {
-    month_abbr_it[month - 1]
-  } else if lcid == 0x40c {
-    month_abbr_fr[month - 1]
-  } else if lcid == 0x419 {
-    month_abbr_ru[month - 1]
-  } else if lcid == 0x411 {
-    month.to_string()
-  } else if lcid == 0x412 {
-    month.to_string() + "월"
-  } else {
-    month.to_string() + "月"
+  match extra_locale_names(lcid) {
+    Some(names) => names.month_abbr[month - 1]
+    None =>
+      if english_locale(lcid) {
+        month_abbr[month - 1]
+      } else if lcid == 0x407 {
+        month_abbr_de[month - 1]
+      } else if lcid == 0x410 {
+        month_abbr_it[month - 1]
+      } else if lcid == 0x40c {
+        month_abbr_fr[month - 1]
+      } else if lcid == 0x419 {
+        month_abbr_ru[month - 1]
+      } else if lcid == 0x411 {
+        month.to_string()
+      } else if lcid == 0x412 {
+        month.to_string() + "월"
+      } else {
+        month.to_string() + "月"
+      }
   }
 }
 
 fn month_full_name(lcid : Int, month : Int) -> String {
-  if english_locale(lcid) {
-    month_full[month - 1]
-  } else if lcid == 0x407 {
-    month_full_de[month - 1]
-  } else if lcid == 0x410 {
-    month_full_it[month - 1]
-  } else if lcid == 0x40c {
-    month_full_fr[month - 1]
-  } else if lcid == 0x419 {
-    month_full_ru[month - 1]
-  } else if lcid == 0x411 {
-    month.to_string() + "月"
-  } else if lcid == 0x412 {
-    month.to_string() + "월"
-  } else {
-    month_full_zh[month - 1]
+  match extra_locale_names(lcid) {
+    Some(names) => names.month_full[month - 1]
+    None =>
+      if english_locale(lcid) {
+        month_full[month - 1]
+      } else if lcid == 0x407 {
+        month_full_de[month - 1]
+      } else if lcid == 0x410 {
+        month_full_it[month - 1]
+      } else if lcid == 0x40c {
+        month_full_fr[month - 1]
+      } else if lcid == 0x419 {
+        month_full_ru[month - 1]
+      } else if lcid == 0x411 {
+        month.to_string() + "月"
+      } else if lcid == 0x412 {
+        month.to_string() + "월"
+      } else {
+        month_full_zh[month - 1]
+      }
   }
 }
 
 fn day_abbr_name(lcid : Int, wd : Int) -> String {
-  if english_locale(lcid) {
-    day_abbr[wd]
-  } else if lcid == 0x407 {
-    day_abbr_de[wd]
-  } else if lcid == 0x410 {
-    day_abbr_it[wd]
-  } else if lcid == 0x40c {
-    day_abbr_fr[wd]
-  } else if lcid == 0x419 {
-    day_abbr_ru[wd]
-  } else if lcid == 0x411 {
-    day_abbr_ja[wd]
-  } else if lcid == 0x412 {
-    day_abbr_ko[wd]
-  } else {
-    day_abbr_zh[wd]
+  match extra_locale_names(lcid) {
+    Some(names) => names.day_abbr[wd]
+    None =>
+      if english_locale(lcid) {
+        day_abbr[wd]
+      } else if lcid == 0x407 {
+        day_abbr_de[wd]
+      } else if lcid == 0x410 {
+        day_abbr_it[wd]
+      } else if lcid == 0x40c {
+        day_abbr_fr[wd]
+      } else if lcid == 0x419 {
+        day_abbr_ru[wd]
+      } else if lcid == 0x411 {
+        day_abbr_ja[wd]
+      } else if lcid == 0x412 {
+        day_abbr_ko[wd]
+      } else {
+        day_abbr_zh[wd]
+      }
   }
 }
 
 fn day_full_name(lcid : Int, wd : Int) -> String {
-  if english_locale(lcid) {
-    day_full[wd]
-  } else if lcid == 0x407 {
-    day_full_de[wd]
-  } else if lcid == 0x410 {
-    day_full_it[wd]
-  } else if lcid == 0x40c {
-    day_full_fr[wd]
-  } else if lcid == 0x419 {
-    day_full_ru[wd]
-  } else if lcid == 0x411 {
-    day_full_ja[wd]
-  } else if lcid == 0x412 {
-    day_full_ko[wd]
-  } else {
-    day_full_zh[wd]
+  match extra_locale_names(lcid) {
+    Some(names) => names.day_full[wd]
+    None =>
+      if english_locale(lcid) {
+        day_full[wd]
+      } else if lcid == 0x407 {
+        day_full_de[wd]
+      } else if lcid == 0x410 {
+        day_full_it[wd]
+      } else if lcid == 0x40c {
+        day_full_fr[wd]
+      } else if lcid == 0x419 {
+        day_full_ru[wd]
+      } else if lcid == 0x411 {
+        day_full_ja[wd]
+      } else if lcid == 0x412 {
+        day_full_ko[wd]
+      } else {
+        day_full_zh[wd]
+      }
   }
 }
 

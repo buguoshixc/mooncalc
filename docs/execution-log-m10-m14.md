@@ -381,3 +381,14 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M17 **97/97**；全量 **10,081/10,081**（9,152 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **317/317** native + wasm-gc。
+
+## 2026-11-26 M18：locale 日期名称扩展
+
+- 用同一 Excel 2611 实例批量采集 16 种 locale ×（12 个月份＋7 个星期）×（全称＋缩写）
+  ＝608 条探针，全部转答案键；无拒录。
+- 新增西班牙、葡萄牙、荷兰、波兰、瑞典、丹麦、挪威、芬兰、捷克、希腊、土耳其、
+  阿拉伯、希伯来、泰文、印尼、乌克兰名称表；`scripts/generate_locale_names.py`
+  从实机结果生成 `src/engine/locale_names.mbt`，不手写期望。
+- 验证：M18 **608/608**；全量 **10,689/10,689**（9,760 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **318/318** native + wasm-gc。
