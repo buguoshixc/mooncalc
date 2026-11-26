@@ -529,3 +529,14 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M32 **120/120**；全量 **13,530/13,530**（12,590 match + 849 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation + 1 complex-precision）；门禁 **331/331** native + wasm-gc。
+
+## 2026-11-26 M33：动态数组函数差分
+
+- 新增 82 条答案键，覆盖 CHOOSECOLS/CHOOSEROWS、TAKE/DROP 轴向边界、EXPAND、
+  HSTACK/VSTACK、TOCOL/TOROW、WRAPCOLS/WRAPROWS、TRANSPOSE 与 SINGLE 的
+  CSE/动态/普通公式交互。
+- 修复 TAKE/DROP 在普通公式中先校验轴值再拒绝第三参数；注册 SINGLE，引用先隐式
+  交叉，非引用动态数组取首值，17 条实机键满足每函数至少 15 条规则。
+- 验证：M33 **82/82**；全量 **13,612/13,612**（12,672 match + 849 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation + 1 complex-precision）；门禁 **332/332** native + wasm-gc。

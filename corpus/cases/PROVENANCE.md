@@ -812,3 +812,22 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m32_time_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m32_time_limits.json` | `0ed03b42c3037095eb99a64e171600ec73dbcc933c4f1ea2ab9576c32a1acd42` |
 | `m32_time_limits.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M33 动态数组函数差分批（2026-11-26）
+
+- 两批探针共 82 条全部转答案键；meta 均为 Build 20625 / 16.0.20625.20108。
+- 覆盖数组形态函数与 SINGLE；SINGLE 获得 17 条答案键，满足每个已实现函数至少 15 条。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m33_array_diff.tsv` | `792553674963bc55c5a03c7f361da1930372273fc9e07db91a1f047044ed4f6b` |
+| `m33_array_diff.results.json` | `04205f29a9b7f41b7b79a9f472dad3bb17eee8941d3877dacce6e8e4c108d1ab` |
+| `m33_array_diff.results.json.meta.json` | `9555be1267d7841a2bf635f9c9e385da9bf87386d5e1a007f2122f8d7d7bd575` |
+| `m33_array_review.tsv` | `a2489b10a3a1d3d828eed865b5d802369b3c4ebd0c82e113937593ca620513cc` |
+| `m33_array_review.results.json` | `1ded6beee7c1213e8cb7990075731834fb5050e3be921975264c91da01c5015a` |
+| `m33_array_review.results.json.meta.json` | `8965ca187268003a40dc5a968edc2e4fe803e370e4a3f9575b1354f9382855f9` |
+| `m33_to_corpus.py` | `2b194c23f6f116be5b548a777666c3c9ff8a842eae02a1ba631b477d4284d5f5` |
+| `m33_array_diff.json` | `9d454c7f6a261fa78ea756eaea9b044bd5a76f8ee0c5f7875c540d560f210595` |
+| `m33_array_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m33_array_review.json` | `b2ad3ca24fa4914914e594cb355ef61860e440a523c0b3f0639980761dfc3392` |
+| `m33_array_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

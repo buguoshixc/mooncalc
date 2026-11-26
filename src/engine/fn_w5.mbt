@@ -311,8 +311,29 @@ fn fn_chooserows(ctx : Ctx, args : Array[Thunk]) -> Value {
 }
 
 ///|
+fn fn_single(ctx : Ctx, args : Array[Thunk]) -> Value {
+  match args[0]() {
+    Range(r) =>
+      if r.is_union() {
+        Value::Err(XlError::Value)
+      } else if r.is_ref && ctx.mode == Normal {
+        implicit_intersect(ctx, r)
+      } else if r.is_ref && r.rows * r.cols != 1 {
+        Value::Err(XlError::Value)
+      } else {
+        r.cells[0]
+      }
+    v => scalarize(v)
+  }
+}
+
+///|
 fn fn_take(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = w5_values(ctx, args)
+  fn_take_impl(ctx, vals)
+}
+
+fn fn_take_impl(ctx : Ctx, vals : Array[Value]) -> Value {
   let array = match w5_input(vals[0]) {
     Ok(r) => r
     Err(e) => return Value::Err(e)
@@ -324,6 +345,9 @@ fn fn_take(ctx : Ctx, args : Array[Thunk]) -> Value {
   let (col_start, cols) = match w5_axis(vals, 2, array.cols, false) {
     Ok(x) => x
     Err(e) => return Value::Err(e)
+  }
+  if ctx.mode == Normal && vals.length() >= 3 {
+    return Value::Err(XlError::Value)
   }
   let cells : Array[Value] = []
   for row in row_start..<(row_start + rows) {
@@ -337,6 +361,10 @@ fn fn_take(ctx : Ctx, args : Array[Thunk]) -> Value {
 ///|
 fn fn_drop(ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = w5_values(ctx, args)
+  fn_drop_impl(ctx, vals)
+}
+
+fn fn_drop_impl(ctx : Ctx, vals : Array[Value]) -> Value {
   let array = match w5_input(vals[0]) {
     Ok(r) => r
     Err(e) => return Value::Err(e)
@@ -348,6 +376,9 @@ fn fn_drop(ctx : Ctx, args : Array[Thunk]) -> Value {
   let (col_start, cols) = match w5_axis(vals, 2, array.cols, true) {
     Ok(x) => x
     Err(e) => return Value::Err(e)
+  }
+  if ctx.mode == Normal && vals.length() >= 3 {
+    return Value::Err(XlError::Value)
   }
   let cells : Array[Value] = []
   for row in row_start..<(row_start + rows) {

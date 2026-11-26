@@ -416,6 +416,7 @@ SERIESSUM	Math and trigonometry	registered	=NAME()	yes	pure-compute	W3
 SHEET	Information	registered	=NAME()	yes	pure-compute	W2
 SHEETS	Information	registered	=NAME()	yes	pure-compute	W2
 SIGN	Math and trigonometry	registered	=NAME()	yes	pure-compute	W3
+SINGLE	Lookup and reference	registered	=SINGLE(A1)	yes	pure-compute	W5
 SIN	Math and trigonometry	registered	=NAME()	yes	pure-compute	W3
 SINH	Math and trigonometry	registered	=NAME()	yes	pure-compute	W3
 SKEW	Statistical	registered	=NAME()	yes	pure-compute	W1

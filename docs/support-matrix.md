@@ -1,10 +1,10 @@
-# 函数/语义支持矩阵（497 已实现 + 12 书面降级）
+# 函数/语义支持矩阵（498 已实现 + 12 书面降级）
 
-状态截至 2026-11-26（M32 日期/时间差分收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
+状态截至 2026-11-26（M33 动态数组与 SINGLE 收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
 
-**权威语料**：`corpus/cases/` **13,530/13,530（100%）**；桶计数：match 12590 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
+**权威语料**：`corpus/cases/` **13,612/13,612（100%）**；桶计数：match 12672 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
 
-- 目录 × registry × 矩阵：**509 注册 = 497 已实现 + 12 书面降级**；官方 520 候选中 11 项在钉死版本未注册。
+- 目录 × registry × 矩阵：**510 注册 = 498 已实现 + 12 书面降级**；官方 521 候选中 11 项在钉死版本未注册。
 - 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。
 - `financial-solver-tolerance` 仅七个迭代财务标签、绝对差 ≤1e-8；其余通过桶与失败桶见 `corpus/schema.md`。
 
@@ -230,7 +230,7 @@
 | ROUNDUP | 已实现 | 15 | 39/39 | — |
 | SEC | 已实现 | 0 | 22/22 | — |
 | SECH | 已实现 | 0 | 21/21 | — |
-| SEQUENCE | 已实现 | 0 | 85/85 | — |
+| SEQUENCE | 已实现 | 0 | 92/92 | — |
 | SERIESSUM | 已实现 | 0 | 19/19 | — |
 | SIGN | 已实现 | 0 | 45/45 | — |
 | SIN | 已实现 | 0 | 24/24 | — |
@@ -238,7 +238,7 @@
 | SQRT | 已实现 | 16 | 18/18 | — |
 | SQRTPI | 已实现 | 0 | 19/19 | — |
 | SUBTOTAL | 已实现 | 0 | 38/38 | — |
-| SUM | 已实现 | 49 | 209/209 | — |
+| SUM | 已实现 | 49 | 210/210 | — |
 | SUMIF | 已实现 | 44 | 47/47 | — |
 | SUMIFS | 已实现 | 0 | 31/31 | — |
 | SUMPRODUCT | 已实现 | 16 | 23/23 | — |
@@ -345,45 +345,46 @@
 | YEAR | 已实现 | 17 | 24/24 | — |
 | YEARFRAC | 已实现 | 0 | 27/27 | — |
 
-## 查找与引用（37）
+## 查找与引用（38）
 
 | 函数 | 状态 | 规格用例 | 权威语料 | 偏差 / 说明 |
 |---|---|---:|---:|---|
 | ADDRESS | 已实现 | 0 | 15/15 | — |
 | AREAS | 已实现 | 0 | 16/16 | — |
 | CHOOSE | 已实现 | 15 | 20/20 | — |
-| CHOOSECOLS | 已实现 | 0 | 19/19 | — |
-| CHOOSEROWS | 已实现 | 0 | 19/19 | — |
+| CHOOSECOLS | 已实现 | 0 | 22/22 | — |
+| CHOOSEROWS | 已实现 | 0 | 22/22 | — |
 | COLUMN | 已实现 | 0 | 17/17 | — |
-| COLUMNS | 已实现 | 0 | 28/28 | — |
-| DROP | 已实现 | 0 | 18/18 | — |
-| EXPAND | 已实现 | 0 | 19/19 | — |
-| FILTER | 已实现 | 0 | 25/25 | — |
+| COLUMNS | 已实现 | 0 | 29/29 | — |
+| DROP | 已实现 | 0 | 25/25 | 轴值先校验；正常模式拒绝第三参数 |
+| EXPAND | 已实现 | 0 | 23/23 | — |
+| FILTER | 已实现 | 0 | 29/29 | — |
 | FORMULATEXT | 已实现 | 0 | 17/17 | — |
 | GETPIVOTDATA | 已实现（宿主注入） | 0 | 37/37 | 宿主透视缓存注入；普通网格与活透视证据合并 |
 | HLOOKUP | 已实现 | 15 | 16/16 | — |
-| HSTACK | 已实现 | 0 | 20/20 | — |
+| HSTACK | 已实现 | 0 | 24/24 | — |
 | HYPERLINK | 已实现 | 0 | 15/15 | — |
 | IMAGE | 书面降级（ADR 0012） | 0 | 2/2 | 稳定离线行为键齐全；成功路径需宿主资源注入 |
-| INDEX | 已实现 | 19 | 134/134 | 整轴完整网格边界；负索引 #VALUE! |
+| INDEX | 已实现 | 19 | 135/135 | 整轴完整网格边界；负索引 #VALUE! |
 | INDIRECT | 已实现 | 2 | 33/33 | — |
 | LOOKUP | 已实现 | 0 | 150/150 | — |
 | MATCH | 已实现 | 31 | 46/46 | — |
 | OFFSET | 已实现 | 0 | 24/24 | — |
 | ROW | 已实现 | 0 | 18/18 | — |
-| ROWS | 已实现 | 0 | 33/33 | — |
+| ROWS | 已实现 | 0 | 34/34 | — |
 | RTD | 书面降级（ADR 0012） | 0 | 5/5 | 稳定离线行为键齐全；成功路径需宿主资源注入 |
-| SORT | 已实现 | 0 | 19/19 | — |
+| SINGLE | 已实现 | 0 | 21/21 | 引用先隐式交叉；非引用动态数组取首值 |
+| SORT | 已实现 | 0 | 22/22 | — |
 | SORTBY | 已实现 | 0 | 17/17 | — |
-| TAKE | 已实现 | 0 | 19/19 | — |
-| TOCOL | 已实现 | 0 | 21/21 | — |
-| TOROW | 已实现 | 0 | 21/21 | — |
+| TAKE | 已实现 | 0 | 27/27 | 轴值先校验；正常模式拒绝第三参数 |
+| TOCOL | 已实现 | 0 | 24/24 | — |
+| TOROW | 已实现 | 0 | 24/24 | — |
 | TRANSPOSE | 已实现 | 0 | 26/26 | — |
-| UNIQUE | 已实现 | 0 | 21/21 | — |
+| UNIQUE | 已实现 | 0 | 24/24 | — |
 | VLOOKUP | 已实现 | 17 | 25/25 | 精确匹配空白不命中空白或数值 0 |
-| VSTACK | 已实现 | 0 | 20/20 | — |
-| WRAPCOLS | 已实现 | 0 | 21/21 | — |
-| WRAPROWS | 已实现 | 0 | 21/21 | — |
+| VSTACK | 已实现 | 0 | 24/24 | — |
+| WRAPCOLS | 已实现 | 0 | 24/24 | — |
+| WRAPROWS | 已实现 | 0 | 24/24 | — |
 | XLOOKUP | 已实现 | 49 | 60/60 | — |
 | XMATCH | 已实现 | 0 | 15/15 | — |
 
@@ -623,6 +624,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **331/331**（native + wasm-gc）。
-- 权威语料 **13,530/13,530（100%）**：match 12590 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
-- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过；M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入。旧 11 个答案键文件保持字节冻结。
+- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **332/332**（native + wasm-gc）。
+- 权威语料 **13,612/13,612（100%）**：match 12672 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
+- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过；M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE。旧 11 个答案键文件保持字节冻结。

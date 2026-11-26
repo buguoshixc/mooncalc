@@ -48,6 +48,9 @@ NOTES = {
     "HOUR": "按最近秒归一化后取小时",
     "MINUTE": "按最近秒归一化后取分钟",
     "SECOND": "按最近秒归一化；半秒并列向下",
+    "SINGLE": "引用先隐式交叉；非引用动态数组取首值",
+    "TAKE": "轴值先校验；正常模式拒绝第三参数",
+    "DROP": "轴值先校验；正常模式拒绝第三参数",
     "TINV": "44 条实机澄清键；与 T.INV.2T 尾部一致",
     "WEBSERVICE": "宿主 URL→文本注入；未命中按实机 `#VALUE!`",
     "GETPIVOTDATA": "宿主透视缓存注入；普通网格与活透视证据合并",
@@ -108,8 +111,8 @@ def main():
     registered = [row for row in rows if row["official_status"] == "registered"]
     names = registry_names()
     assert {row["name"] for row in registered} == names
-    assert len(names) == 509
-    assert sum(row["implemented"] == "yes" for row in rows) == 497
+    assert len(names) == 510
+    assert sum(row["implemented"] == "yes" for row in rows) == 498
     assert sum(row["implemented"] == "degraded" for row in rows) == 12
     assert {row["name"] for row in rows if row["implemented"] == "degraded"} == DEGRADED
 
@@ -122,7 +125,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 13530
+    assert report["total"] == report["passed"] == 13612
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -136,9 +139,9 @@ def main():
         groups[CATEGORIES[row["category"]]].append(row)
 
     out = [
-        "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
+        "# 函数/语义支持矩阵（498 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M32 日期/时间差分收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M33 动态数组与 SINGLE 收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -146,8 +149,8 @@ def main():
         f"**权威语料**：`corpus/cases/` **{report['total']:,}/{report['passed']:,}（100%）**；"
         f"桶计数：{bucket_text}。报告：`corpus/reports/real.json`。",
         "",
-        "- 目录 × registry × 矩阵：**509 注册 = 497 已实现 + 12 书面降级**；"
-        "官方 520 候选中 11 项在钉死版本未注册。",
+        "- 目录 × registry × 矩阵：**510 注册 = 498 已实现 + 12 书面降级**；"
+        "官方 521 候选中 11 项在钉死版本未注册。",
         "- 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，"
         "每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。",
         "- `financial-solver-tolerance` 仅七个迭代财务标签、绝对差 ≤1e-8；"
@@ -187,7 +190,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **331/331**"
+        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **332/332**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -208,7 +211,8 @@ def main():
         "M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；"
         "M30 逻辑/信息/数据库 155 条有效差分全过；"
         "M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；"
-        "M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入。"
+        "M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；"
+        "M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

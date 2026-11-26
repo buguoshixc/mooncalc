@@ -155,7 +155,15 @@ Excel 优先级（高→低）：
 - 只标记 DFS 路径中的**环后缀**：`=D1+1` 自环的 D1 标 circular；依赖环的 `D2==D1+5` 得 5 且 circular=false（与 Excel 一致：依赖格拿到 0 继续算）。
 - 无系统时钟：时钟经注入；随机函数使用核心随机源，同一输入不保证同一随机输出（Excel 易变函数语义），范围/形状按 ADR 0011 验收。
 
-## 函数边界语义（当前 497 已实现＋12 书面降级）
+## 函数边界语义（当前 498 已实现＋12 书面降级）
+
+### M33 动态数组函数边界
+
+- `TAKE`/`DROP` 先按 Excel 规则校验轴向参数；普通公式模式对第三参数统一返回 `#VALUE!`，
+  但非法/零轴仍先返回各自的 `#CALC!`。
+- `SINGLE` 对引用执行当前宿主位置的隐式交集；非引用动态数组取首值，并集返回 `#VALUE!`。
+- CHOOSECOLS/CHOOSEROWS、EXPAND、HSTACK/VSTACK、TOCOL/TOROW、WRAP* 与 TRANSPOSE 的
+  CSE/动态/普通公式结果均由 M33 实机答案键锁定。
 
 ### 逻辑（7）
 IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（数字/布尔参与、文本空白忽略，无逻辑值 → `#VALUE!`）；NOT 走 to_bool。

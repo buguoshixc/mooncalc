@@ -1,7 +1,7 @@
 # Excel 函数目录与 M10 分母（W0）
 
 - 钉死环境：桌面 Excel 2024 / 2611 / Build 20625 / 16.0.20625.20108（zh-CN）。
-- 官方候选：Microsoft Support「Excel functions (alphabetical)」，520 个英文函数名
+- 官方候选：Microsoft Support「Excel functions (alphabetical)」与 2611 实机注册复核，521 个英文函数名
   （含兼容函数与带点号的现代函数；页面拼写 `BETA.INVN` 按实际函数名校正为 `BETA.INV`）。
 - 实机判定：`corpus/probes/catalog.tsv` 逐条执行 `=NAME()`。已知函数因缺少必填参数被
   Excel 拒绝写入（HRESULT `0x800A03EC`），未知函数被接受并计算为 `#NAME?`；两者分别作为
@@ -11,16 +11,17 @@
 
 | 项 | 数量 |
 | --- | ---: |
-| 官方目录候选 | 520 |
-| 钉死版本已注册 | 509 |
+| 官方目录候选 | 521 |
+| 钉死版本已注册 | 510 |
 | 官方目录但钉死版本未注册 | 11 |
-| 当前已实现 | 497 |
+| 当前已实现 | 498 |
 | 书面降级 | 12 |
 | **历史 M10 新增分母（已收口）** | **440** |
 | 当前未实现且未降级 | 0 |
 
 未注册 11 项：`DETECTLANGUAGE`、`EUROCONVERT`、`GROUPBY`、`JIS`、`PERCENTOF`、`PIVOTBY`、
-`REGEXEXTRACT`、`REGEXREPLACE`、`REGEXTEST`、`TRANSLATE`、`TRIMRANGE`。TINV 已由 R3 的
+`REGEXEXTRACT`、`REGEXREPLACE`、`REGEXTEST`、`TRANSLATE`、`TRIMRANGE`。SINGLE 已由 M33 的
+17 条实机答案键复核为 registered/implemented；TINV 已由 R3 的
 44 条有效两参数/尾部探针纠正为 registered/implemented；`=TINV` 名称探针与三参数拒录不再作为
 未注册证据。原始结果保留在 `corpus/probes/catalog.results.json`、`w6.results.json` 与
 `tinv.results.json`。

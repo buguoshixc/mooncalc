@@ -517,6 +517,7 @@ fn lookup_fn(name : String) -> FnSpec? {
     "MAP" => Some({ min: 2, max: 254, call: fn_map, })
     "REDUCE" => Some({ min: 3, max: 3, call: fn_reduce, })
     "SCAN" => Some({ min: 3, max: 3, call: fn_scan, })
+    "SINGLE" => Some({ min: 1, max: 1, call: fn_single, })
     "TAKE" => Some({ min: 2, max: 3, call: fn_take, })
     "TOCOL" => Some({ min: 1, max: 3, call: fn_tocol, })
     "TOROW" => Some({ min: 1, max: 3, call: fn_torow, })

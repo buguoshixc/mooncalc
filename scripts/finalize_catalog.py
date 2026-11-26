@@ -29,7 +29,7 @@ def main():
     implemented = sum(row["implemented"] == "yes" for row in rows)
     degraded = sum(row["classification"] == "degraded" for row in rows)
     print(f"registered={registered} implemented={implemented} degraded={degraded}")
-    assert (registered, implemented, degraded) == (509, 497, 12)
+    assert (registered, implemented, degraded) == (510, 498, 12)
 
 
 if __name__ == "__main__":

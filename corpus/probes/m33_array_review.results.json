@@ -1,0 +1,305 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-001",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SINGLE(A1)",
+        "anchor":  "F1",
+        "entered":  "=@A1"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-002",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SINGLE(A1:A3)",
+        "anchor":  "C1",
+        "entered":  "=A1:A3"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-003",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SINGLE(A1:A3)",
+        "anchor":  "D4",
+        "entered":  "=A1:A3"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-004",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SINGLE(A1:B2)",
+        "anchor":  "C2",
+        "entered":  "=A1:B2"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SINGLE({1,2})",
+        "anchor":  "D4",
+        "entered":  "={1,2}"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SINGLE(1)",
+        "anchor":  "D4",
+        "entered":  "=@1"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "x",
+                      "t":  "text"
+                  },
+        "formula":  "=SINGLE(\"x\")",
+        "anchor":  "D4",
+        "entered":  "=@\"x\""
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=SINGLE(TRUE)",
+        "anchor":  "D4",
+        "entered":  "=@TRUE"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=SINGLE(1/0)",
+        "anchor":  "D4",
+        "entered":  "=@1/0"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-010",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SINGLE(A1:A3+0)",
+        "anchor":  "D4",
+        "entered":  "=@@A1:A3+0"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m33-review-011",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SINGLE(A1)",
+        "anchor":  "D4",
+        "entered":  "=@A1"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m33-review-012",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SINGLE(A1:B2)",
+        "anchor":  "D4",
+        "entered":  "=A1:B2"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m33-review-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=SINGLE(SEQUENCE(2))",
+        "anchor":  "D4",
+        "entered":  "=SEQUENCE(2)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m33-review-014",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SINGLE(A1:A3)",
+        "anchor":  "D4",
+        "entered":  "=@A1:A3"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "m33-review-015",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SINGLE(A1)",
+        "anchor":  "D4",
+        "entered":  "=@A1"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-016",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=TAKE(A1:B3,2,0)",
+        "anchor":  "D4",
+        "entered":  "=TAKE(A1:B3,2,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m33-review-017",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=DROP(A1:B3,1,0)",
+        "anchor":  "D4",
+        "entered":  "=DROP(A1:B3,1,0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m33-review-018",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=TAKE(A1:B3,2,0)",
+        "anchor":  "D4",
+        "entered":  "=TAKE(A1:B3,2,0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "m33-review-019",
+        "hasSpill":  true,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3;B1=n:4;B2=n:5;B3=n:6",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=DROP(A1:B3,1,0)",
+        "anchor":  "D4",
+        "spillRange":  "D4:E5",
+        "entered":  "=DROP(A1:B3,1,0)"
+    }
+]
