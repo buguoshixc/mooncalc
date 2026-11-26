@@ -1,0 +1,254 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"é\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"é\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"ß\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"ß\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-003",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"α\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"α\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-004",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"Ж\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"Ж\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-005",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"中\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"中\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-006",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"😀\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"😀\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-007",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"Ａ\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"Ａ\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-008",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"ｱ\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"ｱ\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-009",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"─\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"─\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-010",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"€\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"€\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-011",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"•\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"•\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-012",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LENB(\"𝄞\")",
+        "anchor":  "F1",
+        "entered":  "=LENB(\"𝄞\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  12,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"12%\",\"%\")",
+        "anchor":  "F1",
+        "entered":  "=NUMBERVALUE(\"12%\",\"%\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-014",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"12%%\",\"%\")",
+        "anchor":  "F1",
+        "entered":  "=NUMBERVALUE(\"12%%\",\"%\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-015",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"%\",\"%\")",
+        "anchor":  "F1",
+        "entered":  "=NUMBERVALUE(\"%\",\"%\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-016",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  12.3,
+                      "t":  "number"
+                  },
+        "formula":  "=NUMBERVALUE(\"12%3\",\"%\")",
+        "anchor":  "F1",
+        "entered":  "=NUMBERVALUE(\"12%3\",\"%\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-017",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"12.5%\",\"%\")",
+        "anchor":  "F1",
+        "entered":  "=NUMBERVALUE(\"12.5%\",\"%\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m29-review-018",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=NUMBERVALUE(\"12%\",\"\")",
+        "anchor":  "F1",
+        "entered":  "=NUMBERVALUE(\"12%\",\"\")"
+    }
+]

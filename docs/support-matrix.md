@@ -1,8 +1,8 @@
 # 函数/语义支持矩阵（497 已实现 + 12 书面降级）
 
-状态截至 2026-11-26（M28 数学/工程/复数差分收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
+状态截至 2026-11-26（M29 文本函数差分收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
 
-**权威语料**：`corpus/cases/` **13,048/13,048（100%）**；桶计数：match 12118 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
+**权威语料**：`corpus/cases/` **13,188/13,188（100%）**；桶计数：match 12258 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
 
 - 目录 × registry × 矩阵：**509 注册 = 497 已实现 + 12 书面降级**；官方 520 候选中 11 项在钉死版本未注册。
 - 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。
@@ -272,46 +272,46 @@
 | 函数 | 状态 | 规格用例 | 权威语料 | 偏差 / 说明 |
 |---|---|---:|---:|---|
 | ARRAYTOTEXT | 已实现 | 0 | 19/19 | — |
-| ASC | 已实现 | 0 | 15/15 | — |
+| ASC | 已实现 | 0 | 24/24 | — |
 | BAHTTEXT | 已实现 | 0 | 15/15 | — |
-| CHAR | 已实现 | 0 | 28/28 | — |
-| CLEAN | 已实现 | 0 | 15/15 | — |
-| CODE | 已实现 | 0 | 16/16 | — |
-| CONCAT | 已实现 | 15 | 24/24 | — |
-| CONCATENATE | 已实现 | 0 | 15/15 | — |
+| CHAR | 已实现 | 0 | 47/47 | — |
+| CLEAN | 已实现 | 0 | 24/24 | — |
+| CODE | 已实现 | 0 | 17/17 | — |
+| CONCAT | 已实现 | 15 | 25/25 | — |
+| CONCATENATE | 已实现 | 0 | 16/16 | — |
 | DBCS | 已实现 | 0 | 15/15 | — |
 | DOLLAR | 已实现 | 0 | 15/15 | — |
-| EXACT | 已实现 | 0 | 25/25 | — |
-| FIND | 已实现 | 15 | 15/15 | — |
+| EXACT | 已实现 | 0 | 27/27 | — |
+| FIND | 已实现 | 15 | 18/18 | — |
 | FIXED | 已实现 | 0 | 15/15 | — |
-| LEFT | 已实现 | 15 | 18/18 | — |
+| LEFT | 已实现 | 15 | 22/22 | — |
 | LEFTB | 已实现 | 0 | 16/16 | — |
-| LEN | 已实现 | 17 | 22/22 | — |
-| LENB | 已实现 | 0 | 15/15 | — |
-| LOWER | 已实现 | 15 | 22/22 | — |
-| MID | 已实现 | 15 | 15/15 | — |
+| LEN | 已实现 | 17 | 31/31 | — |
+| LENB | 已实现 | 0 | 45/45 | 按 DBCS 宽度计数；ß/€/• 等窄字符为 1 |
+| LOWER | 已实现 | 15 | 31/31 | — |
+| MID | 已实现 | 15 | 19/19 | — |
 | MIDB | 已实现 | 0 | 15/15 | 贴线复核；UTF-16 码元语义 |
-| NUMBERVALUE | 已实现 | 0 | 43/43 | — |
+| NUMBERVALUE | 已实现 | 0 | 51/51 | 百分号可与十进制分隔符角色互换；空分隔符拒绝百分号 |
 | PHONETIC | 已实现 | 0 | 16/16 | — |
-| PROPER | 已实现 | 15 | 18/18 | — |
-| REPLACE | 已实现 | 15 | 15/15 | — |
+| PROPER | 已实现 | 15 | 27/27 | — |
+| REPLACE | 已实现 | 15 | 18/18 | — |
 | REPLACEB | 已实现 | 0 | 15/15 | — |
-| REPT | 已实现 | 0 | 15/15 | — |
-| RIGHT | 已实现 | 15 | 15/15 | — |
+| REPT | 已实现 | 0 | 18/18 | — |
+| RIGHT | 已实现 | 15 | 17/17 | — |
 | RIGHTB | 已实现 | 0 | 15/15 | — |
-| SEARCH | 已实现 | 15 | 15/15 | — |
+| SEARCH | 已实现 | 15 | 19/19 | — |
 | SEARCHB | 已实现 | 0 | 17/17 | — |
-| SUBSTITUTE | 已实现 | 15 | 15/15 | — |
+| SUBSTITUTE | 已实现 | 15 | 18/18 | — |
 | T | 已实现 | 0 | 17/17 | — |
 | TEXT | 已实现 | 83 | 2964/2964 | 1900/1904、分数、毫秒/日本 era、DBNum、会计格式、完整整数占位/舍入零、分段/缩放、40 种 locale；颜色码 #VALUE! |
 | TEXTAFTER | 已实现 | 0 | 15/15 | — |
 | TEXTBEFORE | 已实现 | 0 | 15/15 | — |
-| TEXTJOIN | 已实现 | 21 | 21/21 | — |
+| TEXTJOIN | 已实现 | 21 | 25/25 | — |
 | TEXTSPLIT | 已实现 | 0 | 15/15 | — |
-| TRIM | 已实现 | 15 | 15/15 | — |
-| UNICHAR | 已实现 | 0 | 21/21 | — |
-| UNICODE | 已实现 | 0 | 18/18 | — |
-| UPPER | 已实现 | 16 | 26/26 | — |
+| TRIM | 已实现 | 15 | 24/24 | — |
+| UNICHAR | 已实现 | 0 | 23/23 | — |
+| UNICODE | 已实现 | 0 | 19/19 | — |
+| UPPER | 已实现 | 16 | 35/35 | — |
 | VALUE | 已实现 | 15 | 17/17 | — |
 | VALUETOTEXT | 已实现 | 0 | 20/20 | — |
 
@@ -623,6 +623,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **328/328**（native + wasm-gc）。
-- 权威语料 **13,048/13,048（100%）**：match 12118 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
-- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶。旧 11 个答案键文件保持字节冻结。
+- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **329/329**（native + wasm-gc）。
+- 权威语料 **13,188/13,188（100%）**：match 12258 + excel-precision 839 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
+- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符。旧 11 个答案键文件保持字节冻结。

@@ -493,3 +493,13 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
   （12,118 match + 839 excel-precision + 48 financial-solver-tolerance +
   38 random-property + 3 clock-tolerance + 1 surrogate-representation +
   1 complex-precision）；门禁 **328/328** native + wasm-gc。
+
+## 2026-11-26 M29：文本函数差分
+
+- 新增 140 条探针，覆盖 Unicode 大小写、LEN/LENB、TRIM/CLEAN、查找替换、截断、
+  文本拼接与 NUMBERVALUE 分隔符边界。
+- 修复 LENB 对 ß/€/• 等窄字符的宽度；NUMBERVALUE 的 `%` 可作为十进制分隔符，
+  空十进制分隔符下百分号返回 `#VALUE!`。
+- 验证：M29 **140/140**；全量 **13,188/13,188**（12,258 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation + 1 complex-precision）；门禁 **329/329** native + wasm-gc。

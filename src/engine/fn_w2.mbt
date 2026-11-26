@@ -888,6 +888,11 @@ fn w2_char_width(c : Char) -> Int32 {
 fn w2_lenb_width(c : Char) -> Int32 {
   let cp = c.to_int()
   if cp < 128 ||
+    cp == 0x00DF ||
+    cp == 0x00A3 ||
+    cp == 0x00A5 ||
+    cp == 0x20AC ||
+    cp == 0x2022 ||
     (cp >= 0x0300 && cp <= 0x036F) ||
     (cp >= 0xFF61 && cp <= 0xFF9F) {
     1
@@ -1180,7 +1185,7 @@ fn fn_numbervalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut clean = ""
   let mut percent = 0
   for c in source.iter() {
-    if c == '%' {
+    if c == '%' && decimal != "%" {
       percent += 1
     } else if c == ' ' {
       continue
@@ -1203,7 +1208,7 @@ fn fn_numbervalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
     }
     integer = parts[0]
     if parts.length() == 2 {
-      if parts[1] == "" {
+      if parts[1] == "" && decimal != "%" {
         return Value::Err(XlError::Value)
       }
       fraction = parts[1]
@@ -1211,6 +1216,10 @@ fn fn_numbervalue(_ctx : Ctx, args : Array[Thunk]) -> Value {
   }
   if group != "" {
     integer = integer.replace_all(old=group, new="")
+  }
+  if (decimal == "" && percent > 0) ||
+    (decimal == "%" && integer.contains(".") && group != ".") {
+    return Value::Err(XlError::Value)
   }
   clean = integer + (if fraction == "" { "" } else { "." + fraction })
   match parse_excel_number(clean) {

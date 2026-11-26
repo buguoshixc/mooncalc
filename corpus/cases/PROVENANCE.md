@@ -738,3 +738,21 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m28_math_diff.json` | `8429d755842eec7f270ee171675c86166dcb9046801be1cb2b70658ff8570335` |
 | `m28_math_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `docs/adr/0013-complex-precision-bucket.md` | `56e0a29f22a67abfecab346ff415a028edd5c7b8a798c2c964ea26c388856081` |
+
+### M29 文本函数差分批（2026-11-26）
+
+- 两批探针共 140 条全部转答案键；meta 均为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m29_text_diff.tsv` | `cbce03fe4cbc1a8fc274c89c550d45db75618bd9e36c562d13c5b59ba34bd01f` |
+| `m29_text_diff.results.json` | `f564176ba46320313492df85d4f6ad7afb3a00150e37c95a4ac8a799e14e7c47` |
+| `m29_text_diff.results.json.meta.json` | `a613ec45c4f4d41e3ca3eddc0277e295e18a1816d156becd1a6e5323221236f4` |
+| `m29_text_review.tsv` | `9819d648cbcbb409b4c8733a915183f072e378fc4ee2a2d01f13c42e9c4af0e4` |
+| `m29_text_review.results.json` | `f5741359d75bee87e5e1a092efb054a0e431032ea4a119072f609238fbb9a2cd` |
+| `m29_text_review.results.json.meta.json` | `60bbcb7986c21fefc40423f27d2c1039b700cdba9449d7ff66d96148b6e91daf` |
+| `m29_to_corpus.py` | `fd50b2032957d434daf63abdd707f0b53db3419ee33b4b725b58e83b60746505` |
+| `m29_text_diff.json` | `e6cf86c51094182cde684eda198980af5d80bafeb40efea3a87c316070678638` |
+| `m29_text_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m29_text_review.json` | `64d3b1598b3efcf5a75a6232a7557826330ecf2db81f948506e918483980e28d` |
+| `m29_text_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

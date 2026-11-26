@@ -214,11 +214,13 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 ### 文本（13）
 - **LEFT/RIGHT 按 Unicode 码点计**（`LEFT("😀abc",1)` = `"😀"`）；**MID 按 UTF-16 码元计**（`MID("a😀b",2,1)` 为孤立代理项，`LEN(...)=1`）；n<0 / start<1 → `#VALUE!`；越界裁剪不报错。
 - **LEN 数 UTF-16 码元**：`LEN("😀") = 2`、`LEN("a😀b") = 4`。
+- **LENB 按 DBCS 宽度计数**：CJK/希腊/西里尔/全角/补充平面为 2，ASCII、半角片假名、ß/€/• 等窄字符为 1（M29）。
 - **UPPER/LOWER 用 Unicode 简单大小写映射**（逐字符、无展开）：`LOWER("CAFÉ") = "café"`、`LOWER("İ") = "i"`、`UPPER("straße") = "STRAßE"`（ß 保持，与 Excel 一致）；实现为 BMP 区间/映射表，非 BMP 原样。
 - **TRIM 仅压缩 ASCII 空格**（去两端、内部连续压成一个；不动 tab/全角空格）。
 - **FIND 大小写敏感、无通配符**；位置按 UTF-16 码元计（`FIND("b","a😀b") = 4`）；找不到 → `#VALUE!`；空 needle 返回 start。
 - SUBSTITUTE 第 4 参指定第几次出现（<1 → `#VALUE!`）；空 old 原样返回。
 - CONCAT 区域逐格拼接；VALUE 走 to_number 的文本解析，错误参数原样传播（`VALUE(#N/A)` → `#N/A`）。
+- **NUMBERVALUE**：`%` 只有在不作为十进制分隔符时才表示百分数；`NUMBERVALUE("12%3","%")=12.3`、`NUMBERVALUE("12%","%")=12`，空十进制分隔符下出现 `%` 返回 `#VALUE!`（M29）。
 - **TEXTJOIN**：`TEXTJOIN(delimiter, ignore_empty, text1, …)`，区域按行主序逐格 `to_text` 拼接；`ignore_empty=TRUE` 跳过空白格与空文本（含公式产生的 `""`），FALSE 时空白格贡献空串；错误（分隔符/ignore_empty/区域格）传播；结果长度 >32767 个 UTF-16 码元 → **`#CALC!`**（Excel 2024 动态数组计算错误，语料 `text-textjoin-0021`）；全部被跳过 → `""`。
 - TEXT 见专节。
 
