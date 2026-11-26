@@ -605,3 +605,21 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m19_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m19_review2.json` | `489dd26064e0a2253eee19e5f128dedd7f7d9f38cdd479d84110145072d15b83` |
 | `m19_review2.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M20 locale AM/PM 批（2026-11-26）
+
+- 两批探针共 72 条全部转答案键；meta 均为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m20_ampm.tsv` | `7eb781961e9f5c91ba7bb6dc1404af206e37ea9deab04b21581484964afbf39c` |
+| `m20_ampm.results.json` | `373b058fbff794d5772432a9d6782e63286ea85d0c809c255c6670d85a861429` |
+| `m20_ampm.results.json.meta.json` | `9624f61b1792798848987f915869054c5923857abcb66f8298e125d1e97fdb15` |
+| `m20_ampm_am.tsv` | `edb281f66a2e608b028bca09bf45f4ed28386863694e5216c29555252e23bcaf` |
+| `m20_ampm_am.results.json` | `f0c84066efe7c201ca9970fc2a511abe8f5327953810eca8e648bf795535f9ef` |
+| `m20_ampm_am.results.json.meta.json` | `b6fc0f50d6fd7e313120b2b436b831e09f6ad529bf47eed464f3fb19fb389dc1` |
+| `m20_to_corpus.py` | `95562baa141db48aae91550d3dcd208f37caf128f544447c1c305a058d583b23` |
+| `m20_ampm.json` | `02df4c92a9879e68f0deab8db43fb66b1772653a7755ef21f4dc50bf424dd507` |
+| `m20_ampm.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m20_ampm_am.json` | `37db2381c28bc20080eaa3c9a59392354832db5822e7e5b8877f8e6f68635ca2` |
+| `m20_ampm_am.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

@@ -1675,9 +1675,24 @@ fn ampm_lower(fmt : String) -> Bool {
 
 fn ampm_text(lcid : Int, afternoon : Bool, lower : Bool) -> String {
   if lcid == 0 || lcid == 0x409 || lcid == 0x809 ||
-    lcid == 0x407 || lcid == 0x410 || lcid == 0x40c || lcid == 0x419 {
+    lcid == 0x407 || lcid == 0x410 || lcid == 0x40c || lcid == 0x419 ||
+    lcid == 0x40a || lcid == 0x416 || lcid == 0x413 || lcid == 0x415 ||
+    lcid == 0x41d || lcid == 0x406 || lcid == 0x40d || lcid == 0x41e ||
+    lcid == 0x421 || lcid == 0x422 {
     let s = if afternoon { "PM" } else { "AM" }
-    if lower { lower_text(s) } else { s }
+    if lower && lcid == 0 { lower_text(s) } else { s }
+  } else if lcid == 0x414 {
+    if afternoon { "p.m." } else { "a.m." }
+  } else if lcid == 0x40b {
+    if afternoon { "ip." } else { "ap." }
+  } else if lcid == 0x405 {
+    if afternoon { "odp." } else { "dop." }
+  } else if lcid == 0x408 {
+    if afternoon { "μμ" } else { "πμ" }
+  } else if lcid == 0x41f {
+    if afternoon { "ÖS" } else { "ÖÖ" }
+  } else if lcid == 0x401 {
+    if afternoon { "م" } else { "ص" }
   } else if lcid == 0x411 {
     if afternoon { "午後" } else { "午前" }
   } else if lcid == 0x412 {

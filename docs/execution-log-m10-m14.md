@@ -404,3 +404,12 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M19 **94/94**；全量 **10,783/10,783**（9,854 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **320/320** native + wasm-gc。
+
+## 2026-11-26 M20：locale AM/PM 文本
+
+- 对 24 种 locale 分别采集上午、下午、大写与小写格式，共 72 条探针并全部入库。
+- 挪威、芬兰、捷克、希腊、土耳其、阿拉伯使用本地时段文本；其余已支持 locale 保持
+  `AM/PM`。显式 locale 下小写 `am/pm` 不改变固定大小写，默认 zh-CN 仍输出上午/下午。
+- 验证：M20 **72/72**；全量 **10,855/10,855**（9,926 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **321/321** native + wasm-gc。
