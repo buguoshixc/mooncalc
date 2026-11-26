@@ -41,11 +41,11 @@ pub enum Token {
 } derive(Show, Debug, Eq)
 
 fn is_ident_start(c : Char) -> Bool {
-  @value.is_ascii_letter(c) || c == '$' || c == '_'
+  @value.is_ascii_letter(c) || c == '$' || c == '_' || c.to_int() >= 128
 }
 
 fn is_ident_char(c : Char) -> Bool {
-  @value.is_ascii_letter(c) || @value.is_ascii_digit(c) || c == '$' || c == '_' || c == '.'
+  @value.is_ascii_letter(c) || @value.is_ascii_digit(c) || c == '$' || c == '_' || c == '.' || c.to_int() >= 128
 }
 
 fn is_space(c : Char) -> Bool {
@@ -105,7 +105,7 @@ fn is_operand_end_token(t : Token) -> Bool {
 
 fn is_operand_start_char(c : Char) -> Bool {
   @value.is_ascii_letter(c) || @value.is_ascii_digit(c) || c == '$' || c == '_' ||
-    c == '(' || c == '{' || c == '"' || c == '\'' || c == '.'
+    c.to_int() >= 128 || c == '(' || c == '{' || c == '"' || c == '\'' || c == '.'
 }
 
 /// 空白是否构成交集运算符。函数名与 `(` 之间不插交集：`SUM (A1)` 仍是调用；

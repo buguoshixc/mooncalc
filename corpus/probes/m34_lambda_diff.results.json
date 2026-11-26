@@ -1,0 +1,3433 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,x+1)()",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,x+1)()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,x+1)(1,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,x+1)(1,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,x+1)(,)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,x+1)(,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-004",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(,)()",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  42,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(42)()",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(42)()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-006",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(x,x,x)(1,2)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-007",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(x,x,ISOMITTED(x))(1,)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(_x,_x+1)(2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(_x,_x+1)(2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(x_y,x_y+1)(3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x_y,x_y+1)(3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(参数,参数+1)(4)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(参数,参数+1)(4)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(A1,A1+1)(5)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(A1,A1+1)(5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(R1C1,R1C1+1)(6)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(R1C1,R1C1+1)(6)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(C,C+1)(7)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(C,C+1)(7)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-014",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(R,R+1)(8)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(R,R+1)(8)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-015",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(TRUE,TRUE)(9)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  11,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(SUM,SUM+1)(10)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(SUM,SUM+1)(10)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-017",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(x.y,x.y+1)(11)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-018",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(x-y,x-y+1)(12)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-019",
+        "hasArray":  false,
+        "setup":  "A1=n:4",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(x,x+1)(A1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,x+1)(A1)"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-020",
+        "hasArray":  false,
+        "setup":  "A1=n:4;A2=n:5",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=LAMBDA(x,x+1)(A1:A2)",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J2",
+        "entered":  "=LAMBDA(x,x+1)(A1:A2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-021",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,IF(ISOMITTED(x),\"missing\",x))(,)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,IF(ISOMITTED(x),\"missing\",x))(,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-022",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(x,IF(ISOMITTED(x),\"missing\",x))(A1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,IF(ISOMITTED(x),\"missing\",x))(A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-023",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,y,x+y)(1,,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,y,x+y)(1,,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-024",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,y,x+y)(1,2,3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,y,x+y)(1,2,3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-025",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49,p50,p51,p52,p53,p54,p55,p56,p57,p58,p59,p60,p61,p62,p63,p64,p65,p66,p67,p68,p69,p70,p71,p72,p73,p74,p75,p76,p77,p78,p79,p80,p81,p82,p83,p84,p85,p86,p87,p88,p89,p90,p91,p92,p93,p94,p95,p96,p97,p98,p99,p100,p101,p102,p103,p104,p105,p106,p107,p108,p109,p110,p111,p112,p113,p114,p115,p116,p117,p118,p119,p120,p121,p122,p123,p124,p125,p126,p127,p128,p129,p130,p131,p132,p133,p134,p135,p136,p137,p138,p139,p140,p141,p142,p143,p144,p145,p146,p147,p148,p149,p150,p151,p152,p153,p154,p155,p156,p157,p158,p159,p160,p161,p162,p163,p164,p165,p166,p167,p168,p169,p170,p171,p172,p173,p174,p175,p176,p177,p178,p179,p180,p181,p182,p183,p184,p185,p186,p187,p188,p189,p190,p191,p192,p193,p194,p195,p196,p197,p198,p199,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,p210,p211,p212,p213,p214,p215,p216,p217,p218,p219,p220,p221,p222,p223,p224,p225,p226,p227,p228,p229,p230,p231,p232,p233,p234,p235,p236,p237,p238,p239,p240,p241,p242,p243,p244,p245,p246,p247,p248,p249,p250,p251,p252,p0+p252)(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49,p50,p51,p52,p53,p54,p55,p56,p57,p58,p59,p60,p61,p62,p63,p64,p65,p66,p67,p68,p69,p70,p71,p72,p73,p74,p75,p76,p77,p78,p79,p80,p81,p82,p83,p84,p85,p86,p87,p88,p89,p90,p91,p92,p93,p94,p95,p96,p97,p98,p99,p100,p101,p102,p103,p104,p105,p106,p107,p108,p109,p110,p111,p112,p113,p114,p115,p116,p117,p118,p119,p120,p121,p122,p123,p124,p125,p126,p127,p128,p129,p130,p131,p132,p133,p134,p135,p136,p137,p138,p139,p140,p141,p142,p143,p144,p145,p146,p147,p148,p149,p150,p151,p152,p153,p154,p155,p156,p157,p158,p159,p160,p161,p162,p163,p164,p165,p166,p167,p168,p169,p170,p171,p172,p173,p174,p175,p176,p177,p178,p179,p180,p181,p182,p183,p184,p185,p186,p187,p188,p189,p190,p191,p192,p193,p194,p195,p196,p197,p198,p199,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,p210,p211,p212,p213,p214,p215,p216,p217,p218,p219,p220,p221,p222,p223,p224,p225,p226,p227,p228,p229,p230,p231,p232,p233,p234,p235,p236,p237,p238,p239,p240,p241,p242,p243,p244,p245,p246,p247,p248,p249,p250,p251,p252,p0+p252)(1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-026",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49,p50,p51,p52,p53,p54,p55,p56,p57,p58,p59,p60,p61,p62,p63,p64,p65,p66,p67,p68,p69,p70,p71,p72,p73,p74,p75,p76,p77,p78,p79,p80,p81,p82,p83,p84,p85,p86,p87,p88,p89,p90,p91,p92,p93,p94,p95,p96,p97,p98,p99,p100,p101,p102,p103,p104,p105,p106,p107,p108,p109,p110,p111,p112,p113,p114,p115,p116,p117,p118,p119,p120,p121,p122,p123,p124,p125,p126,p127,p128,p129,p130,p131,p132,p133,p134,p135,p136,p137,p138,p139,p140,p141,p142,p143,p144,p145,p146,p147,p148,p149,p150,p151,p152,p153,p154,p155,p156,p157,p158,p159,p160,p161,p162,p163,p164,p165,p166,p167,p168,p169,p170,p171,p172,p173,p174,p175,p176,p177,p178,p179,p180,p181,p182,p183,p184,p185,p186,p187,p188,p189,p190,p191,p192,p193,p194,p195,p196,p197,p198,p199,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,p210,p211,p212,p213,p214,p215,p216,p217,p218,p219,p220,p221,p222,p223,p224,p225,p226,p227,p228,p229,p230,p231,p232,p233,p234,p235,p236,p237,p238,p239,p240,p241,p242,p243,p244,p245,p246,p247,p248,p249,p250,p251,p252,p253,p0+p253)(1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-027",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(x,LAMBDA(x,x+1),LAMBDA(x,x+1)(2))(3)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-028",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(x,LAMBDA(y,x+y),LAMBDA(y,x+y)(2))(3)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-029",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LAMBDA(x,LAMBDA(x,y,x+y),LAMBDA(x,y,x+y)(2,3))(1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-030",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET(x,1,x,2,x)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-031",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,LET(x,2,x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,LET(x,2,x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-032",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,x+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,x+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-033",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,y,x+1,y+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,y,x+1,y+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-034",
+        "hasArray":  false,
+        "setup":  "A1=n:10",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(x,x+1,x)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,x+1,x)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-035",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(A1,2,A1+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(A1,2,A1+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-036",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(R1C1,2,R1C1+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(R1C1,2,R1C1+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-037",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(C,2,C+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(C,2,C+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-038",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(R,2,R+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(R,2,R+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-039",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET(TRUE,2,TRUE+1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-040",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(SUM,2,SUM+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(SUM,2,SUM+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-041",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET(x.y,2,x.y+1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-042",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(_x,2,_x+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(_x,2,_x+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-043",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(参数,2,参数+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(参数,2,参数+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-044",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET(x,1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-045",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET(x,1,x,2)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-046",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET(x,1,,x)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-047",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LET(1,2,1)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-048",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,LET(y,x+1,y+1))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,LET(y,x+1,y+1))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-049",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,LET(y,x+1,x+y))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,LET(y,x+1,x+y))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-050",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,IF(TRUE,x,1/0))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,IF(TRUE,x,1/0))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-051",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1/0,2)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1/0,2)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-052",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,IFERROR(1/0,x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,IFERROR(1/0,x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-053",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,SUM(x,LET(x,2,x)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,SUM(x,LET(x,2,x)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-054",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,1,f,LAMBDA(y,x+y),LET(x,2,f(3)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,1,f,LAMBDA(y,x+y),LET(x,2,f(3)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-055",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,5,LAMBDA(y,x+y))(3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,5,LAMBDA(y,x+y))(3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-056",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(f,LAMBDA(x,x+1),g,LAMBDA(y,f(y)+1),g(3))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(x,x+1),g,LAMBDA(y,f(y)+1),g(3))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-057",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(f,LAMBDA(x,x+1),f)(3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(x,x+1),f)(3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-058",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(f,LAMBDA(x,x+1),f)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(x,x+1),f)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-059",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,{1,2;3,4},INDEX(x,2,1))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,{1,2;3,4},INDEX(x,2,1))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-060",
+        "hasArray":  false,
+        "setup":  "A1=n:2;A2=n:3",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,A1:A2,SUM(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,A1:A2,SUM(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ADDX",
+                                          "ref":  "=LAMBDA(x,x+1)"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-061",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=ADDX(4)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ADDX(4)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "NOARG",
+                                          "ref":  "=LAMBDA(,42)"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-062",
+        "error":  "你为此函数输入的参数 太少。",
+        "setup":  "",
+        "formula":  "=NOARG()",
+        "anchor":  "J1",
+        "stage":  "names",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "OUTER",
+                                          "ref":  "=LAMBDA(x,LET(y,x+1,LAMBDA(z,y+z)))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-063",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=OUTER(2)(3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=OUTER(2)(3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "FACTX",
+                                          "ref":  "=LAMBDA(n,IF(n\u003c=1,1,n*FACTX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-064",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  120,
+                      "t":  "number"
+                  },
+        "formula":  "=FACTX(5)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=FACTX(5)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "FACTX",
+                                          "ref":  "=LAMBDA(n,IF(n\u003c=1,1,n*FACTX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-065",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  9.33262154439441E+157,
+                      "t":  "number"
+                  },
+        "formula":  "=FACTX(100)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=FACTX(100)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "EVENX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,TRUE,ODDX(n-1)))"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ODDX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,FALSE,EVENX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-066",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=EVENX(8)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EVENX(8)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "EVENX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,TRUE,ODDX(n-1)))"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ODDX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,FALSE,EVENX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-067",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=ODDX(7)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ODDX(7)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "A",
+                                          "ref":  "=B"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "B",
+                                          "ref":  "=A"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-068",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=A()",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=A()"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "F",
+                                          "ref":  "=LAMBDA(y,X+y)"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-069",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=F(3)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=F(3)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "F",
+                                          "ref":  "=LAMBDA(y,X+y)"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-070",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(X,10,F(3))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(X,10,F(3))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-071",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  22,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2,3},{10,20},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:L1",
+        "entered":  "=MAP({1,2,3},{10,20},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-072",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1;2;3},{10,20,30},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:L3",
+        "entered":  "=MAP({1;2;3},{10,20,30},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-073",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  23,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAP({1,2;3,4},{10;20},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-074",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  22,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10,20},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAP({1,2;3,4},{10,20},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-075",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-076",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  22,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  44,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10,20;30,40},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAP({1,2;3,4},{10,20;30,40},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-077",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP(1,{1,2},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP(1,{1,2},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-078",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},2,LAMBDA(a,b,a+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},2,LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-079",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-080",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(a,b,c,a+b+c))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},LAMBDA(a,b,c,a+b+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-081",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},1,LAMBDA(a,b,a+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},1,LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-082",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},\"x\",LAMBDA(a,b,a+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},\"x\",LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-083",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(x,{9,9}))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},LAMBDA(x,{9,9}))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-084",
+        "hasArray":  false,
+        "setup":  "A1=n:9;B1=n:8",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(x,A1:B1))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},LAMBDA(x,A1:B1))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-085",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "bad",
+                                        "t":  "text"
+                                    },
+                                    {
+                                        "v":  "bad",
+                                        "t":  "text"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(x,IFERROR(x+1/0,\"bad\")))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},LAMBDA(x,IFERROR(x+1/0,\"bad\")))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-086",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "bad",
+                                        "t":  "text"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,0},LAMBDA(x,IFERROR(1/x,\"bad\")))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,0},LAMBDA(x,IFERROR(1/x,\"bad\")))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-087",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(x,SUM(x,3)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},LAMBDA(x,SUM(x,3)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-088",
+        "hasArray":  false,
+        "setup":  "A1=blank;A2=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP(A1:A2,LAMBDA(x,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J2",
+        "entered":  "=MAP(A1:A2,LAMBDA(x,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-089",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({TRUE,FALSE},LAMBDA(x,x+1))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({TRUE,FALSE},LAMBDA(x,x+1))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-090",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({\"1\",\"2\"},LAMBDA(x,x+1))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({\"1\",\"2\"},LAMBDA(x,x+1))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-091",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(,{7},LAMBDA(a,x,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(,{7},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-092",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=SCAN(,{7},LAMBDA(a,x,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SCAN(,{7},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-093",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=REDUCE(,{7},1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(,{7},1)"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-094",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=SCAN(,{7},1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SCAN(,{7},1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-095",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  12,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(5,{7},LAMBDA(a,x,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(5,{7},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-096",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(A1,{1,2},LAMBDA(a,x,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(A1,{1,2},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-097",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SCAN(A1,{1,2},LAMBDA(a,x,a+x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=SCAN(A1,{1,2},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-098",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1234,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(0,{1,2;3,4},LAMBDA(a,x,a*10+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(0,{1,2;3,4},LAMBDA(a,x,a*10+x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-099",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  12,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  123,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  1234,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SCAN(0,{1,2;3,4},LAMBDA(a,x,a*10+x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=SCAN(0,{1,2;3,4},LAMBDA(a,x,a*10+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-100",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REDUCE(0,{1,2},LAMBDA(a,x,{a,x}))",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-101",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SCAN(0,{1,2},LAMBDA(a,x,{a,x}))",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-102",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(0,{1,2},LAMBDA(a,x,x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(0,{1,2},LAMBDA(a,x,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-103",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SCAN(0,{1,2},LAMBDA(a,x,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=SCAN(0,{1,2},LAMBDA(a,x,x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-104",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(0,{1,2},LAMBDA(a,x,a+IFERROR(x,\"bad\")))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(0,{1,2},LAMBDA(a,x,a+IFERROR(x,\"bad\")))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-105",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=REDUCE(0,{1,#N/A,3},LAMBDA(a,x,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(0,{1,#N/A,3},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-106",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SCAN(0,{1,#N/A,3},LAMBDA(a,x,a+x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:L1",
+        "entered":  "=SCAN(0,{1,#N/A,3},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-107",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=blank;A3=n:3",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(0,A1:A3,LAMBDA(a,x,IF(ISBLANK(x),a,a+1)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(0,A1:A3,LAMBDA(a,x,IF(ISBLANK(x),a,a+1)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-108",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=blank;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SCAN(0,A1:A3,LAMBDA(a,x,IF(ISBLANK(x),a,a+1)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J3",
+        "entered":  "=SCAN(0,A1:A3,LAMBDA(a,x,IF(ISBLANK(x),a,a+1)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-109",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REDUCE(0,{1,2},LAMBDA(a,x,a+x),99)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-110",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SCAN(0,{1,2},LAMBDA(a,x,a+x),99)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-111",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(2.9,2.1,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(2.9,2.1,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-112",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(-2.9,2,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(-2.9,2,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-113",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAKEARRAY(\"2\",\"2\",LAMBDA(r,c,r+c))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAKEARRAY(\"2\",\"2\",LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-114",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(TRUE,FALSE,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(TRUE,FALSE,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-115",
+        "hasArray":  false,
+        "setup":  "A1=blank;A2=blank",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(A1,A2,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(A1,A2,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-116",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(NA(),2,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(NA(),2,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-117",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#SPILL!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(1048577,1,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(1048577,1,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-118",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#SPILL!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(1,16385,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(1,16385,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-119",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#SPILL!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(10000001,1,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(10000001,1,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-120",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(2,2,1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(2,2,1)"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-121",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAKEARRAY(2,2,LAMBDA(r,r))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAKEARRAY(2,2,LAMBDA(r,r))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-122",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAKEARRAY(2,2,LAMBDA(r,c,x,r+c))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAKEARRAY(2,2,LAMBDA(r,c,x,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-123",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAKEARRAY(2,2,LAMBDA(r,c,{r,c}))",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-124",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "bad",
+                                        "t":  "text"
+                                    },
+                                    {
+                                        "v":  -1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "bad",
+                                        "t":  "text"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAKEARRAY(2,2,LAMBDA(r,c,IFERROR(1/(r-c),\"bad\")))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAKEARRAY(2,2,LAMBDA(r,c,IFERROR(1/(r-c),\"bad\")))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-125",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=MAKEARRAY(1,1,LAMBDA(r,c,A1))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(1,1,LAMBDA(r,c,A1))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-126",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  7,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=BYROW({1,2;3,4},LAMBDA(r,SUM(r)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J2",
+        "entered":  "=BYROW({1,2;3,4},LAMBDA(r,SUM(r)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-127",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=BYCOL({1,2;3,4},LAMBDA(c,SUM(c)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=BYCOL({1,2;3,4},LAMBDA(c,SUM(c)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-128",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=BYROW({1,2},1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYROW({1,2},1)"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-129",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=BYCOL({1;2},1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYCOL({1;2},1)"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-130",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=BYROW({1,2},LAMBDA(r,c,SUM(r)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYROW({1,2},LAMBDA(r,c,SUM(r)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-131",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=BYCOL({1;2},LAMBDA(c,r,SUM(c)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYCOL({1;2},LAMBDA(c,r,SUM(c)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-132",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=BYROW({1,2},LAMBDA(r,{9,9}))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYROW({1,2},LAMBDA(r,{9,9}))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-133",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=BYCOL({1;2},LAMBDA(c,{9;9}))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYCOL({1;2},LAMBDA(c,{9;9}))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-134",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=BYROW({1,2},LAMBDA(r,INDEX(r,1,2)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYROW({1,2},LAMBDA(r,INDEX(r,1,2)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-135",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=BYCOL({1;2},LAMBDA(c,INDEX(c,2,1)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYCOL({1;2},LAMBDA(c,INDEX(c,2,1)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-136",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=blank;A2=e:#N/A;B2=n:4",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=BYROW(A1:B2,LAMBDA(r,SUM(r)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J2",
+        "entered":  "=BYROW(A1:B2,LAMBDA(r,SUM(r)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-137",
+        "hasArray":  false,
+        "setup":  "A1=n:1;B1=blank;A2=e:#N/A;B2=n:4",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=BYCOL(A1:B2,LAMBDA(c,SUM(c)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=BYCOL(A1:B2,LAMBDA(c,SUM(c)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-138",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=BYROW({1,2},LAMBDA(r,IFERROR(SUM(r),\"bad\")))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYROW({1,2},LAMBDA(r,IFERROR(SUM(r),\"bad\")))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-139",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "bad",
+                      "t":  "text"
+                  },
+        "formula":  "=BYROW({1,#N/A},LAMBDA(r,IFERROR(SUM(r),\"bad\")))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYROW({1,#N/A},LAMBDA(r,IFERROR(SUM(r),\"bad\")))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-140",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISOMITTED()",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-141",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ISOMITTED(,)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-142",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISOMITTED(A1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ISOMITTED(A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-143",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=ISOMITTED({1,2})",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ISOMITTED({1,2})"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-144",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=LET(x,,ISOMITTED(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,,ISOMITTED(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-145",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=LAMBDA(x,LET(x,,ISOMITTED(x)))(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,LET(x,,ISOMITTED(x)))(1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-146",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=LAMBDA(x,LET(y,,ISOMITTED(y)))(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,LET(y,,ISOMITTED(y)))(1)"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-147",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  true,
+                                        "t":  "bool"
+                                    },
+                                    {
+                                        "v":  true,
+                                        "t":  "bool"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(x,LET(y,,ISOMITTED(y))))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},LAMBDA(x,LET(y,,ISOMITTED(y))))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-148",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(x,y,IF(ISOMITTED(y),x,y))(1,A1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,y,IF(ISOMITTED(y),x,y))(1,A1)"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-149",
+        "hasArray":  false,
+        "setup":  "A1=n:1;A2=n:2;A3=n:3",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=LET(f,LAMBDA(x,x*2),MAP(A1:A3,f))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J3",
+        "entered":  "=LET(f,LAMBDA(x,x*2),MAP(A1:A3,f))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-150",
+        "hasArray":  false,
+        "setup":  "A1=f2:=SEQUENCE(2,2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP(A1#,LAMBDA(x,x+1))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAP(A1#,LAMBDA(x,x+1))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-151",
+        "hasArray":  false,
+        "setup":  "A1=f2:=SEQUENCE(2,2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SCAN(0,A1#,LAMBDA(a,x,a+x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=SCAN(0,A1#,LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-152",
+        "hasArray":  false,
+        "setup":  "A1=f2:=SEQUENCE(2,2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  7,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=BYROW(A1#,LAMBDA(r,SUM(r)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J2",
+        "entered":  "=BYROW(A1#,LAMBDA(r,SUM(r)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-153",
+        "hasArray":  false,
+        "setup":  "A1=f2:=SEQUENCE(2,2)",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=BYCOL(A1#,LAMBDA(c,SUM(c)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=BYCOL(A1#,LAMBDA(c,SUM(c)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-154",
+        "hasArray":  false,
+        "setup":  "A1=f2:=SEQUENCE(2,2)",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(v,SUM(v))(A1#)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(v,SUM(v))(A1#)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-155",
+        "hasArray":  false,
+        "setup":  "A1=f2:=SEQUENCE(2,2)",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(v,A1#,SUM(v))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(v,A1#,SUM(v))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-156",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},LAMBDA(x,LET(y,x+1,y*2)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},LAMBDA(x,LET(y,x+1,y*2)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-157",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAP({1,2},LAMBDA(x,SCAN(0,{x,x+1},LAMBDA(a,b,a+b))))",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-158",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  12,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(0,{1,2,3},LAMBDA(a,x,LET(y,x*2,a+y)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(0,{1,2,3},LAMBDA(a,x,LET(y,x*2,a+y)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-159",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  9,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  9,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  16,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAKEARRAY(2,2,LAMBDA(r,c,LET(x,r+c,x^2)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAKEARRAY(2,2,LAMBDA(r,c,LET(x,r+c,x^2)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-160",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  14,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=BYROW({1,2;3,4},LAMBDA(r,LET(s,SUM(r),s*2)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J2",
+        "entered":  "=BYROW({1,2;3,4},LAMBDA(r,LET(s,SUM(r),s*2)))"
+    }
+]

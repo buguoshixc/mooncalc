@@ -1,8 +1,8 @@
 # 函数/语义支持矩阵（498 已实现 + 12 书面降级）
 
-状态截至 2026-11-26（M33 动态数组与 SINGLE 收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
+状态截至 2026-11-26（M34 LAMBDA 回调族收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)）。
 
-**权威语料**：`corpus/cases/` **13,612/13,612（100%）**；桶计数：match 12672 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
+**权威语料**：`corpus/cases/` **13,812/13,812（100%）**；桶计数：match 12872 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
 
 - 目录 × registry × 矩阵：**510 注册 = 498 已实现 + 12 书面降级**；官方 521 候选中 11 项在钉死版本未注册。
 - 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。
@@ -35,7 +35,7 @@
 | CELL | 已实现 | 0 | 22/22 | — |
 | ERROR.TYPE | 已实现 | 0 | 24/24 | — |
 | INFO | 已实现 | 0 | 15/15 | — |
-| ISBLANK | 已实现 | 0 | 26/26 | — |
+| ISBLANK | 已实现 | 0 | 29/29 | — |
 | ISERR | 已实现 | 0 | 23/23 | — |
 | ISERROR | 已实现 | 0 | 28/28 | — |
 | ISEVEN | 已实现 | 0 | 17/17 | — |
@@ -45,15 +45,15 @@
 | ISNONTEXT | 已实现 | 0 | 15/15 | — |
 | ISNUMBER | 已实现 | 0 | 27/27 | — |
 | ISODD | 已实现 | 0 | 15/15 | — |
-| ISOMITTED | 已实现 | 0 | 21/21 | — |
+| ISOMITTED | 已实现 | 0 | 35/35 | 区分省略实参与空白引用；LET 省略值同属 omitted |
 | ISREF | 已实现 | 0 | 19/19 | — |
 | ISTEXT | 已实现 | 0 | 23/23 | — |
-| N | 已实现 | 0 | 23/23 | — |
-| NA | 已实现 | 0 | 33/33 | — |
+| N | 已实现 | 0 | 24/24 | — |
+| NA | 已实现 | 0 | 34/34 | — |
 | SHEET | 已实现 | 0 | 17/17 | — |
 | SHEETS | 已实现 | 0 | 16/16 | — |
 | STOCKHISTORY | 书面降级（ADR 0012） | 0 | 4/4 | 稳定离线行为键齐全；成功路径需宿主资源注入 |
-| TYPE | 已实现 | 0 | 33/33 | — |
+| TYPE | 已实现 | 0 | 34/34 | — |
 
 ## 兼容（40）
 
@@ -238,7 +238,7 @@
 | SQRT | 已实现 | 16 | 18/18 | — |
 | SQRTPI | 已实现 | 0 | 19/19 | — |
 | SUBTOTAL | 已实现 | 0 | 38/38 | — |
-| SUM | 已实现 | 49 | 210/210 | — |
+| SUM | 已实现 | 49 | 230/230 | — |
 | SUMIF | 已实现 | 44 | 47/47 | — |
 | SUMIFS | 已实现 | 0 | 31/31 | — |
 | SUMPRODUCT | 已实现 | 16 | 23/23 | — |
@@ -365,7 +365,7 @@
 | HSTACK | 已实现 | 0 | 24/24 | — |
 | HYPERLINK | 已实现 | 0 | 15/15 | — |
 | IMAGE | 书面降级（ADR 0012） | 0 | 2/2 | 稳定离线行为键齐全；成功路径需宿主资源注入 |
-| INDEX | 已实现 | 19 | 135/135 | 整轴完整网格边界；负索引 #VALUE! |
+| INDEX | 已实现 | 19 | 138/138 | 整轴完整网格边界；负索引 #VALUE! |
 | INDIRECT | 已实现 | 2 | 33/33 | — |
 | LOOKUP | 已实现 | 0 | 150/150 | — |
 | MATCH | 已实现 | 31 | 46/46 | — |
@@ -569,21 +569,21 @@
 | 函数 | 状态 | 规格用例 | 权威语料 | 偏差 / 说明 |
 |---|---|---:|---:|---|
 | AND | 已实现 | 17 | 35/35 | — |
-| BYCOL | 已实现 | 0 | 18/18 | — |
-| BYROW | 已实现 | 0 | 19/19 | — |
+| BYCOL | 已实现 | 0 | 26/26 | 逐列回调；非标量结果 #CALC! |
+| BYROW | 已实现 | 0 | 30/30 | 逐行回调；非标量结果 #CALC! |
 | FALSE | 已实现 | 0 | 17/17 | — |
-| IF | 已实现 | 24 | 69/69 | — |
-| IFERROR | 已实现 | 16 | 34/34 | — |
+| IF | 已实现 | 24 | 75/75 | — |
+| IFERROR | 已实现 | 16 | 41/41 | — |
 | IFNA | 已实现 | 0 | 19/19 | — |
 | IFS | 已实现 | 16 | 18/18 | — |
-| LAMBDA | 已实现 | 0 | 149/149 | — |
-| LET | 已实现 | 0 | 44/44 | — |
-| MAKEARRAY | 已实现 | 0 | 19/19 | — |
-| MAP | 已实现 | 0 | 22/22 | — |
+| LAMBDA | 已实现 | 0 | 349/349 | 支持 Unicode/单元格形参；直接调用错参 #VALUE!；512 层原生递归保护 |
+| LET | 已实现 | 0 | 92/92 | 顺序绑定；省略值为 Omitted；定义名称按工作簿作用域解析 |
+| MAKEARRAY | 已实现 | 0 | 40/40 | 维度须为正整数；支持文本数字与布尔，拒绝小数 |
+| MAP | 已实现 | 0 | 61/61 | 不广播 1×1；后续实参须为引用；混合二维/长列向量探针另存 |
 | NOT | 已实现 | 15 | 29/29 | — |
 | OR | 已实现 | 16 | 28/28 | — |
-| REDUCE | 已实现 | 0 | 20/20 | — |
-| SCAN | 已实现 | 0 | 19/19 | — |
+| REDUCE | 已实现 | 0 | 36/36 | 回调结果标量化；省略累加器仍校验 callable |
+| SCAN | 已实现 | 0 | 30/30 | 回调结果标量化；空白引用累加器保留引用语义 |
 | SWITCH | 已实现 | 17 | 21/21 | — |
 | TRUE | 已实现 | 0 | 17/17 | — |
 | XOR | 已实现 | 15 | 23/23 | — |
@@ -624,6 +624,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **332/332**（native + wasm-gc）。
-- 权威语料 **13,612/13,612（100%）**：match 12672 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
-- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过；M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE。旧 11 个答案键文件保持字节冻结。
+- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **336/336**（native + wasm-gc）。
+- 权威语料 **13,812/13,812（100%）**：match 12872 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
+- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过；M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE；M34 LAMBDA 差分收口词法作用域、Unicode/单元格形参、MAP 广播、回调标量化、MAKEARRAY 整数维度与 512 层原生递归保护。旧 11 个答案键文件保持字节冻结。

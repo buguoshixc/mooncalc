@@ -119,3 +119,71 @@ test "makearray byrow and bycol callbacks" {
   assert_eq(out.values["K4"], @value.Value::Num(4.0))
   assert_eq(out.values["L4"], @value.Value::Num(6.0))
 }
+
+///|
+test "lambda identifiers arity and LET omissions follow Excel review" {
+  let g = @engine.new_grid()
+  g.cells["A1"] = @engine.Cell::Literal(@value.Value::Num(7.0))
+  assert_eq(lambda_ev("=LAMBDA(参数,参数+1)(4)", g), @value.Value::Num(5.0))
+  assert_eq(
+    lambda_ev("=LAMBDA(x,x+1)(1,2)", g),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(lambda_ev("=LAMBDA(A1,A1)(7)", g), @value.Value::Num(7.0))
+  assert_eq(
+    lambda_ev("=LAMBDA(A1,A1)(A1)", g),
+    @value.Value::Err(@value.XlError::Name),
+  )
+  assert_eq(lambda_ev("=LET(A1,2,A1+1)", g), @value.Value::Num(3.0))
+  assert_eq(
+    lambda_ev("=LET(A1,2,SUM(A1,A1:A2))", g),
+    @value.Value::Err(@value.XlError::Name),
+  )
+  assert_eq(lambda_ev("=LET(x,,ISOMITTED(x))", g), @value.Value::Bool(true))
+  assert_eq(lambda_ev("=LET(x,,ISBLANK(x))", g), @value.Value::Bool(true))
+}
+
+///|
+test "named lambdas use workbook scope rather than caller LET scope" {
+  let g = @engine.new_grid()
+  g.names["X"] = "=5"
+  g.names["F"] = "=LAMBDA(y,X+y)"
+  g.names["G"] = "=X"
+  assert_eq(lambda_ev("=LET(X,10,F(3))", g), @value.Value::Num(8.0))
+  assert_eq(lambda_ev("=LET(X,10,G)", g), @value.Value::Num(5.0))
+}
+
+///|
+test "MAP does not broadcast singleton arrays and callbacks return scalars" {
+  let g = @engine.new_grid()
+  g.cells["A1"] = @engine.Cell::Literal(@value.Value::Blank)
+  let layout = @engine.new_array_layout()
+  layout.set_dynamic("D4", "=MAP({1,2},{2},LAMBDA(a,b,a+b))")
+  layout.set_dynamic("H4", "=MAP({1,2},2,LAMBDA(a,b,a+b))")
+  layout.set_dynamic("L4", "=SCAN(A1,{1,2},LAMBDA(a,x,a+x))")
+  let out = @engine.recalc_arrays(g, layout, { now: None, })
+  assert_eq(out.values["D4"], @value.Value::Num(3.0))
+  assert_eq(out.values["E4"], @value.Value::Err(@value.XlError::NA))
+  assert_eq(out.cells["H4"].value, @value.Value::Err(@value.XlError::Value))
+  assert_eq(out.values["L4"], @value.Value::Num(1.0))
+  assert_eq(out.values["M4"], @value.Value::Num(3.0))
+  assert_eq(
+    lambda_ev("=REDUCE(,{7},1)", g),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(
+    lambda_ev("=MAKEARRAY(2.5,2,LAMBDA(r,c,r+c))", g),
+    @value.Value::Err(@value.XlError::Value),
+  )
+}
+
+///|
+test "lambda recursion has a native stack guard" {
+  let g = @engine.new_grid()
+  g.names["COUNTX"] = "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+  assert_eq(lambda_ev("=COUNTX(100)", g), @value.Value::Num(100.0))
+  assert_eq(
+    lambda_ev("=COUNTX(600)", g),
+    @value.Value::Err(@value.XlError::Num),
+  )
+}

@@ -640,7 +640,7 @@ fn fn_info(_ctx : Ctx, args : Array[Thunk]) -> Value {
 
 ///|
 fn fn_isblank(_ctx : Ctx, args : Array[Thunk]) -> Value {
-  predicate(args[0](), x => scalarize(x) is Blank)
+  predicate(args[0](), x => scalarize(x) is Blank || scalarize(x) is Omitted)
 }
 
 ///|

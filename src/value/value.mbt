@@ -1185,7 +1185,7 @@ pub fn valid_sheet_ref(name : String) -> Bool {
   valid_sheet_name(String::from_array(chars[close + 1:]))
 }
 
-/// 定义名称字符集：`[A-Za-z_][A-Za-z0-9_]*`（Excel 工作簿级名称规则）。
+/// 定义名称字符集：ASCII 字母/下划线开头，后接字母、数字、下划线或非 ASCII 字符。
 pub fn valid_name_token(name : String) -> Bool {
   let chars : Array[Char] = Array::from_iter(name.iter())
   let n = chars.length()
@@ -1193,13 +1193,13 @@ pub fn valid_name_token(name : String) -> Bool {
     return false
   }
   let c0 = chars[0]
-  if !(is_ascii_letter(c0) || c0 == '_') {
+  if !(is_ascii_letter(c0) || c0 == '_' || c0.to_int() >= 128) {
     return false
   }
   let mut i = 1
   while i < n {
     let c = chars[i]
-    if !(is_ascii_letter(c) || is_ascii_digit(c) || c == '_') {
+    if !(is_ascii_letter(c) || is_ascii_digit(c) || c == '_' || c.to_int() >= 128) {
       return false
     }
     i += 1

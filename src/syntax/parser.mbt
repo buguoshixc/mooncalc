@@ -401,6 +401,7 @@ fn parse_prefix(p : Parser) -> Expr raise ParseError {
         let sheet = sheet_token(name)
         parse_sheet_qualified(p, sheet)
       } else if peek(p) == Some(LParen) {
+        let call_name = @value.ascii_upper(name)
         p.pos += 1
         enter_nested(p)
         let saved_union = p.allow_union
@@ -424,11 +425,36 @@ fn parse_prefix(p : Parser) -> Expr raise ParseError {
         p.allow_union = saved_union
         expect(p, RParen, "')'")
         p.depth -= 1
-        Call(@value.ascii_upper(name), args)
+        if call_name == "LAMBDA" {
+          // Excel permits cell-shaped identifiers in parameter-name positions.
+          let mut i = 0
+          while i < args.length() - 1 {
+            match args[i] {
+              Ref(addr) => args[i] = Name(addr.key())
+              _ => ()
+            }
+            i += 1
+          }
+        } else if call_name == "LET" {
+          let mut i = 0
+          while i < args.length() - 1 {
+            match args[i] {
+              Ref(addr) => args[i] = Name(addr.key())
+              _ => ()
+            }
+            i += 2
+          }
+        }
+        Call(call_name, args)
       } else if looks_like_ref(name) {
         match @value.parse_addr(name) {
           Some(a) => Ref(a)
-          None => raise ParseError("invalid cell reference: " + name)
+          None =>
+            if is_name_token(name) {
+              Name(@value.ascii_upper(name))
+            } else {
+              raise ParseError("invalid cell reference: " + name)
+            }
         }
       } else if is_name_token(name) {
         Name(@value.ascii_upper(name))

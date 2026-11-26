@@ -52,15 +52,13 @@ fn invoke_values(
     None => return Value::Err(XlError::Value)
   }
   if values.length() != def.params.length() {
-    if named {
-      return Value::Err(XlError::Value)
-    }
-    if values.length() == 0 {
+    if named || allow_omitted || values.length() == 0 {
       return Value::Err(XlError::Value)
     }
     return Value::Err(XlError::NA)
   }
-  if ctx.call_depth >= 64 {
+  // Native recursion beyond this guard can exhaust the process stack.
+  if ctx.call_depth >= 512 {
     return Value::Err(XlError::Num)
   }
   let bindings : Map[String, Value] = Map::new()
@@ -93,8 +91,23 @@ fn invoke_callable(
   args : Array[@syntax.Expr],
   allow_omitted : Bool,
 ) -> Value {
+  let params : Array[String] = match callable {
+    Callable(id) =>
+      match ctx.lambdas.get(id) {
+        Some(def) => def.params
+        None => []
+      }
+    _ => []
+  }
   let values : Array[Value] = []
   for arg in args {
+    let shadowed_ref = match arg {
+      Ref(addr) => params.contains(addr.key())
+      _ => false
+    }
+    if shadowed_ref {
+      return Value::Err(XlError::Name)
+    }
     if arg is Lit(Blank) {
       if !allow_omitted {
         return Value::Err(XlError::Value)
@@ -125,7 +138,11 @@ fn eval_let(ctx : Ctx, args : Array[@syntax.Expr]) -> Value {
         return Value::Err(XlError::Value)
       }
     }
-    scope[name] = eval_expr(ctx, args[i + 1])
+    scope[name] = if args[i + 1] is Lit(Blank) {
+      Value::Omitted
+    } else {
+      eval_expr(ctx, args[i + 1])
+    }
     i += 2
   }
   let result = eval_expr(ctx, args[args.length() - 1])
@@ -171,6 +188,14 @@ fn callback_scalar(value : Value) -> Value {
 }
 
 ///|
+fn callback_defined(ctx : Ctx, callable : Value) -> Bool {
+  match callable {
+    Callable(id) => ctx.lambdas.get(id) is Some(_)
+    _ => false
+  }
+}
+
+///|
 fn fn_map(ctx : Ctx, args : Array[Thunk]) -> Value {
   if args.length() < 2 {
     return Value::Err(XlError::Value)
@@ -178,6 +203,14 @@ fn fn_map(ctx : Ctx, args : Array[Thunk]) -> Value {
   let (callable, inputs) = match callback_inputs(ctx, args) {
     Some(v) => v
     None => return Value::Err(XlError::Value)
+  }
+  if inputs[0] is Blank || inputs[0] is Omitted {
+    return Value::Err(XlError::Value)
+  }
+  for i in 1..<inputs.length() {
+    if !(inputs[i] is Range(_)) {
+      return Value::Err(XlError::Value)
+    }
   }
   let arrays = inputs.map(as_range)
   let mut out_rows = 1
@@ -198,9 +231,7 @@ fn fn_map(ctx : Ctx, args : Array[Thunk]) -> Value {
     for col in 0..<out_cols {
       let values : Array[Value] = []
       for r in arrays {
-        if r.rows * r.cols == 1 {
-          values.push(r.cells[0])
-        } else if row < r.rows && col < r.cols {
+        if row < r.rows && col < r.cols {
           values.push(r.cells[row * r.cols + col])
         } else {
           values.push(Value::Err(XlError::NA))
@@ -227,6 +258,9 @@ fn fn_reduce(ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut start = 0
   let mut acc = inputs[0]
   if acc is Blank {
+    if !callback_defined(ctx, callable) {
+      return Value::Err(XlError::Value)
+    }
     if array.cells.length() == 0 {
       return Value::Err(XlError::Calc)
     }
@@ -234,7 +268,7 @@ fn fn_reduce(ctx : Ctx, args : Array[Thunk]) -> Value {
     start = 1
   }
   for i in start..<array.cells.length() {
-    acc = invoke_values(ctx, callable, [acc, array.cells[i]], false, false)
+    acc = callback_scalar(invoke_values(ctx, callable, [acc, array.cells[i]], false, false))
   }
   acc
 }
@@ -253,6 +287,9 @@ fn fn_scan(ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut start = 0
   let mut acc = inputs[0]
   if acc is Blank {
+    if !callback_defined(ctx, callable) {
+      return Value::Err(XlError::Value)
+    }
     if array.cells.length() == 0 {
       return Value::Err(XlError::Calc)
     }
@@ -261,10 +298,23 @@ fn fn_scan(ctx : Ctx, args : Array[Thunk]) -> Value {
     start = 1
   }
   for i in start..<array.cells.length() {
-    acc = invoke_values(ctx, callable, [acc, array.cells[i]], false, false)
+    acc = callback_scalar(invoke_values(ctx, callable, [acc, array.cells[i]], false, false))
     cells.push(acc)
   }
   Value::Range(RangeValue::array(array.rows, array.cols, cells))
+}
+
+///|
+fn makearray_dim(v : Value) -> Result[Int32, XlError] {
+  match to_number(scalarize(v)) {
+    Ok(d) =>
+      if !d.is_finite() || d < 1.0 || d.trunc() != d || d > sequence_max_cells.to_double() {
+        Err(XlError::Value)
+      } else {
+        Ok(d.to_int())
+      }
+    Err(e) => Err(e)
+  }
 }
 
 ///|
@@ -276,12 +326,12 @@ fn fn_makearray(ctx : Ctx, args : Array[Thunk]) -> Value {
     Some(v) => v
     None => return Value::Err(XlError::Value)
   }
-  let rows = match to_number(scalarize(inputs[0])) {
-    Ok(d) => d.trunc().to_int()
+  let rows = match makearray_dim(inputs[0]) {
+    Ok(n) => n
     Err(e) => return Value::Err(e)
   }
-  let cols = match to_number(scalarize(inputs[1])) {
-    Ok(d) => d.trunc().to_int()
+  let cols = match makearray_dim(inputs[1]) {
+    Ok(n) => n
     Err(e) => return Value::Err(e)
   }
   if rows <= 0 || cols <= 0 || rows > sequence_max_cells / cols {

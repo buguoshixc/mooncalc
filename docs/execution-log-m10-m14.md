@@ -540,3 +540,14 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M33 **82/82**；全量 **13,612/13,612**（12,672 match + 849 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation + 1 complex-precision）；门禁 **332/332** native + wasm-gc。
+
+## 2026-11-26 M34：LAMBDA 回调族差分
+
+- 三批探针共 254 条，200 条转答案键；28 条 Excel 拒录，21 条混合二维/长列向量 MAP
+  或超过 512 层原生递归保护的边界另存 skipped，原因逐条保留。
+- 修复直接 LAMBDA 调用错参错误、Unicode/单元格形参、定义名称工作簿作用域、LET omitted、
+  MAP 1×1 不广播、REDUCE/SCAN 回调标量化、MAKEARRAY 整数维度与 ISBLANK omitted。
+- 实机确认递归至少 500 层可计算；原生超过约 1,000 层会爆栈，故设 512 层保护返回 `#NUM!`。
+- 验证：M34 **200/200**；全量 **13,812/13,812**（12,872 match + 849 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation + 1 complex-precision）；门禁 **336/336** native + wasm-gc。

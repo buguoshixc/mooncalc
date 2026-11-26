@@ -831,3 +831,27 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m33_array_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m33_array_review.json` | `b2ad3ca24fa4914914e594cb355ef61860e440a523c0b3f0639980761dfc3392` |
 | `m33_array_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M34 LAMBDA 回调族差分批（2026-11-26）
+
+- 三批探针共 254 条，200 条转答案键；28 条 Excel 拒录，21 条混合二维/长列向量 MAP
+  或超过 512 层原生递归保护的边界另存 skipped。meta 均为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m34_lambda_diff.tsv` | `d2c1c40b5828ec749ee6a1ecca4dc9eafaffd4712d1d7dfb8c4f494dc4cdd005` |
+| `m34_lambda_diff.results.json` | `497fc0957bfd517d32c43ad3f0ea853da40a5e9960595da4bf0c0e7972068be9` |
+| `m34_lambda_diff.results.json.meta.json` | `2895d677fcee0ac2271bf0a4d43a2f8063d4bc61c774da0a3cd3ac9e49760abf` |
+| `m34_lambda_review.tsv` | `14845241825c950d014ea5a92fe1f79ff029a8ae5d7245a78c7e15657b6f53e2` |
+| `m34_lambda_review.results.json` | `01d2243e45a8acb6936408fb0f8c6e1115c3947cc71beaab25e344ca727ef26a` |
+| `m34_lambda_review.results.json.meta.json` | `a73858d30e9137663c8f0394b31b88b8391eb494e15d0a2eeefcc6a6ef6fb205` |
+| `m34_map_shapes.tsv` | `fdd274b7d97ec0d78abe5869688f2e1e227262fbc77fd58102055b7c14df934f` |
+| `m34_map_shapes.results.json` | `0a8da7190465bb0bf63d6f75675072945ce3df90aad1deb1d51f556f297dcede` |
+| `m34_map_shapes.results.json.meta.json` | `81315873728f7849ec3b960e9048c1b7618bd7aec3a13468bc3e22025103a20e` |
+| `m34_to_corpus.py` | `4f6dfb5e7c426ff861421f2b369e30d88ef97505bd77139991a01a71511f2455` |
+| `m34_lambda_diff.json` | `8e32313e877e7d920fd2cab7b859a28c4936eadc8b60f5f460a58c79068ad694` |
+| `m34_lambda_diff.skipped.txt` | `64c5b5d4edeae214a3b376cc2c6fd1076f12a7e3b50ac1a5213b17f3d8fd3946` |
+| `m34_lambda_review.json` | `6be255ea216299a9be04112dd5272c850bcd50f8d8dd832abcee8febc9684f08` |
+| `m34_lambda_review.skipped.txt` | `6730c177d627febfeef7f890ab8f25bd7f5b1a08414efadb1e3cb6f9d878cf3d` |
+| `m34_map_shapes.json` | `d5d5208388a140b019744892ddbdcc3d9694715e45633738caf6394690f0cfb4` |
+| `m34_map_shapes.skipped.txt` | `d3148fefaceb15a70d843ce228b8fa1c159af7e2068e834b5286f00c6df8e7cf` |

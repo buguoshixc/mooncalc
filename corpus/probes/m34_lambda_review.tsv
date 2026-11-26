@@ -1,0 +1,68 @@
+m34-review-001	J1	dynamic	1	1	=MAP({1,2},{2},LAMBDA(a,b,a+b))		{}
+m34-review-002	J1	dynamic	1	1	=MAP({2},{1,2},LAMBDA(a,b,a+b))		{}
+m34-review-003	J1	dynamic	1	1	=MAP({1,2},A1,LAMBDA(a,b,a+b))	A1=n:2	{}
+m34-review-004	J1	dynamic	1	1	=MAP(A1,{1,2},LAMBDA(a,b,a+b))	A1=n:2	{}
+m34-review-005	J1	dynamic	1	1	=MAP({1,2},TRUE,LAMBDA(a,b,a+b))		{}
+m34-review-006	J1	dynamic	1	1	=MAP(TRUE,{1,2},LAMBDA(a,b,a+b))		{}
+m34-review-007	J1	dynamic	1	1	=MAP({1,2},{10;20;30;40},LAMBDA(a,b,a+b))		{}
+m34-review-008	J1	dynamic	1	1	=MAP({10;20;30;40},{1,2;3,4},LAMBDA(a,b,a+b))		{}
+m34-review-009	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30;40;50},LAMBDA(a,b,a+b))		{}
+m34-review-010	J1	dynamic	1	1	=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(a,b,a+b))		{}
+m34-review-011	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30},LAMBDA(a,b,a*100+b))		{}
+m34-review-012	J1	dynamic	1	1	=MAP({1;2;3},{10;20},LAMBDA(a,b,a+b))		{}
+m34-review-013	J1	dynamic	1	1	=MAP({1,2,3},{10;20},LAMBDA(a,b,a+b))		{}
+m34-review-014	J1	dynamic	1	1	=MAP({1,2;3,4},{10,20;30},LAMBDA(a,b,a+b))		{}
+m34-review-015	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30,40},LAMBDA(a,b,a+b))		{}
+m34-review-016	J1	dynamic	1	1	=MAP(1,{1,2},LAMBDA(a,b,a*10+b))		{}
+m34-review-017	J1	dynamic	1	1	=MAP({1,2},1,LAMBDA(a,b,a*10+b))		{}
+m34-review-018	J1	normal	1	1	=COUNTX(63)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-019	J1	normal	1	1	=COUNTX(64)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-020	J1	normal	1	1	=COUNTX(65)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-021	J1	normal	1	1	=COUNTX(100)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-022	J1	normal	1	1	=COUNTX(252)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-023	J1	normal	1	1	=COUNTX(253)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-024	J1	normal	1	1	=COUNTX(254)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-025	J1	normal	1	1	=COUNTX(255)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-026	J1	normal	1	1	=COUNTX(500)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-review-027	J1	normal	1	1	=LET(X,10,G())		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"F","ref":"=LAMBDA(y,X+y)"},{"scope":"*","name":"G","ref":"=X"}]}
+m34-review-028	J1	normal	1	1	=LET(X,10,LET(X,20,F(3)))		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"F","ref":"=LAMBDA(y,X+y)"},{"scope":"*","name":"G","ref":"=X"}]}
+m34-review-029	J1	normal	1	1	=LET(y,10,F(y))		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"F","ref":"=LAMBDA(y,X+y)"},{"scope":"*","name":"G","ref":"=X"}]}
+m34-review-030	J1	normal	1	1	=LET(f,LAMBDA(y,X+y),LET(X,10,f(3)))		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"F","ref":"=LAMBDA(y,X+y)"},{"scope":"*","name":"G","ref":"=X"}]}
+m34-review-031	J1	normal	1	1	=LAMBDA(A1,A1)(7)		{}
+m34-review-032	J1	normal	1	1	=LAMBDA(AA1,AA1)(7)		{}
+m34-review-033	J1	normal	1	1	=LAMBDA(A0,A0)(7)		{}
+m34-review-034	J1	normal	1	1	=LAMBDA(p0,p0)(7)		{}
+m34-review-035	J1	normal	1	1	=LAMBDA(_,_+1)(7)		{}
+m34-review-036	J1	normal	1	1	=LET(A1,2,SUM(A1,A1:A2))	A1=n:10;A2=n:20	{}
+m34-review-037	J1	normal	1	1	=LET(AA1,2,SUM(AA1,AA1:AA2))	AA1=n:10;AA2=n:20	{}
+m34-review-038	J1	normal	1	1	=LET(A0,2,A0+1)		{}
+m34-review-039	J1	normal	1	1	=LET(p0,2,p0+1)		{}
+m34-review-040	J1	normal	1	1	=REDUCE(,{7},LAMBDA(x,x))		{}
+m34-review-041	J1	normal	1	1	=REDUCE(,{7},LAMBDA(a,x,c,a+x))		{}
+m34-review-042	J1	normal	1	1	=REDUCE(,{7},LAMBDA(a,x,a+x))		{}
+m34-review-043	J1	normal	1	1	=REDUCE(A1,{7},LAMBDA(a,x,ISOMITTED(a)))	A1=blank	{}
+m34-review-044	J1	dynamic	1	1	=SCAN(A1,{7},LAMBDA(a,x,ISOMITTED(a)))	A1=blank	{}
+m34-review-045	J1	normal	1	1	=REDUCE("",{7},LAMBDA(a,x,ISOMITTED(a)))		{}
+m34-review-046	J1	dynamic	1	1	=SCAN("",{7},LAMBDA(a,x,ISOMITTED(a)))		{}
+m34-review-047	J1	dynamic	1	1	=MAKEARRAY(2.0,2,LAMBDA(r,c,r+c))		{}
+m34-review-048	J1	dynamic	1	1	=MAKEARRAY("2.5",2,LAMBDA(r,c,r+c))		{}
+m34-review-049	J1	dynamic	1	1	=MAKEARRAY(TRUE,1,LAMBDA(r,c,r+c))		{}
+m34-review-050	J1	dynamic	1	1	=MAKEARRAY(1,TRUE,LAMBDA(r,c,r+c))		{}
+m34-review-051	J1	dynamic	1	1	=MAKEARRAY(1,1,LAMBDA(r,c,x,r+c))		{}
+m34-review-052	J1	dynamic	1	1	=MAKEARRAY(1,1,LAMBDA(r,r))		{}
+m34-review-053	J1	dynamic	1	1	=MAP({1},LAMBDA(a,b,a+b))		{}
+m34-review-054	J1	dynamic	1	1	=MAP({1},LAMBDA(a,b,c,a+b+c))		{}
+m34-review-055	J1	dynamic	1	1	=BYROW({1},LAMBDA(r,c,SUM(r)))		{}
+m34-review-056	J1	dynamic	1	1	=BYCOL({1},LAMBDA(c,r,SUM(c)))		{}
+m34-review-057	J1	normal	1	1	=REDUCE(0,{1},LAMBDA(a,x,c,a+x))		{}
+m34-review-058	J1	dynamic	1	1	=SCAN(0,{1},LAMBDA(a,x,c,a+x))		{}
+m34-review-059	J1	normal	1	1	=LET(x,,TYPE(x))		{}
+m34-review-060	J1	normal	1	1	=LET(x,,ISBLANK(x))		{}
+m34-review-061	J1	normal	1	1	=LET(x,,N(x))		{}
+m34-review-062	J1	normal	1	1	=LET(x,A1,ISOMITTED(x))	A1=blank	{}
+m34-review-063	J1	normal	1	1	=LAMBDA(x,x)(A1)	A1=n:7	{}
+m34-review-064	J1	normal	1	1	=LAMBDA(A1,A1)(A1)	A1=n:7	{}
+m34-review-065	J1	normal	1	1	=LAMBDA(x,x+1)(1,)		{}
+m34-review-066	J1	normal	1	1	=LAMBDA(x,y,x+y)(1)		{}
+m34-review-067	J1	normal	1	1	=LAMBDA(x,y,x+y)(1,)		{}
+m34-review-068	J1	normal	1	1	=LAMBDA(x,y,x+y)(1,,)		{}

@@ -1,0 +1,160 @@
+m34-001	J1	normal	1	1	=LAMBDA(x,x+1)()		{}
+m34-002	J1	normal	1	1	=LAMBDA(x,x+1)(1,2)		{}
+m34-003	J1	normal	1	1	=LAMBDA(x,x+1)(,)		{}
+m34-004	J1	normal	1	1	=LAMBDA(,)()		{}
+m34-005	J1	normal	1	1	=LAMBDA(42)()		{}
+m34-006	J1	normal	1	1	=LAMBDA(x,x,x)(1,2)		{}
+m34-007	J1	normal	1	1	=LAMBDA(x,x,ISOMITTED(x))(1,)		{}
+m34-008	J1	normal	1	1	=LAMBDA(_x,_x+1)(2)		{}
+m34-009	J1	normal	1	1	=LAMBDA(x_y,x_y+1)(3)		{}
+m34-010	J1	normal	1	1	=LAMBDA(参数,参数+1)(4)		{}
+m34-011	J1	normal	1	1	=LAMBDA(A1,A1+1)(5)		{}
+m34-012	J1	normal	1	1	=LAMBDA(R1C1,R1C1+1)(6)		{}
+m34-013	J1	normal	1	1	=LAMBDA(C,C+1)(7)		{}
+m34-014	J1	normal	1	1	=LAMBDA(R,R+1)(8)		{}
+m34-015	J1	normal	1	1	=LAMBDA(TRUE,TRUE)(9)		{}
+m34-016	J1	normal	1	1	=LAMBDA(SUM,SUM+1)(10)		{}
+m34-017	J1	normal	1	1	=LAMBDA(x.y,x.y+1)(11)		{}
+m34-018	J1	normal	1	1	=LAMBDA(x-y,x-y+1)(12)		{}
+m34-019	J1	normal	1	1	=LAMBDA(x,x+1)(A1)	A1=n:4	{}
+m34-020	J1	dynamic	1	1	=LAMBDA(x,x+1)(A1:A2)	A1=n:4;A2=n:5	{}
+m34-021	J1	normal	1	1	=LAMBDA(x,IF(ISOMITTED(x),"missing",x))(,)		{}
+m34-022	J1	normal	1	1	=LAMBDA(x,IF(ISOMITTED(x),"missing",x))(A1)	A1=blank	{}
+m34-023	J1	normal	1	1	=LAMBDA(x,y,x+y)(1,,3)		{}
+m34-024	J1	normal	1	1	=LAMBDA(x,y,x+y)(1,2,3)		{}
+m34-025	J1	normal	1	1	=LAMBDA(p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49,p50,p51,p52,p53,p54,p55,p56,p57,p58,p59,p60,p61,p62,p63,p64,p65,p66,p67,p68,p69,p70,p71,p72,p73,p74,p75,p76,p77,p78,p79,p80,p81,p82,p83,p84,p85,p86,p87,p88,p89,p90,p91,p92,p93,p94,p95,p96,p97,p98,p99,p100,p101,p102,p103,p104,p105,p106,p107,p108,p109,p110,p111,p112,p113,p114,p115,p116,p117,p118,p119,p120,p121,p122,p123,p124,p125,p126,p127,p128,p129,p130,p131,p132,p133,p134,p135,p136,p137,p138,p139,p140,p141,p142,p143,p144,p145,p146,p147,p148,p149,p150,p151,p152,p153,p154,p155,p156,p157,p158,p159,p160,p161,p162,p163,p164,p165,p166,p167,p168,p169,p170,p171,p172,p173,p174,p175,p176,p177,p178,p179,p180,p181,p182,p183,p184,p185,p186,p187,p188,p189,p190,p191,p192,p193,p194,p195,p196,p197,p198,p199,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,p210,p211,p212,p213,p214,p215,p216,p217,p218,p219,p220,p221,p222,p223,p224,p225,p226,p227,p228,p229,p230,p231,p232,p233,p234,p235,p236,p237,p238,p239,p240,p241,p242,p243,p244,p245,p246,p247,p248,p249,p250,p251,p252,p0+p252)(1)		{}
+m34-026	J1	normal	1	1	=LAMBDA(p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49,p50,p51,p52,p53,p54,p55,p56,p57,p58,p59,p60,p61,p62,p63,p64,p65,p66,p67,p68,p69,p70,p71,p72,p73,p74,p75,p76,p77,p78,p79,p80,p81,p82,p83,p84,p85,p86,p87,p88,p89,p90,p91,p92,p93,p94,p95,p96,p97,p98,p99,p100,p101,p102,p103,p104,p105,p106,p107,p108,p109,p110,p111,p112,p113,p114,p115,p116,p117,p118,p119,p120,p121,p122,p123,p124,p125,p126,p127,p128,p129,p130,p131,p132,p133,p134,p135,p136,p137,p138,p139,p140,p141,p142,p143,p144,p145,p146,p147,p148,p149,p150,p151,p152,p153,p154,p155,p156,p157,p158,p159,p160,p161,p162,p163,p164,p165,p166,p167,p168,p169,p170,p171,p172,p173,p174,p175,p176,p177,p178,p179,p180,p181,p182,p183,p184,p185,p186,p187,p188,p189,p190,p191,p192,p193,p194,p195,p196,p197,p198,p199,p200,p201,p202,p203,p204,p205,p206,p207,p208,p209,p210,p211,p212,p213,p214,p215,p216,p217,p218,p219,p220,p221,p222,p223,p224,p225,p226,p227,p228,p229,p230,p231,p232,p233,p234,p235,p236,p237,p238,p239,p240,p241,p242,p243,p244,p245,p246,p247,p248,p249,p250,p251,p252,p253,p0+p253)(1)		{}
+m34-027	J1	normal	1	1	=LAMBDA(x,LAMBDA(x,x+1),LAMBDA(x,x+1)(2))(3)		{}
+m34-028	J1	normal	1	1	=LAMBDA(x,LAMBDA(y,x+y),LAMBDA(y,x+y)(2))(3)		{}
+m34-029	J1	normal	1	1	=LAMBDA(x,LAMBDA(x,y,x+y),LAMBDA(x,y,x+y)(2,3))(1)		{}
+m34-030	J1	normal	1	1	=LET(x,1,x,2,x)		{}
+m34-031	J1	normal	1	1	=LET(x,1,LET(x,2,x))		{}
+m34-032	J1	normal	1	1	=LET(x,1,x+1)		{}
+m34-033	J1	normal	1	1	=LET(x,1,y,x+1,y+1)		{}
+m34-034	J1	normal	1	1	=LET(x,x+1,x)	A1=n:10	{}
+m34-035	J1	normal	1	1	=LET(A1,2,A1+1)		{}
+m34-036	J1	normal	1	1	=LET(R1C1,2,R1C1+1)		{}
+m34-037	J1	normal	1	1	=LET(C,2,C+1)		{}
+m34-038	J1	normal	1	1	=LET(R,2,R+1)		{}
+m34-039	J1	normal	1	1	=LET(TRUE,2,TRUE+1)		{}
+m34-040	J1	normal	1	1	=LET(SUM,2,SUM+1)		{}
+m34-041	J1	normal	1	1	=LET(x.y,2,x.y+1)		{}
+m34-042	J1	normal	1	1	=LET(_x,2,_x+1)		{}
+m34-043	J1	normal	1	1	=LET(参数,2,参数+1)		{}
+m34-044	J1	normal	1	1	=LET(x,1)		{}
+m34-045	J1	normal	1	1	=LET(x,1,x,2)		{}
+m34-046	J1	normal	1	1	=LET(x,1,,x)		{}
+m34-047	J1	normal	1	1	=LET(1,2,1)		{}
+m34-048	J1	normal	1	1	=LET(x,1,LET(y,x+1,y+1))		{}
+m34-049	J1	normal	1	1	=LET(x,1,LET(y,x+1,x+y))		{}
+m34-050	J1	normal	1	1	=LET(x,1,IF(TRUE,x,1/0))		{}
+m34-051	J1	normal	1	1	=LET(x,1/0,2)		{}
+m34-052	J1	normal	1	1	=LET(x,1,IFERROR(1/0,x))		{}
+m34-053	J1	normal	1	1	=LET(x,1,SUM(x,LET(x,2,x)))		{}
+m34-054	J1	normal	1	1	=LET(x,1,f,LAMBDA(y,x+y),LET(x,2,f(3)))		{}
+m34-055	J1	normal	1	1	=LET(x,5,LAMBDA(y,x+y))(3)		{}
+m34-056	J1	normal	1	1	=LET(f,LAMBDA(x,x+1),g,LAMBDA(y,f(y)+1),g(3))		{}
+m34-057	J1	normal	1	1	=LET(f,LAMBDA(x,x+1),f)(3)		{}
+m34-058	J1	normal	1	1	=LET(f,LAMBDA(x,x+1),f)		{}
+m34-059	J1	normal	1	1	=LET(x,{1,2;3,4},INDEX(x,2,1))		{}
+m34-060	J1	normal	1	1	=LET(x,A1:A2,SUM(x))	A1=n:2;A2=n:3	{}
+m34-061	J1	normal	1	1	=ADDX(4)		{"names":[{"scope":"*","name":"ADDX","ref":"=LAMBDA(x,x+1)"}]}
+m34-062	J1	normal	1	1	=NOARG()		{"names":[{"scope":"*","name":"NOARG","ref":"=LAMBDA(,42)"}]}
+m34-063	J1	normal	1	1	=OUTER(2)(3)		{"names":[{"scope":"*","name":"OUTER","ref":"=LAMBDA(x,LET(y,x+1,LAMBDA(z,y+z)))"}]}
+m34-064	J1	normal	1	1	=FACTX(5)		{"names":[{"scope":"*","name":"FACTX","ref":"=LAMBDA(n,IF(n<=1,1,n*FACTX(n-1)))"}]}
+m34-065	J1	normal	1	1	=FACTX(100)		{"names":[{"scope":"*","name":"FACTX","ref":"=LAMBDA(n,IF(n<=1,1,n*FACTX(n-1)))"}]}
+m34-066	J1	normal	1	1	=EVENX(8)		{"names":[{"scope":"*","name":"EVENX","ref":"=LAMBDA(n,IF(n=0,TRUE,ODDX(n-1)))"},{"scope":"*","name":"ODDX","ref":"=LAMBDA(n,IF(n=0,FALSE,EVENX(n-1)))"}]}
+m34-067	J1	normal	1	1	=ODDX(7)		{"names":[{"scope":"*","name":"EVENX","ref":"=LAMBDA(n,IF(n=0,TRUE,ODDX(n-1)))"},{"scope":"*","name":"ODDX","ref":"=LAMBDA(n,IF(n=0,FALSE,EVENX(n-1)))"}]}
+m34-068	J1	normal	1	1	=A()		{"names":[{"scope":"*","name":"A","ref":"=B"},{"scope":"*","name":"B","ref":"=A"}]}
+m34-069	J1	normal	1	1	=F(3)		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"F","ref":"=LAMBDA(y,X+y)"}]}
+m34-070	J1	normal	1	1	=LET(X,10,F(3))		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"F","ref":"=LAMBDA(y,X+y)"}]}
+m34-071	J1	dynamic	1	1	=MAP({1,2,3},{10,20},LAMBDA(a,b,a+b))		{}
+m34-072	J1	dynamic	1	1	=MAP({1;2;3},{10,20,30},LAMBDA(a,b,a+b))		{}
+m34-073	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20},LAMBDA(a,b,a+b))		{}
+m34-074	J1	dynamic	1	1	=MAP({1,2;3,4},{10,20},LAMBDA(a,b,a+b))		{}
+m34-075	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30},LAMBDA(a,b,a+b))		{}
+m34-076	J1	dynamic	1	1	=MAP({1,2;3,4},{10,20;30,40},LAMBDA(a,b,a+b))		{}
+m34-077	J1	dynamic	1	1	=MAP(1,{1,2},LAMBDA(a,b,a+b))		{}
+m34-078	J1	dynamic	1	1	=MAP({1,2},2,LAMBDA(a,b,a+b))		{}
+m34-079	J1	dynamic	1	1	=MAP({1,2},LAMBDA(a,b,a+b))		{}
+m34-080	J1	dynamic	1	1	=MAP({1,2},LAMBDA(a,b,c,a+b+c))		{}
+m34-081	J1	dynamic	1	1	=MAP({1,2},1,LAMBDA(a,b,a+b))		{}
+m34-082	J1	dynamic	1	1	=MAP({1,2},"x",LAMBDA(a,b,a+b))		{}
+m34-083	J1	dynamic	1	1	=MAP({1,2},LAMBDA(x,{9,9}))		{}
+m34-084	J1	dynamic	1	1	=MAP({1,2},LAMBDA(x,A1:B1))	A1=n:9;B1=n:8	{}
+m34-085	J1	dynamic	1	1	=MAP({1,2},LAMBDA(x,IFERROR(x+1/0,"bad")))		{}
+m34-086	J1	dynamic	1	1	=MAP({1,0},LAMBDA(x,IFERROR(1/x,"bad")))		{}
+m34-087	J1	dynamic	1	1	=MAP({1,2},LAMBDA(x,SUM(x,3)))		{}
+m34-088	J1	dynamic	1	1	=MAP(A1:A2,LAMBDA(x,x))	A1=blank;A2=n:2	{}
+m34-089	J1	dynamic	1	1	=MAP({TRUE,FALSE},LAMBDA(x,x+1))		{}
+m34-090	J1	dynamic	1	1	=MAP({"1","2"},LAMBDA(x,x+1))		{}
+m34-091	J1	normal	1	1	=REDUCE(,{7},LAMBDA(a,x,a+x))		{}
+m34-092	J1	dynamic	1	1	=SCAN(,{7},LAMBDA(a,x,a+x))		{}
+m34-093	J1	normal	1	1	=REDUCE(,{7},1)		{}
+m34-094	J1	dynamic	1	1	=SCAN(,{7},1)		{}
+m34-095	J1	normal	1	1	=REDUCE(5,{7},LAMBDA(a,x,a+x))		{}
+m34-096	J1	normal	1	1	=REDUCE(A1,{1,2},LAMBDA(a,x,a+x))	A1=blank	{}
+m34-097	J1	dynamic	1	1	=SCAN(A1,{1,2},LAMBDA(a,x,a+x))	A1=blank	{}
+m34-098	J1	normal	1	1	=REDUCE(0,{1,2;3,4},LAMBDA(a,x,a*10+x))		{}
+m34-099	J1	dynamic	1	1	=SCAN(0,{1,2;3,4},LAMBDA(a,x,a*10+x))		{}
+m34-100	J1	normal	1	1	=REDUCE(0,{1,2},LAMBDA(a,x,{a,x}))		{}
+m34-101	J1	dynamic	1	1	=SCAN(0,{1,2},LAMBDA(a,x,{a,x}))		{}
+m34-102	J1	normal	1	1	=REDUCE(0,{1,2},LAMBDA(a,x,x))		{}
+m34-103	J1	dynamic	1	1	=SCAN(0,{1,2},LAMBDA(a,x,x))		{}
+m34-104	J1	normal	1	1	=REDUCE(0,{1,2},LAMBDA(a,x,a+IFERROR(x,"bad")))		{}
+m34-105	J1	normal	1	1	=REDUCE(0,{1,#N/A,3},LAMBDA(a,x,a+x))		{}
+m34-106	J1	dynamic	1	1	=SCAN(0,{1,#N/A,3},LAMBDA(a,x,a+x))		{}
+m34-107	J1	normal	1	1	=REDUCE(0,A1:A3,LAMBDA(a,x,IF(ISBLANK(x),a,a+1)))	A1=n:1;A2=blank;A3=n:3	{}
+m34-108	J1	dynamic	1	1	=SCAN(0,A1:A3,LAMBDA(a,x,IF(ISBLANK(x),a,a+1)))	A1=n:1;A2=blank;A3=n:3	{}
+m34-109	J1	normal	1	1	=REDUCE(0,{1,2},LAMBDA(a,x,a+x),99)		{}
+m34-110	J1	dynamic	1	1	=SCAN(0,{1,2},LAMBDA(a,x,a+x),99)		{}
+m34-111	J1	dynamic	1	1	=MAKEARRAY(2.9,2.1,LAMBDA(r,c,r+c))		{}
+m34-112	J1	dynamic	1	1	=MAKEARRAY(-2.9,2,LAMBDA(r,c,r+c))		{}
+m34-113	J1	dynamic	1	1	=MAKEARRAY("2","2",LAMBDA(r,c,r+c))		{}
+m34-114	J1	dynamic	1	1	=MAKEARRAY(TRUE,FALSE,LAMBDA(r,c,r+c))		{}
+m34-115	J1	dynamic	1	1	=MAKEARRAY(A1,A2,LAMBDA(r,c,r+c))	A1=blank;A2=blank	{}
+m34-116	J1	dynamic	1	1	=MAKEARRAY(NA(),2,LAMBDA(r,c,r+c))		{}
+m34-117	J1	dynamic	1	1	=MAKEARRAY(1048577,1,LAMBDA(r,c,r+c))		{}
+m34-118	J1	dynamic	1	1	=MAKEARRAY(1,16385,LAMBDA(r,c,r+c))		{}
+m34-119	J1	dynamic	1	1	=MAKEARRAY(10000001,1,LAMBDA(r,c,r+c))		{}
+m34-120	J1	dynamic	1	1	=MAKEARRAY(2,2,1)		{}
+m34-121	J1	dynamic	1	1	=MAKEARRAY(2,2,LAMBDA(r,r))		{}
+m34-122	J1	dynamic	1	1	=MAKEARRAY(2,2,LAMBDA(r,c,x,r+c))		{}
+m34-123	J1	dynamic	1	1	=MAKEARRAY(2,2,LAMBDA(r,c,{r,c}))		{}
+m34-124	J1	dynamic	1	1	=MAKEARRAY(2,2,LAMBDA(r,c,IFERROR(1/(r-c),"bad")))		{}
+m34-125	J1	dynamic	1	1	=MAKEARRAY(1,1,LAMBDA(r,c,A1))	A1=blank	{}
+m34-126	J1	dynamic	1	1	=BYROW({1,2;3,4},LAMBDA(r,SUM(r)))		{}
+m34-127	J1	dynamic	1	1	=BYCOL({1,2;3,4},LAMBDA(c,SUM(c)))		{}
+m34-128	J1	dynamic	1	1	=BYROW({1,2},1)		{}
+m34-129	J1	dynamic	1	1	=BYCOL({1;2},1)		{}
+m34-130	J1	dynamic	1	1	=BYROW({1,2},LAMBDA(r,c,SUM(r)))		{}
+m34-131	J1	dynamic	1	1	=BYCOL({1;2},LAMBDA(c,r,SUM(c)))		{}
+m34-132	J1	dynamic	1	1	=BYROW({1,2},LAMBDA(r,{9,9}))		{}
+m34-133	J1	dynamic	1	1	=BYCOL({1;2},LAMBDA(c,{9;9}))		{}
+m34-134	J1	dynamic	1	1	=BYROW({1,2},LAMBDA(r,INDEX(r,1,2)))		{}
+m34-135	J1	dynamic	1	1	=BYCOL({1;2},LAMBDA(c,INDEX(c,2,1)))		{}
+m34-136	J1	dynamic	1	1	=BYROW(A1:B2,LAMBDA(r,SUM(r)))	A1=n:1;B1=blank;A2=e:#N/A;B2=n:4	{}
+m34-137	J1	dynamic	1	1	=BYCOL(A1:B2,LAMBDA(c,SUM(c)))	A1=n:1;B1=blank;A2=e:#N/A;B2=n:4	{}
+m34-138	J1	dynamic	1	1	=BYROW({1,2},LAMBDA(r,IFERROR(SUM(r),"bad")))		{}
+m34-139	J1	dynamic	1	1	=BYROW({1,#N/A},LAMBDA(r,IFERROR(SUM(r),"bad")))		{}
+m34-140	J1	normal	1	1	=ISOMITTED()		{}
+m34-141	J1	normal	1	1	=ISOMITTED(,)		{}
+m34-142	J1	normal	1	1	=ISOMITTED(A1)	A1=blank	{}
+m34-143	J1	normal	1	1	=ISOMITTED({1,2})		{}
+m34-144	J1	normal	1	1	=LET(x,,ISOMITTED(x))		{}
+m34-145	J1	normal	1	1	=LAMBDA(x,LET(x,,ISOMITTED(x)))(1)		{}
+m34-146	J1	normal	1	1	=LAMBDA(x,LET(y,,ISOMITTED(y)))(1)		{}
+m34-147	J1	dynamic	1	1	=MAP({1,2},LAMBDA(x,LET(y,,ISOMITTED(y))))		{}
+m34-148	J1	normal	1	1	=LAMBDA(x,y,IF(ISOMITTED(y),x,y))(1,A1)	A1=blank	{}
+m34-149	J1	dynamic	1	1	=LET(f,LAMBDA(x,x*2),MAP(A1:A3,f))	A1=n:1;A2=n:2;A3=n:3	{}
+m34-150	J1	dynamic	1	1	=MAP(A1#,LAMBDA(x,x+1))	A1=f2:=SEQUENCE(2,2)	{}
+m34-151	J1	dynamic	1	1	=SCAN(0,A1#,LAMBDA(a,x,a+x))	A1=f2:=SEQUENCE(2,2)	{}
+m34-152	J1	dynamic	1	1	=BYROW(A1#,LAMBDA(r,SUM(r)))	A1=f2:=SEQUENCE(2,2)	{}
+m34-153	J1	dynamic	1	1	=BYCOL(A1#,LAMBDA(c,SUM(c)))	A1=f2:=SEQUENCE(2,2)	{}
+m34-154	J1	normal	1	1	=LAMBDA(v,SUM(v))(A1#)	A1=f2:=SEQUENCE(2,2)	{}
+m34-155	J1	normal	1	1	=LET(v,A1#,SUM(v))	A1=f2:=SEQUENCE(2,2)	{}
+m34-156	J1	dynamic	1	1	=MAP({1,2},LAMBDA(x,LET(y,x+1,y*2)))		{}
+m34-157	J1	dynamic	1	1	=MAP({1,2},LAMBDA(x,SCAN(0,{x,x+1},LAMBDA(a,b,a+b))))		{}
+m34-158	J1	normal	1	1	=REDUCE(0,{1,2,3},LAMBDA(a,x,LET(y,x*2,a+y)))		{}
+m34-159	J1	dynamic	1	1	=MAKEARRAY(2,2,LAMBDA(r,c,LET(x,r+c,x^2)))		{}
+m34-160	J1	dynamic	1	1	=BYROW({1,2;3,4},LAMBDA(r,LET(s,SUM(r),s*2)))		{}

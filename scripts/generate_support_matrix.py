@@ -51,6 +51,15 @@ NOTES = {
     "SINGLE": "引用先隐式交叉；非引用动态数组取首值",
     "TAKE": "轴值先校验；正常模式拒绝第三参数",
     "DROP": "轴值先校验；正常模式拒绝第三参数",
+    "LAMBDA": "支持 Unicode/单元格形参；直接调用错参 #VALUE!；512 层原生递归保护",
+    "LET": "顺序绑定；省略值为 Omitted；定义名称按工作簿作用域解析",
+    "MAP": "不广播 1×1；后续实参须为引用；混合二维/长列向量探针另存",
+    "REDUCE": "回调结果标量化；省略累加器仍校验 callable",
+    "SCAN": "回调结果标量化；空白引用累加器保留引用语义",
+    "MAKEARRAY": "维度须为正整数；支持文本数字与布尔，拒绝小数",
+    "BYROW": "逐行回调；非标量结果 #CALC!",
+    "BYCOL": "逐列回调；非标量结果 #CALC!",
+    "ISOMITTED": "区分省略实参与空白引用；LET 省略值同属 omitted",
     "TINV": "44 条实机澄清键；与 T.INV.2T 尾部一致",
     "WEBSERVICE": "宿主 URL→文本注入；未命中按实机 `#VALUE!`",
     "GETPIVOTDATA": "宿主透视缓存注入；普通网格与活透视证据合并",
@@ -125,7 +134,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 13612
+    assert report["total"] == report["passed"] == 13812
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -141,7 +150,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（498 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M33 动态数组与 SINGLE 收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-26（M34 LAMBDA 回调族收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
@@ -190,7 +199,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **332/332**"
+        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **336/336**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -212,7 +221,9 @@ def main():
         "M30 逻辑/信息/数据库 155 条有效差分全过；"
         "M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；"
         "M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；"
-        "M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE。"
+        "M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE；"
+        "M34 LAMBDA 差分收口词法作用域、Unicode/单元格形参、MAP 广播、回调标量化、"
+        "MAKEARRAY 整数维度与 512 层原生递归保护。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

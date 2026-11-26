@@ -1,0 +1,1640 @@
+[
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},{2},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},{2},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({2},{1,2},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({2},{1,2},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-003",
+        "hasArray":  false,
+        "setup":  "A1=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},A1,LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},A1,LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-004",
+        "hasArray":  false,
+        "setup":  "A1=n:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP(A1,{1,2},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP(A1,{1,2},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},TRUE,LAMBDA(a,b,a+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},TRUE,LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP(TRUE,{1,2},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP(TRUE,{1,2},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},{10;20;30;40},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K4",
+        "entered":  "=MAP({1,2},{10;20;30;40},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({10;20;30;40},{1,2;3,4},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K4",
+        "entered":  "=MAP({10;20;30;40},{1,2;3,4},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  5,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30;40;50},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K5",
+        "entered":  "=MAP({1,2;3,4},{10;20;30;40;50},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  35,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  110,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  330,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(a,b,a*100+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(a,b,a*100+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  22,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1;2;3},{10;20},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:J3",
+        "entered":  "=MAP({1;2;3},{10;20},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  3,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2,3},{10;20},LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:L2",
+        "entered":  "=MAP({1,2,3},{10;20},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-014",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAP({1,2;3,4},{10,20;30},LAMBDA(a,b,a+b))",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-015",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=MAP({1,2;3,4},{10;20;30,40},LAMBDA(a,b,a+b))",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-016",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP(1,{1,2},LAMBDA(a,b,a*10+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP(1,{1,2},LAMBDA(a,b,a*10+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-017",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},1,LAMBDA(a,b,a*10+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},1,LAMBDA(a,b,a*10+b))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  63,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(63)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(63)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-019",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  64,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(64)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(64)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  65,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(65)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(65)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-021",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(100)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(100)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-022",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  252,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(252)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(252)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-023",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  253,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(253)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(253)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-024",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  254,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(254)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(254)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-025",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  255,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(255)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(255)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-026",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  500,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(500)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(500)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "F",
+                                          "ref":  "=LAMBDA(y,X+y)"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "G",
+                                          "ref":  "=X"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-027",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(X,10,G())",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(X,10,G())"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "F",
+                                          "ref":  "=LAMBDA(y,X+y)"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "G",
+                                          "ref":  "=X"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-028",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(X,10,LET(X,20,F(3)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(X,10,LET(X,20,F(3)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "F",
+                                          "ref":  "=LAMBDA(y,X+y)"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "G",
+                                          "ref":  "=X"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-029",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  15,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(y,10,F(y))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(y,10,F(y))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "F",
+                                          "ref":  "=LAMBDA(y,X+y)"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "G",
+                                          "ref":  "=X"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-review-030",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(f,LAMBDA(y,X+y),LET(X,10,f(3)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(y,X+y),LET(X,10,f(3)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-031",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(A1,A1)(7)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(A1,A1)(7)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-032",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(AA1,AA1)(7)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(AA1,AA1)(7)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-033",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(A0,A0)(7)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(A0,A0)(7)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-034",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(p0,p0)(7)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(p0,p0)(7)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-035",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(_,_+1)(7)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(_,_+1)(7)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-036",
+        "hasArray":  false,
+        "setup":  "A1=n:10;A2=n:20",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(A1,2,SUM(A1,A1:A2))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(A1,2,SUM(A1,A1:\u0027A2\u0027))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-037",
+        "hasArray":  false,
+        "setup":  "AA1=n:10;AA2=n:20",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(AA1,2,SUM(AA1,AA1:AA2))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(AA1,2,SUM(AA1,AA1:\u0027AA2\u0027))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-038",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(A0,2,A0+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(A0,2,A0+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-039",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(p0,2,p0+1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(p0,2,p0+1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-040",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(,{7},LAMBDA(x,x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(,{7},LAMBDA(x,x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-041",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(,{7},LAMBDA(a,x,c,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(,{7},LAMBDA(a,x,c,a+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-042",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=REDUCE(,{7},LAMBDA(a,x,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(,{7},LAMBDA(a,x,a+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-043",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=REDUCE(A1,{7},LAMBDA(a,x,ISOMITTED(a)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(A1,{7},LAMBDA(a,x,ISOMITTED(a)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-044",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=SCAN(A1,{7},LAMBDA(a,x,ISOMITTED(a)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SCAN(A1,{7},LAMBDA(a,x,ISOMITTED(a)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-045",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=REDUCE(\"\",{7},LAMBDA(a,x,ISOMITTED(a)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(\"\",{7},LAMBDA(a,x,ISOMITTED(a)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-046",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=SCAN(\"\",{7},LAMBDA(a,x,ISOMITTED(a)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SCAN(\"\",{7},LAMBDA(a,x,ISOMITTED(a)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-047",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAKEARRAY(2.0,2,LAMBDA(r,c,r+c))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K2",
+        "entered":  "=MAKEARRAY(2,2,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-048",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(\"2.5\",2,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(\"2.5\",2,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-049",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MAKEARRAY(TRUE,1,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(TRUE,1,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-050",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2,
+                      "t":  "number"
+                  },
+        "formula":  "=MAKEARRAY(1,TRUE,LAMBDA(r,c,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(1,TRUE,LAMBDA(r,c,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-051",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(1,1,LAMBDA(r,c,x,r+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(1,1,LAMBDA(r,c,x,r+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-052",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MAKEARRAY(1,1,LAMBDA(r,r))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAKEARRAY(1,1,LAMBDA(r,r))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-053",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1},LAMBDA(a,b,a+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-054",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1},LAMBDA(a,b,c,a+b+c))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1},LAMBDA(a,b,c,a+b+c))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-055",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=BYROW({1},LAMBDA(r,c,SUM(r)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYROW({1},LAMBDA(r,c,SUM(r)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-056",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=BYCOL({1},LAMBDA(c,r,SUM(c)))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BYCOL({1},LAMBDA(c,r,SUM(c)))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-057",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=REDUCE(0,{1},LAMBDA(a,x,c,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=REDUCE(0,{1},LAMBDA(a,x,c,a+x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-review-058",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=SCAN(0,{1},LAMBDA(a,x,c,a+x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=SCAN(0,{1},LAMBDA(a,x,c,a+x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-059",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,,TYPE(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,,TYPE(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-060",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  true,
+                      "t":  "bool"
+                  },
+        "formula":  "=LET(x,,ISBLANK(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,,ISBLANK(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-061",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,,N(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,,N(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-062",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "v":  false,
+                      "t":  "bool"
+                  },
+        "formula":  "=LET(x,A1,ISOMITTED(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,A1,ISOMITTED(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-063",
+        "hasArray":  false,
+        "setup":  "A1=n:7",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(x,x)(A1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,x)(A1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-064",
+        "hasArray":  false,
+        "setup":  "A1=n:7",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(A1,A1)(A1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(A1,A1)(\u0027A1\u0027)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-065",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,x+1)(1,)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,x+1)(1,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-066",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,y,x+y)(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,y,x+y)(1)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-067",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=LAMBDA(x,y,x+y)(1,)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,y,x+y)(1,)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "m34-review-068",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=LAMBDA(x,y,x+y)(1,,)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LAMBDA(x,y,x+y)(1,,)"
+    }
+]

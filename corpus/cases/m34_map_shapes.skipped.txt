@@ -1,0 +1,20 @@
+m34-map-001	recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence
+m34-map-002	recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence
+m34-map-003	recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence
+m34-map-004	recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence
+m34-map-005	recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence
+m34-map-008	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-018	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-009	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-019	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-010	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-020	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-011	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-021	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-012	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-022	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-013	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-023	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-030	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-031	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
+m34-map-032	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing

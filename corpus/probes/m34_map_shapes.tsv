@@ -1,0 +1,26 @@
+m34-map-001	J1	normal	1	1	=COUNTX(1000)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-map-002	J1	normal	1	1	=COUNTX(1024)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-map-003	J1	normal	1	1	=COUNTX(1025)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-map-004	J1	normal	1	1	=COUNTX(2000)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-map-005	J1	normal	1	1	=COUNTX(5000)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+m34-map-006	J1	normal	1	1	=LET(X,10,G)		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"G","ref":"=X"}]}
+m34-map-007	J1	normal	1	1	=G		{"names":[{"scope":"*","name":"X","ref":"=5"},{"scope":"*","name":"G","ref":"=X"}]}
+m34-map-008	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,y))		{}
+m34-map-018	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,x))		{}
+m34-map-009	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,y))		{}
+m34-map-019	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,x))		{}
+m34-map-010	J1	dynamic	1	1	=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,y))		{}
+m34-map-020	J1	dynamic	1	1	=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,x))		{}
+m34-map-011	J1	dynamic	1	1	=MAP({10;20;30},{1,2;3,4},LAMBDA(x,y,y))		{}
+m34-map-021	J1	dynamic	1	1	=MAP({10;20;30},{1,2;3,4},LAMBDA(x,y,x))		{}
+m34-map-012	J1	dynamic	1	1	=MAP({10;20;30;40},{1,2;3,4},LAMBDA(x,y,y))		{}
+m34-map-022	J1	dynamic	1	1	=MAP({10;20;30;40},{1,2;3,4},LAMBDA(x,y,x))		{}
+m34-map-013	J1	dynamic	1	1	=MAP({10;20;30},{1,2;3,4;5,6},LAMBDA(x,y,y))		{}
+m34-map-023	J1	dynamic	1	1	=MAP({10;20;30},{1,2;3,4;5,6},LAMBDA(x,y,x))		{}
+m34-map-030	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))		{}
+m34-map-031	J1	dynamic	1	1	=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))		{}
+m34-map-032	J1	dynamic	1	1	=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))		{}
+m34-map-033	J1	dynamic	1	1	=MAP({1,2},,LAMBDA(a,b,a+b))		{}
+m34-map-034	J1	dynamic	1	1	=MAP(,{1,2},LAMBDA(a,b,a+b))		{}
+m34-map-035	J1	dynamic	1	1	=MAP({1,2},A1,LAMBDA(a,b,a+b))	A1=t:2	{}
+m34-map-036	J1	dynamic	1	1	=MAP({1,2},A1,LAMBDA(a,b,a+b))	A1=blank	{}

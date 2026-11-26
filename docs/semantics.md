@@ -165,6 +165,18 @@ Excel 优先级（高→低）：
 - CHOOSECOLS/CHOOSEROWS、EXPAND、HSTACK/VSTACK、TOCOL/TOROW、WRAP* 与 TRANSPOSE 的
   CSE/动态/普通公式结果均由 M33 实机答案键锁定。
 
+### M34 LAMBDA 回调族边界
+
+- `LAMBDA`/`LET` 的名称位置接受 Unicode 与单元格形标识；精确引用可被同名形参遮蔽，
+  含同名端点的区域返回 `#NAME?`。直接调用参数数量不符返回 `#VALUE!`，回调函数内部错参返回 `#N/A`。
+- 定义名称按工作簿作用域求值，不继承调用方 `LET` 的局部环境；`LET` 的省略值保留为 omitted，
+  `ISOMITTED` 为真且 `ISBLANK` 为真，空白单元格引用则两者均为假。
+- `MAP` 不广播 1×1 数组；首实参可为标量，后续实参须为引用。Excel 2611 对二维与至少三行的
+  列向量混用存在形状相关的扁平索引行为，相关探针保留在 `m34_*.skipped.txt`，不冒充稳定语义。
+- `REDUCE`/`SCAN` 的回调结果按标量归一；省略累加器仍校验 callable，但不调用回调。
+- `MAKEARRAY` 维度须为正整数，文本数字与布尔按数值转换，小数返回 `#VALUE!`。
+- 原生 LAMBDA 递归设 512 层保护，超限返回 `#NUM!` 而不是爆栈；实机 500 层答案键已覆盖。
+
 ### 逻辑（7）
 IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（数字/布尔参与、文本空白忽略，无逻辑值 → `#VALUE!`）；NOT 走 to_bool。
 

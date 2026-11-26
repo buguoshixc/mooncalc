@@ -1,0 +1,1084 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-map-001",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(1000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(1000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-map-002",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1024,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(1024)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(1024)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-map-003",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1025,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(1025)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(1025)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-map-004",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2000,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(2000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(2000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-map-005",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5000,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(5000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(5000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "G",
+                                          "ref":  "=X"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-map-006",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(X,10,G)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(X,10,G)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "X",
+                                          "ref":  "=5"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "G",
+                                          "ref":  "=X"
+                                      }
+                                  ]
+                    },
+        "id":  "m34-map-007",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=G",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=G"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-008",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,y))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,y))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-018",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-009",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,y))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K4",
+        "entered":  "=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,y))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-019",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K4",
+        "entered":  "=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-010",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,y))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,y))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-020",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-011",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({10;20;30},{1,2;3,4},LAMBDA(x,y,y))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({10;20;30},{1,2;3,4},LAMBDA(x,y,y))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-021",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({10;20;30},{1,2;3,4},LAMBDA(x,y,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({10;20;30},{1,2;3,4},LAMBDA(x,y,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-012",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({10;20;30;40},{1,2;3,4},LAMBDA(x,y,y))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K4",
+        "entered":  "=MAP({10;20;30;40},{1,2;3,4},LAMBDA(x,y,y))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-022",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({10;20;30;40},{1,2;3,4},LAMBDA(x,y,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K4",
+        "entered":  "=MAP({10;20;30;40},{1,2;3,4},LAMBDA(x,y,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-013",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({10;20;30},{1,2;3,4;5,6},LAMBDA(x,y,y))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({10;20;30},{1,2;3,4;5,6},LAMBDA(x,y,y))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-023",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  10,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  30,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({10;20;30},{1,2;3,4;5,6},LAMBDA(x,y,x))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({10;20;30},{1,2;3,4;5,6},LAMBDA(x,y,x))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-030",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-031",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  4,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K4",
+        "entered":  "=MAP({1,2;3,4},{10;20;30;40},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-032",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  11,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  33,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  35,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K3",
+        "entered":  "=MAP({1,2;3,4;5,6},{10;20;30},LAMBDA(x,y,IF(ISNUMBER(x),IF(ISNUMBER(y),x+y,999),999)))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-033",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP({1,2},,LAMBDA(a,b,a+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP({1,2},,LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-034",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=MAP(,{1,2},LAMBDA(a,b,a+b))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=MAP(,{1,2},LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-035",
+        "hasArray":  false,
+        "setup":  "A1=t:2",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},A1,LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},A1,LAMBDA(a,b,a+b))"
+    },
+    {
+        "mode":  "dynamic",
+        "options":  {
+
+                    },
+        "id":  "m34-map-036",
+        "hasArray":  false,
+        "setup":  "A1=blank",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  "#N/A",
+                                        "t":  "error"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=MAP({1,2},A1,LAMBDA(a,b,a+b))",
+        "hasSpill":  true,
+        "anchor":  "J1",
+        "spillRange":  "J1:K1",
+        "entered":  "=MAP({1,2},A1,LAMBDA(a,b,a+b))"
+    }
+]

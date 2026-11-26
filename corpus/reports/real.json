@@ -1,25 +1,25 @@
 {
-  "total": 13612,
-  "passed": 13612,
+  "total": 13812,
+  "passed": 13812,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 13612,
-      "passed": 13612,
+      "total": 13812,
+      "passed": 13812,
       "rate": 1
     }
   },
   "by_tag": {
     "probe": {
-      "total": 12428,
-      "passed": 12428,
+      "total": 12628,
+      "passed": 12628,
       "rate": 1
     },
     "normal": {
-      "total": 11415,
-      "passed": 11415,
+      "total": 11524,
+      "passed": 11524,
       "rate": 1
     },
     "w1": {
@@ -63,13 +63,13 @@
       "rate": 1
     },
     "dynamic": {
-      "total": 729,
-      "passed": 729,
+      "total": 820,
+      "passed": 820,
       "rate": 1
     },
     "array": {
-      "total": 822,
-      "passed": 822,
+      "total": 913,
+      "passed": 913,
       "rate": 1
     },
     "beta.inv": {
@@ -1878,8 +1878,8 @@
       "rate": 1
     },
     "lambda": {
-      "total": 20,
-      "passed": 20,
+      "total": 220,
+      "passed": 220,
       "rate": 1
     },
     "let": {
@@ -4317,6 +4317,11 @@
       "passed": 82,
       "rate": 1
     },
+    "m34": {
+      "total": 200,
+      "passed": 200,
+      "rate": 1
+    },
     "refs-reclaimed": {
       "total": 5,
       "passed": 5,
@@ -4354,7 +4359,7 @@
     }
   },
   "buckets": {
-    "match": 12672,
+    "match": 12872,
     "excel-precision": 849,
     "random-property": 38,
     "financial-solver-tolerance": 48,

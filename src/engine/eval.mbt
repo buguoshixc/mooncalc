@@ -344,17 +344,26 @@ fn parse_name_body(text : String) -> @syntax.Expr? {
 }
 
 ///|
+fn env_lookup(ctx : Ctx, name : String) -> Value? {
+  let mut env_index = ctx.env.length() - 1
+  while env_index >= 0 {
+    match ctx.env[env_index].get(name) {
+      Some(value) => return Some(value)
+      None => ()
+    }
+    env_index -= 1
+  }
+  None
+}
+
+///|
 /// 求值定义名称。名称在解析期与求值期都不做缓存（可随时被引擎以外修改），
 /// 只以 `NAME:` 前缀的栈标记做环守卫：环上按真实 Excel 答案键返回 `#NAME?`
 /// （见 corpus/cases/refs.json refs-names-011/012）。
 fn eval_name(ctx : Ctx, name : String) -> Value {
-  let mut env_index = ctx.env.length() - 1
-  while env_index >= 0 {
-    match ctx.env[env_index].get(name) {
-      Some(value) => return value
-      None => ()
-    }
-    env_index -= 1
+  match env_lookup(ctx, name) {
+    Some(value) => return value
+    None => ()
   }
   let local_key = if ctx.current_sheet == "" {
     name
@@ -407,11 +416,15 @@ fn eval_name(ctx : Ctx, name : String) -> Value {
     return Value::Err(XlError::Name)
   }
   let saved_sheet = ctx.current_sheet
+  let saved_env = ctx.env
   ctx.current_sheet = defining_sheet
+  // Defined names resolve in workbook scope, not the caller's LET scope.
+  ctx.env = []
   let expr = parse_name_body(text)
   match expr {
     None => {
       ctx.current_sheet = saved_sheet
+      ctx.env = saved_env
       Value::Err(XlError::Value)
     }
     Some(e) => {
@@ -419,6 +432,7 @@ fn eval_name(ctx : Ctx, name : String) -> Value {
       ctx.on_stack[guard_key] = true
       let v = eval_expr(ctx, e)
       ctx.current_sheet = saved_sheet
+      ctx.env = saved_env
       let _ = ctx.stack.pop()
       let _ = ctx.on_stack.remove(guard_key)
       v
@@ -1342,34 +1356,43 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
     // A reference stays a 1x1 range so aggregates apply the reference
     // channel (ignore text/bool/blank) while literals coerce.
     Ref(addr) =>
-      match cell_value(ctx, @value.sheet_key(ctx.current_sheet, addr)) {
-        Range(r) =>
-          if r.is_ref && r.rows == 1 && r.cols == 1 {
-            // A formula such as A1=A2 is still a scalar formula at A1. Keep
-            // the outer reference identity for CELL/ISFORMULA/PHONETIC.
-            Value::Range(
-              RangeValue::reference(
-                ctx.current_sheet,
-                addr.row,
-                addr.col,
-                1,
-                1,
-                [r.cells[0]],
-              ),
-            )
-          } else {
-            Value::Range(r)
+      match env_lookup(ctx, addr.key()) {
+        Some(value) => value
+        None =>
+          match cell_value(ctx, @value.sheet_key(ctx.current_sheet, addr)) {
+            Range(r) =>
+              if r.is_ref && r.rows == 1 && r.cols == 1 {
+                // A formula such as A1=A2 is still a scalar formula at A1. Keep
+                // the outer reference identity for CELL/ISFORMULA/PHONETIC.
+                Value::Range(
+                  RangeValue::reference(
+                    ctx.current_sheet,
+                    addr.row,
+                    addr.col,
+                    1,
+                    1,
+                    [r.cells[0]],
+                  ),
+                )
+              } else {
+                Value::Range(r)
+              }
+            v =>
+              Value::Range(
+                RangeValue::reference(ctx.current_sheet, addr.row, addr.col, 1, 1, [
+                  v,
+                ]),
+              )
           }
-        v =>
-          Value::Range(
-            RangeValue::reference(ctx.current_sheet, addr.row, addr.col, 1, 1, [
-              v,
-            ]),
-          )
       }
     // Cell values are immutable within one evaluation context, so a
     // materialized range can be shared by every formula referencing it.
-    Range(lo, hi) => materialize_range(ctx, ctx.current_sheet, lo, hi)
+    Range(lo, hi) =>
+      if env_lookup(ctx, lo.key()) is Some(_) || env_lookup(ctx, hi.key()) is Some(_) {
+        Value::Err(XlError::Name)
+      } else {
+        materialize_range(ctx, ctx.current_sheet, lo, hi)
+      }
     Sheet(sheet, inner) => {
       let target_sheet = match resolve_sheet_ref(ctx, sheet) {
         Some(target) => target
