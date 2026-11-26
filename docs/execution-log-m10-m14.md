@@ -423,3 +423,14 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M21 **50/50**；全量 **10,905/10,905**（9,976 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **322/322** native + wasm-gc。
+
+## 2026-11-26 M22：locale 名称与 AM/PM 再扩展
+
+- 新增 16 种 locale × 38 条月份/星期名称＝608 条答案键，另加 48 条上午/下午探针，
+  全部入库；累计显式 locale 名称覆盖 40 种。
+- 新增罗马尼亚、匈牙利、斯洛伐克、斯洛文尼亚、克罗地亚、保加利亚、爱沙尼亚、
+  拉脱维亚、立陶宛、越南、马来语、繁中、墨西哥西语、葡萄牙（葡萄牙）、塞尔维亚、
+  格鲁吉亚语；`locale_names_extra.mbt` 由实机结果生成。
+- 验证：M22 **656/656**；全量 **11,561/11,561**（10,632 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **323/323** native + wasm-gc。

@@ -6,7 +6,7 @@ struct LocaleNames {
   day_full : Array[String]
 }
 
-fn extra_locale_names(lcid : Int) -> LocaleNames? {
+fn base_locale_names(lcid : Int) -> LocaleNames? {
   match lcid {
     0x40A => Some({
       month_abbr: ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."],

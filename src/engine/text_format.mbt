@@ -1687,11 +1687,29 @@ fn ampm_text(lcid : Int, afternoon : Bool, lower : Bool) -> String {
     lcid == 0x407 || lcid == 0x410 || lcid == 0x40c || lcid == 0x419 ||
     lcid == 0x40a || lcid == 0x416 || lcid == 0x413 || lcid == 0x415 ||
     lcid == 0x41d || lcid == 0x406 || lcid == 0x40d || lcid == 0x41e ||
-    lcid == 0x421 || lcid == 0x422 {
+    lcid == 0x421 || lcid == 0x422 || lcid == 0x41b || lcid == 0x41a ||
+    lcid == 0x402 || lcid == 0x425 || lcid == 0x417 || lcid == 0x0c1a ||
+    lcid == 0x437 {
     let s = if afternoon { "PM" } else { "AM" }
     if lower && lcid == 0 { lower_text(s) } else { s }
-  } else if lcid == 0x414 {
+  } else if lcid == 0x414 || lcid == 0x418 {
     if afternoon { "p.m." } else { "a.m." }
+  } else if lcid == 0x40e {
+    if afternoon { "du." } else { "de." }
+  } else if lcid == 0x424 {
+    if afternoon { "pop." } else { "dop." }
+  } else if lcid == 0x426 {
+    if afternoon { "pēcp." } else { "priekšp." }
+  } else if lcid == 0x427 {
+    if afternoon { "popiet" } else { "priešpiet" }
+  } else if lcid == 0x42a {
+    if afternoon { "CH" } else { "SA" }
+  } else if lcid == 0x43e {
+    if afternoon { "PTG" } else { "PG" }
+  } else if lcid == 0x404 {
+    if afternoon { "下午" } else { "上午" }
+  } else if lcid == 0x80a {
+    if afternoon { "p. m." } else { "a. m." }
   } else if lcid == 0x40b {
     if afternoon { "ip." } else { "ap." }
   } else if lcid == 0x405 {

@@ -574,7 +574,7 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m18_locale_names.results.json.meta.json` | `d4356bf00507813e91ec83041f82dc96d18f119852611240f2b3156d0b19a099` |
 | `m18_to_corpus.py` | `e5be05a0f1f57295ae69897b436fcfe54355de8fdf5b5b5fd47d7a3786b9b67b` |
 | `scripts/generate_locale_names.py` | `516d0a1f9a4c765859cd758affddda478f2c52825d235d3fc075db7e01f0b2f9` |
-| `src/engine/locale_names.mbt` | `4d0e1d698aba35d456e8368079fb6da69c9f61fd4e11d1deb492ce1e1af16499` |
+| `src/engine/locale_names.mbt` | `8eb4817635ef9060ddcb948430a0b1b579deb11342e109937669e5d46c97df38` |
 | `m18_locale_names.json` | `d7f64e37b657cdb3b099c2e54bc5a089769dd962128eca6dca034cdb7f1a6036` |
 | `m18_locale_names.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
@@ -636,3 +636,25 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m21_to_corpus.py` | `3e38be9214eb8d928e604276202f71213680fda63e90018172189cb48a92efb3` |
 | `m21_sections.json` | `ea20b0b870e8ec81e3a4b133382dd7f4d4d6eb1cbe19847df5ea7a11270c4b53` |
 | `m21_sections.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M22 locale 名称与 AM/PM 扩展批（2026-11-26）
+
+- 608 条名称探针与 48 条 AM/PM 探针全部入库；meta 均为 Build 20625 /
+  16.0.20625.20108。M18 的 `locale_names.mbt` 仅将入口改名以组合第二批名称表，
+  当前字节哈希已在上文更新。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m22_locale_names.tsv` | `c6ee271613a2603d1937389b164e3fdc49a5fb9283fa80434c2f94880823d468` |
+| `m22_locale_names.results.json` | `708550255f757571e1c3552eb2b0a4be9bcf768193b1a30b65cbf8db2925d224` |
+| `m22_locale_names.results.json.meta.json` | `cc4aab257e667966045ec60674cb314846f360909c7d03019e91a8f54f4e9b43` |
+| `m22_ampm.tsv` | `68b1683a914c6abfb1220d30e63ebdc012927af0df9e37b45371fd4400ce00e4` |
+| `m22_ampm.results.json` | `70610fb96069a4d5d6f163dd002b73f2c8c1bfe607d71d28252284b33ad80438` |
+| `m22_ampm.results.json.meta.json` | `6dc23dff02892444ed0a50875a35814a9e3a1edc8733d65ed2b05a6e403b597e` |
+| `m22_to_corpus.py` | `fe780b5bc6aa95acc9cd5f71b3ebff1c44c37082eca0c672b5e669a6ef233d4f` |
+| `scripts/generate_locale_names_extra.py` | `258f6214e50f2be92d5b6fac2e0cb363069fbebe80b60bb136f05e953b824e2f` |
+| `src/engine/locale_names_extra.mbt` | `a71e1a90bc89d71157a1126a5bdbaef3cbe674805e89e86bec732765c90edf47` |
+| `m22_locale_names.json` | `0a2a1e165cc39d79b7b7e1470f90b2aadcfbea696d0b38ed36544d79d205e52e` |
+| `m22_locale_names.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `m22_ampm.json` | `986ccd09ee40734ee6b0871517bab3331999663f6fbb56545e99eb047600c413` |
+| `m22_ampm.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

@@ -1,0 +1,674 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ro-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "p.m.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-418]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-418]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ro-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "p.m.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-418]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-418]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ro-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "a.m.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-418]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-418]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-hu-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "du.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-40E]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-40E]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-hu-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "du.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-40E]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-40E]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-hu-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "de.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-40E]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-40E]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sk-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-41B]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-41B]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sk-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-41B]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-41B]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sk-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "AM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-41B]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-41B]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sl-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "pop.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-424]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-424]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sl-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "pop.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-424]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-424]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sl-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "dop.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-424]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-424]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-hr-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-41A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-41A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-hr-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-41A]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-41A]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-hr-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "AM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-41A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-41A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-bg-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-402]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-402]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-bg-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-402]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-402]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-bg-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "AM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-402]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-402]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-et-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-425]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-425]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-et-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-425]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-425]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-et-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "AM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-425]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-425]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-lv-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "pēcp.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-426]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-426]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-lv-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "pēcp.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-426]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-426]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-lv-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "priekšp.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-426]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-426]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-lt-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "popiet",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-427]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-427]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-lt-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "popiet",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-427]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-427]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-lt-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "priešpiet",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-427]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-427]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-vi-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "CH",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-42A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-42A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-vi-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "CH",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-42A]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-42A]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-vi-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "SA",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-42A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-42A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ms-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PTG",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-43E]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-43E]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ms-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PTG",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-43E]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-43E]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ms-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PG",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-43E]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-43E]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-zh-tw-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "下午",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-404]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-404]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-zh-tw-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "下午",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-404]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-404]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-zh-tw-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "上午",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-404]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-404]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-es-mx-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "p. m.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-80A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-80A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-es-mx-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "p. m.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-80A]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-80A]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-es-mx-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "a. m.",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-80A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-80A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-pt-pt-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-417]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-417]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-pt-pt-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-417]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-417]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-pt-pt-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "AM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-417]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-417]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sr-cyrl-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-0C1A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-0C1A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sr-cyrl-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-0C1A]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-0C1A]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-sr-cyrl-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "AM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-0C1A]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-0C1A]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ka-pm-upper",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-437]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-437]AM/PM\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ka-pm-lower",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "PM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.75,\"[$-437]am/pm\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.75,\"[$-437]am/pm\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "m22-ka-am",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "AM",
+                      "t":  "text"
+                  },
+        "formula":  "=TEXT(0.25,\"[$-437]AM/PM\")",
+        "anchor":  "F1",
+        "entered":  "=TEXT(0.25,\"[$-437]AM/PM\")"
+    }
+]
