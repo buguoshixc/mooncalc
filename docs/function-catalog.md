@@ -14,9 +14,10 @@
 | 官方目录候选 | 520 |
 | 钉死版本已注册 | 509 |
 | 官方目录但钉死版本未注册 | 11 |
-| 当前已实现 | 70 |
+| 当前已实现 | 497 |
 | 书面降级 | 12 |
-| **M10 剩余分母** | **440** |
+| **历史 M10 新增分母（已收口）** | **440** |
+| 当前未实现且未降级 | 0 |
 
 未注册 11 项：`DETECTLANGUAGE`、`EUROCONVERT`、`GROUPBY`、`JIS`、`PERCENTOF`、`PIVOTBY`、
 `REGEXEXTRACT`、`REGEXREPLACE`、`REGEXTEST`、`TRANSLATE`、`TRIMRANGE`。TINV 已由 R3 的
@@ -48,4 +49,4 @@ ADR 0011 性质桶；降级项按 ADR 0012 每项至少 1 条稳定行为键。
 - 探针规格 SHA-256：`71a466ee3051e017fb74d7cd0904a889e434d57d563382ad0228cda4c89ebe16`
 - 探针结果 SHA-256：`d0eb0663a3e107e5773de9d6d462e1f2fce766e6499a33ad81107d5d82840ce6`
 - 版本指纹 SHA-256：`dfe0a2fbbcd8cf885b7a990417b46c955cba27e522091a683964db8a29f129ad`
-- 目录 SHA-256：`a929c21f3088107f848a3aceea103893f8a978c2782042229ca27f1fd631f3aa`
+- 收口目录 SHA-256：`8dac6a74c2e0f17b7d3257bf0e70508e2ddb86e31961feb13098654b3db846be`

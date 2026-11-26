@@ -1,25 +1,2255 @@
 {
-  "total": 1812,
-  "passed": 1812,
+  "total": 9598,
+  "passed": 9598,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 1812,
-      "passed": 1812,
+      "total": 9598,
+      "passed": 9598,
       "rate": 1
     }
   },
   "by_tag": {
     "probe": {
-      "total": 628,
-      "passed": 628,
+      "total": 8414,
+      "passed": 8414,
       "rate": 1
     },
     "normal": {
-      "total": 303,
-      "passed": 303,
+      "total": 7513,
+      "passed": 7513,
+      "rate": 1
+    },
+    "w1": {
+      "total": 1696,
+      "passed": 1696,
+      "rate": 1
+    },
+    "address": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "areas": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "avedev": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "averagea": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "averageif": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "averageifs": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "beta.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dynamic": {
+      "total": 659,
+      "passed": 659,
+      "rate": 1
+    },
+    "array": {
+      "total": 712,
+      "passed": 712,
+      "rate": 1
+    },
+    "beta.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "binom.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "binom.dist.range": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "binom.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chisq.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chisq.dist.rt": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chisq.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chisq.inv.rt": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chisq.test": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "column": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "confidence.norm": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "confidence.t": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "correl": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "countblank": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "countifs": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "covariance.p": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "covariance.s": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "devsq": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "expon.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "f.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "f.dist.rt": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "f.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "f.inv.rt": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "f.test": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "fisher": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "fisherinv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "forecast": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "forecast.ets": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "forecast.ets.confint": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "forecast.ets.seasonality": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "forecast.ets.stat": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "forecast.linear": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "formulatext": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "cse": {
+      "total": 144,
+      "passed": 144,
+      "rate": 1
+    },
+    "frequency": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gamma": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gamma.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gamma.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gammaln": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gammaln.precise": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gauss": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "geomean": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "growth": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "harmean": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "hypgeom.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "indirect": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "intercept": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "kurt": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "large": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "linest": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "logest": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "lognorm.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "lognorm.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "lookup": {
+      "total": 150,
+      "passed": 150,
+      "rate": 1
+    },
+    "maxa": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "maxifs": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "mina": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "minifs": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "mode.mult": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "mode.sngl": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "negbinom.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "norm.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "norm.s.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "norm.s.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "norminv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "offset": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "pearson": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "percentile.exc": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "percentile.inc": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "percentrank.exc": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "percentrank.inc": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "permut": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "permutationa": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "phi": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "poisson.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "prob": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "quartile.exc": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "quartile.inc": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "rank.avg": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "rank.eq": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "row": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "rsq": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "skew": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "skew.p": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "slope": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "small": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "standardize": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "stdev.p": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "stdev.s": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "stdeva": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "stdevpa": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "steyx": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "t.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "t.dist.2t": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "t.dist.rt": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "t.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "t.inv.2t": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "trend": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "trimmean": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "var.p": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "var.s": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "vara": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "varpa": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "weibull.dist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "xmatch": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "z.test": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "t.test": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "w2": {
+      "total": 728,
+      "passed": 728,
+      "rate": 1
+    },
+    "asc": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "bahttext": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "cell": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "char": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "clean": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "code": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "concatenate": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dbcs": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dollar": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "error.type": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "exact": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "false": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "fixed": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "ifna": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "info": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "isblank": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "iserr": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "iserror": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "iseven": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "isformula": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "islogical": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "isna": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "isnontext": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "isnumber": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "isodd": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "isref": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "istext": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "leftb": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "lenb": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "midb": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "n": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "na": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "numbervalue": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "phonetic": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "replaceb": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "rept": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "rightb": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "searchb": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "sheet": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "sheets": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "t": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "textafter": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "textbefore": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "textsplit": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "true": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "type": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "unichar": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "unicode": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "w3": {
+      "total": 2614,
+      "passed": 2614,
+      "rate": 1
+    },
+    "acos": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "acosh": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "acot": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "acoth": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "aggregate": {
+      "total": 119,
+      "passed": 119,
+      "rate": 1
+    },
+    "arabic": {
+      "total": 26,
+      "passed": 26,
+      "rate": 1
+    },
+    "asin": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "asinh": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "atan": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "atan2": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "atanh": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "base": {
+      "total": 27,
+      "passed": 27,
+      "rate": 1
+    },
+    "besseli": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "besselj": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "besselk": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "bessely": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "bin2dec": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "bin2hex": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "bin2oct": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "bitand": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "bitlshift": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "bitor": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "bitrshift": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "bitxor": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "ceiling.math": {
+      "total": 27,
+      "passed": 27,
+      "rate": 1
+    },
+    "ceiling.precise": {
+      "total": 26,
+      "passed": 26,
+      "rate": 1
+    },
+    "combin": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "combina": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "complex": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "convert": {
+      "total": 51,
+      "passed": 51,
+      "rate": 1
+    },
+    "cos": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "cosh": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "cot": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "coth": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "csc": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "csch": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "dec2bin": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "dec2hex": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "dec2oct": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "decimal": {
+      "total": 28,
+      "passed": 28,
+      "rate": 1
+    },
+    "degrees": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "delta": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "erf": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "erf.precise": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "erfc": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "erfc.precise": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "even": {
+      "total": 27,
+      "passed": 27,
+      "rate": 1
+    },
+    "exp": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "fact": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "factdouble": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "floor.math": {
+      "total": 27,
+      "passed": 27,
+      "rate": 1
+    },
+    "floor.precise": {
+      "total": 26,
+      "passed": 26,
+      "rate": 1
+    },
+    "gcd": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "gestep": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "hex2bin": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "hex2dec": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "hex2oct": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "imabs": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imaginary": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imargument": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "imconjugate": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imcos": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imcosh": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imcot": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "imcsc": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "imcsch": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "imdiv": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "imexp": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imln": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "imlog10": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "imlog2": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "impower": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "improduct": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "imreal": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imsec": {
+      "total": 25,
+      "passed": 25,
+      "rate": 1
+    },
+    "imsech": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imsin": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imsinh": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imsqrt": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "imsub": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "imsum": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "imtan": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "iso.ceiling": {
+      "total": 26,
+      "passed": 26,
+      "rate": 1
+    },
+    "lcm": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "ln": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "log": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "log10": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "mdeterm": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "minverse": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "mmult": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "mround": {
+      "total": 34,
+      "passed": 34,
+      "rate": 1
+    },
+    "multinomial": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "munit": {
+      "total": 23,
+      "passed": 23,
+      "rate": 1
+    },
+    "oct2bin": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "oct2dec": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "oct2hex": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "odd": {
+      "total": 27,
+      "passed": 27,
+      "rate": 1
+    },
+    "pi": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "quotient": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "radians": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "rand": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "random-property": {
+      "total": 38,
+      "passed": 38,
+      "rate": 1
+    },
+    "randbetween": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "roman": {
+      "total": 47,
+      "passed": 47,
+      "rate": 1
+    },
+    "sec": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "sech": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "seriessum": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "sign": {
+      "total": 33,
+      "passed": 33,
+      "rate": 1
+    },
+    "sin": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "sinh": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "sqrtpi": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "subtotal": {
+      "total": 38,
+      "passed": 38,
+      "rate": 1
+    },
+    "sumifs": {
+      "total": 30,
+      "passed": 30,
+      "rate": 1
+    },
+    "sumsq": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "sumx2my2": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "sumx2py2": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "sumxmy2": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "tan": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "tanh": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "trunc": {
+      "total": 28,
+      "passed": 28,
+      "rate": 1
+    },
+    "w4": {
+      "total": 1261,
+      "passed": 1261,
+      "rate": 1
+    },
+    "accrint": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "accrintm": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "amordegrc": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "amorlinc": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "coupdaybs": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "coupdays": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "coupdaysnc": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "coupncd": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "coupnum": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "couppcd": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "cumipmt": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "cumprinc": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "datedif": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "datevalue": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "days": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "days360": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "db": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "ddb": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "disc": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "dollarde": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "dollarfr": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "duration": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "edate": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "effect": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "fv": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "fvschedule": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "hour": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "intrate": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "ipmt": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "irr": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "isoweeknum": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "ispmt": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "mduration": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "minute": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "mirr": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "networkdays": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "networkdays.intl": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "nominal": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "nper": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "npv": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "oddfprice": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "oddfyield": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "oddlprice": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "oddlyield": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "pduration": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "pmt": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "ppmt": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "price": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "pricedisc": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "pricemat": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "pv": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "rate": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "received": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "rri": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "second": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "sln": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "syd": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "tbilleq": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "tbillprice": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "tbillyield": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "time": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "timevalue": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "vdb": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "weekday": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "weeknum": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "workday": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "workday.intl": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "xirr": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "xnpv": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "yearfrac": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "yield": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "yielddisc": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "yieldmat": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "w5": {
+      "total": 438,
+      "passed": 438,
+      "rate": 1
+    },
+    "arraytotext": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "bycol": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "byrow": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "choosecols": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "chooserows": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "drop": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "expand": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "hstack": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "isomitted": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "lambda": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "let": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "makearray": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "map": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "reduce": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "scan": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "take": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "tocol": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "torow": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "transpose": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "valuetotext": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "vstack": {
+      "total": 19,
+      "passed": 19,
+      "rate": 1
+    },
+    "wrapcols": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "wraprows": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "w6": {
+      "total": 766,
+      "passed": 766,
+      "rate": 1
+    },
+    "betadist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "betainv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "binomdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chidist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chiinv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "chitest": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "confidence": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "covar": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "critbinom": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "cubekpimember": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "cubemember": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "cuberankedmember": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "cubeset": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "cubesetcount": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "cubevalue": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "daverage": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dcount": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dcounta": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dget": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dmax": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dmin": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dproduct": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dstdev": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dstdevp": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dsum": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dvar": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "dvarp": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "encodeurl": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "expondist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "fdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "filterxml": {
+      "total": 16,
+      "passed": 16,
+      "rate": 1
+    },
+    "finv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "ftest": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gammadist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "gammainv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "getpivotdata": {
+      "total": 53,
+      "passed": 53,
+      "rate": 1
+    },
+    "hyperlink": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "hypgeomdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "image": {
+      "total": 2,
+      "passed": 2,
+      "rate": 1
+    },
+    "loginv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "lognormdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "mode": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "negbinomdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "norm.inv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "normdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "normsdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "normsinv": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "percentrank": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "poisson": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "quartile": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "rank": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "rtd": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "stdevp": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "stockhistory": {
+      "total": 4,
+      "passed": 4,
+      "rate": 1
+    },
+    "tdist": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "ttest": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "varp": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "webservice": {
+      "total": 35,
+      "passed": 35,
+      "rate": 1
+    },
+    "weibull": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "ztest": {
+      "total": 15,
+      "passed": 15,
       "rate": 1
     },
     "3d": {
@@ -178,8 +2408,8 @@
       "rate": 1
     },
     "clock": {
-      "total": 33,
-      "passed": 33,
+      "total": 53,
+      "passed": 53,
       "rate": 1
     },
     "now": {
@@ -288,8 +2518,8 @@
       "rate": 1
     },
     "iter": {
-      "total": 18,
-      "passed": 18,
+      "total": 38,
+      "passed": 38,
       "rate": 1
     },
     "self": {
@@ -415,11 +2645,6 @@
     "mod": {
       "total": 15,
       "passed": 15,
-      "rate": 1
-    },
-    "sign": {
-      "total": 13,
-      "passed": 13,
       "rate": 1
     },
     "power": {
@@ -642,11 +2867,6 @@
       "passed": 1,
       "rate": 1
     },
-    "cell": {
-      "total": 3,
-      "passed": 3,
-      "rate": 1
-    },
     "text-gt-wildcard": {
       "total": 1,
       "passed": 1,
@@ -782,11 +3002,6 @@
       "passed": 3,
       "rate": 1
     },
-    "aggregate": {
-      "total": 72,
-      "passed": 72,
-      "rate": 1
-    },
     "chain": {
       "total": 1,
       "passed": 1,
@@ -842,16 +3057,6 @@
       "passed": 15,
       "rate": 1
     },
-    "odd": {
-      "total": 5,
-      "passed": 5,
-      "rate": 1
-    },
-    "even": {
-      "total": 5,
-      "passed": 5,
-      "rate": 1
-    },
     "mix": {
       "total": 3,
       "passed": 3,
@@ -902,11 +3107,6 @@
       "passed": 2,
       "rate": 1
     },
-    "decimal": {
-      "total": 2,
-      "passed": 2,
-      "rate": 1
-    },
     "bool-text": {
       "total": 1,
       "passed": 1,
@@ -925,11 +3125,6 @@
     "stdev": {
       "total": 15,
       "passed": 15,
-      "rate": 1
-    },
-    "large": {
-      "total": 3,
-      "passed": 3,
       "rate": 1
     },
     "var": {
@@ -1267,11 +3462,6 @@
       "passed": 1,
       "rate": 1
     },
-    "small": {
-      "total": 1,
-      "passed": 1,
-      "rate": 1
-    },
     "bare-e": {
       "total": 1,
       "passed": 1,
@@ -1402,11 +3592,6 @@
       "passed": 2,
       "rate": 1
     },
-    "trunc": {
-      "total": 3,
-      "passed": 3,
-      "rate": 1
-    },
     "search": {
       "total": 15,
       "passed": 15,
@@ -1462,11 +3647,6 @@
       "passed": 1,
       "rate": 1
     },
-    "unicode": {
-      "total": 2,
-      "passed": 2,
-      "rate": 1
-    },
     "sharp-s": {
       "total": 1,
       "passed": 1,
@@ -1475,6 +3655,11 @@
     "spaces": {
       "total": 1,
       "passed": 1,
+      "rate": 1
+    },
+    "tinv": {
+      "total": 44,
+      "passed": 44,
       "rate": 1
     },
     "logic": {
@@ -1612,39 +3797,14 @@
       "passed": 33,
       "rate": 1
     },
-    "dynamic": {
-      "total": 193,
-      "passed": 193,
-      "rate": 1
-    },
-    "array": {
-      "total": 256,
-      "passed": 256,
-      "rate": 1
-    },
-    "cse": {
-      "total": 49,
-      "passed": 49,
-      "rate": 1
-    },
     "spillref": {
       "total": 23,
       "passed": 23,
       "rate": 1
     },
-    "lookup": {
-      "total": 135,
-      "passed": 135,
-      "rate": 1
-    },
     "vlookup": {
       "total": 17,
       "passed": 17,
-      "rate": 1
-    },
-    "exact": {
-      "total": 6,
-      "passed": 6,
       "rate": 1
     },
     "approx": {
@@ -1938,8 +4098,8 @@
       "rate": 1
     },
     "sort": {
-      "total": 18,
-      "passed": 18,
+      "total": 19,
+      "passed": 19,
       "rate": 1
     },
     "sortby": {
@@ -1948,8 +4108,8 @@
       "rate": 1
     },
     "unique": {
-      "total": 17,
-      "passed": 17,
+      "total": 21,
+      "passed": 21,
       "rate": 1
     },
     "randarray": {
@@ -1957,19 +4117,14 @@
       "passed": 22,
       "rate": 1
     },
-    "random-property": {
-      "total": 14,
-      "passed": 14,
-      "rate": 1
-    },
     "rows": {
-      "total": 15,
-      "passed": 15,
+      "total": 16,
+      "passed": 16,
       "rate": 1
     },
     "columns": {
-      "total": 15,
-      "passed": 15,
+      "total": 16,
+      "passed": 16,
       "rate": 1
     },
     "generic": {
@@ -2027,18 +4182,89 @@
       "passed": 3,
       "rate": 1
     },
+    "date1904": {
+      "total": 35,
+      "passed": 35,
+      "rate": 1
+    },
     "sequence": {
       "total": 75,
       "passed": 75,
       "rate": 1
+    },
+    "live-pivot": {
+      "total": 18,
+      "passed": 18,
+      "rate": 1
+    },
+    "locale_zhcn": {
+      "total": 29,
+      "passed": 29,
+      "rate": 1
+    },
+    "nonbmp_case": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "evaluate": {
+      "total": 15,
+      "passed": 15,
+      "rate": 1
+    },
+    "host": {
+      "total": 32,
+      "passed": 32,
+      "rate": 1
+    },
+    "call": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "register.id": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "cubememberproperty": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "iter_volatile": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "product": {
+      "total": 17,
+      "passed": 17,
+      "rate": 1
+    },
+    "refs-reclaimed": {
+      "total": 5,
+      "passed": 5,
+      "rate": 1
+    },
+    "numbervalue_clarify": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "reclaimed": {
+      "total": 3,
+      "passed": 3,
+      "rate": 1
     }
   },
   "buckets": {
-    "match": 1778,
+    "match": 8669,
+    "excel-precision": 839,
+    "random-property": 38,
+    "financial-solver-tolerance": 48,
     "clock-tolerance": 3,
-    "excel-precision": 16,
-    "surrogate-representation": 1,
-    "random-property": 14
+    "surrogate-representation": 1
   },
   "failures": []
 }

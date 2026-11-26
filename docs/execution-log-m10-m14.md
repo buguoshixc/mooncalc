@@ -249,3 +249,20 @@ SHA-256：`6aea1e63e0379b03e3b673108d7bec6675fe1efa6c51cd24882ab08b41a663b1`
   Windows 复制带入的 755 归一为 644。
 - tinv/host_variants 的 v5 sidecar 与当前 v5.1 字节歧义就地披露，不冒充历史生成字节。
 - `python3 scripts/audit-corpus.py`：登记 SHA 全部实测匹配，meta 指纹无错误，coverage_gaps 为空。
+
+## 2026-11-25 F5：M10 对外账目同步
+
+- `corpus/spec/catalog.tsv` 的 422 个已注册未标记项全部翻为 yes；最终 **497 yes＋12 degraded＋11 no**，
+  与 registry 的 509 个名字精确一致。`scripts/finalize_catalog.py` 与新增
+  `scripts/generate_support_matrix.py` 可复跑三方核对。
+- `docs/support-matrix.md` 重建为 509 行函数矩阵（493 普通已实现＋2 宿主注入＋2 随机性质＋12 降级），
+  保留引用/数组非函数语义；每行含规格计数、权威语料计数与说明。
+- 逐函数 ≥15 复核无缺口；贴线项 T.TEST/MIDB/ERF.PRECISE/RANK 各 15/15；
+  GETPIVOTDATA 37/37、WEBSERVICE 19/19 已合并跨文件证据；AVERAGE 22、COUNT 43、IFS 15。
+- README、项目申报书、ADR 0009、复审补充说明、demo、conformance-kit、semantics 与
+  function-catalog 同步到 509/497/12、9,598/9,598、303/303；历史里程碑数字保留时点标注。
+- `corpus/reports/real.json` 由带 `ulimit -v 4000000` 的全量跑分更新：**9,598/9,598**；
+  8,669 match + 839 excel-precision + 48 financial-solver-tolerance + 38 random-property +
+  3 clock-tolerance + 1 surrogate-representation。
+- 验证：`audit-corpus.py` coverage_gaps 为空；目录×registry×矩阵 509 个名字精确相等；
+  全量 100%、门禁 303/303。

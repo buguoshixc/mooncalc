@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+import csv
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CATEGORIES = {
+    "Logical": "逻辑",
+    "Text": "文本",
+    "Math and trigonometry": "数学与三角",
+    "Statistical": "统计",
+    "Lookup and reference": "查找与引用",
+    "Look and reference": "查找与引用",
+    "Date and time": "日期与时间",
+    "Financial": "财务",
+    "Engineering": "工程",
+    "Database": "数据库",
+    "Information": "信息",
+    "Compatibility": "兼容",
+    "Web": "Web",
+    "Cube": "Cube",
+    "Add-in and Automation": "加载项与自动化",
+}
+DEGRADED = {
+    "CALL", "REGISTER.ID", "CUBEKPIMEMBER", "CUBEMEMBER",
+    "CUBEMEMBERPROPERTY", "CUBERANKEDMEMBER", "CUBESET", "CUBESETCOUNT",
+    "CUBEVALUE", "RTD", "IMAGE", "STOCKHISTORY",
+}
+SOLVER = {"RATE", "IRR", "XIRR", "YIELD", "ODDFYIELD", "CUMIPMT", "CUMPRINC"}
+NOTES = {
+    "DATE": "1900/1904 双纪元；1900 保留 Lotus 幻影日",
+    "DATEVALUE": "ISO 与 zh-CN `YYYY年M月D日`；遵循 Grid.date1904",
+    "TEXT": "日期格式遵循 Grid.date1904",
+    "TIME": "分量截断、负分量/超大总秒数 `#NUM!`",
+    "TIMEVALUE": "保留 Excel serial 加减舍入尾差",
+    "TINV": "44 条实机澄清键；与 T.INV.2T 尾部一致",
+    "WEBSERVICE": "宿主 URL→文本注入；未命中按实机 `#VALUE!`",
+    "GETPIVOTDATA": "宿主透视缓存注入；普通网格与活透视证据合并",
+    "RAND": "成功求值按 ADR 0011 性质断言",
+    "RANDBETWEEN": "成功求值按 ADR 0011 性质断言",
+    "RANDARRAY": "成功求值按 ADR 0011 性质断言",
+    "T.TEST": "贴线复核；COM `_xlfn.T.TEST` 四参数键",
+    "MIDB": "贴线复核；UTF-16 码元语义",
+    "ERF.PRECISE": "贴线复核；含补键",
+    "RANK": "贴线复核；兼容别名",
+}
+
+
+def registry_names():
+    text = (ROOT / "src/engine/registry.mbt").read_text()
+    return set(re.findall(r'^\s+"([A-Z0-9.]+)"\s*=>', text, re.M))
+
+
+def corpus_counts():
+    counts = Counter()
+    for path in sorted((ROOT / "corpus/cases").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        for rec in data["records"]:
+            tags = {tag.upper() for tag in rec.get("tags", [])}
+            formula = rec.get("formula", "").upper()
+            for name in registry_names():
+                if name in tags or re.search(
+                    rf"(?<![A-Z0-9_.])(?:_XLFN\.)?{re.escape(name)}\s*\(",
+                    formula,
+                ):
+                    counts[name] += 1
+    return counts
+
+
+def spec_counts():
+    counts = Counter()
+    names = registry_names()
+    for path in sorted((ROOT / "corpus/spec").glob("*.tsv")):
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            if not line or line.startswith("#") or line.startswith("id\t"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 2:
+                continue
+            formula = parts[1].upper()
+            for name in names:
+                if re.search(
+                    rf"(?<![A-Z0-9_.])(?:_XLFN\.)?{re.escape(name)}\s*\(",
+                    formula,
+                ):
+                    counts[name] += 1
+    return counts
+
+
+def main():
+    with (ROOT / "corpus/spec/catalog.tsv").open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    registered = [row for row in rows if row["official_status"] == "registered"]
+    names = registry_names()
+    assert {row["name"] for row in registered} == names
+    assert len(names) == 509
+    assert sum(row["implemented"] == "yes" for row in rows) == 497
+    assert sum(row["implemented"] == "degraded" for row in rows) == 12
+    assert {row["name"] for row in rows if row["implemented"] == "degraded"} == DEGRADED
+
+    corpus = corpus_counts()
+    specs = spec_counts()
+    gaps = sorted(
+        row["name"] for row in registered
+        if row["implemented"] == "yes" and corpus[row["name"]] < 15
+    )
+    assert not gaps, gaps
+
+    report = json.loads((ROOT / "corpus/reports/real.json").read_text())
+    assert report["total"] == report["passed"] == 9598
+    buckets = report["buckets"]
+    bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
+
+    old = (ROOT / "docs/support-matrix.md").read_text()
+    start = old.index("## 核心引用语义")
+    end = old.index("## 汇总", start)
+    semantic_sections = old[start:end].rstrip()
+
+    groups = defaultdict(list)
+    for row in registered:
+        groups[CATEGORIES[row["category"]]].append(row)
+
+    out = [
+        "# 函数/语义支持矩阵（497 已实现 + 12 书面降级）",
+        "",
+        "状态截至 2026-11-25（M10/M13/M14 收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
+        "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
+        "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
+        "",
+        f"**权威语料**：`corpus/cases/` **{report['total']:,}/{report['passed']:,}（100%）**；"
+        f"桶计数：{bucket_text}。报告：`corpus/reports/real.json`。",
+        "",
+        "- 目录 × registry × 矩阵：**509 注册 = 497 已实现 + 12 书面降级**；"
+        "官方 520 候选中 11 项在钉死版本未注册。",
+        "- 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，"
+        "每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。",
+        "- `financial-solver-tolerance` 仅七个迭代财务标签、绝对差 ≤1e-8；"
+        "其余通过桶与失败桶见 `corpus/schema.md`。",
+        "",
+    ]
+    for category in sorted(groups):
+        items = sorted(groups[category], key=lambda row: row["name"])
+        out.extend([
+            f"## {category}（{len(items)}）",
+            "",
+            "| 函数 | 状态 | 规格用例 | 权威语料 | 偏差 / 说明 |",
+            "|---|---|---:|---:|---|",
+        ])
+        for row in items:
+            name = row["name"]
+            if row["implemented"] == "degraded":
+                status = "书面降级（ADR 0012）"
+                note = "稳定离线行为键齐全；成功路径需宿主资源注入"
+            elif row["classification"] == "host-injected":
+                status = "已实现（宿主注入）"
+                note = NOTES.get(name, "显式宿主侧契约，核心零 IO")
+            elif row["classification"] == "random-property":
+                status = "已实现（性质断言）"
+                note = NOTES.get(name, "ADR 0011")
+            else:
+                status = "已实现"
+                note = NOTES.get(name, "—")
+            if name in SOLVER:
+                note = "Excel 迭代精度桶披露；" + note
+            out.append(
+                f"| {name} | {status} | {specs[name]} | {corpus[name]}/{corpus[name]} | {note} |"
+            )
+        out.append("")
+    out.extend([
+        semantic_sections,
+        "",
+        "## 汇总",
+        "",
+        "- **509/509 已注册**：497 已实现 + 12 书面降级；`moon test` **303/303**"
+        "（native + wasm-gc）。",
+        f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
+        "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
+        "M14 全量复核收口。旧 11 个答案键文件保持字节冻结。",
+        "",
+    ])
+    (ROOT / "docs/support-matrix.md").write_text("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()
