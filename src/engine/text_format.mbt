@@ -169,6 +169,7 @@ fn digit_pattern(toks : Array[FmtTok], start : Int, end : Int) -> String {
       Zero => out = out + "0"
       Hash => out = out + "#"
       Quest => out = out + "?"
+      Comma => out = out + ","
       _ => ()
     }
   }
@@ -180,60 +181,44 @@ fn render_int(
   pattern : String,
   grouping : Bool,
 ) -> String {
-  let mut zeros = 0
-  let mut quests = 0
-  for c in pattern.iter() {
-    if c == '0' {
-      zeros += 1
-    } else if c == '?' {
-      quests += 1
-    }
-  }
-  let mut s = int_str
-  if s == "0" && zeros == 0 {
-    let mut out = ""
-    for _ in 0..<quests {
-      out = out + " "
+  if grouping && pattern.contains(",") && int_str.length() > 3 {
+    let comma = pattern.find(",").unwrap()
+    let first_pattern = pattern.substring(start=0, end=comma)
+    let rest_pattern = pattern.substring(start=comma + 1)
+    let first_len = (int_str.length() - 1) % 3 + 1
+    let first_digits = int_str.substring(start=0, end=first_len)
+    let rest_digits = int_str.substring(start=first_len)
+    let mut out = render_int(first_digits, first_pattern, false)
+    let mut i = 0
+    while i < rest_digits.length() {
+      let group = rest_digits.substring(start=i, end=i + 3)
+      out = out + "," + render_int(group, rest_pattern, false)
+      i += 3
     }
     return out
   }
-  while s.length() < zeros {
-    s = "0" + s
+  let plain = pattern.replace_all(old=",", new="")
+  let chars = Array::from_iter(plain.iter())
+  let digits = if int_str == "0" { "" } else { int_str }
+  let digit_chars = Array::from_iter(digits.iter())
+  if digit_chars.length() >= chars.length() {
+    return digits
   }
-  if grouping {
-    let cs = Array::from_iter(s.iter())
-    let mut g = ""
-    for i in 0..<cs.length() {
-      let from_right = cs.length() - i
-      g = g + cs[i].to_string()
-      if from_right > 1 && from_right % 3 == 1 {
-        g = g + ","
-      }
-    }
-    s = g
-  }
-  if s.length() < pattern.length() {
-    if s == "0" && pattern.has_suffix("?") {
-      while s.length() < pattern.length() {
-        s = s + " "
-      }
-    } else if s == "0" && pattern.contains("#") {
-      ()
-    } else if pattern.has_prefix("0") {
-      while s.length() < pattern.length() {
-        s = "0" + s
-      }
-    } else if pattern.has_prefix("?") {
-      while s.length() < pattern.length() {
-        s = " " + s
-      }
-    } else if pattern.has_suffix("?") {
-      while s.length() < pattern.length() {
-        s = s + " "
+  let mut out = ""
+  let mut digit_pos = 0
+  for i in 0..<chars.length() {
+    if i >= chars.length() - digit_chars.length() {
+      out = out + digit_chars[digit_pos].to_string()
+      digit_pos += 1
+    } else {
+      match chars[i] {
+        '0' => out = out + "0"
+        '?' => out = out + " "
+        _ => ()
       }
     }
   }
-  s
+  out
 }
 
 ///|

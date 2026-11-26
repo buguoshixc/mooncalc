@@ -671,3 +671,16 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m23_to_corpus.py` | `81859b4c02263f3bbb546eecc75e12407b8d7161ce1a3cdfd2e16745a35fc23b` |
 | `m23_text_diff.json` | `46fe8f386c4042c7c11e0c8c0ea4cd570fa01b8759f35fa3230c5c593f6dd069` |
 | `m23_text_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### M24 深度 TEXT 差分批（2026-11-26）
+
+- 300 条 normal 探针全部转答案键；meta 为 Build 20625 / 16.0.20625.20108。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `m24_text_diff.tsv` | `3f0a15b665ab66eea2e891ef30531a29930baab12b714726cd08780690159701` |
+| `m24_text_diff.results.json` | `5fb899dec11277d735df31ee25a75d6577a291317df194928b89eca5f80343af` |
+| `m24_text_diff.results.json.meta.json` | `f71920d71afdcce11383871232ff7f8b34fd1ce65c6b04e2a4283cebf24dfdbd` |
+| `m24_to_corpus.py` | `6db0f3c1e9c9b1a2b0985f8258b3769e65b5ae346503d9a6123ea4c429d3590f` |
+| `m24_text_diff.json` | `68977fc074af7399996ed43dae1a69fed7bf3da5e62561b27a803c44488e1283` |
+| `m24_text_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |

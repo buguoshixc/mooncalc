@@ -443,3 +443,14 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M23 **240/240**；全量 **11,801/11,801**（10,872 match + 839 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation）；门禁 **324/324** native + wasm-gc。
+
+## 2026-11-26 M24：深度 TEXT 差分
+
+- 新增 300 条组合探针，覆盖混合整数占位、分组首段、百分比/缩放/科学计数、长日期
+  token、条件段与 DBNum/locale 交互，全部入库。
+- 首轮 183/300；117 条差异统一归因到整数占位模型。改为“数字右对齐到完整占位符串”，
+  未使用 `0` 补零、`?` 补空格、`#` 省略，零值不占数字位；分组多数组逐段渲染首段。
+  修复后 300/300，M23 与既有格式回归同时保持全绿。
+- 验证：M24 **300/300**；全量 **12,101/12,101**（11,172 match + 839 excel-precision +
+  48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
+  1 surrogate-representation）；门禁 **325/325** native + wasm-gc。
