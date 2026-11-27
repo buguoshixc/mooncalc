@@ -605,3 +605,14 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 修复 `wave_to_corpus.py` 瞬态字典永远无法命中的缺陷，改为全局 EXCLUDED；随机、
   宿主、W6 瞬态与 IFS 拒录全部补 results/ADR/spec 证据。audit-exclusions 零错误零红旗。
 - 新增 CSE 工作表边缘双目标回归；Q3 全量 14,265/14,265。
+
+## 2026-11-27 Q4：证据账目、ADR 与文档总同步
+
+- PROVENANCE 修正 M10 汇总表 w1/w3 SHA、w6 条数 769→766 与 SHA；补登 w1ttest/w1ttest2
+  的 TSV/results/meta 六个文件，SHA 与 sidecar 一致。Q1–Q3 全部 spec/results/meta/
+  converter/cases 指纹登记，audit-corpus 352 个 SHA 与 105 个 meta 零错误。
+- 新增 ADR 0014（7 标签财务求解绝对 ≤1e-8 桶及边界单测）、ADR 0015（20142 重钉）、
+  ADR 0016（显式续体栈与实机递归护栏）。semantics/schema/矩阵 NOTES 同步 MAP、递归与财务桶。
+- README、申报书、conformance-kit、function-catalog、demo、ADR 0009 当前状态同步到
+  14,265/14,265、342/342、78 个 JSON；历史里程碑保留时点数字，ADR 0010/0012 与复审补充说明不改写。
+- 新增财务桶白名单/绝对边界单测；Q4 文档检查点随后复跑全量门禁。

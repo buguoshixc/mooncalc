@@ -624,6 +624,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **341/341**（native + wasm-gc）。
+- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **342/342**（native + wasm-gc）。
 - 权威语料 **14,265/14,265（100%）**：match 13325 + excel-precision 849 + random-property 38 + financial-solver-tolerance 48 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
 - M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过；M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE；M34 LAMBDA 差分收口词法作用域、Unicode/单元格形参、MAP 广播、回调标量化、MAKEARRAY 整数维度与 512 层原生递归保护；Q1 MAP 混合形状按实机通用索引规则收口并收回 20 条失败键；Q2 LAMBDA 显式续体栈对齐实机递归边界并收回 6 条键；Q3 CSE 工作表边缘与排除卫生收口并收回 m16-review-016。旧 11 个答案键文件保持字节冻结。

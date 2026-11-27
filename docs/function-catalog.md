@@ -1,6 +1,6 @@
 # Excel 函数目录与 M10 分母（W0）
 
-- 钉死环境：桌面 Excel 2024 / 2611 / Build 20625 / 16.0.20625.20108（zh-CN）。
+- 钉死环境：桌面 Excel 2024 / 2611 / Build 20625 / 16.0.20625.20142（zh-CN；ADR 0015）。
 - 官方候选：Microsoft Support「Excel functions (alphabetical)」与 2611 实机注册复核，521 个英文函数名
   （含兼容函数与带点号的现代函数；页面拼写 `BETA.INVN` 按实际函数名校正为 `BETA.INV`）。
 - 实机判定：`corpus/probes/catalog.tsv` 逐条执行 `=NAME()`。已知函数因缺少必填参数被

@@ -2,6 +2,15 @@
 
 本目录 `corpus/cases/*.json` 由真实桌面 Excel 计算生成，来源可复现。
 
+## 当前汇总（2026-11-27）
+
+- 诚实分母 **14,265/14,265（100%）**，78 个 JSON 文件；Q1–Q3 新增 453 条（396 MAP、
+  20 递归、10 CSE、27 条 M34/M16 收回）。所有历史 cases JSON 字节保持冻结。
+- 当前桶：match 13,325、excel-precision 849、financial-solver-tolerance 48、
+  random-property 38、clock-tolerance 3、surrogate-representation 1、complex-precision 1。
+- 目标环境：历史 2610；M10–M34 为 2611 / 16.0.20625.20108；Q1 起为 2611 /
+  16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–Q3 节。
+
 ## 生成环境
 
 | 项 | 值 |

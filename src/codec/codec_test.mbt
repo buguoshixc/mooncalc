@@ -190,6 +190,26 @@ test "bench value-mismatch, error match, and source split" {
   }
 }
 
+test "bench financial solver bucket is whitelisted and absolutely bounded" {
+  let tags = ["RATE", "IRR", "XIRR", "YIELD", "ODDFYIELD", "CUMIPMT", "CUMPRINC"]
+  let mut records_text = ""
+  for tag in tags {
+    if records_text != "" {
+      records_text += ","
+    }
+    records_text += rec("fin-" + tag, "=1", "{\"type\":\"number\",\"value\":1.000000005}", "\"" + tag + "\"")
+  }
+  records_text += "," +
+    rec("fin-outside", "=1", "{\"type\":\"number\",\"value\":1.00000002}", "\"RATE\"") + "," +
+    rec("fin-nonlist", "=1", "{\"type\":\"number\",\"value\":1.000000005}", "\"PMT\"")
+  let rep = run_bench(corpus(records_text), 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 9)
+  assert_eq(rep.passed, 7)
+  assert_eq(rep.buckets.get("financial-solver-tolerance"), Some(7))
+  assert_eq(rep.buckets.get("value-mismatch"), Some(2))
+}
+
+///|
 test "corpus decode validates schema and fields" {
   match corpus_from_json(jparse("{\"schema\":\"other/1\",\"records\":[]}")) {
     Err(_) => ()
