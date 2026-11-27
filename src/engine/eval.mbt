@@ -125,6 +125,7 @@ pub(all) struct ArrayRecalcOutput {
 struct LambdaDef {
   params : Array[String]
   body : @syntax.Expr
+  let_units : Int32
   captured_env : Array[Map[String, Value]]
 }
 

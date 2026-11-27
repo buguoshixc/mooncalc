@@ -17,6 +17,58 @@ fn lambda_params(args : Array[@syntax.Expr]) -> Array[String]? {
 }
 
 ///|
+fn lambda_let_units(expr : @syntax.Expr, _depth : Int32) -> Int32 {
+  let stack : Array[(@syntax.Expr, Int32)] = [(expr, 0)]
+  let mut maximum = 0
+  while stack.length() > 0 {
+    let (current, depth) = stack.pop().unwrap()
+    match current {
+      Lit(_) | Ref(_) | Range(_, _) | Sheet3D(_, _, _) | WholeCols(_, _) |
+      WholeRows(_, _) | Name(_) => ()
+      Sheet(_, inner) | Unary(_, inner) | Implicit(inner) | Spill(inner) =>
+        stack.push((inner, depth))
+      Binary(_, left, right) | Intersect(left, right) | Union(left, right) => {
+        stack.push((left, depth))
+        stack.push((right, depth))
+      }
+      Call(name, args) => {
+        let nested = if name == "LET" { depth + 1 } else { depth }
+        if nested > maximum {
+          maximum = nested
+        }
+        for arg in args {
+          stack.push((arg, nested))
+        }
+      }
+      Invoke(callee, args) => {
+        stack.push((callee, depth))
+        for arg in args {
+          stack.push((arg, depth))
+        }
+      }
+      ArrayLit(rows) => {
+        for row in rows {
+          for cell in row {
+            stack.push((cell, depth))
+          }
+        }
+      }
+    }
+  }
+  maximum
+}
+
+///|
+fn lambda_depth_limit(def : LambdaDef) -> Int32 {
+  let units = def.params.length() + def.let_units
+  if units <= 1 {
+    8190
+  } else {
+    16380 / (units + 1) - 1
+  }
+}
+
+///|
 fn make_lambda(ctx : Ctx, args : Array[@syntax.Expr]) -> Value {
   if args.length() < 1 {
     return Value::Err(XlError::Value)
@@ -31,7 +83,7 @@ fn make_lambda(ctx : Ctx, args : Array[@syntax.Expr]) -> Value {
     captured.push(scope)
   }
   let id = ctx.lambdas.length()
-  ctx.lambdas[id] = { params, body, captured_env: captured, }
+  ctx.lambdas[id] = { params, body, let_units: lambda_let_units(body, 0), captured_env: captured, }
   Value::Callable(id)
 }
 
@@ -116,8 +168,9 @@ fn schedule_lambda(
     }
     return Err(Value::Err(XlError::NA))
   }
-  let base_limit = if def.params.length() >= 2 { 5459 } else { 8190 }
-  if depth >= base_limit - ctx.let_depth {
+  let base_limit = lambda_depth_limit(def)
+  let outer_let_depth = ctx.let_depth - (depth + 1) * def.let_units
+  if depth >= base_limit - outer_let_depth {
     return Err(Value::Err(XlError::Num))
   }
   let mut start = active.length() - 16

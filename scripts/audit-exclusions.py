@@ -328,6 +328,9 @@ def analyze(root: Path | None = None):
     probe_runs = _load_results(probes)
     spec_ids = _load_spec_ids(root)
     provenance = (cases / "PROVENANCE.md").read_text(encoding="utf-8") if (cases / "PROVENANCE.md").exists() else ""
+    registry_path = root / "corpus/PROVENANCE-REGISTRY.json"
+    if registry_path.exists():
+        provenance += "\n" + "\n".join(json.loads(registry_path.read_text(encoding="utf-8-sig")).get("current", {}))
 
     def matches_case(item):
         return {candidate for candidate in case_ids

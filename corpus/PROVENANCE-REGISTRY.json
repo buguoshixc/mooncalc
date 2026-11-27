@@ -77,7 +77,13 @@
     "corpus/probes/w6topup.results.json.meta.json": "8026f7d92c289dec18cd2b936c767755ab5d60ef546ed9ba100494c20b7e3e4f",
     "corpus/probes/w6topup2.results.json": "79bbf43b5c673592043ff235c9d0d102a671c22af3c9442cb169cf37cf2b4a12",
     "corpus/probes/w6topup2.results.json.meta.json": "b40cddb07128218b1ddf79fa1bd023e1afe633752a19ed1861c75179a9398bd8",
-    "corpus/probes/webservice_offline.results.json.meta.json": "a6de7371fafd2c398e9db924b76689b8d0e9c71650d5af41ad07a6362a1f5335"
+    "corpus/probes/webservice_offline.results.json.meta.json": "a6de7371fafd2c398e9db924b76689b8d0e9c71650d5af41ad07a6362a1f5335",
+    "corpus/probes/s2_recursion_guard.tsv": "41618e925de32cfedee90b2492689fdb194bf38fcb5567391aa3b964b554468c",
+    "corpus/probes/s2_recursion_guard.results.json": "c10407524d71ebce497e620ef817f04531e62a905b9eb95a9a839be1c2445eed",
+    "corpus/probes/s2_recursion_guard.results.json.meta.json": "e520c8dd6a7f6289dc20b5b73fc270773662b0a1d9035b78fba6caee3ba12273",
+    "corpus/probes/s2_recursion_guard_to_corpus.py": "0bcdbac5ca176b40056108590866a700a775548bebfd039e5d869f2d38e7a7ea",
+    "corpus/cases/s2_recursion_guard.json": "4ee55c8113c93c4148b832e34c4ef0abe57915db9b205dc262ba13fe1d4bfdae",
+    "corpus/cases/s2_recursion_guard.skipped.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "superseded": [
     {"path":"corpus/excel/generate_corpus.bas","sha256":"dc4eae007f0d6032f904a26afb6b73124fd2df8219939b66314850bd9272e74b","reason":"314 行 M7 形态，commit 463df79；当前 857 行形态来自 d26138f"},

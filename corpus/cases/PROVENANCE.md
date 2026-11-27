@@ -4,9 +4,10 @@
 
 ## 当前汇总（2026-11-27）
 
-- 诚实分母 **14,267/14,267（100%）**，79 个 JSON 文件；Q1–Q3 与复审补正新增 455 条
-  （396 MAP、20 递归、10 CSE、27 条 M34/M16 收回、2 条 W6 收回）。所有历史 cases JSON 字节保持冻结。
-- 当前桶：match 13,327、excel-precision 849、financial-solver-tolerance 48、
+- 诚实分母 **14,339/14,339（100%）**，80 个 JSON 文件；Q1–Q3 与复审补正新增 455 条
+  （396 MAP、20 递归、10 CSE、27 条 M34/M16 收回、2 条 W6 收回），S2 再新增 72 条递归护栏键。
+  所有历史 cases JSON 字节保持冻结。
+- 当前桶：match 13,399、excel-precision 849、financial-solver-tolerance 48、
   random-property 38、clock-tolerance 3、surrogate-representation 1、complex-precision 1。
 - 目标环境：历史 2610；M10–M34 为 2611 / 16.0.20625.20108；Q1 起为 2611 /
   16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–Q5 节。
@@ -1013,3 +1014,12 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - M9/M9.1 的 4 份 results 原先早于 sidecar 机制；新增 sidecar 明确标
   `historical_reconstructed=true`，只从同时代 PROVENANCE 记录复原版本/runner/spec/results
   指纹，不声称是运行器当时写出的文件，不改任何答案值。
+
+### S2 递归护栏再标定（2026-11-27）
+
+- 正式批 `s2_recursion_guard` 共 72 条：8 种体形态 ×（上限−1/上限/上限+1）×3 次独立
+  工作簿运行。72/72 均录入并取得确定值，三次逐条一致；上限为 3 参 4,094、4 参 3,275、
+  体内一层 LET 5,459，单参计数/重体/字符串/数组/互递归 8,190。
+- 指纹：Excel 2024 / 2611 / Build 20625 / 16.0.20625.20142（zh-CN），runner v5.1。
+- spec/results/meta/converter/cases/skipped 当前 SHA 均登记在
+  `corpus/PROVENANCE-REGISTRY.json`；72 条答案键只从 results 复制，无排除项。
