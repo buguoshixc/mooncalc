@@ -72,12 +72,20 @@ def main() -> int:
         if str(meta.get("excel_build")) != "20625":
             if not (meta_path.name == "sequence.results.json.meta.json" and str(meta.get("excel_build")) == "20527"):
                 meta_errors.append(f"{meta_path.name}: build {meta.get('excel_build')}")
+        elif str(meta.get("excel_file_version")) not in {"16.0.20625.20108", "16.0.20625.20142"}:
+            meta_errors.append(f"{meta_path.name}: unsupported file version {meta.get('excel_file_version')}")
+        if meta_path.name.startswith(("q1_", "q2_", "q3_")) and str(meta.get("excel_file_version")) != "16.0.20625.20142":
+            meta_errors.append(f"{meta_path.name}: Q1-Q3 file version must be 16.0.20625.20142")
         result_name = meta_path.name.removesuffix(".meta.json")
         result_path = PROBES / result_name
-        if result_path.exists() and meta.get("results_sha256") != sha256(result_path):
+        if not result_path.exists():
+            meta_errors.append(f"{meta_path.name}: results file missing")
+        elif meta.get("results_sha256") != sha256(result_path):
             meta_errors.append(f"{meta_path.name}: results SHA mismatch")
         spec_path = PROBES / Path(str(meta.get("spec_file", "")).replace("\\", "/")).name
-        if spec_path.exists() and meta.get("spec_sha256") != sha256(spec_path):
+        if not spec_path.exists():
+            meta_errors.append(f"{meta_path.name}: spec file missing")
+        elif meta.get("spec_sha256") != sha256(spec_path):
             meta_errors.append(f"{meta_path.name}: spec SHA mismatch")
 
     provenance_errors = []
@@ -91,6 +99,7 @@ def main() -> int:
             candidates = [ROOT / name, ROOT / "corpus" / name, PROBES / name, CASES / name]
             path = next((candidate for candidate in candidates if candidate.exists()), None)
             if path is None:
+                provenance_errors.append(f"{name}: provenance target missing")
                 continue
             provenance_hashes += 1
             if sha256(path).lower() != expected.lower():

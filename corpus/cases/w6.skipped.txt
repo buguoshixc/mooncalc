@@ -13,22 +13,20 @@ w6-register.id-001	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-register.id-002	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-register.id-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-stockhistory-001	non-stationary: environment-dependent #GETTING_DATA online result; w6_clarify.results.json and ADR 0012
-w6-tinv-001	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-002	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-003	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-004	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-005	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-006	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-007	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-008	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-009	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-010	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-011	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-012	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-013	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-014	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-015	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-016	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-017	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
-w6-tinv-018	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
+w6-tinv-001	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-002	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-004	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-005	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-006	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-007	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-008	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-009	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-010	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-011	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-012	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-013	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-014	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-015	excel-rejected: 异常来自 HRESULT:0x800A03EC
+w6-tinv-016	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-filterxml-006	excel-rejected: 异常来自 HRESULT:0x800A03EC

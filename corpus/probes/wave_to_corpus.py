@@ -130,9 +130,6 @@ def main():
     records, skipped = [], []
     for r in data:
         pid = r["id"]
-        if function_name(pid) == "TINV":
-            skipped.append((pid, "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json"))
-            continue
         if pid in EXCLUDED:
             skipped.append((pid, EXCLUDED[pid]))
             continue

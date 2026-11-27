@@ -616,3 +616,45 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - README、申报书、conformance-kit、function-catalog、demo、ADR 0009 当前状态同步到
   14,265/14,265、342/342、78 个 JSON；历史里程碑保留时点数字，ADR 0010/0012 与复审补充说明不改写。
 - 新增财务桶白名单/绝对边界单测；Q4 文档检查点随后复跑全量门禁。
+
+## 2026-11-27 Q5：全量复核与独立对抗复审
+
+- `bash scripts/check.sh`：**342/342**，native + wasm-gc，含 300 轮 mixed、200 轮 fast-path、
+  100 轮 3D/名称/外部/R1C1 参考形态增量等价 fuzz。
+- 带护栏全量 bench：**14,267/14,267（100%）**；match 13,327、excel-precision 849、
+  financial-solver-tolerance 48、random-property 38、clock-tolerance 3、
+  surrogate-representation 1、complex-precision 1；无 diff。
+- xlsx-demo **65/65**、array-demo **56/56**、headless Chromium smoke **39/39**、perf sanity
+  10,000 格各场景全 OK（AST cache 4.25×）。
+- 首轮独立对抗复审抽查 30 个新键 30/30 一致，Q1 留出 240/240、Q2 边界 79/79、实现无逐键特判；
+  但发现 W6 转换器硬编码跳过 2 条稳定 TINV 键，且守卫漏报 skipped 内重复 id、硬编码 skip、
+  缺失 spec/溯源目标与文件版本漂移。
+- 补正：删除 TINV 硬编码分支，收回 `w6-tinv-017/018` 到 `w6_reclaimed.json`；恢复 7 份历史
+  TSV 并核对 sidecar SHA；守卫新增上述五类检测。补正后本地 bench 14,267/14,267，两个审计零错误零红旗。
+- 最终独立复审：第二轮给出分母/证据/实现 GREEN、守卫 YELLOW（3 类静态绕过）；执行者
+  收紧非稳态证据、取消 `sample` 豁免并新增静默列表过滤检测后，第三轮全新上下文守卫复审
+  **GREEN**，9 项合成检查全部通过，真实审计仍零错误零红旗。
+- audit-corpus：363 个 SHA、105 个 meta、6 条 M10 汇总零错误；catalog×registry×matrix
+  510 名字相等且每函数 ≥15 标签键；矩阵复跑无 diff。
+
+### 最终报告（2026-11-27）
+
+- 诚实分母 **14,267/14,267（100%）**；match 13,327、excel-precision 849、
+  financial-solver-tolerance 48、random-property 38、clock-tolerance 3、
+  surrogate-representation 1、complex-precision 1。
+- 新批：`q1_map_shapes` 156、`q1_map_diff` 240、`q2_recursion` 20、`q3_cse_edges` 10。
+- 收回：`m34_reclaimed` 20、`m34_reclaimed2` 6、`m16_reclaimed` 1、`w6_reclaimed` 2。
+- 降级：12 项宿主依赖按 ADR 0012 书面降级；递归资源护栏按 ADR 0016 披露，未排除稳定键。
+- 独立复审：首轮发现 2 条 TINV 隐藏稳定键与 5 类守卫漏报，均已修复；第二轮确认分母、
+  证据与实现 GREEN，第三轮确认守卫 GREEN（9 项合成检查全部通过）。
+
+| 发现 | 修复提交 |
+| --- | --- |
+| F1 分母掺水（26 条 M34） | `54292e2`（20 MAP＋6 递归/review 收回） |
+| F2 PROVENANCE 汇总/T.TEST 漏登 | `8a75c01` |
+| F3 M16 CSE 边界假排除 | `54292e2`（引擎/收回）、`5d19dec`（边缘回归） |
+| F4 财务容差桶无 ADR | `8a75c01`（ADR 0014＋边界单测） |
+| F5 MAP/递归披露失实 | `54292e2`、`5190128` |
+| F6 排除证据/账目混排 | `54292e2`、`8a75c01` |
+| F7 IFS skipped 无原因 | `54292e2` |
+| F8 检查点过程 | `9f184b0`→`54292e2`→`5190128`→`5d19dec`→`8a75c01`→Q5 收口提交 |

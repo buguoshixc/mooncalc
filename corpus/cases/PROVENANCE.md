@@ -4,12 +4,12 @@
 
 ## 当前汇总（2026-11-27）
 
-- 诚实分母 **14,265/14,265（100%）**，78 个 JSON 文件；Q1–Q3 新增 453 条（396 MAP、
-  20 递归、10 CSE、27 条 M34/M16 收回）。所有历史 cases JSON 字节保持冻结。
-- 当前桶：match 13,325、excel-precision 849、financial-solver-tolerance 48、
+- 诚实分母 **14,267/14,267（100%）**，79 个 JSON 文件；Q1–Q3 与复审补正新增 455 条
+  （396 MAP、20 递归、10 CSE、27 条 M34/M16 收回、2 条 W6 收回）。所有历史 cases JSON 字节保持冻结。
+- 当前桶：match 13,327、excel-precision 849、financial-solver-tolerance 48、
   random-property 38、clock-tolerance 3、surrogate-representation 1、complex-precision 1。
 - 目标环境：历史 2610；M10–M34 为 2611 / 16.0.20625.20108；Q1 起为 2611 /
-  16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–Q3 节。
+  16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–Q5 节。
 
 ## 生成环境
 
@@ -427,7 +427,7 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `tinv.json` | `85c506c42693ec2571e9b71fa9d4b6873914186c53062df2f6ea1be4e213ddd4` |
 | `product-topup.json` | `c46b791f05bc596566a3f90ab4efb3e868cddd70b1893937f237b296d8e9e930` |
 | `w6.json` | `8451597bffd702dfef45a7de4fb87cc2bef720390bca324f6c3121237090c723` |
-| `w6.skipped.txt` | `f0ab2da2f729f49542d33f7f47e5d416a9f2c68a94d9538a50bf6d2af879a525` |
+| `w6.skipped.txt` | `035c447630777170d3ffd61aceb593929f1284fc1b0ca3e360641a3234df3aa5` |
 | `dynamic.json` | `274dde4e04d43249bf1ee4819c772376af3d5509c54af81ea40cd41e4291af18` |
 | `dynamic.skipped.txt` | `314fb7a720c71442964ed1a6ceca99f9c4c38e0ee76b92f452f38fd41daa459a` |
 | `w3-random-reclaimed.json` | `c57ba7fb399245f00c599862bd1206d40c234291394fd19a4abaea09c6ccb52a` |
@@ -973,3 +973,26 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `cases/q3_cse_edges.json` | `d6c5440272ce466266facfb7ea620f0d748acfcb5b7be381d0cca5981a3b914d` |
 | `cases/q3_cse_edges.skipped.txt` | `5fd4e3e926a2ecd0d642d51c131acd2cc26f49292ee059f2f6a9758d283d3db1` |
 | `cases/m16_reclaimed.json` | `9340a71b87b890f08ffe2d2dee3110920e52d984c7c12e3f43a023cf26cf5333` |
+
+### Q5 独立对抗复审补正（2026-11-27）
+
+- 复审发现 W6 转换器在检查 `entered` 前硬编码跳过所有 TINV，隐藏了 2 条稳定键：
+  `w6-tinv-017`（`=TINV` → `#NAME?`）与 `w6-tinv-018`（`=T.INV.2T(0.05,10)`）。
+  已删除硬编码分支，两键收回 `w6_reclaimed.json`；其余 16 条三参数 TINV 均为 Excel 拒录。
+- 恢复 7 份历史探针 TSV，SHA-256 与 sidecar `spec_sha256` 全部一致；audit-corpus 继续
+  校验 results/spec 存在性、SHA 与 Excel 文件版本。守卫新增 skipped 内重复 id、转换器
+  非 entered/EXCLUDED 硬编码 skip、缺失溯源目标与文件版本漂移检测。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `probes/transpose_normal.tsv` | `999b6b0de1f6a50d9a818e7501ac2aed40acced7ff5e3b754a5bc2ca398b4ae5` |
+| `probes/w1topup.tsv` | `476a836ab97b3c83f9744572a29204139c8bee2d4f538147d59c3f8c6eb74368` |
+| `probes/w3a.tsv` | `aa15f64c82265d2c75d4c1e60011e3ec45d23f4b651283bccb3178b90d28cda7` |
+| `probes/w3b.tsv` | `f257d5b861522c8213c50486a09445745b62d1f1df42fe73ec231cf0de8643eb` |
+| `probes/w3topup.tsv` | `73512bdb3f9ee2d32e91208ab3ed91ffc8ef9984e93e4376c6108b43756316cd` |
+| `probes/w6topup.tsv` | `e7bd6d04304f483c0bd8bc2da987296ea50f1bfdfa111b05d38ab57894efdae3` |
+| `probes/w6topup2.tsv` | `dda76aa1344ce68bf6f65a21161a81361ba0631c348d2ff626e58385be1aada7` |
+| `probes/w6_reclaim_to_corpus.py` | `ec1e97fbb204002c01c2731bdf965e9d0e1cb64979f8d74700507d150fc92e0c` |
+| `probes/wave_to_corpus.py` | `0f542b87e34b431d9e3231fca7402562ba7538d67b63b3344c17c2c2b0dcbf63` |
+| `cases/w6_reclaimed.json` | `9cac9f2c33d9ebdb171e0a54efde1695945e2e5712ac1debd0569219dd345d70` |
+| `cases/w6.skipped.txt` | `035c447630777170d3ffd61aceb593929f1284fc1b0ca3e360641a3234df3aa5` |

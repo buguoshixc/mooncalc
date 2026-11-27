@@ -1,25 +1,25 @@
 {
-  "total": 14265,
-  "passed": 14265,
+  "total": 14267,
+  "passed": 14267,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 14265,
-      "passed": 14265,
+      "total": 14267,
+      "passed": 14267,
       "rate": 1
     }
   },
   "by_tag": {
     "probe": {
-      "total": 13081,
-      "passed": 13081,
+      "total": 13083,
+      "passed": 13083,
       "rate": 1
     },
     "normal": {
-      "total": 11605,
-      "passed": 11605,
+      "total": 11607,
+      "passed": 11607,
       "rate": 1
     },
     "w1": {
@@ -1948,8 +1948,8 @@
       "rate": 1
     },
     "w6": {
-      "total": 766,
-      "passed": 766,
+      "total": 768,
+      "passed": 768,
       "rate": 1
     },
     "betadist": {
@@ -3658,8 +3658,8 @@
       "rate": 1
     },
     "tinv": {
-      "total": 44,
-      "passed": 44,
+      "total": 46,
+      "passed": 46,
       "rate": 1
     },
     "logic": {
@@ -4282,6 +4282,11 @@
       "passed": 10,
       "rate": 1
     },
+    "reclaimed": {
+      "total": 32,
+      "passed": 32,
+      "rate": 1
+    },
     "iter_volatile": {
       "total": 20,
       "passed": 20,
@@ -4290,11 +4295,6 @@
     "m16": {
       "total": 134,
       "passed": 134,
-      "rate": 1
-    },
-    "reclaimed": {
-      "total": 30,
-      "passed": 30,
       "rate": 1
     },
     "m23": {
@@ -4379,7 +4379,7 @@
     }
   },
   "buckets": {
-    "match": 13325,
+    "match": 13327,
     "excel-precision": 849,
     "random-property": 38,
     "financial-solver-tolerance": 48,

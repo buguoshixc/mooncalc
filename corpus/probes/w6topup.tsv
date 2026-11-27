@@ -1,0 +1,42 @@
+w6-rank-020	F1	normal	1	1	=RANK(4,A1:A5,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-rank-021	F1	normal	1	1	=RANK(2,A1:A5,0)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=n:5	{}
+w6-rank-022	F1	normal	1	1	=RANK(3,A1:A5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+w6-tinv-016	F1	normal	1	1	=_xlfn.TINV(0.05,10,2)		{}
+w6-tinv-017	F1	normal	1	1	=TINV		{}
+w6-tinv-018	F1	normal	1	1	=T.INV.2T(0.05,10)		{}
+w6-encodeurl-004	F1	normal	1	1	=ENCODEURL("item 4 /月相?x=4&y=ok")		{}
+w6-encodeurl-005	F1	normal	1	1	=ENCODEURL("item 5 /月相?x=5&y=ok")		{}
+w6-encodeurl-006	F1	normal	1	1	=ENCODEURL("item 6 /月相?x=6&y=ok")		{}
+w6-encodeurl-007	F1	normal	1	1	=ENCODEURL("item 7 /月相?x=7&y=ok")		{}
+w6-encodeurl-008	F1	normal	1	1	=ENCODEURL("item 8 /月相?x=8&y=ok")		{}
+w6-encodeurl-009	F1	normal	1	1	=ENCODEURL("item 9 /月相?x=9&y=ok")		{}
+w6-encodeurl-010	F1	normal	1	1	=ENCODEURL("item 10 /月相?x=10&y=ok")		{}
+w6-encodeurl-011	F1	normal	1	1	=ENCODEURL("item 11 /月相?x=11&y=ok")		{}
+w6-encodeurl-012	F1	normal	1	1	=ENCODEURL("item 12 /月相?x=12&y=ok")		{}
+w6-encodeurl-013	F1	normal	1	1	=ENCODEURL("item 13 /月相?x=13&y=ok")		{}
+w6-encodeurl-014	F1	normal	1	1	=ENCODEURL("item 14 /月相?x=14&y=ok")		{}
+w6-encodeurl-015	F1	normal	1	1	=ENCODEURL("item 15 /月相?x=15&y=ok")		{}
+w6-filterxml-004	F1	normal	1	1	=FILTERXML("<r><a>1</a></r>","/r/a")		{}
+w6-filterxml-005	F1	normal	1	1	=FILTERXML("<r><a>1</a><a>2</a></r>","/r/a[2]")		{}
+w6-filterxml-006	F1	normal	1	1	=FILTERXML("<r><a x="1">v</a></r>","/r/a/@x")		{}
+w6-filterxml-007	F1	normal	1	1	=FILTERXML("<r><a> </a></r>","/r/a")		{}
+w6-filterxml-008	F1	normal	1	1	=FILTERXML("<r><a></a></r>","/r/a")		{}
+w6-filterxml-009	F1	normal	1	1	=FILTERXML("<r><a>é</a></r>","/r/a")		{}
+w6-filterxml-010	F1	normal	1	1	=FILTERXML("<r><a>1</a><b>2</b></r>","/r/b")		{}
+w6-filterxml-011	F1	normal	1	1	=FILTERXML("<r><a><b>nested</b></a></r>","/r/a/b")		{}
+w6-filterxml-012	F1	normal	1	1	=FILTERXML("<r/>","/r")		{}
+w6-filterxml-013	F1	normal	1	1	=FILTERXML("<r><a>abc</a></r>","/r/a")		{}
+w6-filterxml-014	F1	normal	1	1	=FILTERXML("<r><a>123</a></r>","/r/a")		{}
+w6-filterxml-015	F1	normal	1	1	=FILTERXML("<r><a>月相</a></r>","/r/a")		{}
+w6-hyperlink-004	F1	normal	1	1	=HYPERLINK("https://example.invalid/4","Item 4")		{}
+w6-hyperlink-005	F1	normal	1	1	=HYPERLINK("https://example.invalid/5","Item 5")		{}
+w6-hyperlink-006	F1	normal	1	1	=HYPERLINK("https://example.invalid/6","Item 6")		{}
+w6-hyperlink-007	F1	normal	1	1	=HYPERLINK("https://example.invalid/7","Item 7")		{}
+w6-hyperlink-008	F1	normal	1	1	=HYPERLINK("https://example.invalid/8","Item 8")		{}
+w6-hyperlink-009	F1	normal	1	1	=HYPERLINK("https://example.invalid/9","Item 9")		{}
+w6-hyperlink-010	F1	normal	1	1	=HYPERLINK("https://example.invalid/10","Item 10")		{}
+w6-hyperlink-011	F1	normal	1	1	=HYPERLINK("https://example.invalid/11","Item 11")		{}
+w6-hyperlink-012	F1	normal	1	1	=HYPERLINK("https://example.invalid/12","Item 12")		{}
+w6-hyperlink-013	F1	normal	1	1	=HYPERLINK("https://example.invalid/13","Item 13")		{}
+w6-hyperlink-014	F1	normal	1	1	=HYPERLINK("https://example.invalid/14","Item 14")		{}
+w6-hyperlink-015	F1	normal	1	1	=HYPERLINK("https://example.invalid/15","Item 15")		{}

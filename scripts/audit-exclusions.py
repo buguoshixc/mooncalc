@@ -133,18 +133,48 @@ def classify(reason: str):
     if any(marker in lowered for marker in REJECTED_MARKERS):
         return "excel-rejected", False
     if any(marker in lowered for marker in NONSTATIONARY_MARKERS):
-        if EVIDENCE_RE.search(reason) or "environment-dependent" in lowered or "环境依赖" in reason:
+        if EVIDENCE_RE.search(reason):
             return "non-stationary", False
         return "non-stationary-missing-evidence", False
     if "duplicate" in lowered or "重号" in reason or "重复" in reason:
         return "duplicate-id", False
-    if "w3-random-reclaimed.json" in lowered or "tinv.json" in lowered:
-        return "invalid-probe-with-replacement", False
     return "unclassified", False
 
 
 def _finding(code: str, kind: str, source: str, item: str, detail: str):
     return {"code": code, "kind": kind, "source": source, "item": item, "detail": detail}
+
+
+def _hardcoded_skip_issues(tree: ast.Module, source: str):
+    issues = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.If):
+            continue
+        body = "\n".join(ast.unparse(statement) for statement in node.body)
+        if "skipped.append" not in body:
+            continue
+        test = ast.unparse(node.test)
+        if any(marker in test + "\n" + body for marker in ("entered", "EXCLUDED", "property")):
+            continue
+        issues.append(_finding("F7", "error", source, "hardcoded-skip",
+                               f"converter skip is not driven by entered=None or EXCLUDED: if {test}"))
+    return issues
+
+
+def _silent_filter_issues(tree: ast.Module, source: str):
+    if not source.endswith("_to_corpus.py"):
+        return []
+    issues = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.ListComp):
+            continue
+        for generator in node.generators:
+            for condition in generator.ifs:
+                text = ast.unparse(condition)
+                if "not in" in text or "!=" in text:
+                    issues.append(_finding("F7", "error", source, "silent-filter",
+                                           f"converter silently filters records: if {text}"))
+    return issues
 
 
 def analyze():
@@ -157,6 +187,7 @@ def analyze():
 
     errors, red_flags, entries = [], [], []
     red_keys = set()
+    skipped_ids = set()
     skipped_by_file = {}
     for path in sorted(CASES.glob("*.skipped.txt")):
         rows = []
@@ -173,6 +204,9 @@ def analyze():
             rows.append((item, reason))
             if not item:
                 errors.append(_finding("F7", "error", path.name, str(line_number), "empty exclusion id"))
+            if item in skipped_ids:
+                errors.append(_finding("F7", "error", path.name, item, "duplicate id in skipped files"))
+            skipped_ids.add(item)
             if not reason:
                 errors.append(_finding("F7", "error", path.name, item, "missing exclusion reason"))
             elif category in ("unclassified", "non-stationary-missing-evidence"):
@@ -197,6 +231,8 @@ def analyze():
     converter_exclusions = {}
     for path in sorted(PROBES.glob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
+        errors.extend(_hardcoded_skip_issues(tree, path.name))
+        errors.extend(_silent_filter_issues(tree, path.name))
         try:
             excluded = _excluded_assignment(tree)
         except ValueError as error:

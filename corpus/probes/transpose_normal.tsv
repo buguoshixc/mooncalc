@@ -1,0 +1,5 @@
+tn01	F1	normal	1	1	=TRANSPOSE(A1:B2)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+tn02	F1	normal	1	1	=TRANSPOSE(A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+tn03	F1	normal	1	1	=COLUMNS(TRANSPOSE(A1:A3))	A1=n:1;A2=n:2;A3=n:3	{}
+tn04	F1	normal	1	1	=ROWS(TRANSPOSE(A1:C1))	A1=n:1;B1=n:2;C1=n:3	{}
+tn05	F1	normal	1	1	=INDEX(TRANSPOSE(A1:B3),1,1)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:5;B3=n:6	{}

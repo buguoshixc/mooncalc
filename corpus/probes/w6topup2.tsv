@@ -1,0 +1,2 @@
+w6-filterxml-020	F1	normal	1	1	=FILTERXML("<r><a>x</a></r>","/r/a")		{}
+w6-filterxml-021	F1	normal	1	1	=FILTERXML("<r><a>1</a><a>2</a></r>","/r/a[1]")		{}
