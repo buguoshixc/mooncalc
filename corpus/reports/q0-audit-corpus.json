@@ -1,0 +1,295 @@
+{
+  "catalog": {
+    "candidates": 521,
+    "registered": 510,
+    "unregistered": 11,
+    "implemented": 498,
+    "degraded": 12
+  },
+  "corpus": {
+    "records": 13812,
+    "sources": {
+      "excel-desktop": 13812
+    },
+    "unique_ids": 13812,
+    "duplicate_ids": {},
+    "coverage_gaps": []
+  },
+  "provenance": {
+    "meta_files": 90,
+    "meta_errors": [],
+    "recorded_hashes_checked": 267,
+    "hash_errors": [
+      "w1ttest.results.json: T.TEST evidence missing from PROVENANCE",
+      "w1ttest.results.json.meta.json: T.TEST evidence missing from PROVENANCE",
+      "w1ttest2.results.json: T.TEST evidence missing from PROVENANCE",
+      "w1ttest2.results.json.meta.json: T.TEST evidence missing from PROVENANCE"
+    ],
+    "m10_summary_rows_checked": 6,
+    "m10_summary_errors": [
+      "w1.json: M10 summary cases SHA prefix d5281e5e mismatch",
+      "w3.json: M10 summary cases SHA prefix c0dae33a mismatch",
+      "w6.json: M10 summary count 769 != 766",
+      "w6.json: M10 summary cases SHA prefix a56c3da7 mismatch"
+    ]
+  },
+  "exclusions": {
+    "summary": {
+      "skipped_entries": 195,
+      "converter_excluded_entries": 32,
+      "errors": 6,
+      "red_flags": 27,
+      "findings": {
+        "F1": 26,
+        "F3": 1,
+        "F6": 4,
+        "F7": 2
+      },
+      "categories": {
+        "duplicate-id": 2,
+        "engine-limitation": 54,
+        "excel-rejected": 138,
+        "invalid-probe-with-replacement": 19,
+        "missing-reason": 2,
+        "non-stationary": 9,
+        "non-stationary-missing-evidence": 2,
+        "unclassified": 1
+      }
+    },
+    "errors": [
+      {
+        "code": "F7",
+        "kind": "error",
+        "source": "logic.skipped.txt",
+        "item": "logic-ifs-0005",
+        "detail": "missing exclusion reason"
+      },
+      {
+        "code": "F7",
+        "kind": "error",
+        "source": "logic.skipped.txt",
+        "item": "logic-ifs-0015",
+        "detail": "missing exclusion reason"
+      },
+      {
+        "code": "F6",
+        "kind": "error",
+        "source": "w3.skipped.txt",
+        "item": "w3-w3-rand-013",
+        "detail": "non-stationary-missing-evidence: random IF branch sample is not stable; range predicates are covered by other RAND properties"
+      },
+      {
+        "code": "F6",
+        "kind": "error",
+        "source": "randomize_w3.py",
+        "item": "w3-w3-rand-013",
+        "detail": "non-stationary-missing-evidence: random IF branch sample is not stable; range predicates are covered by other RAND properties"
+      },
+      {
+        "code": "F6",
+        "kind": "error",
+        "source": "randomize_w3.py",
+        "item": "w3-w3-randbetween-022",
+        "detail": "unclassified: blank upper endpoint produced an unexplained sample; dedicated boundary probes required"
+      },
+      {
+        "code": "F6",
+        "kind": "error",
+        "source": "randomize_w3.py",
+        "item": "w3-w3-randbetween-022",
+        "detail": "reason differs from w3.skipped.txt"
+      }
+    ],
+    "red_flags": [
+      {
+        "code": "F3",
+        "kind": "red-flag",
+        "source": "m16_array_review.skipped.txt",
+        "item": "m16-review-016",
+        "detail": "CSE host range extends beyond the worksheet grid; outside the Grid address contract"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_lambda_diff.skipped.txt",
+        "item": "m34-075",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_lambda_review.skipped.txt",
+        "item": "m34-review-007",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_lambda_review.skipped.txt",
+        "item": "m34-review-008",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_lambda_review.skipped.txt",
+        "item": "m34-review-009",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_lambda_review.skipped.txt",
+        "item": "m34-review-010",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_lambda_review.skipped.txt",
+        "item": "m34-review-011",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-001",
+        "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-002",
+        "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-003",
+        "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-004",
+        "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-005",
+        "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-008",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-018",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-009",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-019",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-010",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-020",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-011",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-021",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-012",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-022",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-013",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-023",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-030",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-031",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      },
+      {
+        "code": "F1",
+        "kind": "red-flag",
+        "source": "m34_map_shapes.skipped.txt",
+        "item": "m34-map-032",
+        "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+      }
+    ]
+  }
+}

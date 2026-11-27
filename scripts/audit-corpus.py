@@ -5,10 +5,18 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location(
+    "audit_exclusions", Path(__file__).with_name("audit-exclusions.py")
+)
+_audit_exclusions = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_audit_exclusions)
+analyze_exclusions = _audit_exclusions.analyze
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "corpus/cases"
@@ -74,8 +82,8 @@ def main() -> int:
 
     provenance_errors = []
     provenance_hashes = 0
+    recorded = {}
     if PROVENANCE.exists():
-        recorded = {}
         pattern = re.compile(r"^\|\s*`([^`]+)`\s*\|(?:[^|]*\|)?\s*`([0-9a-fA-F]{64})`\s*\|", re.MULTILINE)
         for name, expected in pattern.findall(PROVENANCE.read_text(encoding="utf-8")):
             recorded[name] = expected
@@ -87,6 +95,36 @@ def main() -> int:
             provenance_hashes += 1
             if sha256(path).lower() != expected.lower():
                 provenance_errors.append(f"{name}: SHA mismatch")
+
+    summary_errors = []
+    summary_checked = 0
+    if PROVENANCE.exists():
+        wave_pattern = re.compile(
+            r"^\|\s*(W[1-6])[^|]*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*([\d,]+)\s*\|\s*(.+?)\s*\|\s*$",
+            re.MULTILINE,
+        )
+        for wave, _probes, _answers, expected_count, evidence in wave_pattern.findall(PROVENANCE.read_text(encoding="utf-8")):
+            case_name = f"{wave.lower()}.json"
+            case_path = CASES / case_name
+            if not case_path.exists():
+                summary_errors.append(f"{case_name}: M10 summary file missing")
+                continue
+            summary_checked += 1
+            actual_count = len(json.loads(case_path.read_text(encoding="utf-8-sig"))["records"])
+            if actual_count != int(expected_count.replace(",", "")):
+                summary_errors.append(f"{case_name}: M10 summary count {expected_count} != {actual_count}")
+            match = re.search(r"cases\s+`([0-9a-fA-F]+)…`", evidence)
+            if not match:
+                summary_errors.append(f"{case_name}: M10 summary missing truncated cases SHA")
+            elif not sha256(case_path).lower().startswith(match.group(1).lower()):
+                summary_errors.append(f"{case_name}: M10 summary cases SHA prefix {match.group(1)} mismatch")
+
+    recorded_basenames = {Path(name).name for name in recorded}
+    for evidence_path in sorted(PROBES.glob("w1ttest*.json")):
+        if evidence_path.name not in recorded_basenames:
+            provenance_errors.append(f"{evidence_path.name}: T.TEST evidence missing from PROVENANCE")
+
+    exclusions = analyze_exclusions()
 
     report = {
         "catalog": {
@@ -108,13 +146,22 @@ def main() -> int:
             "meta_errors": meta_errors,
             "recorded_hashes_checked": provenance_hashes,
             "hash_errors": provenance_errors,
+            "m10_summary_rows_checked": summary_checked,
+            "m10_summary_errors": summary_errors,
+        },
+        "exclusions": {
+            "summary": exclusions["summary"],
+            "errors": exclusions["errors"],
+            "red_flags": exclusions["red_flags"],
         },
     }
     text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.json:
         args.json.write_text(text, encoding="utf-8")
     print(text, end="")
-    return 1 if gaps or duplicate_ids or meta_errors or provenance_errors else 0
+    failed = (gaps or duplicate_ids or meta_errors or provenance_errors or summary_errors
+              or exclusions["errors"] or exclusions["red_flags"])
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

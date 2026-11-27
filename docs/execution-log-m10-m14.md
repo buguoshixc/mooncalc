@@ -551,3 +551,23 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 验证：M34 **200/200**；全量 **13,812/13,812**（12,872 match + 849 excel-precision +
   48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance +
   1 surrogate-representation + 1 complex-precision）；门禁 **336/336** native + wasm-gc。
+
+## 2026-11-27 Q0：分母守卫基建
+
+- 新增 `scripts/audit-exclusions.py`：扫描 62 个 skipped 文件（195 条）与 6 个非空转换器
+  EXCLUDED（32 条），分类 Excel 拒录、非稳态、重复 id、替代证据与引擎限制；校验原因、
+  转换器/skipped 一致性及 cases/skipped 重号。重复计数在 skipped 与转换器间按键去重。
+- 扩展 `scripts/audit-corpus.py`：校验 M10 汇总行实际 records 数与截断 cases SHA 前缀，
+  并检查 w1ttest/w1ttest2 的 results/meta 是否登记；排除审计结果纳入总退出码。
+- 守卫自检精确暴露 F1/F2/F3/F6/F7：27 条引擎限制红旗（M34 26、M16 1）、2 条 IFS 缺原因、
+  RAND/RANDBETWEEN 证据与转换器原因问题、M10 三处 SHA/条数问题及 4 个 T.TEST 证据漏登。
+  自检 JSON 留存 `corpus/reports/q0-audit-exclusions.json` 与 `q0-audit-corpus.json`。
+- Q0 按计划豁免零红旗门；`bash scripts/check.sh` **336/336**，带护栏全量 bench
+  **13,812/13,812（100%）**，桶计数与 M34 一致。历史 cases JSON 字节未改。
+
+### 更正记录（2026-11-27，追加不改写历史）
+
+- M34 的排除总数是 **26**，不是 21：20 条 MAP 混合形状、5 条递归、1 条 review-007。
+  上文 M34 的“21 条”是错误汇总；25 条还原后失败、1 条（review-007）引擎本来可通过。
+- 上文“约 1,000 层爆栈”与实机 COUNTX(1000/1024/1025/2000/5000) 均返回原值矛盾；
+  以新探针复验结果为准，Q2 将重测边界并追加最终更正。

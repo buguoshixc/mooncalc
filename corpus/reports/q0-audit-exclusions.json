@@ -1,0 +1,2030 @@
+{
+  "summary": {
+    "skipped_entries": 195,
+    "converter_excluded_entries": 32,
+    "errors": 6,
+    "red_flags": 27,
+    "findings": {
+      "F1": 26,
+      "F3": 1,
+      "F6": 4,
+      "F7": 2
+    },
+    "categories": {
+      "duplicate-id": 2,
+      "engine-limitation": 54,
+      "excel-rejected": 138,
+      "invalid-probe-with-replacement": 19,
+      "missing-reason": 2,
+      "non-stationary": 9,
+      "non-stationary-missing-evidence": 2,
+      "unclassified": 1
+    }
+  },
+  "errors": [
+    {
+      "code": "F7",
+      "kind": "error",
+      "source": "logic.skipped.txt",
+      "item": "logic-ifs-0005",
+      "detail": "missing exclusion reason"
+    },
+    {
+      "code": "F7",
+      "kind": "error",
+      "source": "logic.skipped.txt",
+      "item": "logic-ifs-0015",
+      "detail": "missing exclusion reason"
+    },
+    {
+      "code": "F6",
+      "kind": "error",
+      "source": "w3.skipped.txt",
+      "item": "w3-w3-rand-013",
+      "detail": "non-stationary-missing-evidence: random IF branch sample is not stable; range predicates are covered by other RAND properties"
+    },
+    {
+      "code": "F6",
+      "kind": "error",
+      "source": "randomize_w3.py",
+      "item": "w3-w3-rand-013",
+      "detail": "non-stationary-missing-evidence: random IF branch sample is not stable; range predicates are covered by other RAND properties"
+    },
+    {
+      "code": "F6",
+      "kind": "error",
+      "source": "randomize_w3.py",
+      "item": "w3-w3-randbetween-022",
+      "detail": "unclassified: blank upper endpoint produced an unexplained sample; dedicated boundary probes required"
+    },
+    {
+      "code": "F6",
+      "kind": "error",
+      "source": "randomize_w3.py",
+      "item": "w3-w3-randbetween-022",
+      "detail": "reason differs from w3.skipped.txt"
+    }
+  ],
+  "red_flags": [
+    {
+      "code": "F3",
+      "kind": "red-flag",
+      "source": "m16_array_review.skipped.txt",
+      "item": "m16-review-016",
+      "detail": "CSE host range extends beyond the worksheet grid; outside the Grid address contract"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_lambda_diff.skipped.txt",
+      "item": "m34-075",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_lambda_review.skipped.txt",
+      "item": "m34-review-007",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_lambda_review.skipped.txt",
+      "item": "m34-review-008",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_lambda_review.skipped.txt",
+      "item": "m34-review-009",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_lambda_review.skipped.txt",
+      "item": "m34-review-010",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_lambda_review.skipped.txt",
+      "item": "m34-review-011",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-001",
+      "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-002",
+      "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-003",
+      "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-004",
+      "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-005",
+      "detail": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-008",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-018",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-009",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-019",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-010",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-020",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-011",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-021",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-012",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-022",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-013",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-023",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-030",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-031",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    },
+    {
+      "code": "F1",
+      "kind": "red-flag",
+      "source": "m34_map_shapes.skipped.txt",
+      "item": "m34-map-032",
+      "detail": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
+    }
+  ],
+  "entries": [
+    {
+      "file": "dynamic.skipped.txt",
+      "line": 1,
+      "id": "so013",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "dynamic.skipped.txt",
+      "line": 2,
+      "id": "sb003",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "dynamic.skipped.txt",
+      "line": 3,
+      "id": "un018",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "dynamic.skipped.txt",
+      "line": 4,
+      "id": "ro004",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "dynamic.skipped.txt",
+      "line": 5,
+      "id": "co004",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "getpivotdata.skipped.txt",
+      "line": 1,
+      "id": "gp-016",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "getpivotdata.skipped.txt",
+      "line": 2,
+      "id": "gp-018",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "host-offline.skipped.txt",
+      "line": 1,
+      "id": "ho-image-001",
+      "reason": "environment-dependent #BLOCKED! network image result; stable offline IMAGE keys retained",
+      "category": "non-stationary"
+    },
+    {
+      "file": "host-offline.skipped.txt",
+      "line": 2,
+      "id": "ho-image-002",
+      "reason": "alt-text network image branch conflicts with the frozen W6 sentinel; environment-dependent",
+      "category": "non-stationary"
+    },
+    {
+      "file": "host-offline.skipped.txt",
+      "line": 3,
+      "id": "ho-stock-001",
+      "reason": "environment-dependent #GETTING_DATA online market result; stable offline STOCKHISTORY keys retained",
+      "category": "non-stationary"
+    },
+    {
+      "file": "logic.skipped.txt",
+      "line": 1,
+      "id": "logic-ifs-0005",
+      "reason": "",
+      "category": "missing-reason"
+    },
+    {
+      "file": "logic.skipped.txt",
+      "line": 2,
+      "id": "logic-ifs-0015",
+      "reason": "",
+      "category": "missing-reason"
+    },
+    {
+      "file": "m11.skipped.txt",
+      "line": 1,
+      "id": "r1015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m15_cell_text.skipped.txt",
+      "line": 1,
+      "id": "m15-refb-005",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m16_array_review.skipped.txt",
+      "line": 1,
+      "id": "m16-review-016",
+      "reason": "CSE host range extends beyond the worksheet grid; outside the Grid address contract",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m17_text_review.skipped.txt",
+      "line": 1,
+      "id": "m17-review-013",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m17_text_review.skipped.txt",
+      "line": 2,
+      "id": "m17-review-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m17_text_review.skipped.txt",
+      "line": 3,
+      "id": "m17-review-016",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 1,
+      "id": "m30-135",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 2,
+      "id": "m30-136",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 3,
+      "id": "m30-137",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 4,
+      "id": "m30-138",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 5,
+      "id": "m30-139",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 6,
+      "id": "m30-140",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 7,
+      "id": "m30-141",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 8,
+      "id": "m30-142",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 9,
+      "id": "m30-143",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 10,
+      "id": "m30-144",
+      "reason": "excel-rejected: 无法将值“>1”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 11,
+      "id": "m30-146",
+      "reason": "excel-rejected: 无法将值“>10”转换为类型“System.Double”。错误:“输入字符串的格式不正确。”",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 12,
+      "id": "m30-147",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 13,
+      "id": "m30-148",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 14,
+      "id": "m30-149",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 15,
+      "id": "m30-150",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 16,
+      "id": "m30-151",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 17,
+      "id": "m30-152",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 18,
+      "id": "m30-153",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m30_logic_db.skipped.txt",
+      "line": 19,
+      "id": "m30-154",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m31_stat_diff.skipped.txt",
+      "line": 1,
+      "id": "m31-060",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 1,
+      "id": "m34-004",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 2,
+      "id": "m34-006",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 3,
+      "id": "m34-007",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 4,
+      "id": "m34-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 5,
+      "id": "m34-017",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 6,
+      "id": "m34-018",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 7,
+      "id": "m34-026",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 8,
+      "id": "m34-027",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 9,
+      "id": "m34-028",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 10,
+      "id": "m34-029",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 11,
+      "id": "m34-030",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 12,
+      "id": "m34-039",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 13,
+      "id": "m34-041",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 14,
+      "id": "m34-044",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 15,
+      "id": "m34-045",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 16,
+      "id": "m34-046",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 17,
+      "id": "m34-047",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 18,
+      "id": "m34-062",
+      "reason": "excel-rejected: 你为此函数输入的参数 太少。",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 19,
+      "id": "m34-075",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 20,
+      "id": "m34-100",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 21,
+      "id": "m34-101",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 22,
+      "id": "m34-109",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 23,
+      "id": "m34-110",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 24,
+      "id": "m34-123",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 25,
+      "id": "m34-140",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 26,
+      "id": "m34-141",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_diff.skipped.txt",
+      "line": 27,
+      "id": "m34-157",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_review.skipped.txt",
+      "line": 1,
+      "id": "m34-review-007",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_lambda_review.skipped.txt",
+      "line": 2,
+      "id": "m34-review-008",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_lambda_review.skipped.txt",
+      "line": 3,
+      "id": "m34-review-009",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_lambda_review.skipped.txt",
+      "line": 4,
+      "id": "m34-review-010",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_lambda_review.skipped.txt",
+      "line": 5,
+      "id": "m34-review-011",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_lambda_review.skipped.txt",
+      "line": 6,
+      "id": "m34-review-014",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_lambda_review.skipped.txt",
+      "line": 7,
+      "id": "m34-review-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 1,
+      "id": "m34-map-001",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 2,
+      "id": "m34-map-002",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 3,
+      "id": "m34-map-003",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 4,
+      "id": "m34-map-004",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 5,
+      "id": "m34-map-005",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 6,
+      "id": "m34-map-008",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 7,
+      "id": "m34-map-018",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 8,
+      "id": "m34-map-009",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 9,
+      "id": "m34-map-019",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 10,
+      "id": "m34-map-010",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 11,
+      "id": "m34-map-020",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 12,
+      "id": "m34-map-011",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 13,
+      "id": "m34-map-021",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 14,
+      "id": "m34-map-012",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 15,
+      "id": "m34-map-022",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 16,
+      "id": "m34-map-013",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 17,
+      "id": "m34-map-023",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 18,
+      "id": "m34-map-030",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 19,
+      "id": "m34-map-031",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "m34_map_shapes.skipped.txt",
+      "line": 20,
+      "id": "m34-map-032",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation"
+    },
+    {
+      "file": "product-topup.skipped.txt",
+      "line": 1,
+      "id": "prod-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "refs.skipped.txt",
+      "line": 1,
+      "id": "refs-names-025",
+      "reason": "illegal defined name: A1",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "refs.skipped.txt",
+      "line": 2,
+      "id": "refs-names-026",
+      "reason": "illegal defined name: has space",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "refs.skipped.txt",
+      "line": 3,
+      "id": "refs-names-027",
+      "reason": "duplicate defined name: rate",
+      "category": "duplicate-id"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 1,
+      "id": "w1-areas-013",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 2,
+      "id": "w1-column-009",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 3,
+      "id": "w1-column-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 4,
+      "id": "w1-forecast.ets.seasonality-007",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 5,
+      "id": "w1-formulatext-012",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 6,
+      "id": "w1-rank.avg-014",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 7,
+      "id": "w1-rank.eq-014",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 8,
+      "id": "w1-row-009",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 9,
+      "id": "w1-row-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 10,
+      "id": "w1-t.test-001",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 11,
+      "id": "w1-t.test-002",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 12,
+      "id": "w1-t.test-003",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 13,
+      "id": "w1-t.test-004",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 14,
+      "id": "w1-t.test-005",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 15,
+      "id": "w1-t.test-006",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 16,
+      "id": "w1-t.test-007",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 17,
+      "id": "w1-t.test-008",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 18,
+      "id": "w1-t.test-009",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 19,
+      "id": "w1-t.test-010",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 20,
+      "id": "w1-t.test-011",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 21,
+      "id": "w1-t.test-012",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 22,
+      "id": "w1-t.test-013",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 23,
+      "id": "w1-t.test-014",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 24,
+      "id": "w1-t.test-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 25,
+      "id": "w1-t.test-020",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 26,
+      "id": "w1-t.test-021",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 27,
+      "id": "w1-t.test-022",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 28,
+      "id": "w1-t.test-023",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 29,
+      "id": "w1-t.test-024",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 30,
+      "id": "w1-t.test-025",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 31,
+      "id": "w1-t.test-026",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 32,
+      "id": "w1-t.test-027",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 33,
+      "id": "w1-t.test-028",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 34,
+      "id": "w1-t.test-029",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 35,
+      "id": "w1-t.test-030",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 36,
+      "id": "w1-t.test-031",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 37,
+      "id": "w1-t.test-032",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 38,
+      "id": "w1-t.test-033",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w1.skipped.txt",
+      "line": 39,
+      "id": "w1-t.test-034",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 1,
+      "id": "w2-isformula-010",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 2,
+      "id": "w2-midb-002",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 3,
+      "id": "w2-midb-014",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 4,
+      "id": "w2-midb-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 5,
+      "id": "w2-phonetic-012",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 6,
+      "id": "w2-phonetic-013",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 7,
+      "id": "w2-phonetic-014",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w2.skipped.txt",
+      "line": 8,
+      "id": "w2-phonetic-015",
+      "reason": "rejected duplicate-id topup =PHONETIC(\"hello\"); the answer-bearing w2-phonetic-015 =TYPE(PHONETIC(A1)) remains in w2.json",
+      "category": "duplicate-id"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 1,
+      "id": "w3-erf.precise-006",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 2,
+      "id": "w3-erf.precise-007",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 3,
+      "id": "w3-erf.precise-008",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 4,
+      "id": "w3-erf.precise-009",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 5,
+      "id": "w3-erf.precise-010",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 6,
+      "id": "w3-erf.precise-012",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 7,
+      "id": "w3-erf.precise-013",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 8,
+      "id": "w3-erf.precise-021",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 9,
+      "id": "w3-erf.precise-022",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 10,
+      "id": "w3-erf.precise-023",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 11,
+      "id": "w3-subtotal-033",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 12,
+      "id": "w3-subtotal-039",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 13,
+      "id": "w3-w3-rand-013",
+      "reason": "random IF branch sample is not stable; range predicates are covered by other RAND properties",
+      "category": "non-stationary-missing-evidence"
+    },
+    {
+      "file": "w3.skipped.txt",
+      "line": 14,
+      "id": "w3-w3-randbetween-022",
+      "reason": "original blank-endpoint explanation was a bookkeeping error; re-probed as ADR 0011 integer [2,10] property in w3-random-reclaimed.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w5.skipped.txt",
+      "line": 1,
+      "id": "w5-let-015",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w5.skipped.txt",
+      "line": 2,
+      "id": "w5-let-019",
+      "reason": "excel-rejected: setup item failed [A1=e:#SPILL!; range=System.__ComObject $A$1]: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 1,
+      "id": "w6-call-001",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 2,
+      "id": "w6-call-002",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 3,
+      "id": "w6-call-003",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 4,
+      "id": "w6-cubememberproperty-001",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 5,
+      "id": "w6-cubememberproperty-002",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 6,
+      "id": "w6-cubememberproperty-003",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 7,
+      "id": "w6-image-001",
+      "reason": "environment-dependent transient sentinel excluded under R3",
+      "category": "non-stationary"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 8,
+      "id": "w6-image-002",
+      "reason": "environment-dependent transient sentinel excluded under R3",
+      "category": "non-stationary"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 9,
+      "id": "w6-rank-003",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 10,
+      "id": "w6-rank-004",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 11,
+      "id": "w6-rank-005",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 12,
+      "id": "w6-register.id-001",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 13,
+      "id": "w6-register.id-002",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 14,
+      "id": "w6-register.id-003",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 15,
+      "id": "w6-stockhistory-001",
+      "reason": "environment-dependent transient sentinel excluded under R3",
+      "category": "non-stationary"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 16,
+      "id": "w6-tinv-001",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 17,
+      "id": "w6-tinv-002",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 18,
+      "id": "w6-tinv-003",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 19,
+      "id": "w6-tinv-004",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 20,
+      "id": "w6-tinv-005",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 21,
+      "id": "w6-tinv-006",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 22,
+      "id": "w6-tinv-007",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 23,
+      "id": "w6-tinv-008",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 24,
+      "id": "w6-tinv-009",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 25,
+      "id": "w6-tinv-010",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 26,
+      "id": "w6-tinv-011",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 27,
+      "id": "w6-tinv-012",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 28,
+      "id": "w6-tinv-013",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 29,
+      "id": "w6-tinv-014",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 30,
+      "id": "w6-tinv-015",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 31,
+      "id": "w6-tinv-016",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 32,
+      "id": "w6-tinv-017",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 33,
+      "id": "w6-tinv-018",
+      "reason": "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json",
+      "category": "invalid-probe-with-replacement"
+    },
+    {
+      "file": "w6.skipped.txt",
+      "line": 34,
+      "id": "w6-filterxml-006",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "webservice.skipped.txt",
+      "line": 1,
+      "id": "ws-017",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "webservice.skipped.txt",
+      "line": 2,
+      "id": "ws-018",
+      "reason": "excel-rejected: 异常来自 HRESULT:0x800A03EC",
+      "category": "excel-rejected"
+    },
+    {
+      "file": "host_to_corpus.py",
+      "line": 0,
+      "id": "ho-image-001",
+      "reason": "environment-dependent #BLOCKED! network image result; stable offline IMAGE keys retained",
+      "category": "non-stationary",
+      "converter": true
+    },
+    {
+      "file": "host_to_corpus.py",
+      "line": 0,
+      "id": "ho-image-002",
+      "reason": "alt-text network image branch conflicts with the frozen W6 sentinel; environment-dependent",
+      "category": "non-stationary",
+      "converter": true
+    },
+    {
+      "file": "host_to_corpus.py",
+      "line": 0,
+      "id": "ho-stock-001",
+      "reason": "environment-dependent #GETTING_DATA online market result; stable offline STOCKHISTORY keys retained",
+      "category": "non-stationary",
+      "converter": true
+    },
+    {
+      "file": "m16_to_corpus.py",
+      "line": 0,
+      "id": "m16-review-016",
+      "reason": "CSE host range extends beyond the worksheet grid; outside the Grid address contract",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-075",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-review-007",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-review-008",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-review-009",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-review-010",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-review-011",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-008",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-009",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-010",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-011",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-012",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-013",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-018",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-019",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-020",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-021",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-022",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-023",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-030",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-031",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-032",
+      "reason": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-001",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-002",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-003",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-004",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "m34_to_corpus.py",
+      "line": 0,
+      "id": "m34-map-005",
+      "reason": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence",
+      "category": "engine-limitation",
+      "converter": true
+    },
+    {
+      "file": "randomize_w3.py",
+      "line": 0,
+      "id": "w3-w3-rand-013",
+      "reason": "random IF branch sample is not stable; range predicates are covered by other RAND properties",
+      "category": "non-stationary-missing-evidence",
+      "converter": true
+    },
+    {
+      "file": "randomize_w3.py",
+      "line": 0,
+      "id": "w3-w3-randbetween-022",
+      "reason": "blank upper endpoint produced an unexplained sample; dedicated boundary probes required",
+      "category": "unclassified",
+      "converter": true
+    }
+  ],
+  "converters": {
+    "host_to_corpus.py": {
+      "count": 3,
+      "outputs": [
+        "getpivotdata",
+        "host-offline",
+        "webservice"
+      ],
+      "ids": [
+        "ho-image-001",
+        "ho-image-002",
+        "ho-stock-001"
+      ]
+    },
+    "m16_to_corpus.py": {
+      "count": 1,
+      "outputs": [
+        "m16_array_order",
+        "m16_array_order2",
+        "m16_array_order3",
+        "m16_array_order4",
+        "m16_array_review",
+        "m16_reference"
+      ],
+      "ids": [
+        "m16-review-016"
+      ]
+    },
+    "m34_to_corpus.py": {
+      "count": 26,
+      "outputs": [
+        "m34_lambda_diff",
+        "m34_lambda_review",
+        "m34_map_shapes"
+      ],
+      "ids": [
+        "m34-075",
+        "m34-map-001",
+        "m34-map-002",
+        "m34-map-003",
+        "m34-map-004",
+        "m34-map-005",
+        "m34-map-008",
+        "m34-map-009",
+        "m34-map-010",
+        "m34-map-011",
+        "m34-map-012",
+        "m34-map-013",
+        "m34-map-018",
+        "m34-map-019",
+        "m34-map-020",
+        "m34-map-021",
+        "m34-map-022",
+        "m34-map-023",
+        "m34-map-030",
+        "m34-map-031",
+        "m34-map-032",
+        "m34-review-007",
+        "m34-review-008",
+        "m34-review-009",
+        "m34-review-010",
+        "m34-review-011"
+      ]
+    },
+    "randomize_w3.py": {
+      "count": 2,
+      "outputs": [
+        "w3"
+      ],
+      "ids": [
+        "w3-w3-rand-013",
+        "w3-w3-randbetween-022"
+      ]
+    }
+  },
+  "case_record_counts": {
+    "arrays.json": 261,
+    "date.json": 113,
+    "date1904.json": 35,
+    "dynamic.json": 135,
+    "generic.json": 237,
+    "getpivotdata.json": 16,
+    "host-offline.json": 32,
+    "iter.json": 18,
+    "iter_volatile.json": 20,
+    "locale_zhcn.json": 29,
+    "logic.json": 101,
+    "lookup.json": 135,
+    "m11.json": 81,
+    "m15_cell_text.json": 223,
+    "m15_review.json": 30,
+    "m16_array_order.json": 32,
+    "m16_array_order2.json": 20,
+    "m16_array_order3.json": 10,
+    "m16_array_order4.json": 8,
+    "m16_array_review.json": 15,
+    "m16_reference.json": 48,
+    "m17_text_formats.json": 80,
+    "m17_text_review.json": 17,
+    "m18_locale_names.json": 608,
+    "m19_advanced_formats.json": 50,
+    "m19_review.json": 18,
+    "m19_review2.json": 20,
+    "m19_zeros.json": 6,
+    "m20_ampm.json": 48,
+    "m20_ampm_am.json": 24,
+    "m21_sections.json": 50,
+    "m22_ampm.json": 48,
+    "m22_locale_names.json": 608,
+    "m23_text_diff.json": 240,
+    "m24_text_diff.json": 300,
+    "m25_text_edges.json": 300,
+    "m26_scalar_diff.json": 300,
+    "m27_lookup_date.json": 94,
+    "m28_math_diff.json": 253,
+    "m29_text_diff.json": 122,
+    "m29_text_review.json": 18,
+    "m30_logic_db.json": 135,
+    "m30_review.json": 20,
+    "m31_stat_diff.json": 67,
+    "m32_date_diff.json": 72,
+    "m32_time_limits.json": 18,
+    "m32_time_review.json": 30,
+    "m33_array_diff.json": 63,
+    "m33_array_review.json": 19,
+    "m34_lambda_diff.json": 133,
+    "m34_lambda_review.json": 61,
+    "m34_map_shapes.json": 6,
+    "math.json": 168,
+    "nonbmp_case.json": 21,
+    "numbervalue_clarify.json": 20,
+    "pivot-live.json": 18,
+    "product-topup.json": 17,
+    "refs-reclaimed.json": 5,
+    "refs.json": 98,
+    "sequence.json": 75,
+    "stat.json": 131,
+    "text.json": 266,
+    "tinv.json": 44,
+    "w1.json": 1696,
+    "w2.json": 728,
+    "w3-random-reclaimed.json": 3,
+    "w3.json": 2614,
+    "w4.json": 1261,
+    "w5.json": 438,
+    "w6.json": 766,
+    "webservice.json": 16
+  }
+}
