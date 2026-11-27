@@ -16,7 +16,6 @@ m34-045	excel-rejected: 异常来自 HRESULT:0x800A03EC
 m34-046	excel-rejected: 异常来自 HRESULT:0x800A03EC
 m34-047	excel-rejected: 异常来自 HRESULT:0x800A03EC
 m34-062	excel-rejected: 你为此函数输入的参数 太少。
-m34-075	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
 m34-100	excel-rejected: 异常来自 HRESULT:0x800A03EC
 m34-101	excel-rejected: 异常来自 HRESULT:0x800A03EC
 m34-109	excel-rejected: 异常来自 HRESULT:0x800A03EC

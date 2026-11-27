@@ -2,7 +2,7 @@
 
 **Excel 兼容的电子表格公式引擎，用 MoonBit 编写。**
 
-> 状态（2026-11-26，M34 收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20108，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 13,812/13,812（100%）**，无未归因失败：12,872 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
+> 状态（2026-11-27，Q3 质量收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,265/14,265（100%）**，无未归因失败：13,325 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
 
 ## 这是什么
 
@@ -27,7 +27,7 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
 
-# 全量验证：双目标构建 + 336 项单测 + 零 IO 守卫
+# 全量验证：双目标构建 + 337 项单测 + 零 IO 守卫
 bash scripts/check.sh
 
 # CLI：求值一个含引用链/错误传播/循环引用的网格

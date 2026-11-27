@@ -1,0 +1,13 @@
+q2-count-8100	J1	normal	1	1	=COUNTX(8100)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8200	J1	normal	1	1	=COUNTX(8200)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8300	J1	normal	1	1	=COUNTX(8300)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8400	J1	normal	1	1	=COUNTX(8400)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8500	J1	normal	1	1	=COUNTX(8500)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8600	J1	normal	1	1	=COUNTX(8600)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8700	J1	normal	1	1	=COUNTX(8700)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8800	J1	normal	1	1	=COUNTX(8800)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8900	J1	normal	1	1	=COUNTX(8900)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-acc-5100	J1	normal	1	1	=ACCX(5100,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5200	J1	normal	1	1	=ACCX(5200,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5300	J1	normal	1	1	=ACCX(5300,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5400	J1	normal	1	1	=ACCX(5400,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}

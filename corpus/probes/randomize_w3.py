@@ -31,8 +31,8 @@ RANDBETWEEN = {
     20: (0.0, 10.0, True, True),
 }
 EXCLUDED = {
-    "w3-w3-rand-013": "random IF branch sample is not stable; range predicates are covered by other RAND properties",
-    "w3-w3-randbetween-022": "blank upper endpoint produced an unexplained sample; dedicated boundary probes required",
+    "w3-w3-rand-013": "non-stationary: random IF branch sample is not stable; see w3.results.json and ADR 0011; range predicates are covered by other RAND properties",
+    "w3-w3-randbetween-022": "non-stationary: original blank-endpoint explanation was a bookkeeping error; re-probed as ADR 0011 integer [2,10] property in w3-random-reclaimed.json (w3_random_reclaim.results.json)",
 }
 
 

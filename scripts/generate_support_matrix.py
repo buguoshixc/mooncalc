@@ -51,9 +51,9 @@ NOTES = {
     "SINGLE": "引用先隐式交叉；非引用动态数组取首值",
     "TAKE": "轴值先校验；正常模式拒绝第三参数",
     "DROP": "轴值先校验；正常模式拒绝第三参数",
-    "LAMBDA": "支持 Unicode/单元格形参；直接调用错参 #VALUE!；512 层原生递归保护",
+    "LAMBDA": "显式续体栈；单参数 8190/双参数 5459 层实机护栏；LET 自引用 #NAME?（ADR 0016）",
     "LET": "顺序绑定；省略值为 Omitted；定义名称按工作簿作用域解析",
-    "MAP": "不广播 1×1；后续实参须为引用；混合二维/长列向量探针另存",
+    "MAP": "最大形状结果/最小形状有效区；结果行主序扁平索引，越界取输入末值；区域外 #N/A 短路",
     "REDUCE": "回调结果标量化；省略累加器仍校验 callable",
     "SCAN": "回调结果标量化；空白引用累加器保留引用语义",
     "MAKEARRAY": "维度须为正整数；支持文本数字与布尔，拒绝小数",
@@ -134,7 +134,7 @@ def main():
     assert not gaps, gaps
 
     report = json.loads((ROOT / "corpus/reports/real.json").read_text())
-    assert report["total"] == report["passed"] == 13812
+    assert report["total"] == report["passed"]
     buckets = report["buckets"]
     bucket_text = " + ".join(f"{key} {value}" for key, value in buckets.items())
 
@@ -150,10 +150,11 @@ def main():
     out = [
         "# 函数/语义支持矩阵（498 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-26（M34 LAMBDA 回调族收口）。**目标标准**：桌面 Excel 2024 / 2611 "
-        "（Build 16.0.20625.20108，zh-CN）公式语言与计算语义，承诺完整符合性"
+        "状态截至 2026-11-27（Q3 CSE 边界与排除卫生收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "（Build 16.0.20625.20142，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
-        "[ADR 0010](adr/0010-excel-2611-version-repin.md)）。",
+        "[ADR 0010](adr/0010-excel-2611-version-repin.md)、"
+        "[ADR 0015](adr/0015-excel-20625-20142-repin.md)）。",
         "",
         f"**权威语料**：`corpus/cases/` **{report['total']:,}/{report['passed']:,}（100%）**；"
         f"桶计数：{bucket_text}。报告：`corpus/reports/real.json`。",
@@ -199,7 +200,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **336/336**"
+        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **337/337**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -223,7 +224,10 @@ def main():
         "M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；"
         "M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE；"
         "M34 LAMBDA 差分收口词法作用域、Unicode/单元格形参、MAP 广播、回调标量化、"
-        "MAKEARRAY 整数维度与 512 层原生递归保护。"
+        "MAKEARRAY 整数维度与 512 层原生递归保护；"
+        "Q1 MAP 混合形状按实机通用索引规则收口并收回 20 条失败键；"
+        "Q2 LAMBDA 显式续体栈对齐实机递归边界并收回 6 条键；"
+        "Q3 CSE 工作表边缘与排除卫生收口并收回 m16-review-016。"
         "旧 11 个答案键文件保持字节冻结。",
         "",
     ])

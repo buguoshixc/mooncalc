@@ -10,6 +10,11 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+EXCLUDED = {
+    "w6-stockhistory-001": "non-stationary: environment-dependent #GETTING_DATA online result; w6_clarify.results.json and ADR 0012",
+    "w6-image-001": "non-stationary: environment-dependent #BLOCKED! network image result; w6_clarify.results.json and ADR 0012",
+    "w6-image-002": "non-stationary: environment-dependent IMAGE alt-text branch conflicts with R4 re-probe; host_offline1.results.json and ADR 0012",
+}
 
 
 def ascii_upper(s):
@@ -128,12 +133,8 @@ def main():
         if function_name(pid) == "TINV":
             skipped.append((pid, "invalid historical TINV probe form; valid two-argument alias is collected in tinv.json"))
             continue
-        if pid in {
-            "w6-stockhistory-001": "environment-dependent #GETTING_DATA online result; non-stable/network-dependent",
-            "w6-image-001": "environment-dependent #BLOCKED! network image result; non-stable/host-policy-dependent",
-            "w6-image-002": "environment-dependent IMAGE alt-text branch conflicts with R4 re-probe; non-stable",
-        }:
-            skipped.append((pid, "environment-dependent transient sentinel excluded under R3"))
+        if pid in EXCLUDED:
+            skipped.append((pid, EXCLUDED[pid]))
             continue
         if "value" not in r or r.get("entered") is None:
             skipped.append((pid, "excel-rejected: " + r.get("error", "no value")))

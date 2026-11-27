@@ -1,0 +1,4 @@
+q2-acc-5456	J1	normal	1	1	=ACCX(5456,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5457	J1	normal	1	1	=ACCX(5457,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5458	J1	normal	1	1	=ACCX(5458,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5459	J1	normal	1	1	=ACCX(5459,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}

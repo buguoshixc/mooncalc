@@ -35,6 +35,334 @@ fn make_lambda(ctx : Ctx, args : Array[@syntax.Expr]) -> Value {
   Value::Callable(id)
 }
 
+struct LambdaActive {
+  id : Int32
+  values : Array[Value]
+}
+
+struct LambdaLetState {
+  args : Array[@syntax.Expr]
+  index : Int32
+  scope : Map[String, Value]
+  saved_env : Array[Map[String, Value]]
+}
+
+enum LambdaTask {
+  Eval(@syntax.Expr)
+  ApplyUnary(@syntax.UnOp)
+  ApplyBinary(@syntax.BinOp)
+  InvokeValues(Int32, Bool, Bool)
+  CallValues(String, Int32)
+  IfValues(Array[@syntax.Expr], @syntax.Expr)
+  LetBind(LambdaLetState)
+  LetStore(String, LambdaLetState)
+  EnvRestore(Array[Map[String, Value]])
+  LambdaRestore(Array[Map[String, Value]])
+  LetRestore(Array[Map[String, Value]])
+}
+
+fn pop_lambda_value(values : Array[Value]) -> Value {
+  match values.pop() {
+    Some(value) => value
+    None => Value::Blank
+  }
+}
+
+fn pop_lambda_values(values : Array[Value], count : Int32) -> Array[Value] {
+  let reversed : Array[Value] = []
+  for _ in 0..<count {
+    reversed.push(pop_lambda_value(values))
+  }
+  let ordered : Array[Value] = []
+  for i in 0..<count {
+    ordered.push(reversed[count - 1 - i])
+  }
+  ordered
+}
+
+fn same_lambda_args(a : Array[Value], b : Array[Value]) -> Bool {
+  if a.length() != b.length() {
+    return false
+  }
+  for i in 0..<a.length() {
+    if a[i] != b[i] {
+      return false
+    }
+  }
+  true
+}
+
+fn schedule_lambda(
+  ctx : Ctx,
+  callable : Value,
+  values : Array[Value],
+  allow_omitted : Bool,
+  named : Bool,
+  tasks : Array[LambdaTask],
+  active : Array[LambdaActive],
+  depth : Int32,
+) -> Result[Int32, Value] {
+  let id = match callable {
+    Callable(id) => id
+    _ => return Err(Value::Err(XlError::Value))
+  }
+  let def = match ctx.lambdas.get(id) {
+    Some(def) => def
+    None => return Err(Value::Err(XlError::Value))
+  }
+  if values.length() != def.params.length() {
+    if named || allow_omitted || values.length() == 0 {
+      return Err(Value::Err(XlError::Value))
+    }
+    return Err(Value::Err(XlError::NA))
+  }
+  let base_limit = if def.params.length() >= 2 { 5459 } else { 8190 }
+  if depth >= base_limit - ctx.let_depth {
+    return Err(Value::Err(XlError::Num))
+  }
+  let mut start = active.length() - 16
+  if start < 0 {
+    start = 0
+  }
+  for i in start..<active.length() {
+    if active[i].id == id && same_lambda_args(active[i].values, values) {
+      return Err(Value::Err(XlError::Num))
+    }
+  }
+  let bindings : Map[String, Value] = Map::new()
+  for i in 0..<def.params.length() {
+    bindings[def.params[i]] = if i < values.length() {
+      values[i]
+    } else if allow_omitted {
+      Value::Omitted
+    } else {
+      return Err(Value::Err(XlError::Value))
+    }
+  }
+  let saved_env = ctx.env
+  let next_env = def.captured_env.copy()
+  next_env.push(bindings)
+  ctx.env = next_env
+  active.push({ id, values, })
+  tasks.push(LambdaRestore(saved_env))
+  tasks.push(Eval(def.body))
+  Ok(depth + 1)
+}
+
+fn lambda_builtin_values(ctx : Ctx, name : String, values : Array[Value]) -> Value {
+  let lookup_name = if name.starts_with("_XLFN.") || name.starts_with("_XLWS.") {
+    name.substring(start=6, end=name.length())
+  } else {
+    name
+  }
+  match lookup_fn(lookup_name) {
+    None => eval_name(ctx, name)
+    Some(spec) => {
+      if values.length() < spec.min || values.length() > spec.max {
+        return Value::Err(XlError::Value)
+      }
+      ctx.function_names.push(lookup_name)
+      let saved_reference_only = ctx.reference_only
+      ctx.reference_only = if saved_reference_only {
+        reference_metadata_call(lookup_name) || reference_producing_call(lookup_name)
+      } else {
+        reference_metadata_call(lookup_name)
+      }
+      let thunks : Array[Thunk] = []
+      for value in values {
+        thunks.push(() => value)
+      }
+      let result = (spec.call)(ctx, thunks)
+      ctx.reference_only = saved_reference_only
+      let _ = ctx.function_names.pop()
+      result
+    }
+  }
+}
+
+fn eval_lambda_body(ctx : Ctx, body : @syntax.Expr) -> Value {
+  let tasks : Array[LambdaTask] = [Eval(body)]
+  let values : Array[Value] = []
+  let active : Array[LambdaActive] = []
+  let mut depth = 0
+  while tasks.length() > 0 {
+    let task = tasks.pop().unwrap()
+    match task {
+      Eval(e) =>
+        match e {
+          Lit(_) | Ref(_) | Range(_, _) | Sheet(_, _) | Sheet3D(_, _, _) |
+          WholeCols(_, _) | WholeRows(_, _) | Name(_) | ArrayLit(_) |
+          Intersect(_, _) | Union(_, _) | Implicit(_) | Spill(_) => {
+            values.push(eval_expr(ctx, e))
+          }
+          Unary(op, sub) => {
+            tasks.push(ApplyUnary(op))
+            tasks.push(Eval(sub))
+          }
+          Binary(op, left, right) => {
+            tasks.push(ApplyBinary(op))
+            tasks.push(Eval(right))
+            tasks.push(Eval(left))
+          }
+          Call(name, args) => {
+            let lookup_name = if name.starts_with("_XLFN.") || name.starts_with("_XLWS.") {
+              name.substring(start=6, end=name.length())
+            } else {
+              name
+            }
+            if lookup_name == "LAMBDA" {
+              values.push(make_lambda(ctx, args))
+            } else if lookup_name == "LET" {
+              if args.length() < 3 || args.length() % 2 == 0 {
+                values.push(Value::Err(XlError::Value))
+              } else {
+                let saved_env = ctx.env
+                let scope : Map[String, Value] = Map::new()
+                ctx.env = saved_env.copy()
+                ctx.env.push(scope)
+                ctx.let_depth += 1
+                let state = { args, index: 0, scope, saved_env, }
+                tasks.push(LetRestore(saved_env))
+                tasks.push(LetBind(state))
+              }
+            } else if lookup_name == "IF" {
+              if args.length() < 2 || args.length() > 3 {
+                values.push(Value::Err(XlError::Value))
+              } else {
+                tasks.push(IfValues(args, e))
+                tasks.push(Eval(args[0]))
+              }
+            } else {
+              tasks.push(CallValues(name, args.length()))
+              let mut i = args.length() - 1
+              while i >= 0 {
+                tasks.push(Eval(args[i]))
+                i -= 1
+              }
+            }
+          }
+          Invoke(callee, args) => {
+            tasks.push(InvokeValues(args.length(), true, false))
+            let mut i = args.length() - 1
+            while i >= 0 {
+              tasks.push(Eval(args[i]))
+              i -= 1
+            }
+            tasks.push(Eval(callee))
+          }
+        }
+      ApplyUnary(op) => {
+        let value = pop_lambda_value(values)
+        values.push(apply_unary(ctx, op, to_array_operand(ctx, value)))
+      }
+      ApplyBinary(op) => {
+        let right = pop_lambda_value(values)
+        let left = pop_lambda_value(values)
+        values.push(apply_binary_any(op, left, right, ctx.grid.date1904))
+      }
+      InvokeValues(count, allow_omitted, named) => {
+        let args = pop_lambda_values(values, count)
+        let callable = pop_lambda_value(values)
+        let next_depth = schedule_lambda(
+          ctx, callable, args, allow_omitted, named, tasks, active, depth,
+        )
+        match next_depth {
+          Ok(next) => depth = next
+          Err(error) => values.push(error)
+        }
+      }
+      CallValues(name, count) => {
+        let args = pop_lambda_values(values, count)
+        let lookup_name = if name.starts_with("_XLFN.") || name.starts_with("_XLWS.") {
+          name.substring(start=6, end=name.length())
+        } else {
+          name
+        }
+        match lookup_fn(lookup_name) {
+          None => {
+            let callable = eval_name(ctx, name)
+            match callable {
+              Callable(_) => {
+                let next_depth = schedule_lambda(
+                  ctx, callable, args, false, true, tasks, active, depth,
+                )
+                match next_depth {
+                  Ok(next) => depth = next
+                  Err(error) => values.push(error)
+                }
+              }
+              Err(error) => values.push(Value::Err(error))
+              _ => values.push(Value::Err(XlError::Value))
+            }
+          }
+          Some(_) => values.push(lambda_builtin_values(ctx, name, args))
+        }
+      }
+      IfValues(args, original) => {
+        let cond = pop_lambda_value(values)
+        match cond {
+          Range(range) if range.rows > 1 || range.cols > 1 => {
+            values.push(eval_expr(ctx, original))
+          }
+          _ =>
+            match to_bool(scalarize(cond)) {
+              Err(error) => values.push(Value::Err(error))
+              Ok(true) => tasks.push(Eval(args[1]))
+              Ok(false) =>
+                if args.length() == 3 {
+                  tasks.push(Eval(args[2]))
+                } else {
+                  values.push(Value::Bool(false))
+                }
+            }
+        }
+      }
+      LetBind(state) => {
+        if state.index >= state.args.length() - 1 {
+          tasks.push(Eval(state.args[state.args.length() - 1]))
+        } else {
+          let name = match state.args[state.index] {
+            Name(name) => name
+            _ => {
+              values.push(Value::Err(XlError::Value))
+              continue
+            }
+          }
+          let value_scope = state.scope.copy()
+          let outer_env = ctx.env
+          ctx.env = state.saved_env.copy()
+          ctx.env.push(value_scope)
+          let next_state = { ..state, index: state.index + 2, }
+          if state.args[state.index + 1] is Lit(Blank) {
+            values.push(Value::Omitted)
+            ctx.env = outer_env
+            tasks.push(LetStore(name, next_state))
+          } else {
+            tasks.push(LetStore(name, next_state))
+            tasks.push(EnvRestore(outer_env))
+            tasks.push(Eval(state.args[state.index + 1]))
+          }
+        }
+      }
+      LetStore(name, state) => {
+        state.scope[name] = pop_lambda_value(values)
+        tasks.push(LetBind(state))
+      }
+      EnvRestore(saved_env) => ctx.env = saved_env
+      LambdaRestore(saved_env) => {
+        ctx.env = saved_env
+        depth -= 1
+        let _ = active.pop()
+      }
+      LetRestore(saved_env) => {
+        ctx.env = saved_env
+        ctx.let_depth -= 1
+      }
+    }
+  }
+  pop_lambda_value(values)
+}
+
 ///|
 fn invoke_values(
   ctx : Ctx,
@@ -57,13 +385,9 @@ fn invoke_values(
     }
     return Value::Err(XlError::NA)
   }
-  // Native recursion beyond this guard can exhaust the process stack.
-  if ctx.call_depth >= 512 {
-    return Value::Err(XlError::Num)
-  }
   let bindings : Map[String, Value] = Map::new()
   for i in 0..<def.params.length() {
-    let value = if i >= values.length() {
+    bindings[def.params[i]] = if i >= values.length() {
       if !allow_omitted {
         return Value::Err(XlError::Value)
       }
@@ -71,15 +395,12 @@ fn invoke_values(
     } else {
       values[i]
     }
-    bindings[def.params[i]] = value
   }
   let saved_env = ctx.env
   let next_env = def.captured_env.copy()
   next_env.push(bindings)
   ctx.env = next_env
-  ctx.call_depth += 1
-  let result = eval_expr(ctx, def.body)
-  ctx.call_depth -= 1
+  let result = eval_lambda_body(ctx, def.body)
   ctx.env = saved_env
   result
 }
@@ -129,24 +450,33 @@ fn eval_let(ctx : Ctx, args : Array[@syntax.Expr]) -> Value {
   let scope : Map[String, Value] = Map::new()
   ctx.env = saved_env.copy()
   ctx.env.push(scope)
+  ctx.let_depth += 1
   let mut i = 0
   while i < args.length() - 1 {
     let name = match args[i] {
       Name(name) => name
       _ => {
         ctx.env = saved_env
+        ctx.let_depth -= 1
         return Value::Err(XlError::Value)
       }
     }
-    scope[name] = if args[i + 1] is Lit(Blank) {
+    let value_scope = scope.copy()
+    let outer_env = ctx.env
+    ctx.env = saved_env.copy()
+    ctx.env.push(value_scope)
+    let value = if args[i + 1] is Lit(Blank) {
       Value::Omitted
     } else {
       eval_expr(ctx, args[i + 1])
     }
+    ctx.env = outer_env
+    scope[name] = value
     i += 2
   }
   let result = eval_expr(ctx, args[args.length() - 1])
   ctx.env = saved_env
+  ctx.let_depth -= 1
   result
 }
 
@@ -215,12 +545,20 @@ fn fn_map(ctx : Ctx, args : Array[Thunk]) -> Value {
   let arrays = inputs.map(as_range)
   let mut out_rows = 1
   let mut out_cols = 1
+  let mut shared_rows = arrays[0].rows
+  let mut shared_cols = arrays[0].cols
   for r in arrays {
     if r.rows > out_rows {
       out_rows = r.rows
     }
     if r.cols > out_cols {
       out_cols = r.cols
+    }
+    if r.rows < shared_rows {
+      shared_rows = r.rows
+    }
+    if r.cols < shared_cols {
+      shared_cols = r.cols
     }
   }
   if out_rows <= 0 || out_cols <= 0 || out_rows > sequence_max_cells / out_cols {
@@ -230,15 +568,27 @@ fn fn_map(ctx : Ctx, args : Array[Thunk]) -> Value {
   for row in 0..<out_rows {
     for col in 0..<out_cols {
       let values : Array[Value] = []
+      let mut valid = true
       for r in arrays {
-        if row < r.rows && col < r.cols {
-          values.push(r.cells[row * r.cols + col])
-        } else {
+        if row >= shared_rows || col >= shared_cols || r.cells.length() == 0 {
           values.push(Value::Err(XlError::NA))
+          valid = false
+        } else {
+          let index = row * out_cols + col
+          let cell = if index < r.cells.length() {
+            r.cells[index]
+          } else {
+            r.cells[r.cells.length() - 1]
+          }
+          values.push(cell)
         }
       }
       cells.push(
-        callback_scalar(invoke_values(ctx, callable, values, false, false)),
+        if valid {
+          callback_scalar(invoke_values(ctx, callable, values, false, false))
+        } else {
+          Value::Err(XlError::NA)
+        },
       )
     }
   }

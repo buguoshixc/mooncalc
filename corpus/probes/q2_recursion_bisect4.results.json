@@ -1,0 +1,209 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5451",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5451,
+                      "t":  "number"
+                  },
+        "formula":  "=ACCX(5451,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5451,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5455",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5455,
+                      "t":  "number"
+                  },
+        "formula":  "=ACCX(5455,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5455,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5460",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5460,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5460,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5464",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5464,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5464,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5465",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5465,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5465,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5466",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5466,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5466,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5467",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5467,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5467,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5468",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5468,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5468,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5469",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5469,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5469,0)"
+    }
+]

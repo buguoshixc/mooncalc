@@ -1,0 +1,309 @@
+[
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfc-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(XFC1)",
+        "anchor":  "XFC1",
+        "entered":  "=SUM(XFC1)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfd-single-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(XFD1)",
+        "anchor":  "XFD1",
+        "entered":  "=SUM(XFD1)"
+    },
+    {
+        "mode":  "cse",
+        "id":  "q3-xfd-spill-cse",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUM(XFD1)",
+        "anchor":  "XFD1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfc-sequence-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  1,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  2,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  3,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  4,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  5,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  6,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SEQUENCE(3,2)",
+        "anchor":  "XFC1",
+        "entered":  "=SEQUENCE(3,2)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfc-lastrow-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  2,
+                      "cols":  1,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(XFC1048575)",
+        "anchor":  "XFC1048575",
+        "entered":  "=SUM(XFC1048575)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfc-maxrow-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  1,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(XFC1048576)",
+        "anchor":  "XFC1048576",
+        "entered":  "=SUM(XFC1048576)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfd-max-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(XFD1048576)",
+        "anchor":  "XFD1048576",
+        "entered":  "=SUM(XFD1048576)"
+    },
+    {
+        "mode":  "cse",
+        "id":  "q3-xfd-overflow-cse",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUM(XFD1048576)",
+        "anchor":  "XFD1048576",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "q3-xfd-dynamic-spill",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#SPILL!",
+                      "t":  "error"
+                  },
+        "formula":  "=SEQUENCE(1,2)",
+        "anchor":  "XFD1",
+        "entered":  "=SEQUENCE(1,2)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "q3-xfd-dynamic-single",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(XFD1)",
+        "anchor":  "XFD1",
+        "entered":  "=SUM(XFD1)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfc-range-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "t":  "array",
+                      "rows":  3,
+                      "cols":  2,
+                      "v":  [
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    },
+                                    {
+                                        "v":  0,
+                                        "t":  "number"
+                                    }
+                                ]
+                            ]
+                  },
+        "formula":  "=SUM(XFC1:XFD3)",
+        "anchor":  "XFC1",
+        "entered":  "=SUM(XFC1:XFD3)"
+    },
+    {
+        "mode":  "cse",
+        "hasArray":  true,
+        "id":  "q3-xfd-range-cse",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=SUM(XFC1:XFD1)",
+        "anchor":  "XFD1",
+        "entered":  "=SUM(XFC1:XFD1)"
+    },
+    {
+        "mode":  "cse",
+        "id":  "q3-xfc-overflow-cse",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUM(XFC1)",
+        "anchor":  "XFC1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "cse",
+        "id":  "q3-xfc-row-overflow-cse",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=SUM(XFC1048576)",
+        "anchor":  "XFC1048576",
+        "stage":  "formula",
+        "entered":  null
+    }
+]

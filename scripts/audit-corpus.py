@@ -88,7 +88,7 @@ def main() -> int:
         for name, expected in pattern.findall(PROVENANCE.read_text(encoding="utf-8")):
             recorded[name] = expected
         for name, expected in recorded.items():
-            candidates = [ROOT / name, PROBES / name, CASES / name]
+            candidates = [ROOT / name, ROOT / "corpus" / name, PROBES / name, CASES / name]
             path = next((candidate for candidate in candidates if candidate.exists()), None)
             if path is None:
                 continue

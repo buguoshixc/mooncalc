@@ -1,0 +1,389 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-count-5000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5000,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(5000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(5000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-count-8190",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8190,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTX(8190)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(8190)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-count-8191",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=COUNTX(8191)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=COUNTX(8191)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5000,
+                      "t":  "number"
+                  },
+        "formula":  "=ACCX(5000,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5000,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5459",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5459,
+                      "t":  "number"
+                  },
+        "formula":  "=ACCX(5459,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5459,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ACCX",
+                                          "ref":  "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-acc-5460",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACCX(5460,0)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=ACCX(5460,0)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "EVENX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ODDX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-mutual-5000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=EVENX(5000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EVENX(5000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "EVENX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ODDX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-mutual-8000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=EVENX(8000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EVENX(8000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "EVENX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ODDX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-mutual-8190",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=EVENX(8190)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EVENX(8190)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "EVENX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ODDX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-mutual-8191",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=EVENX(8191)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EVENX(8191)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "EVENX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "ODDX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-mutual-16000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=EVENX(16000)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=EVENX(16000)"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-5000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5000,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,5000,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,5000,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8190",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(x,8190,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8190,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8191",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(x,8191,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8191,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "q2-let-self-5000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5000))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5000))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "LOOP",
+                                          "ref":  "=LAMBDA(n,LOOP(n))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-cycle",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=LOOP(1)",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LOOP(1)"
+    }
+]

@@ -7,9 +7,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
 CASES = ROOT / "corpus/cases"
 EXCLUDED = {
-    "ho-image-001": "environment-dependent #BLOCKED! network image result; stable offline IMAGE keys retained",
-    "ho-image-002": "alt-text network image branch conflicts with the frozen W6 sentinel; environment-dependent",
-    "ho-stock-001": "environment-dependent #GETTING_DATA online market result; stable offline STOCKHISTORY keys retained",
+    "ho-image-001": "non-stationary: environment-dependent #BLOCKED! network image result; host_offline1.results.json and ADR 0012; stable offline IMAGE keys retained",
+    "ho-image-002": "non-stationary: alt-text network image branch conflicts with the frozen W6 sentinel; host_offline1.results.json and ADR 0012",
+    "ho-stock-001": "non-stationary: environment-dependent #GETTING_DATA online market result; host_offline1.results.json and ADR 0012; stable offline STOCKHISTORY keys retained",
 }
 FAMILIES = {
     "call": "CALL", "register": "REGISTER.ID", "cubeprop": "CUBEMEMBERPROPERTY",

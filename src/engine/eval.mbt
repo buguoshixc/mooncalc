@@ -159,6 +159,7 @@ struct Ctx {
   lambdas : Map[Int32, LambdaDef]
   mut env : Array[Map[String, Value]]
   mut call_depth : Int32
+  mut let_depth : Int32
   function_names : Array[String]
   /// Reference-metadata functions must not read or allocate their range cells.
   mut reference_only : Bool
@@ -192,6 +193,7 @@ fn new_ctx(
     lambdas: Map::new(),
     env: [],
     call_depth: 0,
+    let_depth: 0,
     function_names: [],
     reference_only: false,
   }

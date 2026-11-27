@@ -1,0 +1,16 @@
+q2-count-5000	J1	normal	1	1	=COUNTX(5000)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8190	J1	normal	1	1	=COUNTX(8190)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8191	J1	normal	1	1	=COUNTX(8191)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-acc-5000	J1	normal	1	1	=ACCX(5000,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5459	J1	normal	1	1	=ACCX(5459,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5460	J1	normal	1	1	=ACCX(5460,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-mutual-5000	J1	normal	1	1	=EVENX(5000)		{"names":[{"scope":"*","name":"EVENX","ref":"=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"},{"scope":"*","name":"ODDX","ref":"=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"}]}
+q2-mutual-8000	J1	normal	1	1	=EVENX(8000)		{"names":[{"scope":"*","name":"EVENX","ref":"=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"},{"scope":"*","name":"ODDX","ref":"=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"}]}
+q2-mutual-8190	J1	normal	1	1	=EVENX(8190)		{"names":[{"scope":"*","name":"EVENX","ref":"=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"},{"scope":"*","name":"ODDX","ref":"=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"}]}
+q2-mutual-8191	J1	normal	1	1	=EVENX(8191)		{"names":[{"scope":"*","name":"EVENX","ref":"=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"},{"scope":"*","name":"ODDX","ref":"=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"}]}
+q2-mutual-16000	J1	normal	1	1	=EVENX(16000)		{"names":[{"scope":"*","name":"EVENX","ref":"=LAMBDA(n,IF(n=0,1,ODDX(n-1)))"},{"scope":"*","name":"ODDX","ref":"=LAMBDA(n,IF(n=0,0,EVENX(n-1)))"}]}
+q2-let-global-5000	J1	normal	1	1	=LET(x,5000,COUNTX(x))		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-let-global-8190	J1	normal	1	1	=LET(x,8190,COUNTX(x))		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-let-global-8191	J1	normal	1	1	=LET(x,8191,COUNTX(x))		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-let-self-5000	J1	normal	1	1	=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5000))		{}
+q2-cycle	J1	normal	1	1	=LOOP(1)		{"names":[{"scope":"*","name":"LOOP","ref":"=LAMBDA(n,LOOP(n))"}]}

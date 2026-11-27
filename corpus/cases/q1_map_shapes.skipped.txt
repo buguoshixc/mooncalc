@@ -1,0 +1,4 @@
+q1x-d013	excel-rejected: 异常来自 HRESULT:0x800A03EC
+q1x-d014	excel-rejected: 异常来自 HRESULT:0x800A03EC
+q1x-h013	excel-rejected: 不能设置类 Range 的 FormulaArray 属性
+q1x-h014	excel-rejected: 不能设置类 Range 的 FormulaArray 属性

@@ -7,22 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
 CASES = ROOT / "corpus/cases"
-EXCLUDED = {
-    "m34-075": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
-    "m34-review-007": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
-    "m34-review-008": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
-    "m34-review-009": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
-    "m34-review-010": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
-    "m34-review-011": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing",
-    **{
-        f"m34-map-{i:03d}": "Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing"
-        for i in [8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 30, 31, 32]
-    },
-    **{
-        f"m34-map-{i:03d}": "recursion exceeds the engine's 512-call native stack guard; Excel result retained in probe evidence"
-        for i in [1, 2, 3, 4, 5]
-    },
-}
+EXCLUDED = {}
 
 
 def ascii_upper(s):
@@ -141,7 +126,7 @@ def conv_value(v):
     raise ValueError(v)
 
 
-def convert(name):
+def convert(name, tag="m34"):
     records, skipped = [], []
     data = json.loads((PROBES / f"{name}.results.json").read_text(encoding="utf-8-sig"))
     for probe in data:
@@ -176,7 +161,7 @@ def convert(name):
         if opts.get("r1c1"):
             grid["referenceStyle"] = "r1c1"
         value = probe["value"]
-        tags = ["probe", probe["mode"], "m34", "lambda"]
+        tags = ["probe", probe["mode"], tag, "map" if tag == "q1" else "lambda"]
         record = {
             "id": name + "-" + pid,
             "formula": probe["formula"],
@@ -184,7 +169,7 @@ def convert(name):
             "expected": conv_value(value) if value.get("t") != "array" else {"type": "blank", "value": None},
             "tags": tags,
             "source": "excel-desktop",
-            "notes": "real Excel 2611 M34 probe %s" % pid,
+            "notes": "real Excel 2611 %s probe %s" % (tag.upper(), pid),
             "anchor": norm_addr(probe["anchor"]),
         }
         if value.get("t") == "array":

@@ -1,0 +1,4 @@
+q3-xfd-spill-cse	excel-rejected: 异常来自 HRESULT:0x800A03EC
+q3-xfd-overflow-cse	excel-rejected: 异常来自 HRESULT:0x800A03EC
+q3-xfc-overflow-cse	excel-rejected: 异常来自 HRESULT:0x800A03EC
+q3-xfc-row-overflow-cse	excel-rejected: 异常来自 HRESULT:0x800A03EC

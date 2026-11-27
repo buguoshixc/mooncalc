@@ -82,7 +82,7 @@ test "lambda review edge cases" {
   let g = @engine.new_grid()
   assert_eq(
     lambda_ev("=LET(f,LAMBDA(n,IF(n<=1,1,n*f(n-1))),f(5))", g),
-    @value.Value::Num(120.0),
+    @value.Value::Err(@value.XlError::Name),
   )
   let layout = @engine.new_array_layout()
   layout.set_dynamic("D4", "=MAP({1,2},{10,20,30},LAMBDA(a,b,a+b))")
@@ -178,12 +178,43 @@ test "MAP does not broadcast singleton arrays and callbacks return scalars" {
 }
 
 ///|
-test "lambda recursion has a native stack guard" {
+test "MAP mixed shapes use shared bounds and flattened result indices" {
+  let g = @engine.new_grid()
+  let layout = @engine.new_array_layout()
+  layout.set_dynamic("D4", "=MAP({1,2;3,4},{10;20;30},LAMBDA(x,y,y))")
+  layout.set_dynamic("H4", "=MAP({1,2;3,4},{11,12,13;14,15,16},LAMBDA(x,y,x))")
+  layout.set_dynamic("M4", "=MAP(7,{10;20;30},LAMBDA(x,y,x+y))")
+  layout.set_dynamic("Q4", "=MAP({1,#N/A;3,4},{10;20;30},LAMBDA(x,y,IF(ISNUMBER(x),x+y,999)))")
+  let out = @engine.recalc_arrays(g, layout, { now: None, })
+  assert_eq(out.ranges["D4"], (3, 2))
+  assert_eq(out.values["D4"], @value.Value::Num(10.0))
+  assert_eq(out.values["E4"], @value.Value::Err(@value.XlError::NA))
+  assert_eq(out.values["D5"], @value.Value::Num(30.0))
+  assert_eq(out.values["D6"], @value.Value::Err(@value.XlError::NA))
+  assert_eq(out.ranges["H4"], (2, 3))
+  assert_eq(out.values["H4"], @value.Value::Num(1.0))
+  assert_eq(out.values["I4"], @value.Value::Num(2.0))
+  assert_eq(out.values["H5"], @value.Value::Num(4.0))
+  assert_eq(out.values["I5"], @value.Value::Num(4.0))
+  assert_eq(out.values["J4"], @value.Value::Err(@value.XlError::NA))
+  assert_eq(out.values["M4"], @value.Value::Num(17.0))
+  assert_eq(out.values["M5"], @value.Value::Err(@value.XlError::NA))
+  assert_eq(out.values["Q4"], @value.Value::Num(11.0))
+  assert_eq(out.values["R4"], @value.Value::Err(@value.XlError::NA))
+  assert_eq(out.values["Q5"], @value.Value::Num(33.0))
+  assert_eq(out.values["R5"], @value.Value::Err(@value.XlError::NA))
+}
+
+///|
+test "lambda recursion uses an explicit stack at Excel boundaries" {
   let g = @engine.new_grid()
   g.names["COUNTX"] = "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
-  assert_eq(lambda_ev("=COUNTX(100)", g), @value.Value::Num(100.0))
-  assert_eq(
-    lambda_ev("=COUNTX(600)", g),
-    @value.Value::Err(@value.XlError::Num),
-  )
+  g.names["ACCX"] = "=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"
+  g.names["LOOP"] = "=LAMBDA(n,LOOP(n))"
+  assert_eq(lambda_ev("=COUNTX(5000)", g), @value.Value::Num(5000.0))
+  assert_eq(lambda_ev("=COUNTX(8190)", g), @value.Value::Num(8190.0))
+  assert_eq(lambda_ev("=COUNTX(8191)", g), @value.Value::Err(@value.XlError::Num))
+  assert_eq(lambda_ev("=ACCX(5459,0)", g), @value.Value::Num(5459.0))
+  assert_eq(lambda_ev("=ACCX(5460,0)", g), @value.Value::Err(@value.XlError::Num))
+  assert_eq(lambda_ev("=LOOP(1)", g), @value.Value::Err(@value.XlError::Num))
 }

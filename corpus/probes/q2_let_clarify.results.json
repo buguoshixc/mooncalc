@@ -1,0 +1,70 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "q2-let-clarify-1",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "q2-let-clarify-2",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(f,LAMBDA(n,IF(n\u003c=1,1,n*f(n-1))),f(5))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(n,IF(n\u003c=1,1,n*f(n-1))),f(5))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "q2-let-clarify-3",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(g,LAMBDA(n,IF(n=0,0,g(n-1)+1)),g(5))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(g,LAMBDA(n,IF(n=0,0,g(n-1)+1)),g(5))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+
+                    },
+        "id":  "q2-let-clarify-4",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NAME?",
+                      "t":  "error"
+                  },
+        "formula":  "=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5000))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5000))"
+    }
+]

@@ -1,25 +1,25 @@
 {
-  "total": 13812,
-  "passed": 13812,
+  "total": 14265,
+  "passed": 14265,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 13812,
-      "passed": 13812,
+      "total": 14265,
+      "passed": 14265,
       "rate": 1
     }
   },
   "by_tag": {
     "probe": {
-      "total": 12628,
-      "passed": 12628,
+      "total": 13081,
+      "passed": 13081,
       "rate": 1
     },
     "normal": {
-      "total": 11524,
-      "passed": 11524,
+      "total": 11605,
+      "passed": 11605,
       "rate": 1
     },
     "w1": {
@@ -63,13 +63,13 @@
       "rate": 1
     },
     "dynamic": {
-      "total": 820,
-      "passed": 820,
+      "total": 1177,
+      "passed": 1177,
       "rate": 1
     },
     "array": {
-      "total": 913,
-      "passed": 913,
+      "total": 1285,
+      "passed": 1285,
       "rate": 1
     },
     "beta.inv": {
@@ -238,8 +238,8 @@
       "rate": 1
     },
     "cse": {
-      "total": 186,
-      "passed": 186,
+      "total": 201,
+      "passed": 201,
       "rate": 1
     },
     "frequency": {
@@ -1878,8 +1878,8 @@
       "rate": 1
     },
     "lambda": {
-      "total": 220,
-      "passed": 220,
+      "total": 266,
+      "passed": 266,
       "rate": 1
     },
     "let": {
@@ -1893,8 +1893,8 @@
       "rate": 1
     },
     "map": {
-      "total": 19,
-      "passed": 19,
+      "total": 435,
+      "passed": 435,
       "rate": 1
     },
     "reduce": {
@@ -4232,6 +4232,11 @@
       "passed": 21,
       "rate": 1
     },
+    "q1": {
+      "total": 396,
+      "passed": 396,
+      "rate": 1
+    },
     "evaluate": {
       "total": 15,
       "passed": 15,
@@ -4262,14 +4267,34 @@
       "passed": 50,
       "rate": 1
     },
+    "q2": {
+      "total": 20,
+      "passed": 20,
+      "rate": 1
+    },
+    "recursion": {
+      "total": 26,
+      "passed": 26,
+      "rate": 1
+    },
+    "q3": {
+      "total": 10,
+      "passed": 10,
+      "rate": 1
+    },
     "iter_volatile": {
       "total": 20,
       "passed": 20,
       "rate": 1
     },
     "m16": {
-      "total": 133,
-      "passed": 133,
+      "total": 134,
+      "passed": 134,
+      "rate": 1
+    },
+    "reclaimed": {
+      "total": 30,
+      "passed": 30,
       "rate": 1
     },
     "m23": {
@@ -4302,6 +4327,11 @@
       "passed": 120,
       "rate": 1
     },
+    "m34": {
+      "total": 226,
+      "passed": 226,
+      "rate": 1
+    },
     "product": {
       "total": 17,
       "passed": 17,
@@ -4315,11 +4345,6 @@
     "m33": {
       "total": 82,
       "passed": 82,
-      "rate": 1
-    },
-    "m34": {
-      "total": 200,
-      "passed": 200,
       "rate": 1
     },
     "refs-reclaimed": {
@@ -4351,15 +4376,10 @@
       "total": 20,
       "passed": 20,
       "rate": 1
-    },
-    "reclaimed": {
-      "total": 3,
-      "passed": 3,
-      "rate": 1
     }
   },
   "buckets": {
-    "match": 12872,
+    "match": 13325,
     "excel-precision": 849,
     "random-property": 38,
     "financial-solver-tolerance": 48,

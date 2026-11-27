@@ -1,0 +1,15 @@
+w1-t.test-020	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10	{}
+w1-t.test-021	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10	{}
+w1-t.test-022	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B4,3)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8	{}
+w1-t.test-023	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,"2")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10	{}
+w1-t.test-024	F1	normal	1	1	=_xlfn.T.TEST({1,2,3},{4,5,6},2)		{}
+w1-t.test-025	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,0)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10	{}
+w1-t.test-026	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,4)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10	{}
+w1-t.test-027	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,"bad")	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10	{}
+w1-t.test-028	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=blank	{}
+w1-t.test-029	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=t:6	{}
+w1-t.test-030	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=b:1	{}
+w1-t.test-031	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:4;B3=n:6;B4=n:8;B5=n:10;B3=e:#N/A	{}
+w1-t.test-032	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,2)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;B1=n:2;B2=n:2;B3=n:2;B4=n:2;B5=n:2	{}
+w1-t.test-033	F1	normal	1	1	=_xlfn.T.TEST(A1,B1,2)	A1=n:1;B1=n:2	{}
+w1-t.test-034	F1	normal	1	1	=_xlfn.T.TEST(A1:A4,B1:B5,2)	A1=blank;A2=blank;A3=blank;A4=blank;B1=n:1;B2=n:2;B3=n:3;B4=n:4;B5=n:5	{}

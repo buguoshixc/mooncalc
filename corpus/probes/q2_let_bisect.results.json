@@ -1,0 +1,278 @@
+[
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-6000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6000,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,6000,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,6000,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-7000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7000,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,7000,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,7000,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-7500",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7500,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,7500,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,7500,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-7800",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7800,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,7800,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,7800,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8000",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8000,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8000,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8000,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8100",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8100,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8100,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8100,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8150",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8150,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8150,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8150,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8170",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8170,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8170,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8170,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8180",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8180,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8180,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8180,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8185",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8185,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8185,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8185,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8188",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8188,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8188,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8188,COUNTX(x))"
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "COUNTX",
+                                          "ref":  "=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"
+                                      }
+                                  ]
+                    },
+        "id":  "q2-let-global-8189",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  8189,
+                      "t":  "number"
+                  },
+        "formula":  "=LET(x,8189,COUNTX(x))",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=LET(x,8189,COUNTX(x))"
+    }
+]

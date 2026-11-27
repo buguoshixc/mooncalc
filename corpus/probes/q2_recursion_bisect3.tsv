@@ -1,0 +1,11 @@
+q2-count-8190	J1	normal	1	1	=COUNTX(8190)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8191	J1	normal	1	1	=COUNTX(8191)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8192	J1	normal	1	1	=COUNTX(8192)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8193	J1	normal	1	1	=COUNTX(8193)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8194	J1	normal	1	1	=COUNTX(8194)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-count-8195	J1	normal	1	1	=COUNTX(8195)		{"names":[{"scope":"*","name":"COUNTX","ref":"=LAMBDA(n,IF(n=0,0,COUNTX(n-1)+1))"}]}
+q2-acc-5450	J1	normal	1	1	=ACCX(5450,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5470	J1	normal	1	1	=ACCX(5470,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5480	J1	normal	1	1	=ACCX(5480,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5490	J1	normal	1	1	=ACCX(5490,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}
+q2-acc-5499	J1	normal	1	1	=ACCX(5499,0)		{"names":[{"scope":"*","name":"ACCX","ref":"=LAMBDA(n,acc,IF(n=0,acc,ACCX(n-1,acc+1)))"}]}

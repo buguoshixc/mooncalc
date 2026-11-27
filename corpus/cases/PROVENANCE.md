@@ -33,7 +33,7 @@
 | `stat.json` | 131 | `33b268f6924a43ffc9de3656c8c2150e57fe1f595b6165a6219363b0e7ad5465` |
 | `text.json` | 266 | `53cb234ed7670ccf57de134517e91cf7e7f6aea6083abc0d04fab1d0797532ce` |
 | **合计** | **1,169** | — |
-| `logic.skipped.txt` | 2 | `48b571b5e71db4b6ae81952cd9869a0506ef93a9107abef1ef3442c5f41b5e3a` |
+| `logic.skipped.txt` | 2 | `72c6e717925681be9ab3226f70c7ed42f1f54a324f53f5ef51801b3f5e67a324` |
 
 ## 基准结果
 
@@ -126,7 +126,7 @@ Excel 无法为「奇数参数 IFS」产生任何答案值，因此该行为不�
 | 文件 | 条数 | SHA-256 |
 | --- | --- | --- |
 | `refs.json` | 103 | `70E5FBD7178BA6A39AEDB6A3856200E2B74240E302E6988A4D01EA1088CAB196` |
-| `refs.skipped.txt` | 3 | `F1DD7BFCF44D186F949F1DBCE2F840A43B3A28D6A79AF6D05DE4E2209B47437E` |
+| `refs.skipped.txt` | 3 | `44082735afd56d294aedd39fe03e41f9213575229aab436373e8a742731190f4` |
 
 ### 跳过用例（Excel 拒绝录入）
 
@@ -327,12 +327,12 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 
 | 波次 | 函数 | 探针 | 答案键 | 主要 SHA-256 |
 | --- | ---: | ---: | ---: | --- |
-| W1 统计/查找 | 113 | 1,735 | 1,696 | spec `3b09af7f…`；results `ab93facc…`；cases `d5281e5e…` |
+| W1 统计/查找 | 113 | 1,735 | 1,696 | spec `3b09af7f…`；results `ab93facc…`；cases `5dbc10f8…` |
 | W2 文本/逻辑/信息 | 48 | 736 | 728 | spec `73b8b935…`；results `1e689e77…`；cases `4801448d…` |
-| W3 数学/工程 | 119 | 2,628 | 2,614 | spec `9e4a183a…`；results `74c82726…`；cases `c0dae33a…` |
+| W3 数学/工程 | 119 | 2,628 | 2,614 | spec `9e4a183a…`；results `74c82726…`；cases `3c2fc146…` |
 | W4 日期/财务 | 73 | 1,261 | 1,261 | spec `62369c0a…`；results `cedf787f…`；cases `ee2bd17c…` |
 | W5 数组/Lambda | 23 | 440 | 438 | spec `8190c7a6…`；results `0a05e353…`；cases `fa4c3746…` |
-| W6 数据库/兼容 | 63 | 800 | 769 | spec `5ec3d94e…`；results `385bc81c…`；cases `a56c3da7…` |
+| W6 数据库/兼容 | 63 | 800 | 766 | spec `5ec3d94e…`；results `385bc81c…`；cases `8451597b…` |
 
 - W1 规格修正了生成器多余的 CSV 引号；最终 1,735 条含补足探针，39 条拒录。`T.TEST` 在 COM 中需 `_xlfn.T.TEST` 前缀且必须传 4 个参数，15 条有效答案键均保留该前缀。
 - W2 最终 736 条含 PHONETIC/MIDB/ISFORMULA 补足探针，8 条拒录。
@@ -341,6 +341,21 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - W6 含 RANK/ENCODEURL/FILTERXML/HYPERLINK 补足；31 条拒录/排除，其中 TINV 的有效形式 `=TINV` 返回 `#NAME?`，已从目录分母移除。
 - `wave_to_corpus.py` SHA-256 `be11b445…`；`randomize_w3.py` SHA-256 `1be70520…`。
 - 各 results sidecar 保留 Excel 完整文件版本；W3 sidecar 另列分批 SHA-256。
+
+### W1 T.TEST 补足证据（2026-11-24，2026-11-27 补登）
+
+- `w1ttest`/`w1ttest2` 各 15 条，共支撑 W1 的 15 条 `_xlfn.T.TEST` 四参数答案键。
+  两份 TSV 从历史 Windows 工作目录恢复，SHA-256 与 sidecar 的 `spec_sha256` 一致。
+- 指纹：Excel 2611 / Build 20625 / 16.0.20625.20108；runner v5。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `w1ttest.tsv` | `2ca0f9f995faaacc1f040163ad944bf2d949e6737292b4d3aed662bd1881a80e` |
+| `w1ttest.results.json` | `404c628cea4149ac362529a591395efe5e4f6a07365a98ac0786cde71a89a6be` |
+| `w1ttest.results.json.meta.json` | `4ced824100337ecff776ba530d341f50cfc87c667d2e03abcd1573133c53d5b2` |
+| `w1ttest2.tsv` | `95dc76c6672a38f0a32188cf7a61ea277859779c467d3898d2b588199e2dcf45` |
+| `w1ttest2.results.json` | `a359678f8c6edac61cf9e28a4ee75af8bf2d59ea54ea8c2a3fb23239b76b3550` |
+| `w1ttest2.results.json.meta.json` | `eb666ab7395092ca7beee41b1062a65a9e2c9c492c6e4f52921a30fa546d3abb` |
 
 ## 2026-11-25 附录 C 修复会话：证据卫生与宿主侧契约
 
@@ -403,7 +418,7 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `tinv.json` | `85c506c42693ec2571e9b71fa9d4b6873914186c53062df2f6ea1be4e213ddd4` |
 | `product-topup.json` | `c46b791f05bc596566a3f90ab4efb3e868cddd70b1893937f237b296d8e9e930` |
 | `w6.json` | `8451597bffd702dfef45a7de4fb87cc2bef720390bca324f6c3121237090c723` |
-| `w6.skipped.txt` | `35cf06cc62e85f785ad86e01baef8de7eaeb99ccbdbf20131baec2b56763c7ff` |
+| `w6.skipped.txt` | `f0ab2da2f729f49542d33f7f47e5d416a9f2c68a94d9538a50bf6d2af879a525` |
 | `dynamic.json` | `274dde4e04d43249bf1ee4819c772376af3d5509c54af81ea40cd41e4291af18` |
 | `dynamic.skipped.txt` | `314fb7a720c71442964ed1a6ceca99f9c4c38e0ee76b92f452f38fd41daa459a` |
 | `w3-random-reclaimed.json` | `c57ba7fb399245f00c599862bd1206d40c234291394fd19a4abaea09c6ccb52a` |
@@ -505,7 +520,7 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m16_reference.tsv` | `0a4863fdf2102394b8c506f90ebdaf9446bf481e96656c8847d66dfd517c348c` |
 | `m16_reference.results.json` | `8f29e0755a404b9fff4b240a2131d35e81ee7a384dc2d38decde8c904da69a7c` |
 | `m16_reference.results.json.meta.json` | `8b5cf5d204bc888683c4139de43f2f75b7e3dc0addc62069a9d82f9daa78499c` |
-| `m16_to_corpus.py` | `4aeed463abc932c631ac0224f5f794035a3a1eb400dc000f48b94f6bf8ce6f7b` |
+| `m16_to_corpus.py` | `76b8a066358850faa7318fe28daed32c9db182e4a1fcd48e498df6e612458925` |
 | `m16_reference.json` | `5afe611532c3598300ea416196c7e3be968066d21cd1c76999f3ea04fe76a5e3` |
 | `m16_reference.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
@@ -541,7 +556,7 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m16_array_order4.json` | `51eb34950912d5a411445c5117d37ea5d252f632fff52c76595205e606e9b52f` |
 | `m16_array_order4.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `m16_array_review.json` | `bea787ae70d521bfaf902b7c6ca4ac696af76acfe45fba4fefe860ae8dc28a0d` |
-| `m16_array_review.skipped.txt` | `d02855350cc4a75bae8ca0a5f989e5274c494e10754f83417c84b16f5fee16b3` |
+| `m16_array_review.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 
 ### M17 TEXT 格式审计批（2026-11-26）
 
@@ -848,10 +863,104 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `m34_map_shapes.tsv` | `fdd274b7d97ec0d78abe5869688f2e1e227262fbc77fd58102055b7c14df934f` |
 | `m34_map_shapes.results.json` | `0a8da7190465bb0bf63d6f75675072945ce3df90aad1deb1d51f556f297dcede` |
 | `m34_map_shapes.results.json.meta.json` | `81315873728f7849ec3b960e9048c1b7618bd7aec3a13468bc3e22025103a20e` |
-| `m34_to_corpus.py` | `4f6dfb5e7c426ff861421f2b369e30d88ef97505bd77139991a01a71511f2455` |
+| `m34_to_corpus.py` | `7bb467e30390baeb388061d2e5b29ab5f117934c5ba874ae08f5c94f62ee5fbc` |
 | `m34_lambda_diff.json` | `8e32313e877e7d920fd2cab7b859a28c4936eadc8b60f5f460a58c79068ad694` |
-| `m34_lambda_diff.skipped.txt` | `64c5b5d4edeae214a3b376cc2c6fd1076f12a7e3b50ac1a5213b17f3d8fd3946` |
+| `m34_lambda_diff.skipped.txt` | `2663325775f6fb478527fc5cde681b77c3a753f059ffd93a88966e1c311f532a` |
 | `m34_lambda_review.json` | `6be255ea216299a9be04112dd5272c850bcd50f8d8dd832abcee8febc9684f08` |
-| `m34_lambda_review.skipped.txt` | `6730c177d627febfeef7f890ab8f25bd7f5b1a08414efadb1e3cb6f9d878cf3d` |
+| `m34_lambda_review.skipped.txt` | `40aa83e4a49448d0260581d9b9fd18519d015b890dbd6d419baefa2115107f52` |
 | `m34_map_shapes.json` | `d5d5208388a140b019744892ddbdcc3d9694715e45633738caf6394690f0cfb4` |
-| `m34_map_shapes.skipped.txt` | `d3148fefaceb15a70d843ce228b8fa1c159af7e2068e834b5286f00c6df8e7cf` |
+| `m34_map_shapes.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+
+### Q1 MAP 混合形状与递归前置版本重钉（2026-11-27）
+
+- 用户在 Q1 首次探针发现文件版本漂移后裁定继续；新批目标重钉为 Excel 2024 / 2611 /
+  Build 20625 / **16.0.20625.20142**（zh-CN），见 ADR 0015。历史 20108 文件保持原指纹。
+- `q1_map_shapes` 160 条探针中 156 条有效、4 条空数组被 Excel 拒录；整批复跑结果 JSON
+  字节一致。`q1_map_diff` 240 条固定种子探针全部有效，作为规则推导后的留出验证集。
+- MAP 裁定：结果形状取各输入最大行×最大列；有效区域取各输入最小行×最小列；有效格内
+  按结果行主序扁平索引读取各输入，索引超过输入长度时取该输入末值；有效区域外直接
+  返回 `#N/A` 且不调用回调。1×1 不广播；首实参可为标量，后续标量返回 `#VALUE!`。
+- `m34_reclaimed.json` 从原 M34 results 收回 20 条 MAP 失败键；review-007 与 5 条递归键
+  留到 Q2 的 `m34_reclaimed2.json`。所有期望值只从实机 results 复制。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `probes/q1_map_shapes.tsv` | `a50693ec8ab27f009ea900678011f139696da33e96c13ba91529e69db605814b` |
+| `probes/q1_map_shapes.results.json` | `460d0f91edf183df8b5a44a34dc7f2306412053d25bd36de6709a01e09f53cd9` |
+| `probes/q1_map_shapes.results.json.meta.json` | `c65a60ca2ab3900bf76ce1f170eaea17bf53bfc75f254b7c793958bd2036bd16` |
+| `probes/q1_map_shapes_repeat.results.json` | `460d0f91edf183df8b5a44a34dc7f2306412053d25bd36de6709a01e09f53cd9` |
+| `probes/q1_map_shapes_repeat.results.json.meta.json` | `8884fc1c375e25d0a67dfad280be3732360b0b8f9f1a48f0097565af23e8f659` |
+| `probes/q1_map_diff.tsv` | `96e4497f024c5ba21e746dd091d6a06dd5a9791979754d234982d055323aa3db` |
+| `probes/q1_map_diff.results.json` | `951863dc267b04aad511d07098e975740d1973da77e27ec796f9525ac47655ad` |
+| `probes/q1_map_diff.results.json.meta.json` | `b3b79e3ab868cea3024ff13e3a1aa5e4dd01ec8e70ae7a67730139f25bedfb2c` |
+| `probes/gen_q1_map_diff.py` | `5bec6e0352434c047b682655a0d0ce8a36a05d3536529426bc8ed9f63239eb09` |
+| `probes/q1_to_corpus.py` | `178bb7a1456277ff5b385d6365d525caa1a9eae0f1b545e2516330907889899f` |
+| `probes/m34_reclaim_to_corpus.py` | `5b1f6cdac0f341532f0a1928d3290c78dd57547247ef2d6e0870572600c012c1` |
+| `probes/m34_to_corpus.py` | `7bb467e30390baeb388061d2e5b29ab5f117934c5ba874ae08f5c94f62ee5fbc` |
+| `cases/q1_map_shapes.json` | `ff603af0d5aa525ee628bd50624b2925deb8045e359f1a0bca85c6a03721058d` |
+| `cases/q1_map_shapes.skipped.txt` | `cc5f630add36904dc1d7ca951469e4f5ea3915baa0b250658b348e97963400c6` |
+| `cases/q1_map_diff.json` | `a971440fde94d3f1abfba894d5a1c12c4a7d7f5b0db8612611635390a87f7323` |
+| `cases/q1_map_diff.skipped.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `cases/m34_reclaimed.json` | `5a669be3a883282fd07f96537423e3fb86bdce9221f943cd5cc17a3b5c400bd5` |
+
+### Q2 LAMBDA 递归边界与显式栈（2026-11-27）
+
+- 全部探针指纹为 Excel 2611 / Build 20625 / 16.0.20625.20142。计数体与互递归最大
+  8,190 层，累加体最大 5,459 层，再深一层返回 `#NUM!`；LET 包装全局计数上限 8,189。
+  无基例环返回 `#NUM!`；LET 自引用递归返回 `#NAME?`。稳定批三次独立运行结果完全一致。
+- 引擎改为显式续体栈，LAMBDA 调用不消耗原生调用栈；护栏按实机标定的参数数量/LET 深度
+  实施，见 ADR 0016。`m34_reclaimed2.json` 收回 5 条递归键与 review-007。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `probes/q2_recursion.tsv` | `f8f7e03837302eea6e1160f199fb284efd5c559cb4c9f3ff3df35e20d3489fd9` |
+| `probes/q2_recursion.results.json` | `37f46ccb71f52f8289b9bbfa270abf0cad25cc73f6ef3a3952e13f5276e16a98` |
+| `probes/q2_recursion.results.json.meta.json` | `0a0ffa94a948d982c5a0309040cb2c03ac7bf6bbec4506a3888e989c9d7a8291` |
+| `probes/q2_recursion_bisect.tsv` | `11ecc950bdac5a88f01987618d45693e520321b9c1c2be94116d0e65df004397` |
+| `probes/q2_recursion_bisect.results.json` | `1603f2f5644c743960e4d980e7b61e92243790393be009c418ad44e4fd70bdff` |
+| `probes/q2_recursion_bisect.results.json.meta.json` | `b4bb0c96c6ae4035028c94b87e10e19b0e5782d268d3e75a8ca66ad3fa0ea527` |
+| `probes/q2_recursion_bisect2.tsv` | `fa95c2e5ef3c1b85a70c26cd670f785823146cddaf82301047035548df1ba9d2` |
+| `probes/q2_recursion_bisect2.results.json` | `72f9b401b20c6697de6d2fdc70b9a62d4924eff35fd318161940e50b9246407b` |
+| `probes/q2_recursion_bisect2.results.json.meta.json` | `831fef374e4511bcbbb11e8a672e15b8ea850fbc6e1e71ebc7399bc5cb13b2bc` |
+| `probes/q2_recursion_bisect3.tsv` | `c298b8a3d6151e0671dcff0c777cdabd0c07accfff48f711542d5451ac714a58` |
+| `probes/q2_recursion_bisect3.results.json` | `d2e3b03da30c12e52ae1e6d9d779622cdc805adec09ec4d385c5afdd854ead19` |
+| `probes/q2_recursion_bisect3.results.json.meta.json` | `52dc22052bfdb02b158c0c984d2b4588c7d4147fa221791036f5763d148d0053` |
+| `probes/q2_recursion_bisect4.tsv` | `e55529e781ce28955a415a2535fa4305eb526ec775f09502ac3b7c009300eff4` |
+| `probes/q2_recursion_bisect4.results.json` | `299a9d1b94431c699ab0d67656d93c3169a169211ee1f98b39afa8f18d7f907b` |
+| `probes/q2_recursion_bisect4.results.json.meta.json` | `d1d5e743896906e0e86f09eb1d25d75dba18d9b250e56b28d40d1b490fc1b53f` |
+| `probes/q2_recursion_boundary.tsv` | `648b2882227de7c0602096a706d804e5b50d5107ac83a826dfce9a14f59064b6` |
+| `probes/q2_recursion_boundary.results.json` | `fbcce80a8ea16852d7163679933728e6fa98bb420b3ec1ea6bc943c6d2879126` |
+| `probes/q2_recursion_boundary.results.json.meta.json` | `d3d9c017142e0defbf491f87f4b72a0318b1cb2e87c1ee0e9921856131b2ffdf` |
+| `probes/q2_recursion_stable.tsv` | `a15426014c7b745a49f1cd6452c6973e26c561b544a8a4b163d97079c4a24a4e` |
+| `probes/q2_recursion_stable1.results.json` | `d89752afc8f93dd11738d808842588aae4be48e02c457b6c6380576df0f28e25` |
+| `probes/q2_recursion_stable1.results.json.meta.json` | `3eec6908fe30b99910aef49ce31e8742939bb1c66edc0ada3192d907367eb44b` |
+| `probes/q2_recursion_stable2.results.json` | `d89752afc8f93dd11738d808842588aae4be48e02c457b6c6380576df0f28e25` |
+| `probes/q2_recursion_stable2.results.json.meta.json` | `8abcf5de907b0d1a6388bbd44d64889a43eb14fa4c5a04582e50086b258f06ea` |
+| `probes/q2_recursion_stable3.results.json` | `d89752afc8f93dd11738d808842588aae4be48e02c457b6c6380576df0f28e25` |
+| `probes/q2_recursion_stable3.results.json.meta.json` | `f6d2f204eaec6907108dcb9984edd6780d136ff7e80c15c94042d6dbcc1c47e6` |
+| `probes/q2_let_bisect.tsv` | `379c724fdb8604b00c96fbb576b9d48a3e9b545b20139fb2d76fa0e308c467e5` |
+| `probes/q2_let_bisect.results.json` | `8dd253897b3eae8a992457f318e7a6b7d295b84ed7eae442a879aac75c0f67bc` |
+| `probes/q2_let_bisect.results.json.meta.json` | `468c841a145d71b13d3fec544d7b74607184332490d3bc4daf966a9485cac1ee` |
+| `probes/q2_let_clarify.tsv` | `404b3f549f755fe45c8d6022b0d221713666f2ab5394cf4ee04db6f9ef531628` |
+| `probes/q2_let_clarify.results.json` | `e20fc20346d90573856e449958a43bb5f4364260ce06700e69720602bfc3e136` |
+| `probes/q2_let_clarify.results.json.meta.json` | `e53df575f4a4ac19178a2e5f0d0d53704e583d336d6ea8aef4361862ac729a18` |
+| `probes/q2_to_corpus.py` | `12ce838820ebc7e637e35d8d1ae29e1c14857a607768f7d6728a0d4264bbc9dc` |
+| `cases/q2_recursion.json` | `e236a7e7c056985f113643d7e482fc9759bb64963bf6fdda4da87e0d1a9beebc` |
+| `cases/m34_reclaimed2.json` | `01fb2269ff67281b6eb5bafef5f8e4b80023bcaebc402a0282619dd2033fbb5d` |
+
+### Q3 CSE 工作表边界与排除卫生（2026-11-27）
+
+- 14 条 XFC/XFD/最大行探针中 10 条有效、4 条真越界被 Excel 拒录；有效键覆盖
+  XFC1:XFD3、XFD 单格、最大行、动态 spill 越界与 CSE 聚合。`m16-review-016` 收回。
+- 排除守卫零错误零红旗；RAND/RANDBETWEEN、宿主瞬态、W6 瞬态与 IFS 拒录均补证据引用。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `probes/q3_cse_edges.tsv` | `1194a82a7ba0b3108de6b3e506992d6dc511851e4558203da74954b8eb5bc99f` |
+| `probes/q3_cse_edges.results.json` | `1150732c690b82776b43cd46471e79a01b1426cb01f73c4652c0b4dc0313fa6b` |
+| `probes/q3_cse_edges.results.json.meta.json` | `983a5bc0d71e6ce758c89c5408f9e5286c0fc00023baddc5eacee7a887c335cf` |
+| `probes/q3_to_corpus.py` | `895ffddabfce8bcbad0e5703da05897e528497be11064043006d0522347556fb` |
+| `probes/m16_reclaim_to_corpus.py` | `b6b698cde4731aacdac5fe63ea85d5f0ea1e52a24c0f07f9b2c831d5ee84aa4b` |
+| `cases/q3_cse_edges.json` | `d6c5440272ce466266facfb7ea620f0d748acfcb5b7be381d0cca5981a3b914d` |
+| `cases/q3_cse_edges.skipped.txt` | `5fd4e3e926a2ecd0d642d51c131acd2cc26f49292ee059f2f6a9758d283d3db1` |
+| `cases/m16_reclaimed.json` | `9340a71b87b890f08ffe2d2dee3110920e52d984c7c12e3f43a023cf26cf5333` |

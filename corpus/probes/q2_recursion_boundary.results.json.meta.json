@@ -1,0 +1,15 @@
+{
+    "runner":  "run_probes3.ps1 v5.1",
+    "generated_at_utc":  "2026-11-27T09:43:32Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20142",
+    "excel_product_version":  "16.0.20625.20142",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "C:\\mooncalc_work_q1\\q2_recursion_boundary.tsv",
+    "spec_sha256":  "648b2882227de7c0602096a706d804e5b50d5107ac83a826dfce9a14f59064b6",
+    "results_file":  "C:\\mooncalc_work_q1\\q2_recursion_boundary.results.json",
+    "results_sha256":  "fbcce80a8ea16852d7163679933728e6fa98bb420b3ec1ea6bc943c6d2879126",
+    "probes":  4
+}

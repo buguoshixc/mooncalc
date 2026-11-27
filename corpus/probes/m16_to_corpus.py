@@ -7,9 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
 CASES = ROOT / "corpus/cases"
-EXCLUDED = {
-    "m16-review-016": "CSE host range extends beyond the worksheet grid; outside the Grid address contract",
-}
+EXCLUDED = {}
 
 
 def ascii_upper(s):
@@ -128,7 +126,7 @@ def conv_value(v):
     raise ValueError(v)
 
 
-def convert(name):
+def convert(name, tag="m16"):
     records, skipped = [], []
     data = json.loads((PROBES / f"{name}.results.json").read_text(encoding="utf-8-sig"))
     for probe in data:
@@ -155,7 +153,7 @@ def convert(name):
         if opts.get("r1c1"):
             grid["referenceStyle"] = "r1c1"
         value = probe["value"]
-        tags = ["probe", probe["mode"], "m16"]
+        tags = ["probe", probe["mode"], tag]
         record = {
             "id": name + "-" + pid,
             "formula": probe["formula"],
@@ -163,7 +161,7 @@ def convert(name):
             "expected": conv_value(value) if value.get("t") != "array" else {"type": "blank", "value": None},
             "tags": tags,
             "source": "excel-desktop",
-            "notes": "real Excel 2611 M16 probe %s" % pid,
+            "notes": "real Excel 2611 %s probe %s" % (tag.upper(), pid),
             "anchor": norm_addr(probe["anchor"]),
         }
         if value.get("t") == "array":

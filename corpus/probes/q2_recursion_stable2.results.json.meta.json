@@ -1,0 +1,15 @@
+{
+    "runner":  "run_probes3.ps1 v5.1",
+    "generated_at_utc":  "2026-11-27T09:44:02Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20142",
+    "excel_product_version":  "16.0.20625.20142",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "C:\\mooncalc_work_q1\\q2_recursion_stable.tsv",
+    "spec_sha256":  "a15426014c7b745a49f1cd6452c6973e26c561b544a8a4b163d97079c4a24a4e",
+    "results_file":  "C:\\mooncalc_work_q1\\q2_recursion_stable2.results.json",
+    "results_sha256":  "d89752afc8f93dd11738d808842588aae4be48e02c457b6c6380576df0f28e25",
+    "probes":  16
+}

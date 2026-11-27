@@ -1,0 +1,4 @@
+q2-let-clarify-1	J1	normal	1	1	=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5))		{}
+q2-let-clarify-2	J1	normal	1	1	=LET(f,LAMBDA(n,IF(n<=1,1,n*f(n-1))),f(5))		{}
+q2-let-clarify-3	J1	normal	1	1	=LET(g,LAMBDA(n,IF(n=0,0,g(n-1)+1)),g(5))		{}
+q2-let-clarify-4	J1	normal	1	1	=LET(f,LAMBDA(n,IF(n=0,0,f(n-1)+1)),f(5000))		{}

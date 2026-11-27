@@ -97,6 +97,8 @@ def _excluded_assignment(tree: ast.Module):
 
 
 def _converter_outputs(tree: ast.Module, source: str):
+    if source == "wave_to_corpus":
+        return {f"w{i}" for i in range(1, 7)}
     outputs = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, str):

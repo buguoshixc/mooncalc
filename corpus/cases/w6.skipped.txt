@@ -4,15 +4,15 @@ w6-call-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-cubememberproperty-001	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-cubememberproperty-002	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-cubememberproperty-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
-w6-image-001	environment-dependent transient sentinel excluded under R3
-w6-image-002	environment-dependent transient sentinel excluded under R3
+w6-image-001	non-stationary: environment-dependent #BLOCKED! network image result; w6_clarify.results.json and ADR 0012
+w6-image-002	non-stationary: environment-dependent IMAGE alt-text branch conflicts with R4 re-probe; host_offline1.results.json and ADR 0012
 w6-rank-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-rank-004	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-rank-005	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-register.id-001	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-register.id-002	excel-rejected: 异常来自 HRESULT:0x800A03EC
 w6-register.id-003	excel-rejected: 异常来自 HRESULT:0x800A03EC
-w6-stockhistory-001	environment-dependent transient sentinel excluded under R3
+w6-stockhistory-001	non-stationary: environment-dependent #GETTING_DATA online result; w6_clarify.results.json and ADR 0012
 w6-tinv-001	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
 w6-tinv-002	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json
 w6-tinv-003	invalid historical TINV probe form; valid two-argument alias is collected in tinv.json

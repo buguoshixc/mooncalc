@@ -1,7 +1,2 @@
-m34-review-007	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
-m34-review-008	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
-m34-review-009	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
-m34-review-010	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
-m34-review-011	Excel 2611 MAP mixed 2-D/column vectorization uses shape-dependent flattened indexing
 m34-review-014	excel-rejected: 异常来自 HRESULT:0x800A03EC
 m34-review-015	excel-rejected: 异常来自 HRESULT:0x800A03EC

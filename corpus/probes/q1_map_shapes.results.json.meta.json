@@ -1,0 +1,15 @@
+{
+    "runner":  "run_probes3.ps1 v5.1",
+    "generated_at_utc":  "2026-11-27T02:19:32Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20142",
+    "excel_product_version":  "16.0.20625.20142",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "C:\\mooncalc_work_q1\\q1_map_shapes.tsv",
+    "spec_sha256":  "a50693ec8ab27f009ea900678011f139696da33e96c13ba91529e69db605814b",
+    "results_file":  "C:\\mooncalc_work_q1\\q1_map_shapes.results.json",
+    "results_sha256":  "460d0f91edf183df8b5a44a34dc7f2306412053d25bd36de6709a01e09f53cd9",
+    "probes":  160
+}

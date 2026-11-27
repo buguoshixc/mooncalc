@@ -1,0 +1,15 @@
+{
+    "runner":  "run_probes3.ps1 v5.1",
+    "generated_at_utc":  "2026-11-27T09:42:33Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20142",
+    "excel_product_version":  "16.0.20625.20142",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "C:\\mooncalc_work_q1\\q2_recursion_bisect2.tsv",
+    "spec_sha256":  "fa95c2e5ef3c1b85a70c26cd670f785823146cddaf82301047035548df1ba9d2",
+    "results_file":  "C:\\mooncalc_work_q1\\q2_recursion_bisect2.results.json",
+    "results_sha256":  "72f9b401b20c6697de6d2fdc70b9a62d4924eff35fd318161940e50b9246407b",
+    "probes":  13
+}
