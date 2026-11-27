@@ -8,6 +8,7 @@ moon check --target wasm-gc
 moon build --target wasm-gc
 moon build --target native
 moon test
+python3 scripts/audit-guard-selftest.py
 
 paths=()
 for p in src web facade.mbt; do

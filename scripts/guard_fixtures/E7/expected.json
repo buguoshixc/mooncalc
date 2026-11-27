@@ -1,0 +1,1 @@
+{"id":"E7","script":"audit-corpus.py","code":"M10 summary spec SHA prefix","detail":"汇总行 spec/results/converter 前缀伪造时必须报错"}

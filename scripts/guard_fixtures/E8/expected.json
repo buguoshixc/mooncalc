@@ -1,0 +1,1 @@
+{"id":"E8","script":"audit-corpus.py","code":"sidecar missing","detail":"删除 results sidecar 及登记时必须报错"}

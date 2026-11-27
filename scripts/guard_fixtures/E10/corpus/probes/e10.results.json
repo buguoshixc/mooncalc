@@ -1,0 +1,1 @@
+[{"id":"e10-missing","anchor":"A1","mode":"normal","formula":"=SUM(A1:A2)","setup":"A1=1|A2=2","entered":"=SUM(A1:A2)","value":{"t":"number","v":3}}]

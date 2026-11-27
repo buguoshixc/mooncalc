@@ -1,0 +1,2 @@
+id	formula	grid	now	tags
+w1-ok	=SUM(A1:A2)	A1=1|A2=2		sum

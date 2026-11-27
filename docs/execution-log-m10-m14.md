@@ -658,3 +658,19 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 | F6 排除证据/账目混排 | `54292e2`、`8a75c01` |
 | F7 IFS skipped 无原因 | `54292e2` |
 | F8 检查点过程 | `9f184b0`→`54292e2`→`5190128`→`5d19dec`→`8a75c01`→Q5 收口提交 |
+
+## 2026-11-27 S0：守卫真化与作弊回归夹具
+
+- 更正上文 634–636 行的“第三轮守卫 GREEN”：该结论只覆盖当时的 9 项合成检查，
+  独立评审实测 10 类系统绕过均可漏报，不能作为守卫有效性的证据。
+- 新增 `scripts/guard_fixtures/E1–E10` 最小仓库镜像与 `expected.json`，覆盖伪拒录、
+  不存在证据、裸 continue、正向白名单、改名排除字典、截断 SHA、汇总前缀伪造、
+  删除 sidecar、ADR 0015 后旧指纹、探针静默漏收。
+- 新增 `scripts/audit-guard-selftest.py`：每个夹具运行两个审计，对应检测必须非零并报出
+  预期 finding；干净镜像必须全绿。结果 **10/10 caught，baseline clean**。
+- `audit-exclusions.py` 接入实机 entered/value、spec 行、非稳态引用内容、转换器记录循环
+  丢弃路径和 PROVENANCE 登记 results 的全量销账；`audit-corpus.py` 改为扫描关联路径的
+  完整/截断 SHA、校验 spec/results/converter 汇总前缀、逆向 sidecar/登记覆盖，并按
+  ADR 0015 日期钉死全部新批指纹。
+- S0 豁免真实审计零红旗门；待修项预跑对应 S1 的 SHA/逆向登记与 S3 的探针销账/转换器
+  丢弃路径。双目标基线各 342/342，带护栏 bench 14,267/14,267。

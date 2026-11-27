@@ -1,0 +1,1 @@
+probe-ok	excel-rejected: 异常来自 HRESULT:0x800A03EC

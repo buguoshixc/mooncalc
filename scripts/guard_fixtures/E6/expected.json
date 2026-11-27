@@ -1,0 +1,1 @@
+{"id":"E6","script":"audit-corpus.py","code":"SHA mismatch","detail":"散文行截断 SHA 与文件不符时必须报错"}
