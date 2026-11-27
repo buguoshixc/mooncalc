@@ -996,3 +996,20 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 | `probes/wave_to_corpus.py` | `0f542b87e34b431d9e3231fca7402562ba7538d67b63b3344c17c2c2b0dcbf63` |
 | `cases/w6_reclaimed.json` | `9cac9f2c33d9ebdb171e0a54efde1695945e2e5712ac1debd0569219dd345d70` |
 | `cases/w6.skipped.txt` | `035c447630777170d3ffd61aceb593929f1284fc1b0ca3e360641a3234df3aa5` |
+
+### S1 机器可读补充登记与三处过期 SHA（2026-11-27）
+
+- 当前字节登记与历史 `superseded` 记录统一收在 `corpus/PROVENANCE-REGISTRY.json`；
+  audit-corpus 同时校验 Markdown 与注册表，禁止 last-row-wins 静默覆盖。
+- `corpus/probes/randomize_w3.py`：`1be70520…`（c661362）→ 当前
+  `8406a439d540c02dbe9684e3c89f02ae004aa7b5d56b9842be0401e97b1e8254`；
+  变更来源 `54292e2`，旧值保留为 superseded。
+- `corpus/probes/dynamic_to_corpus.py`：`811bef40…`（4aa6e9f）→ 当前
+  `f672618c87706fc332ad42a7f4622f57944ff01932601c29fd21d52cbaf45622`；
+  EXCLUDED 清空来源 `658176c`，旧值保留为 superseded。
+- `corpus/excel/generate_corpus.bas`：M7 的 314 行形态（463df79，`dc4eae00…`）与 M8 的 834 行形态
+  （acf0837，`f45fc1eb…`）均保留为 superseded；当前 857 行形态来自 `d26138f`，SHA-256
+  `7f88173ef3fd88164ac5fa38cdde613e4fedbb89482b6aadb7230a2c62d797cd`。
+- M9/M9.1 的 4 份 results 原先早于 sidecar 机制；新增 sidecar 明确标
+  `historical_reconstructed=true`，只从同时代 PROVENANCE 记录复原版本/runner/spec/results
+  指纹，不声称是运行器当时写出的文件，不改任何答案值。

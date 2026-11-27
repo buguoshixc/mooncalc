@@ -20,9 +20,11 @@ analyze_exclusions = _audit_exclusions.analyze
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH_RE = re.compile(
-    r"(?:[\w.-]+/)*[\w][\w.-]*\.(?:py|json|jsonl|md|tsv|bas|ps1|xlsm|txt|mbt|csv)"
+    r"(?<![\w.-])(?:[\w.-]+/)*[\w][\w.-]*\.(?:py|json|jsonl|md|tsv|bas|ps1|xlsm|txt|mbt|csv)"
 )
-SHA_RE = re.compile(r"`?\b([0-9a-fA-F]{8,64})(?:…|\.\.\.)?`?")
+SHA_RE = re.compile(
+    r"(?<![0-9A-Za-z])(?=[0-9a-fA-F]*[a-fA-F])([0-9a-fA-F]{8,64})(?![0-9A-Za-z])"
+)
 SUPERSEDED_RE = re.compile(
     r"<!--\s*provenance-superseded\s+(\{.*?\})\s*-->", re.DOTALL
 )
@@ -76,6 +78,15 @@ def _provenance_hashes(root: Path, provenance: Path):
             if "superseded" in line.lower() or any((name, expected) == entry for entry in superseded):
                 continue
             registrations.append((line_number, name, expected))
+    registry_path = root / "corpus/PROVENANCE-REGISTRY.json"
+    if registry_path.exists():
+        registry = json.loads(registry_path.read_text(encoding="utf-8-sig"))
+        for name, expected in registry.get("current", {}).items():
+            registrations.append((0, name, expected.lower()))
+        for record in registry.get("superseded", []):
+            if isinstance(record.get("path"), str) and isinstance(record.get("sha256"), str):
+                superseded.add((record["path"], record["sha256"].lower()))
+        registrations = [entry for entry in registrations if (entry[1], entry[2]) not in superseded]
     return registrations, superseded
 
 
@@ -164,12 +175,16 @@ def main() -> int:
     for meta_path in sorted(probes.glob("*.meta.json")):
         meta_count += 1
         meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
-        generated_at = str(meta.get("generated_at_utc", ""))
+        generated_at = str(meta.get("generated_at_utc", meta.get("generated_date", "")))
+        historical = meta.get("historical_reconstructed") is True and generated_at <= "2026-11-21"
+        legacy_sequence = meta_path.name == "sequence.results.json.meta.json" and str(meta.get("excel_build")) == "20527"
         if str(meta.get("excel_build")) != "20625":
-            if not (meta_path.name == "sequence.results.json.meta.json" and str(meta.get("excel_build")) == "20527"):
+            if not (str(meta.get("excel_build")) == "20527" and (historical or legacy_sequence)):
                 meta_errors.append(f"{meta_path.name}: build {meta.get('excel_build')}")
         elif str(meta.get("excel_file_version")) not in {"16.0.20625.20108", "16.0.20625.20142"}:
             meta_errors.append(f"{meta_path.name}: unsupported file version {meta.get('excel_file_version')}")
+        if historical and str(meta.get("excel_file_version")) != "16.0.20527.20196":
+            meta_errors.append(f"{meta_path.name}: reconstructed M9 fingerprint must be 16.0.20527.20196")
         if generated_at >= "2026-11-27" and str(meta.get("excel_file_version")) != "16.0.20625.20142":
             meta_errors.append(f"{meta_path.name}: post-ADR-0015 file version must be 16.0.20625.20142")
         result_name = meta_path.name.removesuffix(".meta.json")

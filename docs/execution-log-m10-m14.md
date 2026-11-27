@@ -674,3 +674,14 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
   ADR 0015 日期钉死全部新批指纹。
 - S0 豁免真实审计零红旗门；待修项预跑对应 S1 的 SHA/逆向登记与 S3 的探针销账/转换器
   丢弃路径。双目标基线各 342/342，带护栏 bench 14,267/14,267。
+
+## 2026-11-27 S1：证据账目与逆向覆盖
+
+- 三处过期 SHA 已定位到变更 commit：`randomize_w3.py`（54292e2）、
+  `dynamic_to_corpus.py`（658176c）、`generate_corpus.bas`（当前 857 行形态来自 d26138f）。
+  当前值登记，旧值在 `corpus/PROVENANCE-REGISTRY.json` 以机器可读 `superseded` 保留。
+- 生成器 314 行 M7 与 834 行 M8 历史形态分别对应 463df79/acf0837；未回退任何文件内容。
+- 新增 M9/M9.1 四份事后复原 sidecar，明确 `historical_reconstructed=true` 与同时代证据；
+  不冒充运行器当时输出，不改 answers。audit-corpus 的 meta 校验接受这一窄历史形态。
+- 补齐所有 results/meta 的逆向登记；扩展后 provenance 校验 **467 SHA / 109 meta / 6 汇总行零错误**，
+  18 个历史 SHA 显式 superseded。S3 的探针销账与转换器发现仍在后续阶段收口。
