@@ -4,10 +4,10 @@
 
 ## 当前汇总（2026-11-27）
 
-- 诚实分母 **14,339/14,339（100%）**，80 个 JSON 文件；Q1–Q3 与复审补正新增 455 条
-  （396 MAP、20 递归、10 CSE、27 条 M34/M16 收回、2 条 W6 收回），S2 再新增 72 条递归护栏键。
-  所有历史 cases JSON 字节保持冻结。
-- 当前桶：match 13,399、excel-precision 849、financial-solver-tolerance 48、
+- 诚实分母 **14,405/14,405（100%）**，81 个 JSON 文件；Q1–Q3 与复审补正新增 455 条
+  （396 MAP、20 递归、10 CSE、27 条 M34/M16 收回、2 条 W6 收回），S2 再新增 72 条递归护栏键，
+  S3 收回 66 条 Q2 漏收键。所有历史 cases JSON 字节保持冻结。
+- 当前桶：match 13,465、excel-precision 849、financial-solver-tolerance 48、
   random-property 38、clock-tolerance 3、surrogate-representation 1、complex-precision 1。
 - 目标环境：历史 2610；M10–M34 为 2611 / 16.0.20625.20108；Q1 起为 2611 /
   16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–Q5 节。
@@ -1023,3 +1023,17 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - 指纹：Excel 2024 / 2611 / Build 20625 / 16.0.20625.20142（zh-CN），runner v5.1。
 - spec/results/meta/converter/cases/skipped 当前 SHA 均登记在
   `corpus/PROVENANCE-REGISTRY.json`；72 条答案键只从 results 复制，无排除项。
+
+### S3 Q2 漏收收回与全仓探针销账（2026-11-27）
+
+- `q2_recursion_stable1` 入键；`stable2`/`stable3` 是稳定性复跑，不重复计入分母。
+  `s3_q2_reclaimed.json` 从全部 Q2 批次收回尚未入键的唯一 id **66 条**，旧
+  `q2_recursion.json` 字节不动。
+- 历史澄清/研究批 `w3_clarify` 71、`f1_finance_clarify` 36、`f1_bond_components` 28、
+  `catalog` 23、`host_evaluate` 15、`f1_solver_clarify` 13、`w6_clarify` 7、
+  `transpose_normal` 5，以及旧 `probes`/`probes2` 各 9 条，共 **216 条** entered≠None
+  探针写入 `corpus/dispositions/probe-dispositions.json`，逐条说明仅为语义澄清且对应
+  权威键已在具名批次；不把“从未转换”当处置。
+- `arrays.skipped.txt` 补登 s12/s21 的 ROWS(D4#) 覆盖去向与三条历史方法学排除；
+  转换器丢弃路径改为显式 skipped/disposition，随机性质违例改为响亮失败。
+- S3 转换器、处置账、新 cases/skipped 与修改后的转换器 SHA 均登记在机器可读注册表。

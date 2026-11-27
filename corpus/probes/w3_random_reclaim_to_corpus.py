@@ -19,8 +19,7 @@ def main():
             continue
         value = probe["value"]
         if value.get("t") != "number" or not (2 <= value.get("v") <= 10) or value["v"] != int(value["v"]):
-            skipped.append((pid, "sample violated the probed integer [2,10] property"))
-            continue
+            raise ValueError(f"stable RANDBETWEEN sample violated the probed integer [2,10] property: {pid}")
         records.append({
             "id": "w3-reclaimed-" + pid,
             "formula": probe["formula"],

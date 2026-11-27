@@ -1,0 +1,5 @@
+p014	documented-divergence: Excel treats SUM ( as #NAME?; documented in PROVENANCE.md
+p015	documented-divergence: Excel treats SUM  ( as #NAME?; documented in PROVENANCE.md
+p126	non-stationary: dynamic INDEX overwrites its anchor; PROVENANCE.md
+s12	covered-elsewhere: ROWS(D4#) is covered by dynamic.json ro002/ro014; PROVENANCE.md
+s21	covered-elsewhere: ROWS(D4#) is covered by dynamic.json ro002/ro014; PROVENANCE.md

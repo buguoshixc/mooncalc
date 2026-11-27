@@ -122,12 +122,12 @@ fn main {
 |---|---|---|
 | 单元/快照测试 | 343/343（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数/引用完整性/1904/财务边界） |
 | 过渡语料 bench | 34/34（100%） | source: manual，**非权威**，仅证明流程 |
-| 用例规格 | 旧 1,277 条 + M9 238 + spill 25 + SEQUENCE 75 + M12 140 + M11 82 + M10–M34 各新批 + Q1–Q3/S2 与复审补正新批 | 权威答案键 14,339 条；拒录/排除逐条保留在对应 `*.skipped.txt`、disposition 与 PROVENANCE |
-| **真实 Excel 语料** | **14,339/14,339（100%）** | 13,399 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision，0 条未归因失败，见 `corpus/reports/real.json` |
+| 用例规格 | 旧 1,277 条 + M9 238 + spill 25 + SEQUENCE 75 + M12 140 + M11 82 + M10–M34 各新批 + Q1–Q3/S2 与复审补正新批 | 权威答案键 14,405 条；拒录/排除逐条保留在对应 `*.skipped.txt`、disposition 与 PROVENANCE |
+| **真实 Excel 语料** | **14,405/14,405（100%）** | 13,465 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision，0 条未归因失败，见 `corpus/reports/real.json` |
 
 比较策略：默认精确相等；**15 位有效数字表征差**（相对差 ≤1e-14）单列 `excel-precision` 桶并通过；`clock` 用例按**绝对天数**容差（默认 1e-6 天）单列 `clock-tolerance` 桶；**孤代理对表征差**单列 `surrogate-representation` 桶；**随机函数性质**单列 `random-property` 桶（ADR 0011）；**迭代财务函数**仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 使用绝对差 ≤1e-8 的 `financial-solver-tolerance` 桶（ADR 0014）；**复数函数**仅 `IM*` 文本的实部/虚部绝对差均 ≤1e-12 时使用 `complex-precision` 桶（ADR 0013），容差外仍失败。相对差 <1e-9 仍单列 `numeric-tolerance` 桶计失败并归因。权威报告：`corpus/reports/real.json`。
 
-这把尺子不只量 MoonCalc：schema、14,339 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，新批尚未纳入该适配器（不把旧分母数字冒充新分母）。
+这把尺子不只量 MoonCalc：schema、14,405 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，新批尚未纳入该适配器（不把旧分母数字冒充新分母）。
 
 ## 设计要点
 
@@ -228,7 +228,7 @@ WEBSERVICE/GETPIVOTDATA 为宿主注入实现。逐函数状态与用例数：[d
 
 ## 语料生成（用户侧动作）
 
-权威语料已由桌面 Excel 生成并放入 `corpus/cases/`（**14,339 条**，含 M10–M34 各批、Q1–Q3、S2 与复审补正新批与回收键）。历史规格批用 [corpus/excel/generate_corpus.bas](corpus/excel/generate_corpus.bas)，新批可用参数化入口 `GenerateCorpusBatch` 与 [corpus/excel/run_batch.ps1](corpus/excel/run_batch.ps1)；M10–M34 与 Q1–Q3 探针用 [corpus/probes/run_probes3.ps1](corpus/probes/run_probes3.ps1) v5.1。拒录/排除项见对应 `*.skipped.txt` 与 `corpus/excluded/`；来源、版本与 SHA-256 见 [corpus/cases/PROVENANCE.md](corpus/cases/PROVENANCE.md)。重新生成后：
+权威语料已由桌面 Excel 生成并放入 `corpus/cases/`（**14,405 条**，含 M10–M34 各批、Q1–Q3、S2 与复审补正新批与回收键）。历史规格批用 [corpus/excel/generate_corpus.bas](corpus/excel/generate_corpus.bas)，新批可用参数化入口 `GenerateCorpusBatch` 与 [corpus/excel/run_batch.ps1](corpus/excel/run_batch.ps1)；M10–M34 与 Q1–Q3 探针用 [corpus/probes/run_probes3.ps1](corpus/probes/run_probes3.ps1) v5.1。拒录/排除项见对应 `*.skipped.txt` 与 `corpus/excluded/`；来源、版本与 SHA-256 见 [corpus/cases/PROVENANCE.md](corpus/cases/PROVENANCE.md)。重新生成后：
 
 ```bash
 exe=$(find _build/native/debug/build -path "*/cmd/main/main.exe" | head -1)

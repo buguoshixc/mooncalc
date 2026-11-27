@@ -101,6 +101,9 @@ def _converter_outputs(tree: ast.Module, source: str):
     outputs = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            match = re.fullmatch(r"(?:corpus/)?cases/([\w.-]+)\.json", node.value)
+            if match:
+                outputs.add(match.group(1))
             if node.value.endswith(".skipped.txt"):
                 stem = node.value.removesuffix(".skipped.txt").rsplit("/", 1)[-1]
                 if stem:
@@ -137,6 +140,12 @@ def classify(reason: str):
         return "non-stationary-missing-evidence", False
     if "duplicate" in lowered or "重号" in reason or "重复" in reason:
         return "duplicate-id", False
+    if any(marker in lowered for marker in ("documented-divergence", "documented-gap")):
+        return "documented-divergence", False
+    if "covered-elsewhere" in lowered:
+        return "covered-elsewhere", False
+    if "clarification" in lowered:
+        return "clarification", False
     return "unclassified", False
 
 
@@ -155,6 +164,9 @@ def _guarded_discard(node: ast.AST, parents: dict[ast.AST, ast.AST]):
         current = parents[current]
         if isinstance(current, ast.If):
             tests.append(ast.unparse(current.test))
+            if any("skipped.append" in ast.unparse(statement) or "dispositions.append" in ast.unparse(statement)
+                   for statement in current.body):
+                return True
         if isinstance(current, (ast.For, ast.While, ast.AsyncFor, ast.FunctionDef, ast.AsyncFunctionDef)):
             break
     return any("entered" in test or "EXCLUDED" in test for test in tests)
@@ -243,6 +255,14 @@ def _evidence_valid(root: Path, reason: str, item: str):
         text = path.read_text(encoding="utf-8-sig", errors="replace")
         if item in text:
             return True
+        if path.name.endswith(".results.json"):
+            try:
+                records = _result_records(json.loads(text))
+            except json.JSONDecodeError:
+                records = []
+            if any(item == str(record.get("id", "")) or item.endswith("-" + str(record.get("id", "")))
+                   for record in records):
+                return True
         if path.name.lower().startswith("adr "):
             continue
         if path.parent.name == "adr":
@@ -299,9 +319,9 @@ def _load_spec_ids(root: Path):
     return result
 
 
-def _load_dispositions(cases: Path):
+def _load_dispositions(root: Path):
     records = []
-    for path in sorted(cases.glob("*.disposition.json")):
+    for path in sorted((root / "corpus/dispositions").glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         records.extend((path.name, record) for record in data.get("records", []))
     return records
@@ -363,6 +383,12 @@ def analyze(root: Path | None = None):
             else:
                 errors.append(_finding("F7", "error", source, item,
                                        "duplicate-id has no corresponding case record"))
+        elif category in {"documented-divergence", "covered-elsewhere", "clarification"}:
+            if _evidence_valid(root, reason, item):
+                valid_accounted.add(item)
+            else:
+                errors.append(_finding("F7", "error", source, item,
+                                       f"{category} evidence is missing or does not contain the id"))
 
     for path in sorted(cases.glob("*.skipped.txt")):
         rows = []
@@ -400,15 +426,19 @@ def analyze(root: Path | None = None):
         skipped_by_file[path.name.removesuffix(".skipped.txt")] = rows
 
     disposition_ids = set()
-    for source, record in _load_dispositions(cases):
+    for source, record in _load_dispositions(root):
         item = str(record.get("id", ""))
         reason = str(record.get("reason", ""))
         category = str(record.get("category", ""))
         evidence = record.get("evidence", [])
         valid = bool(item and reason and category in {
             "non-stationary", "duplicate-id", "clarification", "stability-repeat", "covered-elsewhere",
+            "excel-rejected",
         })
-        if category in {"non-stationary", "clarification", "stability-repeat"}:
+        if category == "excel-rejected":
+            runs = probe_runs.get(item, [])
+            valid = valid and bool(runs) and all(run["entered"] is None for run in runs)
+        elif category in {"non-stationary", "clarification", "stability-repeat"}:
             valid = valid and bool(evidence) and all(
                 _resolve_evidence(root, str(token)) is not None and item in _resolve_evidence(root, str(token)).read_text(
                     encoding="utf-8-sig", errors="replace") for token in evidence
@@ -418,9 +448,10 @@ def analyze(root: Path | None = None):
         elif category == "covered-elsewhere":
             targets = record.get("case_ids", [])
             valid = valid and bool(targets) and all(target in case_ids for target in targets)
-        if item in disposition_ids:
+        record_source = str(record.get("source", source))
+        if (record_source, item) in disposition_ids:
             errors.append(_finding("F10", "error", source, item, "duplicate probe disposition id"))
-        disposition_ids.add(item)
+        disposition_ids.add((record_source, item))
         entries.append({"file": source, "line": 0, "id": item, "reason": reason,
                         "category": category, "disposition": True})
         if valid:
@@ -473,7 +504,7 @@ def analyze(root: Path | None = None):
 
     registered_results = set()
     for token in re.findall(r"(?:[\w.-]+/)*[\w.-]+\.results\.json", provenance):
-        registered_results.update(Path(name).name for name in _expand_result_name(Path(token).name))
+        registered_results.update(Path(name).name for name in _expand_result_name(token))
     if re.search(r"^\|\s*W[1-6]", provenance, re.MULTILINE):
         registered_results.update(f"w{number}.results.json" for number in range(1, 7))
     missing = []
@@ -488,7 +519,8 @@ def analyze(root: Path | None = None):
             if probe.get("entered") is None:
                 continue
             item = str(probe.get("id", ""))
-            if matches_case(item) or item in valid_accounted:
+            if matches_case(item) or any(accounted == item or accounted.endswith("-" + item)
+                                         for accounted in valid_accounted):
                 continue
             missing.append(item)
             errors.append(_finding("F10", "error", result_name, item,

@@ -20,10 +20,13 @@ OUT = os.path.join(ROOT, "corpus/cases/arrays.json")
 #           as a function call (user requirement), documented as a divergence.
 # p126: dynamic INDEX(A1:C3,0,0) written into C3 overwrites the anchor; Excel's
 #       cached value is a circular 0, while the probe is not a stable semantic.
-SKIP = {"p014", "p015", "p126"}
-# s12/s21 use ROWS(), which the engine does not register yet (gap documented);
-# spill geometry is still covered by COUNT() probes s23/s24 and s02/s20.
-SKIP_SPILL = {"s12", "s21"}
+EXCLUDED = {
+    "p014": "documented-divergence: Excel treats SUM ( as #NAME?; documented in PROVENANCE.md",
+    "p015": "documented-divergence: Excel treats SUM  ( as #NAME?; documented in PROVENANCE.md",
+    "p126": "non-stationary: dynamic INDEX overwrites its anchor; PROVENANCE.md",
+    "s12": "covered-elsewhere: ROWS(D4#) is covered by dynamic.json ro002/ro014; PROVENANCE.md",
+    "s21": "covered-elsewhere: ROWS(D4#) is covered by dynamic.json ro002/ro014; PROVENANCE.md",
+}
 # SEQUENCE 已实现，其答案键由 sequence_to_corpus.py 独立生成（arrays.json 冻结）。
 UNSUPPORTED = re.compile(r"\b(OFFSET|INDIRECT)\s*\(", re.I)
 SETUP_SPLIT = re.compile(r";(?=[A-Z]+\d+(?::[A-Z]+\d+)?=)")
@@ -83,18 +86,21 @@ def conv_val(v):
     raise ValueError("bad value: %r" % (v,))
 
 def main():
-    records, seen = [], set()
+    records, seen, skipped = [], set(), []
     for path, prefix, extra_tags in SOURCES:
         spill = "spill_ref" in path
         with open(path, encoding="utf-8-sig") as f:
             data = json.load(f)
         for r in data:
             rid = r["id"]
-            if rid in SKIP or (spill and rid in SKIP_SPILL):
+            if rid in EXCLUDED:
+                skipped.append((rid, EXCLUDED[rid]))
                 continue
             if "value" not in r or r.get("entered") is None:
+                skipped.append((rid, "excel-rejected: " + r.get("error", "no value")))
                 continue
             if UNSUPPORTED.search(r["formula"]):
+                skipped.append((rid, "documented-divergence: OFFSET/INDIRECT public gap; arrays.results.json and PROVENANCE.md"))
                 continue
             grid, setup_arrays, ok = {}, [], True
             for part in SETUP_SPLIT.split(r.get("setup", "")):
@@ -118,7 +124,7 @@ def main():
                 if val is not None:
                     grid[addr] = val
             if not ok:
-                continue
+                raise ValueError("bad setup in " + rid)
             val = r["value"]
             rec = {
                 "id": prefix + rid,
@@ -155,9 +161,14 @@ def main():
             if rid not in seen:
                 seen.add(rid)
                 records.append(rec)
+            else:
+                skipped.append((rid, "duplicate-id: repeated probe id; first record retained"))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"schema": "mooncalc-corpus/1", "records": records}, f, ensure_ascii=False, separators=(",", ":"))
-    print("wrote", OUT, "records", len(records))
+    skipped_out = OUT.removesuffix(".json") + ".skipped.txt"
+    with open(skipped_out, "w", encoding="utf-8") as f:
+        f.write("".join(f"{pid}\t{reason}\n" for pid, reason in skipped))
+    print("wrote", OUT, "records", len(records), "skipped", len(skipped))
 
 if __name__ == "__main__":
     main()

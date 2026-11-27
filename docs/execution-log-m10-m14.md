@@ -697,3 +697,18 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 新答案键 `s2_recursion_guard.json` 72 条全部从 results 复制；ADR 0016 追加 S2 修订并
   标注原模型证伪，semantics 同步差异窗口，顺带披露 MAP 的 16,777,216 格资源护栏。
 - native / wasm-gc 单测均 **343/343**；S2 全量 bench 与 provenance 结果见收口验证。
+
+## 2026-11-27 S3：Q2 漏收收回与全仓探针销账
+
+- 新 `s3_q2_reclaim_to_corpus.py` 遍历全部 Q2 批次，EXCLUDED 清空，按唯一 id 去重并
+  排除已入键/稳定复跑，收回 **66 条**到 `s3_q2_reclaimed.json`；旧 `q2_recursion.json`
+  字节未动。66/66 逐条对回 results，公式与期望值完全一致。
+- `stable1` 入键，`stable2/3` 仅稳定性复跑，不重复计入分母；PROVENANCE 已明确口径。
+- 历史澄清/研究批 216 条 entered≠None 探针写入 `corpus/dispositions/probe-dispositions.json`：
+  w3_clarify 71、f1_finance 36、f1_bond 28、catalog 23、host_evaluate 15、f1_solver 13、
+  w6_clarify 7、transpose_normal 5、旧 probes/probes2 各 9；逐条含 source、理由与证据。
+- 转换器守卫剩余路径真化：arrays 的排除/不支持/重号改为显式 skipped，setup 错误响亮失败；
+  W3 随机性质违例改为失败；W6 定向回收显式处置其余每个探针。
+- audit-exclusions：**179 skipped + 13 converter excluded + 216 disposition，0 漏收、0 错误、0 红旗**；
+  audit-corpus provenance 480 SHA / 110 meta / 6 汇总零错误（S3 新 artifacts 登记后复核）。
+- 全量 bench **14,405/14,405（100%）**：match 13,465，其余桶不变；双目标单测 343/343。

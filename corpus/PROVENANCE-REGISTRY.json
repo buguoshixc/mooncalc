@@ -10,7 +10,7 @@
     "corpus/cases/dynamic.skipped.txt": "314fb7a720c71442964ed1a6ceca99f9c4c38e0ee76b92f452f38fd41daa459a",
     "corpus/probes/run_probes.ps1": "6c0f849de7f0e8d7925dec5f088b723b3f61977e0601498deb393aac8f09de44",
     "corpus/probes/run_probes3.ps1": "155208e43b191768ae1fd29dadc9efdd1381d1f441ef47680a60252a1ceb1959",
-    "corpus/probes/arrays_to_corpus.py": "67f6ebe437a32238324ca2b8c6e31986c7284aa6d166da8fe2f74269011b00ba",
+    "corpus/probes/arrays_to_corpus.py": "7cb76df699cee27c092fe4b79086c92bfe78ce30b64662a4e25f4dfc87c0e127",
     "corpus/probes/wave_to_corpus.py": "0f542b87e34b431d9e3231fca7402562ba7538d67b63b3344c17c2c2b0dcbf63",
     "corpus/probes/randomize_w3.py": "8406a439d540c02dbe9684e3c89f02ae004aa7b5d56b9842be0401e97b1e8254",
     "corpus/probes/dynamic_to_corpus.py": "f672618c87706fc332ad42a7f4622f57944ff01932601c29fd21d52cbaf45622",
@@ -83,7 +83,15 @@
     "corpus/probes/s2_recursion_guard.results.json.meta.json": "e520c8dd6a7f6289dc20b5b73fc270773662b0a1d9035b78fba6caee3ba12273",
     "corpus/probes/s2_recursion_guard_to_corpus.py": "0bcdbac5ca176b40056108590866a700a775548bebfd039e5d869f2d38e7a7ea",
     "corpus/cases/s2_recursion_guard.json": "4ee55c8113c93c4148b832e34c4ef0abe57915db9b205dc262ba13fe1d4bfdae",
-    "corpus/cases/s2_recursion_guard.skipped.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "corpus/cases/s2_recursion_guard.skipped.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "corpus/probes/s3_q2_reclaim_to_corpus.py": "c6be93d091a89d4dea56c9ced4d071c1f6ef27368a75a47dee6250db66f040fc",
+    "corpus/probes/s3_build_dispositions.py": "6b244d3d887a10fff37e355b364ff8b12ce4c80df6adf2ffd49563ca767ba0af",
+    "corpus/cases/s3_q2_reclaimed.json": "410798d39414023116b3b792ef93a5f19c2b1d2a42acda84681caaa1491f9c5c",
+    "corpus/cases/s3_q2_reclaimed.skipped.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "corpus/dispositions/probe-dispositions.json": "b80671699af4681c96ff8103b4d24753e3250eeeceacdc5e0a4c2b63f5723e3c",
+    "corpus/cases/arrays.skipped.txt": "c1f997f9b4d3a3124561d45223eb89b9a46503b564e7662e3d1eb32a4d541e06",
+    "corpus/probes/w3_random_reclaim_to_corpus.py": "76f634f570db179500c3e5474c9c09ebb8432ec742372ad1a27a064bb85fa2eb",
+    "corpus/probes/w6_reclaim_to_corpus.py": "9ccf8bfa19e4bb56faaa16dd7d2897de66c0d6e24ac0591a3bde3ef8233e6b01"
   },
   "superseded": [
     {"path":"corpus/excel/generate_corpus.bas","sha256":"dc4eae007f0d6032f904a26afb6b73124fd2df8219939b66314850bd9272e74b","reason":"314 行 M7 形态，commit 463df79；当前 857 行形态来自 d26138f"},
@@ -103,6 +111,7 @@
     {"path":"corpus/probes/run_probes3.ps1","sha256":"68ba5d48e940858ac7774e42073590f7428e1bd651e7ce34d99824f0d3003dd7","reason":"M11 v5 历史运行器；当前为 v5.1"},
     {"path":"wave_to_corpus.py","sha256":"be11b445","reason":"M10 历史截断前缀"},
     {"path":"randomize_w3.py","sha256":"1be70520","reason":"c661362 历史截断前缀；54292e2 修改瞬态字典后未同步"},
-    {"path":"corpus/probes/randomize_w3.py","sha256":"1be70520","reason":"c661362 历史截断前缀；54292e2 修改瞬态字典后未同步"}
+    {"path":"corpus/probes/randomize_w3.py","sha256":"1be70520","reason":"c661362 历史截断前缀；54292e2 修改瞬态字典后未同步"},
+    {"path":"probes/w6_reclaim_to_corpus.py","sha256":"ec1e97fbb204002c01c2731bdf965e9d0e1cb64979f8d74700507d150fc92e0c","reason":"Q5 定向回收转换器；S3 改为显式处置全部其余 W6 探针"}
   ]
 }

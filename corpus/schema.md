@@ -214,6 +214,30 @@ id	formula	grid	now	tags	iter	names
 
 新建的临时工作表与定义名称在正常、skip、错误三条路径上都会被删除/还原。
 
+### 探针处置账（S3）
+
+`corpus/dispositions/*.json` 与答案键目录分离，避免被 bench 当作 `mooncalc-corpus/1`
+读取。每条 entered≠None 但未转入答案键的探针必须逐条登记：
+
+```json
+{
+  "schema": "mooncalc-probe-dispositions/1",
+  "records": [{
+    "id": "probe-id",
+    "source": "batch.results.json",
+    "category": "clarification",
+    "reason": "仅用于裁定语义；对应权威键已在具名批次",
+    "evidence": ["batch.results.json"]
+  }]
+}
+```
+
+`category` 当前为 `clarification`、`stability-repeat`、`covered-elsewhere`、
+`non-stationary`、`duplicate-id`、`excel-rejected`。前四类中的证据型类别必须给出真实
+文件且文件含该 id 或对应性质断言；`covered-elsewhere` 可改为 `case_ids` 指向已存在答案键；
+`excel-rejected` 必须对回 results 的全部运行 `entered=None`。同一 id 在不同 source 重复
+出现时按 `(source,id)` 去重，不伪造全局唯一性。
+
 ### 数组 / SEQUENCE 批（独立生成器）
 
 数组/交集/并集/`@`/CSE/动态 spill/spill 引用记录由 `corpus/probes/arrays.tsv` 与
