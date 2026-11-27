@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
-CASES = ROOT / "corpus/cases"
+CASES = ROOT / "_build/m16_convert"
 EXCLUDED = {}
 
 
@@ -194,6 +194,7 @@ def convert(name, tag="m16"):
 
 
 def main():
+    CASES.mkdir(parents=True, exist_ok=True)
     convert("m16_reference")
     convert("m16_array_order")
     convert("m16_array_order2")

@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
-CASES = ROOT / "corpus/cases"
+CASES = ROOT / "_build/m34_convert"
 EXCLUDED = {}
 
 
@@ -202,6 +202,7 @@ def convert(name, tag="m34"):
 
 
 def main():
+    CASES.mkdir(parents=True, exist_ok=True)
     convert("m34_lambda_diff")
     convert("m34_lambda_review")
     convert("m34_map_shapes")

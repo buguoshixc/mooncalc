@@ -1,0 +1,1 @@
+{"id":"E11","script":"audit-exclusions.py","code":"F8","detail":"空 EXCLUDED 转换器默认写已冻结 cases 文件时必须报错"}

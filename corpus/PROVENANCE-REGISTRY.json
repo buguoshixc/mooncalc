@@ -13,7 +13,11 @@
     "corpus/probes/arrays_to_corpus.py": "7cb76df699cee27c092fe4b79086c92bfe78ce30b64662a4e25f4dfc87c0e127",
     "corpus/probes/wave_to_corpus.py": "0f542b87e34b431d9e3231fca7402562ba7538d67b63b3344c17c2c2b0dcbf63",
     "corpus/probes/randomize_w3.py": "8406a439d540c02dbe9684e3c89f02ae004aa7b5d56b9842be0401e97b1e8254",
-    "corpus/probes/dynamic_to_corpus.py": "f672618c87706fc332ad42a7f4622f57944ff01932601c29fd21d52cbaf45622",
+    "corpus/probes/dynamic_to_corpus.py": "a34704fdb56a0c60506eb1ff309e7f4462039e9d277efdecd98126dc190ca766",
+    "corpus/probes/m16_to_corpus.py": "4f1692ae887658facf1cd7fbea7986b2353ee00f84a682c02ef10b1740912b38",
+    "corpus/probes/m33_to_corpus.py": "97377df3778227f24ffd32fb71d69f504f960479734c693eb8d896a0f0b2f990",
+    "corpus/probes/m34_to_corpus.py": "bbf541641d96dd6c44cf752f58c21b062b872f5f3858910b9c088e1f7d8dbe2b",
+    "corpus/FROZEN-OUTPUTS.json": "5ed5e3b962389c1dfbc54b43381cab83d1f2fbed4a5c9d0fa502b896f409fb93",
     "corpus/probes/arrays.results.json.meta.json": "b845a6b4dbee61093219f95a70b080cb2a669bb2c528eed21b1641507acdaa13",
     "corpus/probes/catalog.results.json": "d0eb0663a3e107e5773de9d6d462e1f2fce766e6499a33ad81107d5d82840ce6",
     "corpus/probes/catalog.results.json.meta.json": "dfe0a2fbbcd8cf885b7a990417b46c955cba27e522091a683964db8a29f129ad",
@@ -112,6 +116,11 @@
     {"path":"wave_to_corpus.py","sha256":"be11b445","reason":"M10 历史截断前缀"},
     {"path":"randomize_w3.py","sha256":"1be70520","reason":"c661362 历史截断前缀；54292e2 修改瞬态字典后未同步"},
     {"path":"corpus/probes/randomize_w3.py","sha256":"1be70520","reason":"c661362 历史截断前缀；54292e2 修改瞬态字典后未同步"},
-    {"path":"probes/w6_reclaim_to_corpus.py","sha256":"ec1e97fbb204002c01c2731bdf965e9d0e1cb64979f8d74700507d150fc92e0c","reason":"Q5 定向回收转换器；S3 改为显式处置全部其余 W6 探针"}
+    {"path":"probes/w6_reclaim_to_corpus.py","sha256":"ec1e97fbb204002c01c2731bdf965e9d0e1cb64979f8d74700507d150fc92e0c","reason":"Q5 定向回收转换器；S3 改为显式处置全部其余 W6 探针"},
+    {"path":"corpus/probes/dynamic_to_corpus.py","sha256":"f672618c87706fc332ad42a7f4622f57944ff01932601c29fd21d52cbaf45622","reason":"S3 默认写回 cases 的形态；S4 改为 _build 默认输出"},
+    {"path":"m16_to_corpus.py","sha256":"76b8a066358850faa7318fe28daed32c9db182e4a1fcd48e498df6e612458925","reason":"S4 前默认写回冻结 cases"},
+    {"path":"m33_to_corpus.py","sha256":"2b194c23f6f116be5b548a777666c3c9ff8a842eae02a1ba631b477d4284d5f5","reason":"S4 前默认写回冻结 cases"},
+    {"path":"m34_to_corpus.py","sha256":"7bb467e30390baeb388061d2e5b29ab5f117934c5ba874ae08f5c94f62ee5fbc","reason":"S4 前默认写回冻结 cases"},
+    {"path":"probes/m34_to_corpus.py","sha256":"7bb467e30390baeb388061d2e5b29ab5f117934c5ba874ae08f5c94f62ee5fbc","reason":"S4 前默认写回冻结 cases"}
   ]
 }

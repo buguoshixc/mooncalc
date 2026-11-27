@@ -187,6 +187,38 @@ def _in_record_loop(node: ast.AST, parents: dict[ast.AST, ast.AST]):
     return False
 
 
+def _frozen_output_issues(tree: ast.Module, source: str, root: Path):
+    if not source.endswith("_to_corpus.py"):
+        return []
+    has_empty_excluded = any(
+        isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "EXCLUDED" for target in node.targets)
+        and isinstance(node.value, ast.Dict) and not node.value.keys
+        for node in tree.body
+    )
+    default_cases = any(
+        isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "CASES" for target in node.targets)
+        and "corpus/cases" in ast.unparse(node.value)
+        for node in tree.body
+    )
+    frozen_path = root / "corpus/FROZEN-OUTPUTS.json"
+    frozen_outputs = set(json.loads(frozen_path.read_text(encoding="utf-8-sig")).get("outputs", [])) if frozen_path.exists() else set()
+    if not has_empty_excluded or not default_cases or not frozen_outputs:
+        return []
+    issues = []
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == "convert" and node.args
+                and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):
+            continue
+        name = node.args[0].value
+        if f"corpus/cases/{name}.json" in frozen_outputs:
+            issues.append(_finding("F8", "error", source, name,
+                                   "converter with empty EXCLUDED defaults to a frozen cases output"))
+    return issues
+
+
 def _discard_issues(tree: ast.Module, source: str):
     if not source.endswith("_to_corpus.py") and source not in {
         "randomize_w3.py", "wave_to_corpus.py", "host_to_corpus.py",
@@ -332,6 +364,7 @@ def analyze(root: Path | None = None):
     cases = root / "corpus/cases"
     probes = root / "corpus/probes"
     case_ids = set()
+    case_records = []
     record_counts = {}
     for path in sorted(cases.glob("*.json")):
         if path.name.endswith(".disposition.json"):
@@ -339,6 +372,7 @@ def analyze(root: Path | None = None):
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         record_counts[path.name] = len(data["records"])
         case_ids.update(record["id"] for record in data["records"])
+        case_records.extend((record["id"], record.get("formula", "")) for record in data["records"])
 
     errors, red_flags, entries = [], [], []
     valid_accounted = set()
@@ -352,9 +386,13 @@ def analyze(root: Path | None = None):
     if registry_path.exists():
         provenance += "\n" + "\n".join(json.loads(registry_path.read_text(encoding="utf-8-sig")).get("current", {}))
 
-    def matches_case(item):
-        return {candidate for candidate in case_ids
-                if candidate == item or candidate.endswith("-" + item)}
+    def matches_case(item, formula=None):
+        matches = set()
+        for case_id, case_formula in case_records:
+            id_match = case_id == item or case_id.endswith("-" + item) or f"-{item}-" in case_id
+            if id_match and (formula is None or case_formula == formula):
+                matches.add(case_id)
+        return matches
 
     def validate_reason(source, item, reason, category, line):
         if category == "excel-rejected":
@@ -464,6 +502,7 @@ def analyze(root: Path | None = None):
     for path in sorted(probes.glob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
         errors.extend(_discard_issues(tree, path.name))
+        errors.extend(_frozen_output_issues(tree, path.name, root))
         try:
             excluded = _excluded_assignment(tree)
         except ValueError as error:
@@ -519,8 +558,8 @@ def analyze(root: Path | None = None):
             if probe.get("entered") is None:
                 continue
             item = str(probe.get("id", ""))
-            if matches_case(item) or any(accounted == item or accounted.endswith("-" + item)
-                                         for accounted in valid_accounted):
+            if matches_case(item, probe.get("formula", "")) or any(accounted == item or accounted.endswith("-" + item)
+                                                                    for accounted in valid_accounted):
                 continue
             missing.append(item)
             errors.append(_finding("F10", "error", result_name, item,

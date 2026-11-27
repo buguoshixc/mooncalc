@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
-CASES = ROOT / "corpus/cases"
+CASES = ROOT / "_build/m33_convert"
 EXCLUDED = {}
 
 
@@ -194,6 +194,7 @@ def convert(name):
 
 
 def main():
+    CASES.mkdir(parents=True, exist_ok=True)
     convert("m33_array_diff")
     convert("m33_array_review")
 

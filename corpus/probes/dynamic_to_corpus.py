@@ -11,8 +11,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SOURCE = os.path.join(ROOT, "corpus/probes/dynamic_recheck.results.json")
-OUT = os.path.join(ROOT, "corpus/cases/dynamic.json")
-SKIPPED = os.path.join(ROOT, "corpus/cases/dynamic.skipped.txt")
+OUT = os.path.join(ROOT, "_build/dynamic_convert/dynamic.json")
+SKIPPED = os.path.join(ROOT, "_build/dynamic_convert/dynamic.skipped.txt")
 
 SETUP_SPLIT = re.compile(r";(?=[A-Z]+\d+(?::[A-Z]+\d+)?=)")
 ADDR_RE = re.compile(r"^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$")
@@ -105,6 +105,7 @@ def family(probe_id):
 
 
 def main():
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(SOURCE, encoding="utf-8-sig") as f:
         data = json.load(f)
     records, skipped = [], []

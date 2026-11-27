@@ -1,0 +1,18 @@
+{
+  "schema": "mooncalc-frozen-outputs/1",
+  "description": "空 EXCLUDED 的基础转换器不得默认写回这些已冻结答案键； reclaim 入口必须显式输出新文件。",
+  "outputs": [
+    "corpus/cases/m34_lambda_diff.json",
+    "corpus/cases/m34_lambda_review.json",
+    "corpus/cases/m34_map_shapes.json",
+    "corpus/cases/m16_reference.json",
+    "corpus/cases/m16_array_order.json",
+    "corpus/cases/m16_array_order2.json",
+    "corpus/cases/m16_array_order3.json",
+    "corpus/cases/m16_array_order4.json",
+    "corpus/cases/m16_array_review.json",
+    "corpus/cases/dynamic.json",
+    "corpus/cases/m33_array_diff.json",
+    "corpus/cases/m33_array_review.json"
+  ]
+}

@@ -712,3 +712,16 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - audit-exclusions：**179 skipped + 13 converter excluded + 216 disposition，0 漏收、0 错误、0 红旗**；
   audit-corpus provenance 480 SHA / 110 meta / 6 汇总零错误（S3 新 artifacts 登记后复核）。
 - 全量 bench **14,405/14,405（100%）**：match 13,465，其余桶不变；双目标单测 343/343。
+
+## 2026-11-27 S4：双目标门禁、冻结保护与表述更正
+
+- 更正 D2 采样口径：Q5 上一轮是 16 点代表批×3，不是“每个二分点 3 次”；S2 正式批已按
+  8 形态×3 边界点×3 次独立工作簿执行，三次逐条一致。
+- `scripts/check.sh` 在 native 单测后增加 `moon test --target wasm-gc`，并机械比较两者
+  `Total tests` 汇总行，数量不一致即失败；README/申报书的“双目标同测”从此由门禁保证。
+- m34/m16 转换器默认输出改到 `_build/`；同样保护空 EXCLUDED 的 dynamic/m33 转换器。
+  新增 F8 守卫与 E11 作弊夹具：空 EXCLUDED 转换器默认写已存在 cases 文件即报错。
+  另加 E12 公式碰撞夹具：同一 raw id 的不同公式必须分别对回答案键，禁止后缀匹配掩盖。
+- ADR 0016 追加 S4 修订：命名 LAMBDA 每层 callable id 更新，最近 16 帧签名检测不是命名
+  递归 `#NUM!` 的来源；实际机制是深度护栏。保留原描述并标注证伪，不改已验证行为。
+- `.gitignore` 增加 `__pycache__/`；本轮质量收口计划文档入库。

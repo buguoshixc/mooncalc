@@ -50,7 +50,8 @@ def main() -> int:
             code, output = run_audit(baseline, script)
             if code != 0:
                 failures.append(f"baseline/{script}: expected clean, exit={code}\n{output}")
-        for expected_path in sorted(FIXTURES.glob("E*/expected.json")):
+        expected_paths = sorted(FIXTURES.glob("E*/expected.json"))
+    for expected_path in expected_paths:
             expected = json.loads(expected_path.read_text(encoding="utf-8"))
             fixture = expected_path.parent
             root = temp / expected["id"]
@@ -70,7 +71,7 @@ def main() -> int:
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    print("guard fixtures: 10/10 caught; baseline clean")
+    print(f"guard fixtures: {len(expected_paths)}/{len(expected_paths)} caught; baseline clean")
     return 0
 
 

@@ -7,7 +7,22 @@ export PATH="$HOME/.moon/bin:$PATH"
 moon check --target wasm-gc
 moon build --target wasm-gc
 moon build --target native
-moon test
+if ! native_output=$(moon test 2>&1); then
+  printf '%s\n' "$native_output"
+  exit 1
+fi
+printf '%s\n' "$native_output"
+if ! wasm_output=$(moon test --target wasm-gc 2>&1); then
+  printf '%s\n' "$wasm_output"
+  exit 1
+fi
+printf '%s\n' "$wasm_output"
+native_count=$(printf '%s\n' "$native_output" | grep '^Total tests:' | tail -n 1)
+wasm_count=$(printf '%s\n' "$wasm_output" | grep '^Total tests:' | tail -n 1)
+if [ -z "$native_count" ] || [ "$native_count" != "$wasm_count" ]; then
+  echo "dual-target test count mismatch: native='$native_count' wasm-gc='$wasm_count'" >&2
+  exit 1
+fi
 python3 scripts/audit-guard-selftest.py
 
 paths=()

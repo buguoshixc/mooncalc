@@ -1037,3 +1037,10 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - `arrays.skipped.txt` 补登 s12/s21 的 ROWS(D4#) 覆盖去向与三条历史方法学排除；
   转换器丢弃路径改为显式 skipped/disposition，随机性质违例改为响亮失败。
 - S3 转换器、处置账、新 cases/skipped 与修改后的转换器 SHA 均登记在机器可读注册表。
+
+### S4 冻结输出保护（2026-11-27）
+
+- m34/m16 基础转换器默认输出改到 `_build/`；同样保护空 EXCLUDED 的 dynamic/m33。
+  `corpus/FROZEN-OUTPUTS.json` 列出受保护答案键，audit-exclusions F8 拒绝空 EXCLUDED
+  转换器默认写回这些文件；reclaim 入口仍显式写新文件。
+- 修改后的四个转换器与冻结注册表 SHA 已登记；旧默认写回形态保留为 superseded。
