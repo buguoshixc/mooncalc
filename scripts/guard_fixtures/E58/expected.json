@@ -1,0 +1,1 @@
+{"id":"E58","script":"audit-exclusions.py","code":"F7","detail":"itertools.islice 静默丢弃必须报错"}

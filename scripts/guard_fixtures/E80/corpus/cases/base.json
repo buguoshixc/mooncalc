@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=IFNA(SUM(A1:A2),RAND())","grid":{"A1":1,"A2":2},"expected":{"type":"blank","value":null},"property":{"kind":"random-range","min":3,"max":3,"max_inclusive":true,"integer":false,"min_unique":0},"tags":["rand"],"source":"excel-desktop","notes":"","anchor":"A1"}]}

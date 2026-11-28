@@ -1,0 +1,10 @@
+s5-asinh-1e308	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-asinh-neg1e308	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-acosh-1e308	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-rept-empty-huge	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-normsdist-pos	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-normsdist-neg	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-normdist-pos	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-normdist-neg	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-lognormdist-pos	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json
+s5-lognormdist-neg	excel-rejected: 20142 Formula entry rejected; s5_numeric_guards.results.json

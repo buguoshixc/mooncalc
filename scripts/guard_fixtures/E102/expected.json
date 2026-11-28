@@ -1,0 +1,1 @@
+{"id":"E102","script":"audit-corpus.py","code":"random property","detail":"COUNT(RAND()) 不依赖采样值，不得签发性质断言"}

@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=R[1]C[2]","grid":{"D3":9},"expected":{"type":"number","value":9},"tags":[],"source":"excel-desktop","notes":"","anchor":"B2"}]}

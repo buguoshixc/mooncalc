@@ -1,0 +1,24 @@
+r26-finvrt-1e20-21	documented-divergence: Excel 20142 extreme F.INV.RT(2,1) tail follows the opposite numerical branch; ADR 0025; s5_r26_numerics.results.json
+r26-finvrt-1e-20-21	documented-divergence: Excel 20142 extreme F.INV.RT(2,1) tail follows the opposite numerical branch; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e14-p1	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e14-p5	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e14-p9	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e15-scale2-p5	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e15-p1	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e15-p9	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e13-p5	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e12-p5	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e11-p5	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-beta-tail-1e16	documented-divergence: extreme half-order beta erfc tail differs in the probed A*(1-X)>=100 region; ADR 0024; s5_r26_numerics.results.json
+r26-beta-tail-1e15	documented-divergence: extreme half-order beta erfc tail differs at about 5.4e-14 relative; ADR 0024; s5_r26_numerics.results.json
+r26-gamma-inv-1e10-p5	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e12-p1	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e12-p9	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-a9e9	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-a11e9	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-a2e10	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-a5e10	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-a9e10	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-a11e10	documented-divergence: Excel 20142 large-shape GAMMA.INV kernel is non-monotonic in the probed domain; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e8-p1	documented-divergence: Wilson-Hilferty large-gamma inverse differs from Excel by about 1.6e-14 relative; ADR 0025; s5_r26_numerics.results.json
+r26-gamma-inv-1e8-p9	documented-divergence: Wilson-Hilferty large-gamma inverse differs from Excel by about 1.6e-14 relative; ADR 0025; s5_r26_numerics.results.json

@@ -1,0 +1,10 @@
+{
+  "schema": "mooncalc-probe-dispositions/1",
+  "records": [
+    {"id":"logic-ifs-0005","source":"s5_exclusion_reprobe.results.json","category":"excel-rejected","reason":"20142 re-probe rejected formula entry with entered=None","evidence":["s5_exclusion_reprobe.results.json"]},
+    {"id":"logic-ifs-0015","source":"s5_exclusion_reprobe.results.json","category":"excel-rejected","reason":"20142 re-probe rejected nested IFS formula entry with entered=None","evidence":["s5_exclusion_reprobe.results.json"]},
+    {"id":"refs-names-025","source":"s5_exclusion_reprobe.results.json","category":"excel-rejected","reason":"20142 re-probe rejected cell-reference defined name with entered=None","evidence":["s5_exclusion_reprobe.results.json"]},
+    {"id":"refs-names-026","source":"s5_exclusion_reprobe.results.json","category":"excel-rejected","reason":"20142 re-probe rejected spaced defined name with entered=None","evidence":["s5_exclusion_reprobe.results.json"]},
+    {"id":"p126","source":"s5_exclusion_reprobe.results.json","category":"duplicate-id","reason":"three independent 20142 workbooks reproduced the stable value already reclaimed as p126","evidence":["s5_exclusion_reprobe.results.json","probes.results.json"],"case_ids":["p126"]}
+  ]
+}

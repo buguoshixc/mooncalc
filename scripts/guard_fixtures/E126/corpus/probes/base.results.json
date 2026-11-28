@@ -1,0 +1,1 @@
+[{"id":"probe-ok","anchor":"A1","mode":"normal","formula":"=1+RAND()*0","setup":"A1=n:1;A2=n:2","entered":true,"value":{"t":"number","v":1}}]

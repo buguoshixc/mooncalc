@@ -25,7 +25,8 @@ def main():
             record["id"] = "q2_recursion-" + record["id"].removeprefix(source + "-")
             record["tags"] = ["probe", record["tags"][1], "q2", "lambda", "recursion"]
             records.append(record)
-    out = ROOT / "corpus/cases/q2_recursion.json"
+    out = ROOT / "_build/converted/q2_recursion.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"schema": "mooncalc-corpus/1", "records": records},
                               ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{out.name}: {len(records)} records")

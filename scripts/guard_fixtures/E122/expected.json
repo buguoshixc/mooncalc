@@ -1,0 +1,1 @@
+{"id":"E122","script":"audit-exclusions.py","code":"F2","detail":"常数 IF volatile 条件不得建立非稳态证据"}

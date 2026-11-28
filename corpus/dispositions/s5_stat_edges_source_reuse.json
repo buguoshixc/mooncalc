@@ -1,0 +1,6 @@
+{
+  "schema": "mooncalc-probe-dispositions/1",
+  "records": [
+    {"id":"s5-finv-df13","source":"s5_stat_edges.results.json","category":"duplicate-id","reason":"two independent 20142 probe files returned the identical #NUM! result; one exact answer key is retained for both source occurrences","evidence":["s5_stat_edges.results.json","s5_f_df_bounds.results.json","s5_stat_edges.skipped.txt"],"case_ids":["s5-finv-df13"]}
+  ]
+}

@@ -1,0 +1,1 @@
+[{"id":"probe-ok-extra","anchor":"A1","mode":"normal","formula":"=SUM(A1:A2)","setup":"A1=n:1;A2=n:2","entered":"=SUM(A1:A2)","value":{"t":"number","v":3}}]

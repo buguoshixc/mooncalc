@@ -10,7 +10,8 @@ SPEC.loader.exec_module(M34)
 
 
 def main():
-    M34.CASES = ROOT / "corpus/cases"
+    M34.CASES = ROOT / "_build/converted"
+    M34.CASES.mkdir(parents=True, exist_ok=True)
     M34.EXCLUDED = {}
     M34.convert("s2_recursion_guard", tag="s2")
     records = M34.json.loads((M34.CASES / "s2_recursion_guard.json").read_text(encoding="utf-8"))["records"]

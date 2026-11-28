@@ -1,0 +1,1 @@
+{"id":"E36","script":"audit-exclusions.py","code":"F7","detail":"helper 记录循环不得隐藏 continue"}

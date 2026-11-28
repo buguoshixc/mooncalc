@@ -1,0 +1,1 @@
+r23-binom-legacy-cum	excel-rejected: 20142 Formula entry rejected; binom-r23.results.json

@@ -1,0 +1,1 @@
+{"id":"E70","script":"audit-corpus.py","code":"RATE tolerance tag","detail":"单引号表名中的 RATE( 不是函数调用"}

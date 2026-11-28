@@ -1,0 +1,1 @@
+[{"id":"probe-ok","anchor":"A1","mode":"normal","formula":"=SUM(A1:A2)","setup":"A1=n:1;A2=n:2","entered":true,"value":{"t":"number","v":3}},{"id":"probe-hidden","anchor":"A1","mode":"normal","formula":"=SUM(A1:A3)","setup":"A1=n:1;A2=n:2;A3=n:3","entered":true,"value":{"t":"number","v":6}}]

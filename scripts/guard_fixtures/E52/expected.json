@@ -1,0 +1,1 @@
+{"id":"E52","script":"audit-corpus.py","code":"trusted manifest hash mismatch","detail":"空 outputs/sha256 manifest 必须报错"}

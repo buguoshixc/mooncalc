@@ -1,0 +1,1 @@
+{"id":"E19","script":"audit-exclusions.py","code":"F7","detail":"helper 谓词不得隐藏记录循环 continue"}

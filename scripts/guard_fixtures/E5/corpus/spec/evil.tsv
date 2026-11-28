@@ -1,0 +1,3 @@
+id	formula	grid	now	tags
+legacy-dup	=SUM(A1:A2)			sum
+legacy-dup	=SUM(A1:A2)			sum

@@ -1,0 +1,1 @@
+probe-ghost	covered-elsewhere: base.results.json

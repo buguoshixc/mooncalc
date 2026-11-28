@@ -1,0 +1,1 @@
+[{"id":"probe-ok","anchor":"B3","mode":"normal","formula":"=R[1]C[2]","setup":"D3=n:9","options":{"r1c1":true},"entered":true,"value":{"t":"number","v":9}}]

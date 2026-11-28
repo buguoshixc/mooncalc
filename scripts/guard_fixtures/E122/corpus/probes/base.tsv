@@ -1,0 +1,2 @@
+id	anchor	mode	rows	cols	formula	setup	options
+probe-ok	A1	normal	1	1	=IF(RAND()>2,"a","b")	A1=n:1;A2=n:2	{}

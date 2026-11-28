@@ -11,9 +11,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXCLUDED = {
-    "w6-stockhistory-001": "non-stationary: environment-dependent #GETTING_DATA online result; w6_clarify.results.json and ADR 0012",
-    "w6-image-001": "non-stationary: environment-dependent #BLOCKED! network image result; w6_clarify.results.json and ADR 0012",
-    "w6-image-002": "non-stationary: environment-dependent IMAGE alt-text branch conflicts with R4 re-probe; host_offline1.results.json and ADR 0012",
+    "w6-stockhistory-001": "non-stationary: environment-dependent #GETTING_DATA online result; w6.results.json, s5_host_reprobe.results.json and ADR 0012",
+    "w6-image-001": "non-stationary: environment-dependent #BLOCKED! network image result; w6.results.json, s5_host_reprobe.results.json and ADR 0012",
+    "w6-image-002": "non-stationary: environment-dependent IMAGE alt-text branch conflicts with R4 re-probe; w6.results.json, s5_host_reprobe.results.json and ADR 0012",
 }
 
 
@@ -123,8 +123,9 @@ def function_name(probe_id):
 def main():
     wave = sys.argv[1].lower()
     source = os.path.join(ROOT, "corpus/probes", wave + ".results.json")
-    out = os.path.join(ROOT, "corpus/cases", wave + ".json")
-    skipped_path = os.path.join(ROOT, "corpus/cases", wave + ".skipped.txt")
+    out = os.path.join(ROOT, "_build/converted", wave + ".json")
+    skipped_path = os.path.join(ROOT, "_build/converted", wave + ".skipped.txt")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(source, encoding="utf-8-sig") as f:
         data = json.load(f)
     records, skipped = [], []

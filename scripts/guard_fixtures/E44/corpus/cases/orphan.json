@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"orphan","formula":"=SUM(A1:A2)","grid":{"A1":9,"A2":9},"expected":{"type":"number","value":999},"tags":["sum"],"source":"excel-desktop","notes":""}]}

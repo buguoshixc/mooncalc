@@ -1,0 +1,1 @@
+{"id":"E25","script":"audit-corpus.py","code":"coverage_gaps","detail":"不得仅靠 SUM tag 获得函数覆盖"}

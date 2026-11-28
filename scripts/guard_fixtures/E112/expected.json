@@ -1,0 +1,1 @@
+{"id":"E112","script":"audit-corpus.py","code":"clock tolerance tag","detail":"ISOMITTED(NOW()) 不依赖时钟值"}

@@ -1,0 +1,1 @@
+{"id":"E76","script":"audit-exclusions.py","code":"F2","detail":"非稳态重复必须保持 formula/setup/options/mode/anchor 完全一致"}

@@ -1,0 +1,1 @@
+[{"id":"probe-ok","anchor":"A1","mode":"normal","formula":"=MAX(A1:A2)","setup":"A1=n:1;A2=n:2","entered":"=MAX(A1:A2)","value":{"t":"number","v":2}}]

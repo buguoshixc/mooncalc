@@ -5,7 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
-CASES = ROOT / "corpus/cases"
+CASES = ROOT / "_build" / "converted"
+CASES.mkdir(parents=True, exist_ok=True)
 
 
 def conv(v):

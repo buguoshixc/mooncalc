@@ -1,0 +1,1 @@
+{"id":"E107","script":"audit-corpus.py","code":"clock tolerance tag","detail":"LEN(T(NOW())) 不得取得时钟容差"}

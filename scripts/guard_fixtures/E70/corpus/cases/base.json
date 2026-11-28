@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"='RATE('!A1","grid":{"'RATE('!A1":0.000000005},"expected":{"type":"number","value":0},"tags":["RATE"],"source":"excel-desktop","notes":"","anchor":"A1"}]}

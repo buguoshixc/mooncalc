@@ -1,0 +1,1 @@
+{"id":"E111","script":"audit-corpus.py","code":"random property","detail":"ISOMITTED(RAND()) 不依赖随机值"}

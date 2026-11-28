@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=LET(x,RAND(),1+2)","grid":{},"expected":{"type":"blank","value":null},"property":{"kind":"random-range","min":-100,"max":100,"max_inclusive":true,"integer":false,"min_unique":0},"tags":["rand"],"source":"excel-desktop","notes":"","anchor":"A1"}]}

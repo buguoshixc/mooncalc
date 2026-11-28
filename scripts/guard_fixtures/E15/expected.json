@@ -1,0 +1,1 @@
+{"id":"E15","script":"audit-exclusions.py","code":"F7","detail":"covered-elsewhere 必须指向真实存在的 case_ids，不能只引用含 id 的 results"}

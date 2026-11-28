@@ -1,0 +1,1 @@
+{"id":"E83","script":"audit-corpus.py","code":"random property","detail":"RAND()*0 死依赖不得取得随机性质"}

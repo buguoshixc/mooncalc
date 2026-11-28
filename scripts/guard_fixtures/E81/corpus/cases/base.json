@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=IMFAKE","grid":{"names":{"IMFAKE":"\"1+2i\""}},"expected":{"type":"text","value":"1.0000000000001+2i"},"tags":[],"source":"excel-desktop","notes":"","anchor":"A1"}]}

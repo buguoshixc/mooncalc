@@ -5,7 +5,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PATH = ROOT / "corpus/cases/w3.json"
+PATH = ROOT / "_build/converted/w3.json"
+PATH.parent.mkdir(parents=True, exist_ok=True)
 TARGET = "w3-w3-erf.precise-020"
 
 

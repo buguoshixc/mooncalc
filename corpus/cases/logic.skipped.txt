@@ -1,2 +1,2 @@
-﻿logic-ifs-0005	excel-rejected: IFS odd argument count; VBA Formula error 1004; corpus/spec/logic.tsv and PROVENANCE.md
-logic-ifs-0015	excel-rejected: inner IFS odd argument count; VBA Formula error 1004; corpus/spec/logic.tsv and PROVENANCE.md
+﻿logic-ifs-0005	excel-rejected: IFS odd argument count; 20142 re-probe entered=None; s5_exclusion_reprobe.results.json
+logic-ifs-0015	excel-rejected: inner IFS odd argument count; 20142 re-probe entered=None; s5_exclusion_reprobe.results.json

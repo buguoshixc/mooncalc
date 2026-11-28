@@ -1,0 +1,1 @@
+spec-only	excel-rejected: invalid spec; corpus/spec/evil.tsv

@@ -1,0 +1,1 @@
+{"id":"E87","script":"audit-corpus.py","code":"clock tolerance tag","detail":"NOW()-+NOW() 语义抵消不得取得时钟容差"}

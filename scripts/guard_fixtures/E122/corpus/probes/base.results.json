@@ -1,0 +1,1 @@
+[{"id":"probe-ok","anchor":"A1","mode":"normal","formula":"=IF(RAND()>2,\"a\",\"b\")","setup":"A1=n:1;A2=n:2","entered":true,"value":{"t":"text","v":"b"}}]

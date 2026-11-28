@@ -1001,7 +1001,7 @@ CASES["FREQUENCY"] = [
 ARITIES = {
     "ADDRESS": (1, 5), "AREAS": (1, 1), "AVEDEV": (1, 255),
     "AVERAGEA": (1, 255), "AVERAGEIF": (2, 3), "AVERAGEIFS": (3, 127),
-    "BETA.DIST": (4, 4), "BETA.INV": (3, 3), "BINOM.DIST": (3, 4),
+    "BETA.DIST": (4, 4), "BETA.INV": (3, 3), "BINOM.DIST": (4, 4),
     "BINOM.DIST.RANGE": (3, 4), "BINOM.INV": (3, 3), "CHISQ.DIST": (3, 3),
     "CHISQ.DIST.RT": (2, 2), "CHISQ.INV": (2, 2), "CHISQ.INV.RT": (2, 2),
     "CHISQ.TEST": (2, 2), "COLUMN": (0, 1), "CONFIDENCE.NORM": (3, 3),

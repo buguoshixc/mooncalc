@@ -4,8 +4,9 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PATH = os.path.join(ROOT, "corpus/cases/w3.json")
-SKIPPED = os.path.join(ROOT, "corpus/cases/w3.skipped.txt")
+PATH = os.path.join(ROOT, "_build/converted/w3.json")
+SKIPPED = os.path.join(ROOT, "_build/converted/w3.skipped.txt")
+os.makedirs(os.path.dirname(PATH), exist_ok=True)
 
 RAND = {
     1: (0.0, 1.0, False, False),
@@ -31,8 +32,8 @@ RANDBETWEEN = {
     20: (0.0, 10.0, True, True),
 }
 EXCLUDED = {
-    "w3-w3-rand-013": "non-stationary: random IF branch sample is not stable; see w3.results.json and ADR 0011; range predicates are covered by other RAND properties",
-    "w3-w3-randbetween-022": "non-stationary: original blank-endpoint explanation was a bookkeeping error; re-probed as ADR 0011 integer [2,10] property in w3-random-reclaimed.json (w3_random_reclaim.results.json)",
+    "w3-rand-013": "non-stationary: random IF branch sample is not stable; see w3.results.json, w3b.results.json, s5_r28_volatile_repeat.results.json and ADR 0011; range predicates are covered by other RAND properties",
+    "w3-randbetween-022": "non-stationary: original blank-endpoint explanation was a bookkeeping error; re-probed as ADR 0011 integer [2,10] property in w3-random-reclaimed.json (w3.results.json, w3b.results.json, w3_random_reclaim.results.json, s5_r28_volatile_repeat.results.json)",
 }
 
 

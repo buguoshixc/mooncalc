@@ -1,3 +1,2 @@
-﻿refs-names-025	excel-rejected: illegal defined name A1 is a cell-reference form; corpus/spec/refs.tsv
-refs-names-026	excel-rejected: illegal defined name has space; corpus/spec/refs.tsv
-refs-names-027	duplicate defined name rate conflicts case-insensitively; corpus/spec/refs.tsv
+﻿refs-names-025	excel-rejected: illegal defined name A1 is a cell-reference form; 20142 re-probe entered=None; s5_exclusion_reprobe.results.json
+refs-names-026	excel-rejected: illegal defined name has space; 20142 re-probe entered=None; s5_exclusion_reprobe.results.json

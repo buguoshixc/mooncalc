@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=IF(RAND()>2,\"a\",\"b\")","grid":{"A1":1,"A2":2},"expected":{"type":"text","value":"b"},"tags":["sum"],"source":"excel-desktop","notes":"","anchor":"A1"}]}

@@ -5,8 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "corpus/probes/w3_random_reclaim.results.json"
-OUT = ROOT / "corpus/cases/w3-random-reclaimed.json"
-SKIPPED = ROOT / "corpus/cases/w3-random-reclaimed.skipped.txt"
+OUT = ROOT / "_build/converted/w3-random-reclaimed.json"
+SKIPPED = ROOT / "_build/converted/w3-random-reclaimed.skipped.txt"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 
 
 def main():

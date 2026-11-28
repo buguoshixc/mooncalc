@@ -1,0 +1,11 @@
+{
+  "schema": "mooncalc-probe-dispositions/1",
+  "records": [
+    {"id":"ho-image-001","source":"host_offline2.results.json","category":"stability-repeat","reason":"与 host_offline1 结果字节相同的稳定性复跑；不重复计入分母","evidence":["host_offline2.results.json","host_offline1.results.json"]},
+    {"id":"ho-image-002","source":"host_offline2.results.json","category":"stability-repeat","reason":"与 host_offline1 结果字节相同的稳定性复跑；不重复计入分母","evidence":["host_offline2.results.json","host_offline1.results.json"]},
+    {"id":"ho-stock-001","source":"host_offline2.results.json","category":"stability-repeat","reason":"与 host_offline1 结果字节相同的稳定性复跑；不重复计入分母","evidence":["host_offline2.results.json","host_offline1.results.json"]},
+    {"id":"ho-image-001","source":"host_offline3.results.json","category":"stability-repeat","reason":"与 host_offline1 结果字节相同的稳定性复跑；不重复计入分母","evidence":["host_offline3.results.json","host_offline1.results.json"]},
+    {"id":"ho-image-002","source":"host_offline3.results.json","category":"stability-repeat","reason":"与 host_offline1 结果字节相同的稳定性复跑；不重复计入分母","evidence":["host_offline3.results.json","host_offline1.results.json"]},
+    {"id":"ho-stock-001","source":"host_offline3.results.json","category":"stability-repeat","reason":"与 host_offline1 结果字节相同的稳定性复跑；不重复计入分母","evidence":["host_offline3.results.json","host_offline1.results.json"]}
+  ]
+}

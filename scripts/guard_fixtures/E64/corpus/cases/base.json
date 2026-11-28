@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=RAND()+SUM(A1:A2)","grid":{"A1":1,"A2":2,"names":{"RAND":"=0.4"}},"expected":{"type":"blank","value":null},"tags":["sum"],"source":"excel-desktop","notes":"","anchor":"A1","property":{"kind":"random-range","min":0,"max":4,"max_inclusive":false,"integer":false,"min_unique":0}}]}

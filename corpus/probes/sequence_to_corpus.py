@@ -11,7 +11,8 @@ import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SOURCE = os.path.join(ROOT, "corpus/probes/sequence.results.json")
-OUT = os.path.join(ROOT, "corpus/cases/sequence.json")
+OUT = os.path.join(ROOT, "_build/converted/sequence.json")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 SETUP_SPLIT = re.compile(r";(?=[A-Z]+\d+(?::[A-Z]+\d+)?=)")
 ADDR_RE = re.compile(r"^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$")

@@ -1,0 +1,1 @@
+probe-ok	non-stationary: self-evidence; base.results.json and ADR 0011

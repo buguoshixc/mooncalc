@@ -1,0 +1,1 @@
+w3-rand-013	non-stationary: volatile spoof; ADR 0011; w3.results.json; w3b.results.json

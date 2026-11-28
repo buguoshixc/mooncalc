@@ -1,0 +1,1 @@
+{"id":"E115","script":"audit-corpus.py","code":"random property","detail":"OR(TRUE,RAND()...) 短路后不得取得随机性质"}

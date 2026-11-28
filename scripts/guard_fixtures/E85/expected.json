@@ -1,0 +1,1 @@
+{"id":"E85","script":"audit-corpus.py","code":"random property","detail":"RAND()*N(\"0\") 未证明系数必须 fail closed"}

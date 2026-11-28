@@ -1,0 +1,1 @@
+{"id":"E108","script":"audit-corpus.py","code":"random property","detail":"未使用的 LET 随机绑定不得签发性质断言"}

@@ -1,0 +1,1 @@
+{"id":"E60","script":"audit-exclusions.py","code":"F7","detail":"globals().update 修改 EXCLUDED 必须报错"}

@@ -1,0 +1,1 @@
+{"id":"E114","script":"audit-corpus.py","code":"clock tolerance tag","detail":"POWER(1,NOW()) 不依赖时钟值"}

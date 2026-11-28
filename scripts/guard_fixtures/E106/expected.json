@@ -1,0 +1,1 @@
+{"id":"E106","script":"audit-corpus.py","code":"random property","detail":"LEN(T(RAND())) 不得取得随机性质"}

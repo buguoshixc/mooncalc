@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=S1!A1","grid":{"S1!A1":{"formula":"=A1"},"A1":{"formula":"=NOW()"}},"now":46000,"expected":{"type":"number","value":0.0000005},"tags":["clock"],"source":"excel-desktop","notes":"","anchor":"A1"}]}

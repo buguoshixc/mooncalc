@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CASES = ROOT / "corpus/cases/w1.json"
+CASES = ROOT / "_build/converted/w1.json"
+CASES.parent.mkdir(parents=True, exist_ok=True)
 RESULTS = ROOT / "corpus/probes/w1.results.json"
 
 

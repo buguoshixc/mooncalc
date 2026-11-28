@@ -38,10 +38,11 @@ def main():
             seen.add(pid)
     if len(records) != 66:
         raise ValueError(f"expected 66 unique reclaimed Q2 records, got {len(records)}")
-    out = ROOT / "corpus/cases/s3_q2_reclaimed.json"
+    out = ROOT / "_build/converted/s3_q2_reclaimed.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"schema": "mooncalc-corpus/1", "records": records},
                               ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    (ROOT / "corpus/cases/s3_q2_reclaimed.skipped.txt").write_text("", encoding="utf-8")
+    (out.parent / "s3_q2_reclaimed.skipped.txt").write_text("", encoding="utf-8")
     print(f"{out.name}: {len(records)} unique reclaimed Q2 records")
 
 

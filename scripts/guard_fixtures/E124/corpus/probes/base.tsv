@@ -1,0 +1,2 @@
+id	anchor	mode	rows	cols	formula	setup	options
+probe-ok	A1	normal	1	1	=1+POWER(RAND(),0)	A1=n:1;A2=n:2	{}

@@ -5,8 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "corpus/probes/refs_reclaim1.results.json"
-OUT = ROOT / "corpus/cases/refs-reclaimed.json"
-SKIPPED = ROOT / "corpus/cases/refs-reclaimed.skipped.txt"
+OUT = ROOT / "_build/converted/refs-reclaimed.json"
+SKIPPED = ROOT / "_build/converted/refs-reclaimed.skipped.txt"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 
 
 def conv_val(value):

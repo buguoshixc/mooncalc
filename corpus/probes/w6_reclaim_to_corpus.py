@@ -21,19 +21,20 @@ def main():
     for probe in probes:
         pid = probe["id"]
         if probe.get("entered") is None:
-            dispositions.append({"id": pid, "category": "excel-rejected",
+            dispositions.append({"id": pid, "source": "w6.results.json", "category": "excel-rejected",
                                  "reason": "Excel rejected entry; see w6.results.json",
                                  "evidence": ["w6.results.json"]})
         elif pid not in wanted:
             case_id = "w6-" + pid
             if case_id in case_ids:
-                dispositions.append({"id": pid, "category": "covered-elsewhere",
+                dispositions.append({"id": pid, "source": "w6.results.json", "category": "covered-elsewhere",
                                      "reason": "stable key already present in the frozen W6 corpus",
                                      "case_ids": [case_id]})
             elif pid in skipped_ids:
-                dispositions.append({"id": pid, "category": "non-stationary",
-                                     "reason": "historical W6 transient exclusion; see w6.skipped.txt",
-                                     "evidence": ["w6.skipped.txt"]})
+                repeat = "s5_host_reprobe.results.json"
+                dispositions.append({"id": pid, "source": "w6.results.json", "category": "non-stationary",
+                                     "reason": "historical W6 transient exclusion; see w6.skipped.txt and ADR 0012",
+                                     "evidence": ["w6.results.json", repeat, "w6.skipped.txt"]})
             else:
                 raise ValueError(f"unaccounted W6 probe: {pid}")
         else:
@@ -55,10 +56,11 @@ def main():
             records.append(record)
     if len(records) != 2:
         raise ValueError(f"expected 2 reclaimed records, got {len(records)}")
-    out = ROOT / "corpus/cases/w6_reclaimed.json"
+    out = ROOT / "_build/converted/w6_reclaimed.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"schema": "mooncalc-corpus/1", "records": records},
                               ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    disposition_out = ROOT / "corpus/dispositions/w6_reclaim.json"
+    disposition_out = ROOT / "_build/converted/w6_reclaim.json"
     disposition_out.parent.mkdir(parents=True, exist_ok=True)
     disposition_out.write_text(
         json.dumps({"schema": "mooncalc-probe-dispositions/1", "records": dispositions},

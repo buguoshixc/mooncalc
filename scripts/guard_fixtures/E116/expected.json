@@ -1,0 +1,1 @@
+{"id":"E116","script":"audit-corpus.py","code":"clock tolerance tag","detail":"OR(TRUE,NOW()...) 短路后不得取得时钟容差"}

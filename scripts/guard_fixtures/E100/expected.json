@@ -1,0 +1,1 @@
+{"id":"E100","script":"audit-corpus.py","code":"iter.max_iterations","detail":"迭代次数必须限制在 Excel 32767 次以内"}

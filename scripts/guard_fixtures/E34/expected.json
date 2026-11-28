@@ -1,0 +1,1 @@
+{"id":"E34","script":"audit-exclusions.py","code":"F7","detail":"duplicate-id 不得用全局 id 或伪造 spec 跨来源销账"}

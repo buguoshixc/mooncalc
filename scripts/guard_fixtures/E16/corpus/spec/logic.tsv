@@ -1,0 +1,2 @@
+id	formula	grid	now	tags
+spec-ghost	=IFS(TRUE,1,FALSE)			subset-out

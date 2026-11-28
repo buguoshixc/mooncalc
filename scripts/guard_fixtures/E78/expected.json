@@ -1,0 +1,1 @@
+{"id":"E78","script":"audit-exclusions.py","code":"F10","detail":"ADR scope 不得通过全局 id 通配跨源销账"}

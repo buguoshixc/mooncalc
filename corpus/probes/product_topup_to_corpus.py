@@ -5,8 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "corpus/probes/product_topup.results.json"
-OUT = ROOT / "corpus/cases/product-topup.json"
-SKIPPED = ROOT / "corpus/cases/product-topup.skipped.txt"
+OUT = ROOT / "_build/converted/product-topup.json"
+SKIPPED = ROOT / "_build/converted/product-topup.skipped.txt"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 
 
 def value(v):

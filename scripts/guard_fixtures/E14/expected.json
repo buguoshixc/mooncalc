@@ -1,0 +1,1 @@
+{"id":"E14","script":"audit-corpus.py","code":"generation date","detail":"缺失生成日期不得绕过 ADR 0015 版本钉死"}

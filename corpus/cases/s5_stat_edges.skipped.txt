@@ -1,0 +1,5 @@
+s5-gamma-inv-large	documented-divergence: extreme inverse numerical kernel differs; ADR 0025; s5_stat_edges.results.json
+s5-gamma-inv-large-p1	documented-divergence: extreme inverse numerical kernel differs; ADR 0025; s5_stat_edges.results.json
+s5-finv-df13	duplicate-id: identical stable Excel result repeated across s5_stat_edges.results.json and s5_f_df_bounds.results.json; both exact cases retained and source reuse dispositioned
+s5-or-clock	clarification: case_ids=[s5-or-clock] deterministic OR result is covered by the independently injected s5_or_clock.results.json repeat; s5_stat_edges.results.json; s5_or_clock.results.json
+s5-finvrt-2-1-tail	documented-divergence: extreme inverse numerical kernel differs; ADR 0025; s5_f_order.results.json

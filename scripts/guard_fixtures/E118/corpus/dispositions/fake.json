@@ -1,0 +1,1 @@
+{"schema":"mooncalc-probe-dispositions/1","records":[{"id":"probe-ok","source":"base.results.json","category":"duplicate-id","reason":"forged two-source reuse","evidence":["base.results.json","second.results.json"],"case_ids":["probe-ok"]}]}

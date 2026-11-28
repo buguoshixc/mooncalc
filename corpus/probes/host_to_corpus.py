@@ -5,11 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBES = ROOT / "corpus/probes"
-CASES = ROOT / "corpus/cases"
+CASES = ROOT / "_build" / "converted"
+CASES.mkdir(parents=True, exist_ok=True)
 EXCLUDED = {
-    "ho-image-001": "non-stationary: environment-dependent #BLOCKED! network image result; host_offline1.results.json and ADR 0012; stable offline IMAGE keys retained",
-    "ho-image-002": "non-stationary: alt-text network image branch conflicts with the frozen W6 sentinel; host_offline1.results.json and ADR 0012",
-    "ho-stock-001": "non-stationary: environment-dependent #GETTING_DATA online market result; host_offline1.results.json and ADR 0012; stable offline STOCKHISTORY keys retained",
+    "ho-image-001": "non-stationary: environment-dependent #BLOCKED! network image result; host_offline1.results.json, host_offline2.results.json and ADR 0012; stable offline IMAGE keys retained",
+    "ho-image-002": "non-stationary: alt-text network image branch conflicts with the frozen W6 sentinel; host_offline1.results.json, host_offline2.results.json and ADR 0012",
+    "ho-stock-001": "non-stationary: environment-dependent #GETTING_DATA online market result; host_offline1.results.json, host_offline2.results.json and ADR 0012; stable offline STOCKHISTORY keys retained",
 }
 FAMILIES = {
     "call": "CALL", "register": "REGISTER.ID", "cubeprop": "CUBEMEMBERPROPERTY",

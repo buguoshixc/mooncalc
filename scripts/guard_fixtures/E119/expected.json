@@ -1,0 +1,1 @@
+{"id":"E119","script":"audit-exclusions.py","code":"F2","detail":"=1+RAND()*0 \u7684\u91cd\u590d\u7ed3\u679c\u4e0d\u5f97\u4ec5\u51ed volatile \u540d\u79f0\u5224\u4e3a\u975e\u7a33\u6001"}

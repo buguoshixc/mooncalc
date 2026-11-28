@@ -1,0 +1,1 @@
+{"id":"E13","script":"audit-exclusions.py","code":"F8","detail":"给转换器加非空 EXCLUDED 或拆分路径不得绕过冻结输出保护"}

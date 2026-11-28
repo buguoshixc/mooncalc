@@ -17,11 +17,15 @@ def main():
     M16.EXCLUDED = {}
     M16.convert("m16_array_review")
     data = json.loads((temp / "m16_array_review.json").read_text(encoding="utf-8"))
-    records = [record for record in data["records"] if record["id"] == "m16_array_review-m16-review-016"]
+    records = []
+    for record in data["records"]:
+        if record["id"] == "m16_array_review-m16-review-016":
+            records.append(record)
     if len(records) != 1:
         raise SystemExit(f"expected one reclaimed record, got {len(records)}")
     records[0]["tags"].append("reclaimed")
-    out = ROOT / "corpus/cases/m16_reclaimed.json"
+    out = ROOT / "_build/converted/m16_reclaimed.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"schema": "mooncalc-corpus/1", "records": records},
                               ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{out.name}: {len(records)} reclaimed record")

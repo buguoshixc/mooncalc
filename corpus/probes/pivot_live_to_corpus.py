@@ -5,8 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "corpus/probes/pivot_live.results.json"
-OUT = ROOT / "corpus/cases/pivot-live.json"
-SKIPPED = ROOT / "corpus/cases/pivot-live.skipped.txt"
+OUT = ROOT / "_build/converted/pivot-live.json"
+SKIPPED = ROOT / "_build/converted/pivot-live.skipped.txt"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 CACHE = {
     "anchor": "E1", "rows": 4, "cols": 2,
     "source": [

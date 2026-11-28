@@ -1,0 +1,1 @@
+{"id":"E48","script":"audit-corpus.py","code":"trusted locale evidence hash mismatch","detail":"伪造 LOCALE-EVIDENCE 别名必须报错"}

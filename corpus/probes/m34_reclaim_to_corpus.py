@@ -42,7 +42,8 @@ def main():
                 records.append(record)
     if len(records) != len(selected):
         raise SystemExit(f"expected {len(selected)} reclaimed records, got {len(records)}")
-    out = ROOT / "corpus/cases" / f"{args.output}.json"
+    out = ROOT / "_build/converted" / f"{args.output}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"schema": "mooncalc-corpus/1", "records": records},
                               ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{out.name}: {len(records)} reclaimed records")

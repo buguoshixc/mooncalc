@@ -1,0 +1,1 @@
+{"id":"E39","script":"audit-corpus.py","code":"frozen byte hash mismatch","detail":"冻结 JSON 重排字节并更新其他摘要也必须报错"}

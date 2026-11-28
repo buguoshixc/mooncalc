@@ -1,0 +1,1 @@
+{"schema":"mooncalc-corpus/1","records":[{"id":"probe-ok","formula":"=IF(NOW()>0,1,0)","grid":{"A1":1,"A2":2},"expected":{"type":"number","value":1},"tags":["sum"],"source":"excel-desktop","notes":"","anchor":"A1"}]}

@@ -9,8 +9,9 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SOURCE = os.path.join(ROOT, "corpus/probes/m11.results.json")
-OUT = os.path.join(ROOT, "corpus/cases/m11.json")
-SKIPPED = os.path.join(ROOT, "corpus/cases/m11.skipped.txt")
+OUT = os.path.join(ROOT, "_build/converted/m11.json")
+SKIPPED = os.path.join(ROOT, "_build/converted/m11.skipped.txt")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 
 def ascii_upper(s):

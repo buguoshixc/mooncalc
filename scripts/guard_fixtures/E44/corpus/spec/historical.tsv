@@ -1,0 +1,2 @@
+id	formula	grid	now	tags
+orphan	=SUM(A1:A2)	A1=n:9;A2=n:9		probe

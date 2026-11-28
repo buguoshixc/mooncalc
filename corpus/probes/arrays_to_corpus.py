@@ -13,19 +13,17 @@ SOURCES = [
     (os.path.join(ROOT, "corpus/probes/arrays.results.json"), "probe-", []),
     (os.path.join(ROOT, "corpus/probes/spill_ref.results.json"), "spill-", ["spillref"]),
 ]
-OUT = os.path.join(ROOT, "corpus/cases/arrays.json")
+OUT = os.path.join(ROOT, "_build/converted/arrays.json")
+OUTPUTS = ("arrays",)
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 # Entry-level rejects (Excel 1004) and two probes outside the authoritative batch:
 # p014/p015: Excel treats `SUM (` as #NAME?; the engine intentionally accepts it
 #           as a function call (user requirement), documented as a divergence.
-# p126: dynamic INDEX(A1:C3,0,0) written into C3 overwrites the anchor; Excel's
-#       cached value is a circular 0, while the probe is not a stable semantic.
 EXCLUDED = {
-    "p014": "documented-divergence: Excel treats SUM ( as #NAME?; documented in PROVENANCE.md",
-    "p015": "documented-divergence: Excel treats SUM  ( as #NAME?; documented in PROVENANCE.md",
-    "p126": "non-stationary: dynamic INDEX overwrites its anchor; PROVENANCE.md",
-    "s12": "covered-elsewhere: ROWS(D4#) is covered by dynamic.json ro002/ro014; PROVENANCE.md",
-    "s21": "covered-elsewhere: ROWS(D4#) is covered by dynamic.json ro002/ro014; PROVENANCE.md",
+    "p014": "documented-divergence: Excel treats SUM ( as #NAME?; documented in PROVENANCE.md and ADR 0018; probes.results.json",
+    "p015": "documented-divergence: Excel treats SUM  ( as #NAME?; documented in PROVENANCE.md and ADR 0018; probes.results.json",
+    "s12": "covered-elsewhere: case_ids=[dyn-ro002,dyn-ro014]; PROVENANCE.md",
 }
 # SEQUENCE 已实现，其答案键由 sequence_to_corpus.py 独立生成（arrays.json 冻结）。
 UNSUPPORTED = re.compile(r"\b(OFFSET|INDIRECT)\s*\(", re.I)

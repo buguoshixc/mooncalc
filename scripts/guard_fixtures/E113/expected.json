@@ -1,0 +1,1 @@
+{"id":"E113","script":"audit-corpus.py","code":"random property","detail":"1^RAND() 与 POWER(1,RAND()) 不依赖随机值"}
