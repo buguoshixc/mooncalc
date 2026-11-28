@@ -1,0 +1,16 @@
+{
+    "runner":  "run_probes3.ps1 v5.2",
+    "generated_at_utc":  "2026-11-28T00:06:24Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20142",
+    "excel_product_version":  "16.0.20625.20142",
+    "excel_ui_language_id":  "2052",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "\\\\wsl.localhost\\Ubuntu\\home\\buguoshixc\\mooncalc-r23\\binom-r23.tsv",
+    "spec_sha256":  "f7533f1c1cffe76f976c3a8dad2520fd65bbba331bd58d2b9450a0620cbbe811",
+    "results_file":  "\\\\wsl.localhost\\Ubuntu\\home\\buguoshixc\\mooncalc-r23\\binom-r23.results.json",
+    "results_sha256":  "d0381101be9580055c504af177c3a7ee127d5b8c23d5b7e9dded46773109b41e",
+    "probes":  5
+}

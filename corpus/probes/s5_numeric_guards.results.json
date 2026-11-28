@@ -1,0 +1,242 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-asinh-1e155",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ASINH(1E155)",
+        "anchor":  "F1",
+        "entered":  "=ASINH(1E+155)"
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-asinh-1e308",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ASINH(1E308)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-asinh-neg1e308",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ASINH(-1E308)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-acosh-1e155",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=ACOSH(1E155)",
+        "anchor":  "F1",
+        "entered":  "=ACOSH(1E+155)"
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-acosh-1e308",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=ACOSH(1E308)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-rept-empty-huge",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=REPT(\"\",1E308)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-rept-empty-maxint",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "",
+                      "t":  "text"
+                  },
+        "formula":  "=REPT(\"\",2147483647)",
+        "anchor":  "F1",
+        "entered":  "=REPT(\"\",2147483647)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-full-empty",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(A:XFD)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK($1:$1048576)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-full-one",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(A:XFD)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK($1:$1048576)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-rows-empty",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(1:1048576)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK(1:1048576)"
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-normsdist-pos",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMSDIST(1E308)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-normsdist-neg",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMSDIST(-1E308)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-normdist-pos",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMDIST(1E308,0,1,TRUE)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-normdist-neg",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=NORMDIST(-1E308,0,1,TRUE)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-lognormdist-pos",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOGNORMDIST(1E308,0,1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-lognormdist-neg",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=LOGNORMDIST(-1E308,0,1)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-isomitted-rand",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=--ISOMITTED(RAND())",
+        "anchor":  "F1",
+        "entered":  "=--ISOMITTED(RAND())"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-isomitted-now",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=--ISOMITTED(NOW())",
+        "anchor":  "F1",
+        "entered":  "=--ISOMITTED(NOW())"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-one-pow-rand",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=1^RAND()",
+        "anchor":  "F1",
+        "entered":  "=1^RAND()"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-power-one-rand",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=POWER(1,RAND())",
+        "anchor":  "F1",
+        "entered":  "=POWER(1,RAND())"
+    }
+]

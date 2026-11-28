@@ -1,0 +1,5 @@
+s5-binom-inv-p1-n1	F1	normal	1	1	=BINOM.INV(1,0.5,1)		
+s5-binom-inv-p1-n10	F1	normal	1	1	=BINOM.INV(10,0.5,1)		
+s5-binom-inv-p1-n100	F1	normal	1	1	=BINOM.INV(100,0.5,1)		
+s5-binom-inv-p0-n10	F1	normal	1	1	=BINOM.INV(10,0,0.5)		
+s5-crit-p0-n10	F1	normal	1	1	=CRITBINOM(10,0,0.5)		

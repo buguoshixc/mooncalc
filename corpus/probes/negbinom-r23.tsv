@@ -1,0 +1,2 @@
+r23-negbinom-cum	F1	normal	1	1	=NEGBINOM.DIST(2147483640,1000000000,0.5,TRUE)	
+r23-negbinom-legacy-cum	F1	normal	1	1	=NEGBINOMDIST(2147483640,1000000000,0.5)	

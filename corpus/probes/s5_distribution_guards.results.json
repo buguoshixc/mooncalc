@@ -1,0 +1,44 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-gammadist-overflow",
+        "hasSpill":  false,
+        "setup":  "A1=n:1E308;A2=n:2;A3=n:1E-308",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=GAMMADIST(A1,A2,A3,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=GAMMADIST(A1,A2,A3,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binomdist-large",
+        "hasSpill":  false,
+        "setup":  "A1=n:500000000;A2=n:1000000000;A3=n:0.5",
+        "value":  {
+                      "v":  2.5231325213893734E-05,
+                      "t":  "number"
+                  },
+        "formula":  "=BINOM.DIST(A1,A2,A3,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.DIST(A1,A2,A3,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binomdist-legacy-large",
+        "hasSpill":  false,
+        "setup":  "A1=n:500000000;A2=n:1000000000;A3=n:0.5",
+        "value":  {
+                      "v":  2.5231325213893734E-05,
+                      "t":  "number"
+                  },
+        "formula":  "=BINOMDIST(A1,A2,A3,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=BINOMDIST(A1,A2,A3,FALSE)"
+    }
+]

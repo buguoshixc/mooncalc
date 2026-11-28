@@ -1,0 +1,29 @@
+{
+  "schema": "mooncalc-locale-evidence/1",
+  "captured_date": "2026-11-27",
+  "excel_ui_language_id": "2052",
+  "ui_language": "zh-CN",
+  "method": "single-instance COM Application.LanguageSettings.LanguageID(1) on the same Windows host; companion evidence for v5.1 sidecars that predate the field",
+  "evidence_file": "s5_locale_fingerprint.json",
+  "batches": [
+    "q1_map_diff.results.json",
+    "q1_map_shapes.results.json",
+    "q1_map_shapes_repeat.results.json",
+    "q2_let_bisect.results.json",
+    "q2_let_clarify.results.json",
+    "q2_recursion.results.json",
+    "q2_recursion_bisect.results.json",
+    "q2_recursion_bisect2.results.json",
+    "q2_recursion_bisect3.results.json",
+    "q2_recursion_bisect4.results.json",
+    "q2_recursion_boundary.results.json",
+    "q2_recursion_stable1.results.json",
+    "q2_recursion_stable2.results.json",
+    "q2_recursion_stable3.results.json",
+    "q3_cse_edges.results.json",
+    "s2_recursion_guard.results.json",
+    "s5_historical_reprobe.results.json",
+    "s5_recursion_extra.results.json",
+    "s5_review_reprobe.results.json"
+  ]
+}

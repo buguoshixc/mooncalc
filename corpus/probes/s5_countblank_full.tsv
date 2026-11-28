@@ -1,0 +1,6 @@
+s5-countblank-bxfd-empty	F1	normal	1	1	=COUNTBLANK(B:XFD)		
+s5-countblank-bxfd-one	F1	normal	1	1	=COUNTBLANK(B:XFD)	A1=n:1	
+s5-countblank-ac-empty	F1	normal	1	1	=COUNTBLANK(A:C)		
+s5-countblank-ac-one	F1	normal	1	1	=COUNTBLANK(A:C)	A1=n:1	
+s5-countblank-rows-one	F1	normal	1	1	=COUNTBLANK(1:1048576)	A1=n:1	
+s5-countblank-cols-one	F1	normal	1	1	=COUNTBLANK(A:XFD)	B2=n:1	

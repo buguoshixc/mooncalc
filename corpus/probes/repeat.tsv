@@ -1,0 +1,8 @@
+repeat-finv-11	F1	normal	1	1	=F.INV(1E-300,1,1)		
+repeat-finv-12	F1	normal	1	1	=F.INV(1E-300,1,2)		
+repeat-finvrt-11	F1	normal	1	1	=F.INV.RT(1E-300,1,1)		
+repeat-finvrt-near1-12	F1	normal	1	1	=F.INV.RT(0.9999999999999999,1,2)		
+repeat-gamma-5e9-p999	F1	normal	1	1	=GAMMA.INV(0.999,5E9,1)		
+repeat-gamma-1e8-p001	F1	normal	1	1	=GAMMA.INV(0.001,1E8,1)		
+repeat-combina-1-neg	F1	normal	1	1	=COMBINA(1,-0.5)		
+repeat-combina-2-neg	F1	normal	1	1	=COMBINA(2,-0.5)		

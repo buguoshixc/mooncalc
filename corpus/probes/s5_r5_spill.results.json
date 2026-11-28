@@ -1,0 +1,14 @@
+{
+    "mode":  "normal",
+    "hasArray":  false,
+    "id":  "s21",
+    "hasSpill":  false,
+    "setup":  "A1=n:1;A2=n:2;A3=n:3;D4:D6=cse:=A1:A3*1",
+    "value":  {
+                  "v":  3,
+                  "t":  "number"
+              },
+    "formula":  "=ROWS(D4#)",
+    "anchor":  "F1",
+    "entered":  "=ROWS(D4#)"
+}

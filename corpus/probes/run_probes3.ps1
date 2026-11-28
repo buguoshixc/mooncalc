@@ -352,12 +352,13 @@ $json = ($results | ConvertTo-Json -Depth 12) -replace "`r`n", "`n"
 [System.IO.File]::WriteAllText($OutPath, $json, (New-Object System.Text.UTF8Encoding($false)))
 $exeInfo = (Get-Item (Join-Path $xl.Path "EXCEL.EXE")).VersionInfo
 $meta = [ordered]@{
-  runner                  = "run_probes3.ps1 v5.1"
+  runner                  = "run_probes3.ps1 v5.2"
   generated_at_utc        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
   excel_version           = [string]$xl.Version
   excel_build             = [string]$xl.Build
   excel_file_version      = [string]$exeInfo.FileVersion
   excel_product_version   = [string]$exeInfo.ProductVersion
+  excel_ui_language_id    = [string]$xl.LanguageSettings.LanguageID(1)
   excel_operating_system  = [string]$xl.OperatingSystem
   powershell_version      = $PSVersionTable.PSVersion.ToString()
   spec_file               = $SpecPath

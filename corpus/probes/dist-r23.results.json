@@ -1,0 +1,72 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-poisson-cum",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=POISSON.DIST(2147483647,1000000000,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=POISSON.DIST(2147483647,1000000000,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-poisson-legacy-cum",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=POISSON(2147483647,1000000000,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=POISSON(2147483647,1000000000,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-multinomial-large",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=MULTINOMIAL(1000000000,1000000000)",
+        "anchor":  "F1",
+        "entered":  "=MULTINOMIAL(1000000000,1000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-hypgeom-large",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=HYPGEOM.DIST(500000000,1000000000,2000000000,500000000,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=HYPGEOM.DIST(500000000,1000000000,2000000000,500000000,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-negbinom-large",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=NEGBINOM.DIST(2147483640,1000000000,0.5,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=NEGBINOM.DIST(2147483640,1000000000,0.5,FALSE)"
+    }
+]

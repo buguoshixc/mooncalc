@@ -1,0 +1,4 @@
+s5-metadata-index-offset	F1	normal	1	1	=AREAS(INDEX(OFFSET(A1,0,0,2,1),1))	A1=n:1;A2=n:2	
+s5-metadata-index-indirect	F1	normal	1	1	=AREAS(INDEX(INDIRECT("A1:A2"),1))	A1=n:1;A2=n:2	
+s5-metadata-iferror-offset	F1	normal	1	1	=AREAS(IFERROR(OFFSET(A1,0,0,2,1),A1:A2))	A1=n:1;A2=n:2	
+s5-metadata-if-ranges	F1	normal	1	1	=AREAS(IF(A1:A2,B1:B2,B1:B2))	A1=n:1;A2=n:1;B1=n:10;B2=n:20	

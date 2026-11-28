@@ -1,0 +1,1 @@
+s21	F1	normal	1	1	=ROWS(D4#)	A1=n:1;A2=n:2;A3=n:3;D4:D6=cse:=A1:A3*1	

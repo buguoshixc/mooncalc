@@ -1,0 +1,10 @@
+{
+    "mode":  "dynamic",
+    "id":  "s5-metadata-iferror-offset-dynamic",
+    "error":  "异常来自 HRESULT:0x800A03EC",
+    "setup":  "A1=n:1;A2=n:2",
+    "formula":  "=AREAS(IFERROR(OFFSET(A1,0,0,2,1),A1:A2))",
+    "anchor":  "F1",
+    "stage":  "formula",
+    "entered":  null
+}

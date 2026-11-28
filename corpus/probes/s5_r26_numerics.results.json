@@ -1,0 +1,800 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-finvrt-1e20-11",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4.052847345693527E+39,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-20,1,1)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(1E-20,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-finvrt-1e20-21",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5.0000000000000074E+39,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-20,2,1)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(1E-20,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-finvrt-1e16-12",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  10000000000000012,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-16,1,2)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(0.0000000000000001,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-finvrt-1e15-12",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  999999999999994.88,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-15,1,2)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(0.000000000000001,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-finvrt-1e-20-21",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  5.0000000000000074E+39,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-20,2,1)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(1E-20,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-finvrt-1e-10-23",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  6962381.7504191669,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-10,2,3)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(0.0000000001,2,3)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e14-p1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100026569537554.47,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.1,1E14,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.1,100000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e14-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100026582355057.22,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E14,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,100000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e14-p9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100026595172561.05,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.9,1E14,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.9,100000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e15-scale2-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2000531647101149.5,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E15,2)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,1000000000000000,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e15-p1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000265783018071,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.1,1E15,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.1,1000000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e15-p9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000265864083079.9,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.9,1E15,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.9,1000000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e13-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  10002658235505.422,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E13,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,10000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e12-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000265823550.2397,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E12,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,1000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e11-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100026582354.72188,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E11,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,100000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-beta-tail-1e16",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.2631640114243963E-45,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.99999999999999,1E16,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.99999999999999,10000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-beta-tail-1e15",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7.8092296550821158E-06,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.99999999999999,1E15,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.99999999999999,1000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-beta-tail-1e14",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.15746519965630262,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.99999999999999,1E14,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.99999999999999,100000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-beta-tail-1e16-mid",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.9999999999,1E16,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.9999999999,10000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-1-imax",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=COMBINA(1,2147483647)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(1,2147483647)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-2-imaxm1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=COMBINA(2,2147483646)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(2,2147483646)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-1-1e20",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=COMBINA(1,1E20)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(1,100000000000000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-2-1e20",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=COMBINA(2,1E20)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(2,100000000000000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-1-1e9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COMBINA(1,1000000000)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(1,1000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-2-1e9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000000001,
+                      "t":  "number"
+                  },
+        "formula":  "=COMBINA(2,1000000000)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(2,1000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-1-1e6",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COMBINA(1,1000000)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(1,1000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-2-1e6",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000001,
+                      "t":  "number"
+                  },
+        "formula":  "=COMBINA(2,1000000)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(2,1000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-1-imaxm1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COMBINA(1,2147483646)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(1,2147483646)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-combina-2-imaxm2",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2147483646,
+                      "t":  "number"
+                  },
+        "formula":  "=COMBINA(2,2147483645)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(2,2147483645)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-or-true-div",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=OR(TRUE,1/0)",
+        "anchor":  "F1",
+        "entered":  "=OR(TRUE,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-or-false-div",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=OR(FALSE,1/0)",
+        "anchor":  "F1",
+        "entered":  "=OR(FALSE,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-and-false-div",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=AND(FALSE,1/0)",
+        "anchor":  "F1",
+        "entered":  "=AND(FALSE,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-and-true-div",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=AND(TRUE,1/0)",
+        "anchor":  "F1",
+        "entered":  "=AND(TRUE,1/0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-or-div-true",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=OR(1/0,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=OR(1/0,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-and-div-false",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=AND(1/0,FALSE)",
+        "anchor":  "F1",
+        "entered":  "=AND(1/0,FALSE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-or-true-na",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=OR(TRUE,NA())",
+        "anchor":  "F1",
+        "entered":  "=OR(TRUE,NA())"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-and-false-na",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#N/A",
+                      "t":  "error"
+                  },
+        "formula":  "=AND(FALSE,NA())",
+        "anchor":  "F1",
+        "entered":  "=AND(FALSE,NA())"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e8-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  99999999.666666672,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E8,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,100000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e9-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  999999999.66666663,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E9,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,1000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e10-p5",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E10,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,10000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e12-p1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000264541800.4557,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.1,1E12,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.1,1000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e12-p9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000267105301.1194,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.9,1E12,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.9,1000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-beta-tail-1e16-x15",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7.8092296550824936E-06,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.999999999999999,1E16,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.999999999999999,10000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-beta-tail-1e17",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.99999999999999,1E17,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.99999999999999,100000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-beta-tail-1e16-x13",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.9999999999999,1E16,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.9999999999999,10000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a2e9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1999999999.6666667,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,2E9,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,2000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a5e9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4999999999.666667,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,5E9,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,5000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a9e9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=GAMMA.INV(0.5,9E9,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,9000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a11e9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1.1E10,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,11000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a2e10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  20005316470.675835,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,2E10,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,20000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a5e10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  50013291177.193123,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,5E10,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,50000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a9e10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  90023924119.216125,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,9E10,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,90000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-a11e10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  110029240590.22766,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1.1E11,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,110000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e8-p1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  99987184.698488429,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.1,1E8,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.1,100000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e8-p9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  100012815.72976118,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.9,1E8,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.9,100000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e9-p1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  999959473.99527013,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.1,1E9,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.1,1000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r26-gamma-inv-1e9-p9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000040526.4329796,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.9,1E9,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.9,1000000000,1)"
+    }
+]

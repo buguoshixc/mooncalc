@@ -1,0 +1,1262 @@
+[
+    {
+        "id":  "pivot-001",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"East\")"
+    },
+    {
+        "id":  "pivot-002",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  70,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"West\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"West\")"
+    },
+    {
+        "id":  "pivot-003",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sales\",$E$1,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(\"Sales\",$E$1,\"Region\",\"East\")"
+    },
+    {
+        "id":  "pivot-004",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"sum of sales\",$E$1,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(\"sum of sales\",$E$1,\"Region\",\"East\")"
+    },
+    {
+        "id":  "pivot-005",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"east\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"east\")"
+    },
+    {
+        "id":  "pivot-006",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"E*\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"E*\")"
+    },
+    {
+        "id":  "pivot-007",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"Nowhere\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"Nowhere\")"
+    },
+    {
+        "id":  "pivot-008",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$2,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$2,\"Region\",\"East\")"
+    },
+    {
+        "id":  "pivot-009",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  30,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$F$1,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$F$1,\"Region\",\"East\")"
+    },
+    {
+        "id":  "pivot-010",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  150,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1)",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1)"
+    },
+    {
+        "id":  "pivot-011",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Product\",\"Apple\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Product\",\"Apple\")"
+    },
+    {
+        "id":  "pivot-012",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Average of Sales\",$E$1,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(\"Average of Sales\",$E$1,\"Region\",\"East\")"
+    },
+    {
+        "id":  "pivot-013",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",1)",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",1)"
+    },
+    {
+        "id":  "pivot-014",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",1/0)",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",1/0)"
+    },
+    {
+        "id":  "pivot-015",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#DIV/0!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(1/0,$E$1,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(1/0,$E$1,\"Region\",\"East\")"
+    },
+    {
+        "id":  "pivot-016",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"East\",\"Product\",\"Apple\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$1,\"Region\",\"East\",\"Product\",\"Apple\")"
+    },
+    {
+        "id":  "pivot-017",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  150,
+                      "t":  "number"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$E$4)",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$E$4)"
+    },
+    {
+        "id":  "pivot-018",
+        "anchor":  "J1",
+        "options":  {
+                        "pivotCaches":  [
+                                            {
+                                                "cols":  2,
+                                                "fields":  [
+                                                               {
+                                                                   "name":  "Region",
+                                                                   "role":  "row"
+                                                               },
+                                                               {
+                                                                   "name":  "Product",
+                                                                   "role":  "source"
+                                                               },
+                                                               {
+                                                                   "name":  "Sales",
+                                                                   "role":  "data"
+                                                               }
+                                                           ],
+                                                "data_field":  "Sales",
+                                                "source":  [
+                                                               [
+                                                                   "Region",
+                                                                   "Product",
+                                                                   "Sales"
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Apple",
+                                                                   10
+                                                               ],
+                                                               [
+                                                                   "East",
+                                                                   "Pear",
+                                                                   20
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Apple",
+                                                                   30
+                                                               ],
+                                                               [
+                                                                   "West",
+                                                                   "Pear",
+                                                                   40
+                                                               ],
+                                                               [
+                                                                   "North",
+                                                                   "Apple",
+                                                                   50
+                                                               ]
+                                                           ],
+                                                "anchor":  "E1",
+                                                "rows":  4,
+                                                "caption":  "Sum of Sales",
+                                                "aggregation":  "sum"
+                                            }
+                                        ]
+                    },
+        "mode":  "normal",
+        "setup":  "",
+        "value":  {
+                      "v":  "#REF!",
+                      "t":  "error"
+                  },
+        "formula":  "=GETPIVOTDATA(\"Sum of Sales\",$A$1,\"Region\",\"East\")",
+        "entered":  "=GETPIVOTDATA(\"Sum of Sales\",$A$1,\"Region\",\"East\")"
+    }
+]

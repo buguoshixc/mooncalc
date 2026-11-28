@@ -1,0 +1,30 @@
+s5-review-coupdaysnc-r1	J1	normal	1	1	=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,2)		
+s5-review-coupdaysnc-r2	J1	normal	1	1	=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,2)		
+s5-review-coupdaysnc-r3	J1	normal	1	1	=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,2)		
+s5-review-coupdays-r1	J1	normal	1	1	=COUPDAYS(DATE(2024,2,29),DATE(2029,2,28),4,1)		
+s5-review-coupdays-r2	J1	normal	1	1	=COUPDAYS(DATE(2024,2,29),DATE(2029,2,28),4,1)		
+s5-review-coupdays-r3	J1	normal	1	1	=COUPDAYS(DATE(2024,2,29),DATE(2029,2,28),4,1)		
+s5-review-rate-g005-r1	J1	normal	1	1	=RATE(10,-100,1000,0,0,0.05)		
+s5-review-rate-g005-r2	J1	normal	1	1	=RATE(10,-100,1000,0,0,0.05)		
+s5-review-rate-g005-r3	J1	normal	1	1	=RATE(10,-100,1000,0,0,0.05)		
+s5-review-rate-g020-r1	J1	normal	1	1	=RATE(10,-100,1000,0,0,0.2)		
+s5-review-rate-g020-r2	J1	normal	1	1	=RATE(10,-100,1000,0,0,0.2)		
+s5-review-rate-g020-r3	J1	normal	1	1	=RATE(10,-100,1000,0,0,0.2)		
+s5-review-rate-tiny-r1	J1	normal	1	1	=RATE(2,-1,2,0,0,0.1)		
+s5-review-rate-tiny-r2	J1	normal	1	1	=RATE(2,-1,2,0,0,0.1)		
+s5-review-rate-tiny-r3	J1	normal	1	1	=RATE(2,-1,2,0,0,0.1)		
+s5-review-randarray-r1	J1	normal	1	1	=RANDARRAY()		
+s5-review-randarray-r2	J1	normal	1	1	=RANDARRAY()		
+s5-review-randarray-r3	J1	normal	1	1	=RANDARRAY()		
+s5-review-transpose-r1	J1	normal	1	1	=TRANSPOSE(A1:A3)	A1=n:1;A2=n:2;A3=n:3	
+s5-review-transpose-r2	J1	normal	1	1	=TRANSPOSE(A1:A3)	A1=n:1;A2=n:2;A3=n:3	
+s5-review-transpose-r3	J1	normal	1	1	=TRANSPOSE(A1:A3)	A1=n:1;A2=n:2;A3=n:3	
+s5-review-sum-space1-r1	J1	normal	1	1	=SUM (A1:A2)	A1=n:1;A2=n:2	
+s5-review-sum-space1-r2	J1	normal	1	1	=SUM (A1:A2)	A1=n:1;A2=n:2	
+s5-review-sum-space1-r3	J1	normal	1	1	=SUM (A1:A2)	A1=n:1;A2=n:2	
+s5-review-sum-space2-r1	J1	normal	1	1	=SUM  (A1:A2)	A1=n:1;A2=n:2	
+s5-review-sum-space2-r2	J1	normal	1	1	=SUM  (A1:A2)	A1=n:1;A2=n:2	
+s5-review-sum-space2-r3	J1	normal	1	1	=SUM  (A1:A2)	A1=n:1;A2=n:2	
+s5-review-offset-union-r1	J1	normal	1	1	=OFFSET((A1,B1),0,0)	A1=n:1;B1=n:2	
+s5-review-offset-union-r2	J1	normal	1	1	=OFFSET((A1,B1),0,0)	A1=n:1;B1=n:2	
+s5-review-offset-union-r3	J1	normal	1	1	=OFFSET((A1,B1),0,0)	A1=n:1;B1=n:2	

@@ -1,0 +1,86 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-beta-half-x14",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7.8092296550821158E-06,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.99999999999999,1000000000000000,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.99999999999999,1000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-beta-half-x15",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.15746519965630312,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.999999999999999,1000000000000000,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.999999999999999,1000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-beta-half-x16",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.15746519965630312,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.9999999999999999,1000000000000000,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.999999999999999,1000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-beta-half-x1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(1,1000000000000000,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(1,1000000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-beta-half-a14",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.65484990776876484,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.999999999999999,100000000000000,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.999999999999999,100000000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-beta-half-a16",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  7.8092296550824936E-06,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.DIST(0.999999999999999,10000000000000000,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BETA.DIST(0.999999999999999,10000000000000000,0.5,TRUE)"
+    }
+]

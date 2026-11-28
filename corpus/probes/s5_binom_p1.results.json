@@ -1,0 +1,72 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binom-inv-p1-n1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.INV(1,0.5,1)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(1,0.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binom-inv-p1-n10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.INV(10,0.5,1)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(10,0.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binom-inv-p1-n100",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.INV(100,0.5,1)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(100,0.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binom-inv-p0-n10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.INV(10,0,0.5)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(10,0,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-crit-p0-n10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=CRITBINOM(10,0,0.5)",
+        "anchor":  "F1",
+        "entered":  "=CRITBINOM(10,0,0.5)"
+    }
+]

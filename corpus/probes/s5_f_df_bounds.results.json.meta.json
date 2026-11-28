@@ -1,0 +1,16 @@
+{
+    "runner":  "run_probes3.ps1 v5.2",
+    "generated_at_utc":  "2026-11-28T02:06:56Z",
+    "excel_version":  "16.0",
+    "excel_build":  "20625",
+    "excel_file_version":  "16.0.20625.20142",
+    "excel_product_version":  "16.0.20625.20142",
+    "excel_ui_language_id":  "2052",
+    "excel_operating_system":  "Windows (64-bit) NT 10.00",
+    "powershell_version":  "5.1.26100.4768",
+    "spec_file":  "C:\\mooncalc_work_s\\s5_f_df_bounds.tsv",
+    "spec_sha256":  "c496d04bf6afb13cbb18c55590a79a486307370f2de239d6cb3207baeb822939",
+    "results_file":  "C:\\mooncalc_work_s\\s5_f_df_bounds.results.json",
+    "results_sha256":  "4aca534f898735e2c46a58dbd88c79802d74224915c30b0e4beb07feab37b0a6",
+    "probes":  6
+}

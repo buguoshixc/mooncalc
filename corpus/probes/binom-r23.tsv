@@ -1,0 +1,5 @@
+r23-binom-modern-cum	F1	normal	1	1	=BINOM.DIST(2147483647,2147483647,0.5,TRUE)	
+r23-binom-legacy-cum	F1	normal	1	1	=BINOMDIST(2147483647,2147483647,0.5)	
+r23-binom-modern-range	F1	normal	1	1	=BINOM.DIST.RANGE(2147483647,0.5,0,2147483647)	
+r23-binom-crit	F1	normal	1	1	=CRITBINOM(2147483647,0.5,0.5)	
+r23-binom-inv	F1	normal	1	1	=BINOM.INV(2147483647,0.5,0.5)	

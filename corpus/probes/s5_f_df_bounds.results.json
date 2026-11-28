@@ -1,0 +1,86 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df8",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV(0.5,100000000,100000000)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,100000000,100000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df9",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV(0.5,1000000000,1000000000)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,1000000000,1000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df10",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV(0.5,10000000000,10000000000)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,10000000000,10000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df11",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=F.INV(0.5,100000000000,100000000000)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,100000000000,100000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df12",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=F.INV(0.5,1000000000000,1000000000000)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,1000000000000,1000000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df13",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=F.INV(0.5,10000000000000,10000000000000)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,10000000000000,10000000000000)"
+    }
+]

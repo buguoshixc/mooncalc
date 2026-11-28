@@ -1,0 +1,40 @@
+[
+    {
+        "mode":  "normal",
+        "id":  "r21-vdb-extreme",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=VDB(1,0,1E308,1E308,1E308)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r21-vdb-large",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=VDB(1,0,1E20,1E20,1E20)",
+        "anchor":  "F1",
+        "entered":  "=VDB(1,0,100000000000000000000,100000000000000000000,100000000000000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r21-vdb-control",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  900,
+                      "t":  "number"
+                  },
+        "formula":  "=VDB(1000,100,10,0,10)",
+        "anchor":  "F1",
+        "entered":  "=VDB(1000,100,10,0,10)"
+    }
+]

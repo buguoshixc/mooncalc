@@ -1,0 +1,16 @@
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-rand-013	F1	normal	1	1	=IF(RAND()<0.5,"low","high")		
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	
+w3-randbetween-022	F1	normal	1	1	=RANDBETWEEN(A1,A2)	A1=f:=1+1;A2=f2:=5+5	

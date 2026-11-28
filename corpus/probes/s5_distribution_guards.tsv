@@ -1,0 +1,3 @@
+s5-gammadist-overflow	F1	normal	1	1	=GAMMADIST(A1,A2,A3,FALSE)	A1=n:1E308;A2=n:2;A3=n:1E-308	
+s5-binomdist-large	F1	normal	1	1	=BINOM.DIST(A1,A2,A3,FALSE)	A1=n:500000000;A2=n:1000000000;A3=n:0.5	
+s5-binomdist-legacy-large	F1	normal	1	1	=BINOMDIST(A1,A2,A3,FALSE)	A1=n:500000000;A2=n:1000000000;A3=n:0.5	

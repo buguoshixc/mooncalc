@@ -1,0 +1,3 @@
+w6-image-001	J1	normal	1	1	=IMAGE("https://example.invalid/w6.png")		
+w6-image-002	J1	normal	1	1	=IMAGE("https://example.invalid/w6.png","Offline image")		
+w6-stockhistory-001	J1	normal	1	1	=STOCKHISTORY("MSFT",DATE(2024,1,2),DATE(2024,1,5))		

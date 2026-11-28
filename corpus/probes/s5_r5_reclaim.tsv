@@ -1,0 +1,137 @@
+s5r5-0001	J1	normal	1	1	=BESSELI(1.5,2)		{}
+s5r5-0002	J1	normal	1	1	=BESSELI(0.1,0)		{}
+s5r5-0003	J1	normal	1	1	=BESSELI(100,0)		{}
+s5r5-0004	J1	normal	1	1	=BESSELJ(1.5,2)		{}
+s5r5-0005	J1	normal	1	1	=BESSELJ(-2.5,3)		{}
+s5r5-0006	J1	normal	1	1	=BESSELJ(0.1,0)		{}
+s5r5-0007	J1	normal	1	1	=BESSELJ(100,0)		{}
+s5r5-0008	J1	normal	1	1	=BESSELY(1.9,2)		{}
+s5r5-0009	J1	normal	1	1	=BESSELY(-1,2)		{}
+s5r5-0010	J1	normal	1	1	=BESSELY(1,0)		{}
+s5r5-0011	J1	normal	1	1	=BESSELY(1.5,2)		{}
+s5r5-0012	J1	normal	1	1	=BESSELY(-2.5,3)		{}
+s5r5-0013	J1	normal	1	1	=BESSELY(0.1,0)		{}
+s5r5-0014	J1	normal	1	1	=BESSELY(100,0)		{}
+s5r5-0015	J1	normal	1	1	=BESSELK(1.9,2)		{}
+s5r5-0016	J1	normal	1	1	=BESSELK(-1,2)		{}
+s5r5-0017	J1	normal	1	1	=BESSELK(1,0)		{}
+s5r5-0018	J1	normal	1	1	=BESSELK(1.5,2)		{}
+s5r5-0019	J1	normal	1	1	=BESSELK(-2.5,3)		{}
+s5r5-0020	J1	normal	1	1	=BESSELK(0.1,0)		{}
+s5r5-0021	J1	normal	1	1	=BESSELK(100,0)		{}
+s5r5-0022	J1	normal	1	1	=MROUND(6.15,0.1)		{}
+s5r5-0023	J1	normal	1	1	=MROUND(-6.05,0.1)		{}
+s5r5-0024	J1	normal	1	1	=MROUND(6.05,-0.1)		{}
+s5r5-0025	J1	normal	1	1	=MROUND("6.05","0.1")		{}
+s5r5-0026	J1	normal	1	1	=AGGREGATE(14,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+s5r5-0027	J1	normal	1	1	=AGGREGATE(16,6,A1:A8,2)	A1=n:1;A2=n:2;A3=n:2;A4=n:4;A5=blank;A6=t:x;A7=e:#N/A;A8=f:=5+1	{}
+s5r5-0028	J1	normal	1	1	=AGGREGATE(9,4,A1:A5)	A1=n:1;A2=e:#DIV/0!;A3=n:3;A4=n:4;A5=n:5	{}
+s5r5-0029	J1	normal	1	1	=AGGREGATE(16,6,A1:A5,0.5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+s5r5-0030	J1	normal	1	1	=AGGREGATE(14,6,(A1:A5)/(A1:A5>2),1)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+s5r5-0031	J1	normal	1	1	=AGGREGATE(16,6,(A1:A5)/(A1:A5>0),0.5)	A1=n:1;A2=n:2;A3=n:3;A4=n:4;A5=n:5	{}
+s5r5-0032	J1	normal	1	1	=AGGREGATE(9,0,A1:A4)	A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4	{}
+s5r5-0033	J1	normal	1	1	=AGGREGATE(9,5,A1:A4)	A1=n:1;A2=f:=SUBTOTAL(9,A3:A4);A3=n:3;A4=n:4	{}
+s5r5-0034	J1	normal	1	1	=SQRTPI(TRUE)		{}
+s5r5-0035	J1	normal	1	1	=SUMIFS(B1:B3,A1:A3,">1")	A1=t:1;A2=t:2;A3=t:3;B1=n:10;B2=n:20;B3=n:30	{}
+s5r5-0036	J1	normal	1	1	=SUMX2MY2(A1:A3,B1:B3)	A1=n:1;A2=t:2;A3=b:1;B1=n:4;B2=n:5;B3=n:6	{}
+s5r5-0037	J1	normal	1	1	=IMSUM("3-4i","1-2j")		{}
+s5r5-0038	J1	normal	1	1	=IMPRODUCT("3-4i","1-2j")		{}
+s5r5-0039	J1	normal	1	1	=SERIESSUM(A1:B2,1,1,1)	A1=n:1;B1=n:2;A2=n:3;B2=n:4	{}
+s5r5-0040	F1	normal	1	1	=RATE(10,-100,1000,0,0,0.1)		{}
+s5r5-0041	F1	normal	1	1	=RATE(10,-100,1000,0,0,-0.9)		{}
+s5r5-0042	F1	normal	1	1	=RATE(10,-100,1000,0,1,0.1)		{}
+s5r5-0043	F1	normal	1	1	=RATE(10,-100,1000,0,1,0.5)		{}
+s5r5-0044	F1	normal	1	1	=RATE(10,-150,1000,0,0,0.1)		{}
+s5r5-0045	F1	normal	1	1	=XIRR({-100,50,60},{43831,44562,44197},-0.5)		{}
+s5r5-0046	F1	normal	1	1	=XIRR({-100,50,60},{43831,44562,44197},-0.9)		{}
+s5r5-0047	F1	normal	1	1	=XIRR({-100,50,60},{43831,44562,44197},-1)		{}
+s5r5-0048	F1	normal	1	1	=XIRR({-100,50,60},{43831,44562,44197},0)		{}
+s5r5-0049	F1	normal	1	1	=XIRR({-100,50,60},{0,44197,44562},0.1)		{}
+s5r5-0050	F1	normal	1	1	=TIME(100000000,0,0)		{}
+s5r5-0051	F1	normal	1	1	=TIME(0,100000000,0)		{}
+s5r5-0052	F1	normal	1	1	=TIME(0,0,100000000)		{}
+s5r5-0053	F1	normal	1	1	=TIME(48,0,0)		{}
+s5r5-0054	F1	normal	1	1	=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,2)		{}
+s5r5-0055	F1	normal	1	1	=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,3)		{}
+s5r5-0056	F1	normal	1	1	=IPMT(0.05/12,0,360,200000)		{}
+s5r5-0057	F1	normal	1	1	=PPMT(0.05/12,0,360,200000)		{}
+s5r5-0058	F1	normal	1	1	=IPMT(-0.05/12,1,360,200000)		{}
+s5r5-0059	F1	normal	1	1	=TIMEVALUE("2024-01-02 03:04:05")		{}
+s5r5-0060	F1	normal	1	1	=IPMT(0.05/12,1,360,200000,0,1)		{}
+s5r5-0061	F1	normal	1	1	=IPMT(0.05/12,2,360,200000,0,1)		{}
+s5r5-0062	F1	normal	1	1	=PPMT(0.05/12,1,360,200000,0,1)		{}
+s5r5-0063	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1,1,1)		{}
+s5r5-0064	F1	normal	1	1	=CUMIPMT(0.05/12,360,200000,1,2,1)		{}
+s5r5-0065	F1	normal	1	1	=CUMPRINC(0.05/12,360,200000,1,1,1)		{}
+s5r5-0066	F1	normal	1	1	=COUPDAYS(DATE(2020,3,15),DATE(2023,10,15),2,2)		{}
+s5r5-0067	F1	normal	1	1	=COUPDAYBS(DATE(2020,3,15),DATE(2023,10,15),2,2)		{}
+s5r5-0068	F1	normal	1	1	=DAYS360(DATE(2020,1,15),DATE(2020,10,15))		{}
+s5r5-0069	F1	normal	1	1	=DATE(2020,10,15)-DATE(2020,1,15)		{}
+s5r5-0070	F1	normal	1	1	=DATE(2020,10,15)-DATE(2020,3,15)		{}
+s5r5-0071	F1	normal	1	1	=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)		{}
+s5r5-0072	F1	normal	1	1	=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)		{}
+s5r5-0073	F1	normal	1	1	=YEARFRAC(DATE(2020,3,15),DATE(2020,10,15),2)		{}
+s5r5-0074	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0,0.06,100,2,2)		{}
+s5r5-0075	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)		{}
+s5r5-0076	F1	normal	1	1	=COUPNCD(DATE(2020,3,15),DATE(2023,10,15),2,2)		{}
+s5r5-0077	F1	normal	1	1	=COUPPCD(DATE(2020,3,15),DATE(2023,10,15),2,2)		{}
+s5r5-0078	F1	normal	1	1	=COUPNCD(DATE(2024,2,29),DATE(2029,2,28),4,1)		{}
+s5r5-0079	F1	normal	1	1	=COUPPCD(DATE(2024,2,29),DATE(2029,2,28),4,1)		{}
+s5r5-0080	F1	normal	1	1	=COUPDAYSNC(DATE(2024,2,29),DATE(2029,2,28),4,1)		{}
+s5r5-0081	F1	normal	1	1	=COUPDAYBS(DATE(2024,2,29),DATE(2029,2,28),4,1)		{}
+s5r5-0082	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,0)		{}
+s5r5-0083	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)		{}
+s5r5-0084	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,3)		{}
+s5r5-0085	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,4)		{}
+s5r5-0086	F1	normal	1	1	=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0,0.06,100,1,1)		{}
+s5r5-0087	F1	normal	1	1	=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0.05,0,100,1,1)		{}
+s5r5-0088	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0,0.06,100,4,1)		{}
+s5r5-0089	F1	normal	1	1	=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0.05,0,100,4,1)		{}
+s5r5-0090	F1	normal	1	1	=DETECTLANGUAGE()		{}
+s5r5-0091	F1	normal	1	1	=EUROCONVERT()		{}
+s5r5-0092	F1	normal	1	1	=GROUPBY()		{}
+s5r5-0093	F1	normal	1	1	=JIS()		{}
+cat0334	F1	normal	1	1	=NOW()		{"capture_now":true}
+s5r5-0095	F1	normal	1	1	=PERCENTOF()		{}
+s5r5-0096	F1	normal	1	1	=PIVOTBY()		{}
+s5r5-0097	F1	normal	1	1	=REGEXEXTRACT()		{}
+s5r5-0098	F1	normal	1	1	=REGEXREPLACE()		{}
+s5r5-0099	F1	normal	1	1	=REGEXTEST()		{}
+cat0473	F1	normal	1	1	=TODAY()		{"capture_now":true}
+s5r5-0101	F1	normal	1	1	=TRANSLATE()		{}
+s5r5-0102	F1	normal	1	1	=TRIMRANGE()		{}
+s5r5-0103	F1	normal	1	1	=XIRR({-100,110},DATE(2020,1,1),DATE(2021,1,1))		{}
+s5r5-0104	F1	normal	1	1	=XIRR({-100,50,60},{43831,44197,44562},0)		{}
+s5r5-0105	F1	normal	1	1	=XIRR({-100,50,60},{43831,44197,44562},0.5)		{}
+s5r5-0106	F1	normal	1	1	=XIRR({-100,50,60},{43831,44197,44562},0.2)		{}
+s5r5-0107	F1	normal	1	1	=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0)		{}
+s5r5-0108	F1	normal	1	1	=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0.5)		{}
+s5r5-0109	F1	normal	1	1	=IRR({-100,110},0.1)		{}
+s5r5-0110	F1	normal	1	1	=IRR({-100,110},0)		{}
+s5r5-0111	F1	normal	1	1	=IRR({-100,110},0.5)		{}
+s5r5-0112	F1	normal	1	1	=IRR({-1,0,1},0.1)		{}
+s5r5-0113	F1	normal	1	1	=RATE(2,-110,100)		{}
+s5r5-0114	F1	normal	1	1	=RATE(10,-100,1000)		{}
+s5r5-0115	J1	normal	1	1	=CHITEST({0,0;1,1},{10,20;30,40})		{}
+s5r5-0116	J1	normal	1	1	=CHITEST({0,0},{1,1})		{}
+s5r5-0117	J1	normal	1	1	=NORMSINV(0.75)		{}
+s5r5-0118	J1	normal	1	1	=DSUM(A1:D7,"Sales",E1:E3)	A1=t:Region;B1=t:Product;C1=t:Sales;D1=t:Active;A2=t:East;B2=t:Apple;C2=n:10;D2=b:1;A3=t:East;B3=t:Pear;C3=n:20;D3=b:0;A4=t:West;B4=t:Apple;C4=n:30;D4=b:1;A5=t:West;B5=t:Pear;C5=n:40;D5=b:0;A6=t:North;B6=t:Apple;C6=n:50;D6=b:1;A7=t:South;B7=t:Fig;C7=t:Pending;D7=b:1;E1=t:Region;E2=t:East;E3=t:West	{}
+s5r5-0119	C3	normal	1	1	=OFFSET(A1,0,0,3,1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{}
+s5r5-0120	C3	dynamic	1	1	=OFFSET(A1,0,0,3,1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{}
+s5r5-0121	D4	normal	1	1	=OFFSET(A1,0,0,3,1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{}
+s5r5-0122	D4	dynamic	1	1	=OFFSET(A1,0,0,3,1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{}
+s5r5-0123	C3	normal	1	1	=@OFFSET(A1,0,0,3,1)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	{}
+s5r5-0124	C3	normal	1	1	=INDIRECT("A1:A3")	A1=n:1;A2=n:2;A3=n:3	{}
+s5r5-0125	C3	dynamic	1	1	=INDIRECT("A1:A3")	A1=n:1;A2=n:2;A3=n:3	{}
+s5r5-0126	D4	normal	1	1	=INDIRECT("A1:A3")	A1=n:1;A2=n:2;A3=n:3	{}
+s5r5-0127	D4	dynamic	1	1	=INDIRECT("A1:A3")	A1=n:1;A2=n:2;A3=n:3	{}
+s5r5-0128	D4	normal	1	1	=SEQUENCE(3)+0		{}
+s5r5-0129	D4	dynamic	1	1	=@SEQUENCE(3)		{}
+s5r5-0130	D4	normal	1	1	=@SEQUENCE(3)		{}
+s5r5-0131	F1	dynamic	1	1	=D4#	D4=f2:=SEQUENCE(3)	{}
+s5r5-0132	F5	dynamic	1	1	=D4#	D4=f2:=SEQUENCE(3)	{}
+s5r5-0133	D4	dynamic	1	1	=SEQUENCE(3)	D5=f2:=SEQUENCE(3)	{}
+s5r5-0134	D4	dynamic	1	1	=SEQUENCE(3)	D5=f:=1	{}
+s5r5-0135	D4	normal	1	1	=OFFSET((A1,B1),0,0)	A1=n:1;B1=n:2	{}
+s5r5-0136	F1	normal	1	1	=TRANSPOSE(A1:A3)	A1=n:1;A2=n:2;A3=n:3	{}
+s5r5-0137	F1	normal	1	1	=INDEX(TRANSPOSE(A1:B3),1,1)	A1=n:1;B1=n:2;A2=n:3;B2=n:4;A3=n:5;B3=n:6	{}

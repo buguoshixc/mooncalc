@@ -1,0 +1,44 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w6-image-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#BLOCKED!",
+                      "t":  "error"
+                  },
+        "formula":  "=IMAGE(\"https://example.invalid/w6.png\")",
+        "anchor":  "J1",
+        "entered":  "=IMAGE(\"https://example.invalid/w6.png\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w6-image-002",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#BLOCKED!",
+                      "t":  "error"
+                  },
+        "formula":  "=IMAGE(\"https://example.invalid/w6.png\",\"Offline image\")",
+        "anchor":  "J1",
+        "entered":  "=IMAGE(\"https://example.invalid/w6.png\",\"Offline image\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w6-stockhistory-001",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#GETTING_DATA",
+                      "t":  "error"
+                  },
+        "formula":  "=STOCKHISTORY(\"MSFT\",DATE(2024,1,2),DATE(2024,1,5))",
+        "anchor":  "J1",
+        "entered":  "=STOCKHISTORY(\"MSFT\",DATE(2024,1,2),DATE(2024,1,5))"
+    }
+]

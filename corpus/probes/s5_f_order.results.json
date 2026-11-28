@@ -1,0 +1,72 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-1-2-high",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000799917193443.6,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV(0.999999999999999,1,2)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.999999999999999,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finvrt-1-2-tail",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  999999999999994.88,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-15,1,2)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(0.000000000000001,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finvrt-2-1-tail",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4.9999999999999881E+29,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-15,2,1)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(0.000000000000001,2,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-fdist-1-2-high",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.999999999999999,
+                      "t":  "number"
+                  },
+        "formula":  "=F.DIST(1E15,1,2,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=F.DIST(1000000000000000,1,2,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-fdist-2-1-high",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.99999997763932025,
+                      "t":  "number"
+                  },
+        "formula":  "=F.DIST(1E15,2,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=F.DIST(1000000000000000,2,1,TRUE)"
+    }
+]

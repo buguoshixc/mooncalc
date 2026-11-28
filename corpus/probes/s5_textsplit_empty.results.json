@@ -1,0 +1,86 @@
+[
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "s5-textsplit-empty-dynamic-1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXTSPLIT(\"\",\"\",,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=TEXTSPLIT(\"\",\"\",,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "s5-textsplit-empty-dynamic-2",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXTSPLIT(\"a\",\"a\",,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=TEXTSPLIT(\"a\",\"a\",,TRUE)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "s5-textsplit-empty-dynamic-3",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXTSPLIT(1,1,1,1,1,1)",
+        "anchor":  "F1",
+        "entered":  "=TEXTSPLIT(1,1,1,1,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-textsplit-empty-normal-1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#VALUE!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXTSPLIT(\"\",\"\",,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=TEXTSPLIT(\"\",\"\",,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-textsplit-empty-normal-2",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXTSPLIT(\"a\",\"a\",,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=TEXTSPLIT(\"a\",\"a\",,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-textsplit-empty-normal-3",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#CALC!",
+                      "t":  "error"
+                  },
+        "formula":  "=TEXTSPLIT(1,1,1,1,1,1)",
+        "anchor":  "F1",
+        "entered":  "=TEXTSPLIT(1,1,1,1,1,1)"
+    }
+]

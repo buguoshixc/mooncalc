@@ -1,0 +1,5 @@
+s5-finv-1-2-high	F1	normal	1	1	=F.INV(0.999999999999999,1,2)		
+s5-finvrt-1-2-tail	F1	normal	1	1	=F.INV.RT(1E-15,1,2)		
+s5-finvrt-2-1-tail	F1	normal	1	1	=F.INV.RT(1E-15,2,1)		
+s5-fdist-1-2-high	F1	normal	1	1	=F.DIST(1E15,1,2,TRUE)		
+s5-fdist-2-1-high	F1	normal	1	1	=F.DIST(1E15,2,1,TRUE)		

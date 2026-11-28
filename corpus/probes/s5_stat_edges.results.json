@@ -1,0 +1,422 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-gamma-large-mean",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.50000000420522084,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.DIST(1E15,1E15,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.DIST(1000000000000000,1000000000000000,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-gamma-large-high",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.DIST(2E15,1E15,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.DIST(2000000000000000,1000000000000000,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-gamma-large-low",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.DIST(5E14,1E15,1,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.DIST(500000000000000,1000000000000000,1,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-gamma-inv-large",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000265823550574.8,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.5,1E15,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.5,1000000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-gamma-inv-large-p1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1000265864083079.9,
+                      "t":  "number"
+                  },
+        "formula":  "=GAMMA.INV(0.9,1E15,1)",
+        "anchor":  "F1",
+        "entered":  "=GAMMA.INV(0.9,1000000000000000,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-poisson-large-mean",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0.50000000841044168,
+                      "t":  "number"
+                  },
+        "formula":  "=POISSON.DIST(1E15,1E15,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=POISSON.DIST(1000000000000000,1000000000000000,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-poisson-legacy-large-low",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=POISSON(9E14,1E15,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=POISSON(900000000000000,1000000000000000,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-extreme-high",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  4.0593338235273057E+29,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV(0.999999999999999,1,1)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.999999999999999,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finvrt-extreme-high",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  999999999999994.88,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV.RT(1E-15,1,2)",
+        "anchor":  "F1",
+        "entered":  "=F.INV.RT(0.000000000000001,1,2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-extreme-low",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.4674011002723396E-30,
+                      "t":  "number"
+                  },
+        "formula":  "=F.INV(1E-15,1,1)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.000000000000001,1,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-large-df",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=F.INV(0.5,1E15,1E15)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,1000000000000000,1000000000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df14",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=F.INV(0.5,1E14,1E14)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,100000000000000,100000000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-finv-df13",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=F.INV(0.5,1E13,1E13)",
+        "anchor":  "F1",
+        "entered":  "=F.INV(0.5,10000000000000,10000000000000)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-hypgeom-9999",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HYPGEOM.DIST(9999,500000,500000,1000000,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=HYPGEOM.DIST(9999,500000,500000,1000000,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-hypgeom-10000",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HYPGEOM.DIST(10000,500000,500000,1000000,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=HYPGEOM.DIST(10000,500000,500000,1000000,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-hypgeom-100000",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=HYPGEOM.DIST(100000,500000,500000,1000000,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=HYPGEOM.DIST(100000,500000,500000,1000000,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binom-inv-threshold",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=BINOM.INV(1,0.5,0.5)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(1,0.5,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binom-inv-p0",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.INV(1,0,0.5)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(1,0,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-binom-inv-p1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.INV(100,0.5,1)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(100,0.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-crit-n0",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=CRITBINOM(0,0.5,0.5)",
+        "anchor":  "F1",
+        "entered":  "=CRITBINOM(0,0.5,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-crit-p1-n1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=CRITBINOM(1,0.5,1)",
+        "anchor":  "F1",
+        "entered":  "=CRITBINOM(1,0.5,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-crit-p1-n100",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=CRITBINOM(100,1,0.5)",
+        "anchor":  "F1",
+        "entered":  "=CRITBINOM(100,1,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-crit-threshold",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=CRITBINOM(1,0.5,0.5)",
+        "anchor":  "F1",
+        "entered":  "=CRITBINOM(1,0.5,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-combina-n0-k1",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=COMBINA(0,1)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(0,1)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-combina-n0-k0",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=COMBINA(0,0)",
+        "anchor":  "F1",
+        "entered":  "=COMBINA(0,0)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-db-half-period",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  206,
+                      "t":  "number"
+                  },
+        "formula":  "=DB(1000,100,10,0.5,12)",
+        "anchor":  "F1",
+        "entered":  "=DB(1000,100,10,0.5,12)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-dollarde-negative-frac",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=DOLLARDE(1.5,-0.5)",
+        "anchor":  "F1",
+        "entered":  "=DOLLARDE(1.5,-0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-beta-inv-tail",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  2.4674011002723396E-30,
+                      "t":  "number"
+                  },
+        "formula":  "=BETA.INV(1E-15,0.5,0.5)",
+        "anchor":  "F1",
+        "entered":  "=BETA.INV(0.000000000000001,0.5,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-or-random",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=--OR(TRUE,RAND()\u003c0.5)",
+        "anchor":  "F1",
+        "entered":  "=--OR(TRUE,RAND()\u003c0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-or-clock",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=--OR(TRUE,NOW()\u003e0)",
+        "anchor":  "F1",
+        "entered":  "=--OR(TRUE,NOW()\u003e0)"
+    }
+]

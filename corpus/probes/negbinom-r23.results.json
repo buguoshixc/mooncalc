@@ -1,0 +1,30 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-negbinom-cum",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=NEGBINOM.DIST(2147483640,1000000000,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=NEGBINOM.DIST(2147483640,1000000000,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-negbinom-legacy-cum",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=NEGBINOMDIST(2147483640,1000000000,0.5)",
+        "anchor":  "F1",
+        "entered":  "=NEGBINOMDIST(2147483640,1000000000,0.5)"
+    }
+]

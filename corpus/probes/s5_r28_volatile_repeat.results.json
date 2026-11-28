@@ -1,0 +1,226 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "high",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "high",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "high",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "high",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "high",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "high",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "high",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-rand-013",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "low",
+                      "t":  "text"
+                  },
+        "formula":  "=IF(RAND()\u003c0.5,\"low\",\"high\")",
+        "anchor":  "F1",
+        "entered":  "=IF(RAND()\u003c0.5,\"low\",\"high\")"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  10,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  7,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  9,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  6,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "w3-randbetween-022",
+        "hasSpill":  false,
+        "setup":  "A1=f:=1+1;A2=f2:=5+5",
+        "value":  {
+                      "v":  5,
+                      "t":  "number"
+                  },
+        "formula":  "=RANDBETWEEN(A1,A2)",
+        "anchor":  "F1",
+        "entered":  "=RANDBETWEEN(A1,A2)"
+    }
+]

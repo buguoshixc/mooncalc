@@ -1,25 +1,25 @@
 {
-  "total": 14405,
-  "passed": 14405,
+  "total": 14800,
+  "passed": 14800,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 14405,
-      "passed": 14405,
+      "total": 14800,
+      "passed": 14800,
       "rate": 1
     }
   },
   "by_tag": {
     "probe": {
-      "total": 13221,
-      "passed": 13221,
+      "total": 13616,
+      "passed": 13616,
       "rate": 1
     },
     "normal": {
-      "total": 11745,
-      "passed": 11745,
+      "total": 12127,
+      "passed": 12127,
       "rate": 1
     },
     "w1": {
@@ -63,8 +63,8 @@
       "rate": 1
     },
     "dynamic": {
-      "total": 1177,
-      "passed": 1177,
+      "total": 1190,
+      "passed": 1190,
       "rate": 1
     },
     "array": {
@@ -1363,8 +1363,8 @@
       "rate": 1
     },
     "random-property": {
-      "total": 38,
-      "passed": 38,
+      "total": 41,
+      "passed": 41,
       "rate": 1
     },
     "randbetween": {
@@ -1513,13 +1513,13 @@
       "rate": 1
     },
     "cumipmt": {
-      "total": 17,
-      "passed": 17,
+      "total": 19,
+      "passed": 19,
       "rate": 1
     },
     "cumprinc": {
-      "total": 17,
-      "passed": 17,
+      "total": 18,
+      "passed": 18,
       "rate": 1
     },
     "datedif": {
@@ -1608,8 +1608,8 @@
       "rate": 1
     },
     "irr": {
-      "total": 18,
-      "passed": 18,
+      "total": 22,
+      "passed": 22,
       "rate": 1
     },
     "isoweeknum": {
@@ -1718,8 +1718,8 @@
       "rate": 1
     },
     "rate": {
-      "total": 17,
-      "passed": 17,
+      "total": 34,
+      "passed": 34,
       "rate": 1
     },
     "received": {
@@ -1798,8 +1798,8 @@
       "rate": 1
     },
     "xirr": {
-      "total": 17,
-      "passed": 17,
+      "total": 28,
+      "passed": 28,
       "rate": 1
     },
     "xnpv": {
@@ -1878,8 +1878,8 @@
       "rate": 1
     },
     "lambda": {
-      "total": 404,
-      "passed": 404,
+      "total": 422,
+      "passed": 422,
       "rate": 1
     },
     "let": {
@@ -1923,8 +1923,8 @@
       "rate": 1
     },
     "transpose": {
-      "total": 19,
-      "passed": 19,
+      "total": 20,
+      "passed": 20,
       "rate": 1
     },
     "valuetotext": {
@@ -2423,8 +2423,8 @@
       "rate": 1
     },
     "text": {
-      "total": 365,
-      "passed": 365,
+      "total": 389,
+      "passed": 389,
       "rate": 1
     },
     "coercion": {
@@ -4113,8 +4113,8 @@
       "rate": 1
     },
     "randarray": {
-      "total": 22,
-      "passed": 22,
+      "total": 25,
+      "passed": 25,
       "rate": 1
     },
     "rows": {
@@ -4273,8 +4273,8 @@
       "rate": 1
     },
     "recursion": {
-      "total": 164,
-      "passed": 164,
+      "total": 182,
+      "passed": 182,
       "rate": 1
     },
     "q3": {
@@ -4282,9 +4282,19 @@
       "passed": 10,
       "rate": 1
     },
+    "s5": {
+      "total": 395,
+      "passed": 395,
+      "rate": 1
+    },
+    "vdb-large": {
+      "total": 2,
+      "passed": 2,
+      "rate": 1
+    },
     "reclaimed": {
-      "total": 98,
-      "passed": 98,
+      "total": 145,
+      "passed": 145,
       "rate": 1
     },
     "iter_volatile": {
@@ -4337,6 +4347,11 @@
       "passed": 17,
       "rate": 1
     },
+    "stat-edge": {
+      "total": 43,
+      "passed": 43,
+      "rate": 1
+    },
     "m25": {
       "total": 300,
       "passed": 300,
@@ -4372,9 +4387,39 @@
       "passed": 66,
       "rate": 1
     },
+    "r26-numeric": {
+      "total": 33,
+      "passed": 33,
+      "rate": 1
+    },
+    "r27-numeric": {
+      "total": 33,
+      "passed": 33,
+      "rate": 1
+    },
+    "r5-reclaimed": {
+      "total": 136,
+      "passed": 136,
+      "rate": 1
+    },
     "m18": {
       "total": 608,
       "passed": 608,
+      "rate": 1
+    },
+    "endpoint-loop": {
+      "total": 39,
+      "passed": 39,
+      "rate": 1
+    },
+    "metadata-empty": {
+      "total": 3,
+      "passed": 3,
+      "rate": 1
+    },
+    "numeric-guard": {
+      "total": 16,
+      "passed": 16,
       "rate": 1
     },
     "s2": {
@@ -4383,21 +4428,51 @@
       "rate": 1
     },
     "guard": {
-      "total": 72,
-      "passed": 72,
+      "total": 90,
+      "passed": 90,
+      "rate": 1
+    },
+    "textsplit-empty": {
+      "total": 6,
+      "passed": 6,
       "rate": 1
     },
     "numbervalue_clarify": {
       "total": 20,
       "passed": 20,
       "rate": 1
+    },
+    "review": {
+      "total": 21,
+      "passed": 21,
+      "rate": 1
+    },
+    "distribution-guard": {
+      "total": 3,
+      "passed": 3,
+      "rate": 1
+    },
+    "exclusion-reclaimed": {
+      "total": 2,
+      "passed": 2,
+      "rate": 1
+    },
+    "historical": {
+      "total": 26,
+      "passed": 26,
+      "rate": 1
+    },
+    "distribution-termination": {
+      "total": 11,
+      "passed": 11,
+      "rate": 1
     }
   },
   "buckets": {
-    "match": 13465,
-    "excel-precision": 849,
-    "random-property": 38,
-    "financial-solver-tolerance": 48,
+    "match": 13824,
+    "excel-precision": 865,
+    "random-property": 41,
+    "financial-solver-tolerance": 65,
     "clock-tolerance": 3,
     "surrogate-representation": 1,
     "complex-precision": 1

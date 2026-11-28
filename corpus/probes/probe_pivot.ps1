@@ -78,7 +78,14 @@ try {
     [void]$table.AddDataField($pivotFields.Item("Sales"), "Sum of Sales", -4157)
     $xl.Calculate()
     $target = $report.Range("J1")
-    $rec = @{ id=$id; anchor="J1"; mode="normal"; formula=$formula; setup=""; options=@{} }
+    $rec = @{
+      id=$id; anchor="J1"; mode="normal"; formula=$formula; setup=""
+      options=@{ pivotCaches=@(@{
+        anchor="E1"; rows=4; cols=2; source=$rows
+        fields=@(@{name="Region";role="row"},@{name="Product";role="source"},@{name="Sales";role="data"})
+        data_field="Sales";caption="Sum of Sales";aggregation="sum"
+      }) }
+    }
     try {
       $target.Formula = $formula
       $xl.Calculate()
@@ -98,12 +105,13 @@ try {
   [System.IO.File]::WriteAllText($OutPath, $json, (New-Object System.Text.UTF8Encoding($false)))
   $exeInfo = (Get-Item (Join-Path $xl.Path "EXCEL.EXE")).VersionInfo
   $meta = [ordered]@{
-    runner = "probe_pivot.ps1 v1"
+    runner = "probe_pivot.ps1 v1.1"
     generated_at_utc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     excel_version = [string]$xl.Version
     excel_build = [string]$xl.Build
     excel_file_version = [string]$exeInfo.FileVersion
     excel_product_version = [string]$exeInfo.ProductVersion
+    excel_ui_language_id = [string]$xl.LanguageSettings.LanguageID(1)
     excel_operating_system = [string]$xl.OperatingSystem
     spec_file = $SpecPath
     spec_sha256 = (Get-FileHash -Algorithm SHA256 -Path $SpecPath).Hash.ToLower()

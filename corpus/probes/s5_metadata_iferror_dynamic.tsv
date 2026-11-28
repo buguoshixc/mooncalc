@@ -1,0 +1,1 @@
+s5-metadata-iferror-offset-dynamic	F1	dynamic	1	1	=AREAS(IFERROR(OFFSET(A1,0,0,2,1),A1:A2))	A1=n:1;A2=n:2	

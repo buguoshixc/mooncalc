@@ -1,0 +1,86 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-bxfd-empty",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(B:XFD)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK(B:XFD)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-bxfd-one",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(B:XFD)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK(B:XFD)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-ac-empty",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  3145728,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(A:C)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK(A:C)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-ac-one",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  3145727,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(A:C)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK(A:C)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-rows-one",
+        "hasSpill":  false,
+        "setup":  "A1=n:1",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(1:1048576)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK(1:1048576)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-countblank-cols-one",
+        "hasSpill":  false,
+        "setup":  "B2=n:1",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=COUNTBLANK(A:XFD)",
+        "anchor":  "F1",
+        "entered":  "=COUNTBLANK($1:$1048576)"
+    }
+]

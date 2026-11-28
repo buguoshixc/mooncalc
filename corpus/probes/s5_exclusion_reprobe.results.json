@@ -1,0 +1,130 @@
+[
+    {
+        "mode":  "normal",
+        "id":  "logic-ifs-0005",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=IFS(TRUE,1,FALSE)",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "id":  "logic-ifs-0015",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:7",
+        "formula":  "=IFS(A1\u003e0,IFS(A1\u003e5,\"big\",\"mid\"),TRUE,\"neg\")",
+        "anchor":  "J1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "A1",
+                                          "ref":  "=Data!$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "refs-names-025",
+        "error":  "此名称的语法不正确。\n\n请验证该名称:\n\t-开头为字母或下划线(_)\n\t-不包括空格或不允许的字符\n\t-不与工作簿中的现有名称冲突。",
+        "setup":  "",
+        "formula":  "=Bad",
+        "anchor":  "J1",
+        "stage":  "names",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "has space",
+                                          "ref":  "=Data!$A$1"
+                                      }
+                                  ]
+                    },
+        "id":  "refs-names-026",
+        "error":  "此名称的语法不正确。\n\n请验证该名称:\n\t-开头为字母或下划线(_)\n\t-不包括空格或不允许的字符\n\t-不与工作簿中的现有名称冲突。",
+        "setup":  "",
+        "formula":  "=Bad2",
+        "anchor":  "J1",
+        "stage":  "names",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "options":  {
+                        "names":  [
+                                      {
+                                          "scope":  "*",
+                                          "name":  "Rate",
+                                          "ref":  "=Data!$A$1"
+                                      },
+                                      {
+                                          "scope":  "*",
+                                          "name":  "rate",
+                                          "ref":  "=Data!$B$1"
+                                      }
+                                  ]
+                    },
+        "id":  "refs-names-027",
+        "hasArray":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=Bad3",
+        "hasSpill":  false,
+        "anchor":  "J1",
+        "entered":  "=BAD3"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "p126",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:C3,0,0)",
+        "anchor":  "C3",
+        "entered":  "=INDEX(A1:C3,0,0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "p126",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:C3,0,0)",
+        "anchor":  "C3",
+        "entered":  "=INDEX(A1:C3,0,0)"
+    },
+    {
+        "mode":  "dynamic",
+        "hasArray":  false,
+        "id":  "p126",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9",
+        "value":  {
+                      "v":  0,
+                      "t":  "number"
+                  },
+        "formula":  "=INDEX(A1:C3,0,0)",
+        "anchor":  "C3",
+        "entered":  "=INDEX(A1:C3,0,0)"
+    }
+]

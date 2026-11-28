@@ -1,0 +1,12 @@
+{
+  "captured_date": "2026-11-27",
+  "excel_version": "16.0",
+  "excel_build": "20625",
+  "excel_file_version": "16.0.20625.20142",
+  "excel_product_version": "16.0.20625.20142",
+  "excel_ui_language_id": "2052",
+  "ui_language": "zh-CN",
+  "operating_system": "Windows (64-bit) NT 10.00",
+  "method": "post-run single-instance COM query: Application.LanguageSettings.LanguageID(1); file/product version from s5_review_reprobe.results.json.meta.json",
+  "com_cleanup": "Application.Quit and ReleaseComObject in finally"
+}

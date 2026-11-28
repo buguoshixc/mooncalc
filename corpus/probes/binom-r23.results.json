@@ -1,0 +1,68 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-binom-modern-cum",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.DIST(2147483647,2147483647,0.5,TRUE)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.DIST(2147483647,2147483647,0.5,TRUE)"
+    },
+    {
+        "mode":  "normal",
+        "id":  "r23-binom-legacy-cum",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "",
+        "formula":  "=BINOMDIST(2147483647,2147483647,0.5)",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-binom-modern-range",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.DIST.RANGE(2147483647,0.5,0,2147483647)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.DIST.RANGE(2147483647,0.5,0,2147483647)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-binom-crit",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=CRITBINOM(2147483647,0.5,0.5)",
+        "anchor":  "F1",
+        "entered":  "=CRITBINOM(2147483647,0.5,0.5)"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "r23-binom-inv",
+        "hasSpill":  false,
+        "setup":  "",
+        "value":  {
+                      "v":  "#NUM!",
+                      "t":  "error"
+                  },
+        "formula":  "=BINOM.INV(2147483647,0.5,0.5)",
+        "anchor":  "F1",
+        "entered":  "=BINOM.INV(2147483647,0.5,0.5)"
+    }
+]

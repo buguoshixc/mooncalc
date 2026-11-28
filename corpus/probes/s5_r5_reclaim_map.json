@@ -1,0 +1,961 @@
+[
+  {
+    "original_id": "w3c-besseli-007",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0001",
+    "clock": false,
+    "formula": "=BESSELI(1.5,2)"
+  },
+  {
+    "original_id": "w3c-besseli-011",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0002",
+    "clock": false,
+    "formula": "=BESSELI(0.1,0)"
+  },
+  {
+    "original_id": "w3c-besseli-012",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0003",
+    "clock": false,
+    "formula": "=BESSELI(100,0)"
+  },
+  {
+    "original_id": "w3c-besselj-007",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0004",
+    "clock": false,
+    "formula": "=BESSELJ(1.5,2)"
+  },
+  {
+    "original_id": "w3c-besselj-009",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0005",
+    "clock": false,
+    "formula": "=BESSELJ(-2.5,3)"
+  },
+  {
+    "original_id": "w3c-besselj-011",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0006",
+    "clock": false,
+    "formula": "=BESSELJ(0.1,0)"
+  },
+  {
+    "original_id": "w3c-besselj-012",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0007",
+    "clock": false,
+    "formula": "=BESSELJ(100,0)"
+  },
+  {
+    "original_id": "w3c-bessely-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0008",
+    "clock": false,
+    "formula": "=BESSELY(1.9,2)"
+  },
+  {
+    "original_id": "w3c-bessely-003",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0009",
+    "clock": false,
+    "formula": "=BESSELY(-1,2)"
+  },
+  {
+    "original_id": "w3c-bessely-005",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0010",
+    "clock": false,
+    "formula": "=BESSELY(1,0)"
+  },
+  {
+    "original_id": "w3c-bessely-007",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0011",
+    "clock": false,
+    "formula": "=BESSELY(1.5,2)"
+  },
+  {
+    "original_id": "w3c-bessely-009",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0012",
+    "clock": false,
+    "formula": "=BESSELY(-2.5,3)"
+  },
+  {
+    "original_id": "w3c-bessely-011",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0013",
+    "clock": false,
+    "formula": "=BESSELY(0.1,0)"
+  },
+  {
+    "original_id": "w3c-bessely-012",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0014",
+    "clock": false,
+    "formula": "=BESSELY(100,0)"
+  },
+  {
+    "original_id": "w3c-besselk-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0015",
+    "clock": false,
+    "formula": "=BESSELK(1.9,2)"
+  },
+  {
+    "original_id": "w3c-besselk-003",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0016",
+    "clock": false,
+    "formula": "=BESSELK(-1,2)"
+  },
+  {
+    "original_id": "w3c-besselk-005",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0017",
+    "clock": false,
+    "formula": "=BESSELK(1,0)"
+  },
+  {
+    "original_id": "w3c-besselk-007",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0018",
+    "clock": false,
+    "formula": "=BESSELK(1.5,2)"
+  },
+  {
+    "original_id": "w3c-besselk-009",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0019",
+    "clock": false,
+    "formula": "=BESSELK(-2.5,3)"
+  },
+  {
+    "original_id": "w3c-besselk-011",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0020",
+    "clock": false,
+    "formula": "=BESSELK(0.1,0)"
+  },
+  {
+    "original_id": "w3c-besselk-012",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0021",
+    "clock": false,
+    "formula": "=BESSELK(100,0)"
+  },
+  {
+    "original_id": "w3c-mround-002",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0022",
+    "clock": false,
+    "formula": "=MROUND(6.15,0.1)"
+  },
+  {
+    "original_id": "w3c-mround-003",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0023",
+    "clock": false,
+    "formula": "=MROUND(-6.05,0.1)"
+  },
+  {
+    "original_id": "w3c-mround-004",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0024",
+    "clock": false,
+    "formula": "=MROUND(6.05,-0.1)"
+  },
+  {
+    "original_id": "w3c-mround-006",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0025",
+    "clock": false,
+    "formula": "=MROUND(\"6.05\",\"0.1\")"
+  },
+  {
+    "original_id": "w3c-aggregate-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0026",
+    "clock": false,
+    "formula": "=AGGREGATE(14,6,A1:A8,2)"
+  },
+  {
+    "original_id": "w3c-aggregate-002",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0027",
+    "clock": false,
+    "formula": "=AGGREGATE(16,6,A1:A8,2)"
+  },
+  {
+    "original_id": "w3c-aggregate-003",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0028",
+    "clock": false,
+    "formula": "=AGGREGATE(9,4,A1:A5)"
+  },
+  {
+    "original_id": "w3c-aggregate-004",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0029",
+    "clock": false,
+    "formula": "=AGGREGATE(16,6,A1:A5,0.5)"
+  },
+  {
+    "original_id": "w3c-aggregate-005",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0030",
+    "clock": false,
+    "formula": "=AGGREGATE(14,6,(A1:A5)/(A1:A5>2),1)"
+  },
+  {
+    "original_id": "w3c-aggregate-006",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0031",
+    "clock": false,
+    "formula": "=AGGREGATE(16,6,(A1:A5)/(A1:A5>0),0.5)"
+  },
+  {
+    "original_id": "w3c-aggregate-007",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0032",
+    "clock": false,
+    "formula": "=AGGREGATE(9,0,A1:A4)"
+  },
+  {
+    "original_id": "w3c-aggregate-008",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0033",
+    "clock": false,
+    "formula": "=AGGREGATE(9,5,A1:A4)"
+  },
+  {
+    "original_id": "w3c-sqrtpi-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0034",
+    "clock": false,
+    "formula": "=SQRTPI(TRUE)"
+  },
+  {
+    "original_id": "w3c-sumifs-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0035",
+    "clock": false,
+    "formula": "=SUMIFS(B1:B3,A1:A3,\">1\")"
+  },
+  {
+    "original_id": "w3c-sumx2my2-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0036",
+    "clock": false,
+    "formula": "=SUMX2MY2(A1:A3,B1:B3)"
+  },
+  {
+    "original_id": "w3c-imsum-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0037",
+    "clock": false,
+    "formula": "=IMSUM(\"3-4i\",\"1-2j\")"
+  },
+  {
+    "original_id": "w3c-improduct-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0038",
+    "clock": false,
+    "formula": "=IMPRODUCT(\"3-4i\",\"1-2j\")"
+  },
+  {
+    "original_id": "w3c-seriesum-001",
+    "source": "w3_clarify.results.json",
+    "probe_id": "s5r5-0039",
+    "clock": false,
+    "formula": "=SERIESSUM(A1:B2,1,1,1)"
+  },
+  {
+    "original_id": "f1-rate-g-010",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0040",
+    "clock": false,
+    "formula": "=RATE(10,-100,1000,0,0,0.1)"
+  },
+  {
+    "original_id": "f1-rate-g-n09",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0041",
+    "clock": false,
+    "formula": "=RATE(10,-100,1000,0,0,-0.9)"
+  },
+  {
+    "original_id": "f1-rate-due-010",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0042",
+    "clock": false,
+    "formula": "=RATE(10,-100,1000,0,1,0.1)"
+  },
+  {
+    "original_id": "f1-rate-due-050",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0043",
+    "clock": false,
+    "formula": "=RATE(10,-100,1000,0,1,0.5)"
+  },
+  {
+    "original_id": "f1-rate-positive",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0044",
+    "clock": false,
+    "formula": "=RATE(10,-150,1000,0,0,0.1)"
+  },
+  {
+    "original_id": "f1-xirr-n05",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0045",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{43831,44562,44197},-0.5)"
+  },
+  {
+    "original_id": "f1-xirr-n09",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0046",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{43831,44562,44197},-0.9)"
+  },
+  {
+    "original_id": "f1-xirr-n10",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0047",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{43831,44562,44197},-1)"
+  },
+  {
+    "original_id": "f1-xirr-zero",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0048",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{43831,44562,44197},0)"
+  },
+  {
+    "original_id": "f1-xirr-small",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0049",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{0,44197,44562},0.1)"
+  },
+  {
+    "original_id": "f1-time-big-h",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0050",
+    "clock": false,
+    "formula": "=TIME(100000000,0,0)"
+  },
+  {
+    "original_id": "f1-time-big-m",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0051",
+    "clock": false,
+    "formula": "=TIME(0,100000000,0)"
+  },
+  {
+    "original_id": "f1-time-big-s",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0052",
+    "clock": false,
+    "formula": "=TIME(0,0,100000000)"
+  },
+  {
+    "original_id": "f1-time-wrap",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0053",
+    "clock": false,
+    "formula": "=TIME(48,0,0)"
+  },
+  {
+    "original_id": "f1-coupdays-b2",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0054",
+    "clock": false,
+    "formula": "=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,2)"
+  },
+  {
+    "original_id": "f1-coupdays-b3",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0055",
+    "clock": false,
+    "formula": "=COUPDAYS(DATE(2020,1,15),DATE(2023,10,15),2,3)"
+  },
+  {
+    "original_id": "f1-ipmt-per0",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0056",
+    "clock": false,
+    "formula": "=IPMT(0.05/12,0,360,200000)"
+  },
+  {
+    "original_id": "f1-ppmt-per0",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0057",
+    "clock": false,
+    "formula": "=PPMT(0.05/12,0,360,200000)"
+  },
+  {
+    "original_id": "f1-ipmt-negative",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0058",
+    "clock": false,
+    "formula": "=IPMT(-0.05/12,1,360,200000)"
+  },
+  {
+    "original_id": "f1-timevalue-date",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0059",
+    "clock": false,
+    "formula": "=TIMEVALUE(\"2024-01-02 03:04:05\")"
+  },
+  {
+    "original_id": "f1-ipmt-due-1",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0060",
+    "clock": false,
+    "formula": "=IPMT(0.05/12,1,360,200000,0,1)"
+  },
+  {
+    "original_id": "f1-ipmt-due-2",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0061",
+    "clock": false,
+    "formula": "=IPMT(0.05/12,2,360,200000,0,1)"
+  },
+  {
+    "original_id": "f1-ppmt-due-1",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0062",
+    "clock": false,
+    "formula": "=PPMT(0.05/12,1,360,200000,0,1)"
+  },
+  {
+    "original_id": "f1-cumipmt-due-1",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0063",
+    "clock": false,
+    "formula": "=CUMIPMT(0.05/12,360,200000,1,1,1)"
+  },
+  {
+    "original_id": "f1-cumipmt-due-2",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0064",
+    "clock": false,
+    "formula": "=CUMIPMT(0.05/12,360,200000,1,2,1)"
+  },
+  {
+    "original_id": "f1-cumprinc-due-1",
+    "source": "f1_finance_clarify.results.json",
+    "probe_id": "s5r5-0065",
+    "clock": false,
+    "formula": "=CUMPRINC(0.05/12,360,200000,1,1,1)"
+  },
+  {
+    "original_id": "f1-coupdays-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0066",
+    "clock": false,
+    "formula": "=COUPDAYS(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+  },
+  {
+    "original_id": "f1-coupdaybs-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0067",
+    "clock": false,
+    "formula": "=COUPDAYBS(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+  },
+  {
+    "original_id": "f1-dfc-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0068",
+    "clock": false,
+    "formula": "=DAYS360(DATE(2020,1,15),DATE(2020,10,15))"
+  },
+  {
+    "original_id": "f1-dfc-actual-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0069",
+    "clock": false,
+    "formula": "=DATE(2020,10,15)-DATE(2020,1,15)"
+  },
+  {
+    "original_id": "f1-dsc-actual-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0070",
+    "clock": false,
+    "formula": "=DATE(2020,10,15)-DATE(2020,3,15)"
+  },
+  {
+    "original_id": "f1-yfrac-issue-first-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0071",
+    "clock": false,
+    "formula": "=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)"
+  },
+  {
+    "original_id": "f1-yfrac-prev-first-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0072",
+    "clock": false,
+    "formula": "=YEARFRAC(DATE(2020,1,15),DATE(2020,10,15),2)"
+  },
+  {
+    "original_id": "f1-yfrac-settle-first-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0073",
+    "clock": false,
+    "formula": "=YEARFRAC(DATE(2020,3,15),DATE(2020,10,15),2)"
+  },
+  {
+    "original_id": "f1-oddfprice-b2-zero",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0074",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0,0.06,100,2,2)"
+  },
+  {
+    "original_id": "f1-oddfprice-b2-zero-y",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0075",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)"
+  },
+  {
+    "original_id": "f1-coupncd-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0076",
+    "clock": false,
+    "formula": "=COUPNCD(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+  },
+  {
+    "original_id": "f1-couppcd-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0077",
+    "clock": false,
+    "formula": "=COUPPCD(DATE(2020,3,15),DATE(2023,10,15),2,2)"
+  },
+  {
+    "original_id": "f1-duration-ncd",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0078",
+    "clock": false,
+    "formula": "=COUPNCD(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+  },
+  {
+    "original_id": "f1-duration-pcd",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0079",
+    "clock": false,
+    "formula": "=COUPPCD(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+  },
+  {
+    "original_id": "f1-duration-nc",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0080",
+    "clock": false,
+    "formula": "=COUPDAYSNC(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+  },
+  {
+    "original_id": "f1-duration-bs",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0081",
+    "clock": false,
+    "formula": "=COUPDAYBS(DATE(2024,2,29),DATE(2029,2,28),4,1)"
+  },
+  {
+    "original_id": "f1-oddfprice-zero-y-b0",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0082",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,0)"
+  },
+  {
+    "original_id": "f1-oddfprice-zero-y-b2",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0083",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,2)"
+  },
+  {
+    "original_id": "f1-oddfprice-zero-y-b3",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0084",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,3)"
+  },
+  {
+    "original_id": "f1-oddfprice-zero-y-b4",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0085",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2023,10,15),DATE(2020,1,15),DATE(2020,10,15),0.05,0,100,2,4)"
+  },
+  {
+    "original_id": "f1-oddfprice-007-zero-c",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0086",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0,0.06,100,1,1)"
+  },
+  {
+    "original_id": "f1-oddfprice-007-zero-y",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0087",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,6,15),DATE(2024,10,15),DATE(2020,1,15),DATE(2021,10,15),0.05,0,100,1,1)"
+  },
+  {
+    "original_id": "f1-oddfprice-008-zero-c",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0088",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0,0.06,100,4,1)"
+  },
+  {
+    "original_id": "f1-oddfprice-008-zero-y",
+    "source": "f1_bond_components.results.json",
+    "probe_id": "s5r5-0089",
+    "clock": false,
+    "formula": "=ODDFPRICE(DATE(2020,3,15),DATE(2024,1,15),DATE(2020,1,15),DATE(2021,1,15),0.05,0,100,4,1)"
+  },
+  {
+    "original_id": "cat0130",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0090",
+    "clock": false,
+    "formula": "=DETECTLANGUAGE()"
+  },
+  {
+    "original_id": "cat0156",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0091",
+    "clock": false,
+    "formula": "=EUROCONVERT()"
+  },
+  {
+    "original_id": "cat0205",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0092",
+    "clock": false,
+    "formula": "=GROUPBY()"
+  },
+  {
+    "original_id": "cat0271",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0093",
+    "clock": false,
+    "formula": "=JIS()"
+  },
+  {
+    "original_id": "cat0334",
+    "source": "catalog.results.json",
+    "probe_id": "cat0334",
+    "clock": true,
+    "formula": "=NOW()"
+  },
+  {
+    "original_id": "cat0353",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0095",
+    "clock": false,
+    "formula": "=PERCENTOF()"
+  },
+  {
+    "original_id": "cat0362",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0096",
+    "clock": false,
+    "formula": "=PIVOTBY()"
+  },
+  {
+    "original_id": "cat0389",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0097",
+    "clock": false,
+    "formula": "=REGEXEXTRACT()"
+  },
+  {
+    "original_id": "cat0390",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0098",
+    "clock": false,
+    "formula": "=REGEXREPLACE()"
+  },
+  {
+    "original_id": "cat0391",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0099",
+    "clock": false,
+    "formula": "=REGEXTEST()"
+  },
+  {
+    "original_id": "cat0473",
+    "source": "catalog.results.json",
+    "probe_id": "cat0473",
+    "clock": true,
+    "formula": "=TODAY()"
+  },
+  {
+    "original_id": "cat0475",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0101",
+    "clock": false,
+    "formula": "=TRANSLATE()"
+  },
+  {
+    "original_id": "cat0480",
+    "source": "catalog.results.json",
+    "probe_id": "s5r5-0102",
+    "clock": false,
+    "formula": "=TRIMRANGE()"
+  },
+  {
+    "original_id": "f1-xirr-simple-010",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0103",
+    "clock": false,
+    "formula": "=XIRR({-100,110},DATE(2020,1,1),DATE(2021,1,1))"
+  },
+  {
+    "original_id": "f1-xirr-005-000",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0104",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{43831,44197,44562},0)"
+  },
+  {
+    "original_id": "f1-xirr-005-050",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0105",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{43831,44197,44562},0.5)"
+  },
+  {
+    "original_id": "f1-xirr-005-020",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0106",
+    "clock": false,
+    "formula": "=XIRR({-100,50,60},{43831,44197,44562},0.2)"
+  },
+  {
+    "original_id": "f1-xirr-001-000",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0107",
+    "clock": false,
+    "formula": "=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0)"
+  },
+  {
+    "original_id": "f1-xirr-001-050",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0108",
+    "clock": false,
+    "formula": "=XIRR({-1000,300,400,500,600},{43831,44197,44378,44562,44743},0.5)"
+  },
+  {
+    "original_id": "f1-irr-simple-010",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0109",
+    "clock": false,
+    "formula": "=IRR({-100,110},0.1)"
+  },
+  {
+    "original_id": "f1-irr-simple-000",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0110",
+    "clock": false,
+    "formula": "=IRR({-100,110},0)"
+  },
+  {
+    "original_id": "f1-irr-simple-050",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0111",
+    "clock": false,
+    "formula": "=IRR({-100,110},0.5)"
+  },
+  {
+    "original_id": "f1-irr-zero",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0112",
+    "clock": false,
+    "formula": "=IRR({-1,0,1},0.1)"
+  },
+  {
+    "original_id": "f1-rate-simple",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0113",
+    "clock": false,
+    "formula": "=RATE(2,-110,100)"
+  },
+  {
+    "original_id": "f1-rate-zero",
+    "source": "f1_solver_clarify.results.json",
+    "probe_id": "s5r5-0114",
+    "clock": false,
+    "formula": "=RATE(10,-100,1000)"
+  },
+  {
+    "original_id": "w6c-chitest-001",
+    "source": "w6_clarify.results.json",
+    "probe_id": "s5r5-0115",
+    "clock": false,
+    "formula": "=CHITEST({0,0;1,1},{10,20;30,40})"
+  },
+  {
+    "original_id": "w6c-chitest-002",
+    "source": "w6_clarify.results.json",
+    "probe_id": "s5r5-0116",
+    "clock": false,
+    "formula": "=CHITEST({0,0},{1,1})"
+  },
+  {
+    "original_id": "w6c-normsinv-001",
+    "source": "w6_clarify.results.json",
+    "probe_id": "s5r5-0117",
+    "clock": false,
+    "formula": "=NORMSINV(0.75)"
+  },
+  {
+    "original_id": "w6c-dsum-001",
+    "source": "w6_clarify.results.json",
+    "probe_id": "s5r5-0118",
+    "clock": false,
+    "formula": "=DSUM(A1:D7,\"Sales\",E1:E3)"
+  },
+  {
+    "original_id": "p131",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0119",
+    "clock": false,
+    "formula": "=OFFSET(A1,0,0,3,1)"
+  },
+  {
+    "original_id": "p132",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0120",
+    "clock": false,
+    "formula": "=OFFSET(A1,0,0,3,1)"
+  },
+  {
+    "original_id": "p133",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0121",
+    "clock": false,
+    "formula": "=OFFSET(A1,0,0,3,1)"
+  },
+  {
+    "original_id": "p134",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0122",
+    "clock": false,
+    "formula": "=OFFSET(A1,0,0,3,1)"
+  },
+  {
+    "original_id": "p135",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0123",
+    "clock": false,
+    "formula": "=@OFFSET(A1,0,0,3,1)"
+  },
+  {
+    "original_id": "p136",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0124",
+    "clock": false,
+    "formula": "=INDIRECT(\"A1:A3\")"
+  },
+  {
+    "original_id": "p137",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0125",
+    "clock": false,
+    "formula": "=INDIRECT(\"A1:A3\")"
+  },
+  {
+    "original_id": "p138",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0126",
+    "clock": false,
+    "formula": "=INDIRECT(\"A1:A3\")"
+  },
+  {
+    "original_id": "p139",
+    "source": "probes.results.json",
+    "probe_id": "s5r5-0127",
+    "clock": false,
+    "formula": "=INDIRECT(\"A1:A3\")"
+  },
+  {
+    "original_id": "q010",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0128",
+    "clock": false,
+    "formula": "=SEQUENCE(3)+0"
+  },
+  {
+    "original_id": "q011",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0129",
+    "clock": false,
+    "formula": "=@SEQUENCE(3)"
+  },
+  {
+    "original_id": "q015",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0130",
+    "clock": false,
+    "formula": "=@SEQUENCE(3)"
+  },
+  {
+    "original_id": "q019",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0131",
+    "clock": false,
+    "formula": "=D4#"
+  },
+  {
+    "original_id": "q021",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0132",
+    "clock": false,
+    "formula": "=D4#"
+  },
+  {
+    "original_id": "q022",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0133",
+    "clock": false,
+    "formula": "=SEQUENCE(3)"
+  },
+  {
+    "original_id": "q023",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0134",
+    "clock": false,
+    "formula": "=SEQUENCE(3)"
+  },
+  {
+    "original_id": "q048",
+    "source": "probes2.results.json",
+    "probe_id": "s5r5-0135",
+    "clock": false,
+    "formula": "=OFFSET((A1,B1),0,0)"
+  },
+  {
+    "original_id": "tn02",
+    "source": "transpose_normal.results.json",
+    "probe_id": "s5r5-0136",
+    "clock": false,
+    "formula": "=TRANSPOSE(A1:A3)"
+  },
+  {
+    "original_id": "tn05",
+    "source": "transpose_normal.results.json",
+    "probe_id": "s5r5-0137",
+    "clock": false,
+    "formula": "=INDEX(TRANSPOSE(A1:B3),1,1)"
+  }
+]

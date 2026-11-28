@@ -1,0 +1,54 @@
+[
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-metadata-index-offset",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=AREAS(INDEX(OFFSET(A1,0,0,2,1),1))",
+        "anchor":  "F1",
+        "entered":  "=AREAS(INDEX(OFFSET(A1,0,0,2,1),1))"
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-metadata-index-indirect",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:2",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=AREAS(INDEX(INDIRECT(\"A1:A2\"),1))",
+        "anchor":  "F1",
+        "entered":  "=AREAS(INDEX(INDIRECT(\"A1:A2\"),1))"
+    },
+    {
+        "mode":  "normal",
+        "id":  "s5-metadata-iferror-offset",
+        "error":  "异常来自 HRESULT:0x800A03EC",
+        "setup":  "A1=n:1;A2=n:2",
+        "formula":  "=AREAS(IFERROR(OFFSET(A1,0,0,2,1),A1:A2))",
+        "anchor":  "F1",
+        "stage":  "formula",
+        "entered":  null
+    },
+    {
+        "mode":  "normal",
+        "hasArray":  false,
+        "id":  "s5-metadata-if-ranges",
+        "hasSpill":  false,
+        "setup":  "A1=n:1;A2=n:1;B1=n:10;B2=n:20",
+        "value":  {
+                      "v":  1,
+                      "t":  "number"
+                  },
+        "formula":  "=AREAS(IF(A1:A2,B1:B2,B1:B2))",
+        "anchor":  "F1",
+        "entered":  "=AREAS(IF(A1:A2,B1:B2,B1:B2))"
+    }
+]

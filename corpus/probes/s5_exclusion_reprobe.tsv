@@ -1,0 +1,8 @@
+logic-ifs-0005	J1	normal	1	1	=IFS(TRUE,1,FALSE)		
+logic-ifs-0015	J1	normal	1	1	=IFS(A1>0,IFS(A1>5,"big","mid"),TRUE,"neg")	A1=n:7	
+refs-names-025	J1	normal	1	1	=Bad		{"names":[{"scope":"*","name":"A1","ref":"=Data!$A$1"}]}
+refs-names-026	J1	normal	1	1	=Bad2		{"names":[{"scope":"*","name":"has space","ref":"=Data!$A$1"}]}
+refs-names-027	J1	normal	1	1	=Bad3		{"names":[{"scope":"*","name":"Rate","ref":"=Data!$A$1"},{"scope":"*","name":"rate","ref":"=Data!$B$1"}]}
+p126	C3	dynamic	1	1	=INDEX(A1:C3,0,0)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	
+p126	C3	dynamic	1	1	=INDEX(A1:C3,0,0)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	
+p126	C3	dynamic	1	1	=INDEX(A1:C3,0,0)	A1=n:1;B1=n:2;C1=n:3;A2=n:4;B2=n:5;C2=n:6;A3=n:7;B3=n:8;C3=n:9	

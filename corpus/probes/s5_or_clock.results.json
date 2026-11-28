@@ -1,0 +1,18 @@
+{
+    "mode":  "normal",
+    "options":  {
+                    "capture_now":  true
+                },
+    "id":  "s5-or-clock",
+    "hasArray":  false,
+    "now":  46354.456820833337,
+    "setup":  "",
+    "value":  {
+                  "v":  1,
+                  "t":  "number"
+              },
+    "formula":  "=--OR(TRUE,NOW()\u003e0)",
+    "hasSpill":  false,
+    "anchor":  "F1",
+    "entered":  "=--OR(TRUE,NOW()\u003e0)"
+}

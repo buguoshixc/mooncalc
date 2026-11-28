@@ -1,0 +1,6 @@
+s5-textsplit-empty-dynamic-1	F1	dynamic	1	1	=TEXTSPLIT("","",,TRUE)		
+s5-textsplit-empty-dynamic-2	F1	dynamic	1	1	=TEXTSPLIT("a","a",,TRUE)		
+s5-textsplit-empty-dynamic-3	F1	dynamic	1	1	=TEXTSPLIT(1,1,1,1,1,1)		
+s5-textsplit-empty-normal-1	F1	normal	1	1	=TEXTSPLIT("","",,TRUE)		
+s5-textsplit-empty-normal-2	F1	normal	1	1	=TEXTSPLIT("a","a",,TRUE)		
+s5-textsplit-empty-normal-3	F1	normal	1	1	=TEXTSPLIT(1,1,1,1,1,1)		
