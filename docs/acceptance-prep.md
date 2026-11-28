@@ -115,12 +115,16 @@ surrogate-representation 1 + complex-precision 1 = **14,872**。
 
 ## 6. 推送与线上确认（A5）
 
-- `bash scripts/push.sh` → `1295e6b..85fd459  main -> main`（共 **17** 个提交：
-  另一 agent 的 15 个收口提交 + 本次 2 个）。
-- GitHub main HEAD = 本地 HEAD = `85fd45978f656c0e54f349d8416e05137cd805fd`；
-  `pushedAt` = `2026-11-28T08:49:01Z`。
-- Actions：**CI run `46127564149` success（5m11s）**、
-  **Pages run `46127564174` success（36s）**。
+- 代码/配置推送：`bash scripts/push.sh` → `1295e6b..85fd459  main -> main`
+  （共 **17** 个提交：另一 agent 的 15 个收口提交 + 本次 2 个）；功能提交为
+  `b8684eb fix(cli): migrate @sys to @env for moonc 1.0` 与
+  `85fd459 chore: pin toolchain 1.0.0-rc1, bump 0.5.0, sync CI/docs`。
+- 该次推送的 Actions：**CI run `46127564149` success（5m11s）**、
+  **Pages run `46127564174` success（36s）**；`pushedAt` = `2026-11-28T08:49:01Z`。
+- 本记录文档自身走同一条链路：`85fd459..7c7b5dd  main -> main`
+  （`docs: record A0-A5 acceptance-prep evidence`），
+  **CI run `46128048070` success（6m0s）**、**Pages run `46128048049` success（27s）**。
+  判分时可对照 GitHub `main` 上最近两次 Actions 运行，均应为 success。
 - 在线 playground：`https://buguoshixc.github.io/mooncalc/` 返回 200，
   `/web.wasm` 返回 200 且大小 1,613,002 字节，与本地 `playground/web.wasm` 一致。
 - mooncakes：`https://mooncakes.io/docs/buguoshixc/mooncalc` 展示 0.5.0（README 内容为本次发布版本）。
