@@ -703,7 +703,7 @@
     "corpus/cases/s5_r27_numerics.skipped.txt": "97afd115c30f79c5d53675a236f7fae2520689d28d2ea0cf48613abd51b1a2c1",
     "corpus/probes/s5_r28_volatile_repeat.results.json": "80defbb2883e65a10fcf403efbf73b678be2c8b9c2c4cf0058bdf6807fe6e9ff",
     "corpus/probes/s5_r28_volatile_repeat.results.json.meta.json": "0e95bba2a2270e4a4c30b026dbe4787d6fd0056ab3735b2c7f8481a9dc80936c",
-    "docs/closure-report-s0-s5.md": "47785bc26f180d75d99a0331f9545bbdf60b48d084c96b13e297ce09ac729a64",
+    "docs/closure-report-s0-s5.md": "00c6b1942d1721c9aad3fe4c48211f774116b8afd9d2ad4e22a8418c2aa7c678",
     "corpus/probes/s5_gamma_midshape.tsv": "8703fd3768701da26da0feb214b90aad75fe578bf2f4d86ddc1affda0ac9efd3",
     "corpus/probes/s5_gamma_midshape.results.json": "3c98ab6c3f69c23aeb0b65ffe3dfc4fc2547369f3f4139fbd54e694cbcd57318",
     "corpus/probes/s5_gamma_midshape.results.json.meta.json": "0412aaf874e626f698d3a90f00200cb98b6cd64071617913a56379f64b17779c",
@@ -1615,6 +1615,11 @@
     {
       "path": "scripts/generate_support_matrix.py",
       "sha256": "c9c9f0d6373b879beb0e0af44ba9a5010a7c946f8286d6271a880a78aefaff8c",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "docs/closure-report-s0-s5.md",
+      "sha256": "47785bc26f180d75d99a0331f9545bbdf60b48d084c96b13e297ce09ac729a64",
       "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
     }
   ]

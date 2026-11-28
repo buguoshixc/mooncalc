@@ -68,3 +68,12 @@
 3. **威胁模型限定为答案键与分母诚实性**：不再扩展针对测试源码篡改、清空测试正文、伪造 COM 重跑等需要写权限攻击者的新检测；已有哈希钉死保留。
 4. **历史版本指纹不重探**：20108/20527 批次按 ADR 0015/0020 的时点口径保留。
 5. **不扩函数/宿主范围**：不新增宿主依赖函数实现，不改 CI、不 push、不 publish。
+
+## 5. 第二十八轮终验记录（2026-11-28）
+
+- 门禁：`bash scripts/check.sh` → `ALL CHECKS PASS`；双目标 `Total tests: 378, passed: 378, failed: 0.`；测试清单 378/378 正文＋82 helper；守卫夹具 126/126。
+- 全量语料：**14,872/14,872（100%）**，桶 match 13,846 + excel-precision 915 + financial-solver-tolerance 65 + random-property 41 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1；`--fail-under 1.0` 退出 0、`no diffs`。
+- 审计：`audit-corpus` 14,872 记录、140 results/sidecars、1,068 当前 SHA、98 冻结文件、零错误；`audit-exclusions` 4,833 dispositions、140 注册来源、0 未对账、0 错误/红旗；矩阵 `--check` 无 diff。
+- 端到端：xlsx-demo **65/65**、array-demo **56/56**、playground smoke **39/39**、release perf 100,000 格 8 场景 OK（AST cache 2.58×）。
+- Gamma 残留域：`A∈[1E4,3E7]` 的 72 点全部进桶（最大相对差 7.5E-16），`A>=1E8` 仍按 [ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md) 留证；披露域收窄、未新增 scope，109→136 的差异键计数按 `POLICY-SCOPES.json` 枚举条目重算。
+
