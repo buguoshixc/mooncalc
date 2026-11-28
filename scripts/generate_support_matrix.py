@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import csv
 import json
 import re
@@ -51,7 +52,7 @@ NOTES = {
     "SINGLE": "引用先隐式交叉；非引用动态数组取首值",
     "TAKE": "轴值先校验；正常模式拒绝第三参数",
     "DROP": "轴值先校验；正常模式拒绝第三参数",
-    "LAMBDA": "显式续体栈；参数数+结构化 LET 深度代理量，1/2/3/4 参上限 8190/5459/4094/3275；LET 自引用 #NAME?（ADR 0016 S2 修订）",
+    "LAMBDA": "显式续体栈；参数数+结构化 LET 深度代理量，1–6 参上限 8190/5459/4094/3275/2728/2338；LET 自引用 #NAME?（ADR 0016 S2/S5 修订）",
     "LET": "顺序绑定；省略值为 Omitted；定义名称按工作簿作用域解析",
     "MAP": "最大形状结果/最小形状有效区；结果行主序扁平索引，越界取输入末值；区域外 #N/A 短路",
     "REDUCE": "回调结果标量化；省略累加器仍校验 callable",
@@ -65,7 +66,7 @@ NOTES = {
     "GETPIVOTDATA": "宿主透视缓存注入；普通网格与活透视证据合并",
     "RAND": "成功求值按 ADR 0011 性质断言",
     "RANDBETWEEN": "成功求值按 ADR 0011 性质断言",
-    "RANDARRAY": "成功求值按 ADR 0011 性质断言",
+    "RANDARRAY": "默认 1×1 [0,1)；成功求值按 ADR 0011 性质断言",
     "T.TEST": "贴线复核；COM `_xlfn.T.TEST` 四参数键",
     "MIDB": "贴线复核；UTF-16 码元语义",
     "ERF.PRECISE": "贴线复核；含补键",
@@ -80,16 +81,14 @@ def registry_names():
 
 def corpus_counts():
     counts = Counter()
+    names = registry_names()
     for path in sorted((ROOT / "corpus/cases").glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         for rec in data["records"]:
-            tags = {tag.upper() for tag in rec.get("tags", [])}
-            formula = rec.get("formula", "").upper()
-            for name in registry_names():
-                if name in tags or re.search(
-                    rf"(?<![A-Z0-9_.])(?:_XLFN\.)?{re.escape(name)}\s*\(",
-                    formula,
-                ):
+            formula = re.sub(r'"(?:[^"]|"")*"', '""', rec.get("formula", "")).upper()
+            formula = re.sub(r"(?<![A-Z0-9_])(?:_XLFN\.|_XLWS\.)", "", formula)
+            for name in names:
+                if re.search(rf"(?<![A-Z0-9_.]){re.escape(name)}\s*\(", formula):
                     counts[name] += 1
     return counts
 
@@ -114,7 +113,7 @@ def spec_counts():
     return counts
 
 
-def main():
+def main(check : Bool = False) -> Int:
     with (ROOT / "corpus/spec/catalog.tsv").open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
     registered = [row for row in rows if row["official_status"] == "registered"]
@@ -150,7 +149,7 @@ def main():
     out = [
         "# 函数/语义支持矩阵（498 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-27（Q5 全量复核）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-11-28（S5 第二十八轮补正后收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20142，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)、"
@@ -158,6 +157,11 @@ def main():
         "",
         f"**权威语料**：`corpus/cases/` **{report['total']:,}/{report['passed']:,}（100%）**；"
         f"桶计数：{bucket_text}。报告：`corpus/reports/real.json`。",
+        "另有 **109 条稳定差异键按 ADR 公开留证、不计入精确分母**（"
+        "[ADR 0018](adr/0018-whitespace-before-call-divergence.md)、"
+        "[ADR 0024](adr/0024-half-order-beta-tail-divergence.md)、"
+        "[ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md)，范围见 "
+        "[POLICY-SCOPES.json](adr/POLICY-SCOPES.json)）。",
         "",
         "- 目录 × registry × 矩阵：**510 注册 = 498 已实现 + 12 书面降级**；"
         "官方 521 候选中 11 项在钉死版本未注册。",
@@ -200,7 +204,7 @@ def main():
         "",
         "## 汇总",
         "",
-        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **342/342**"
+        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **377/377**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"
@@ -229,12 +233,27 @@ def main():
         "Q2 LAMBDA 显式续体栈对齐实机递归边界并收回 6 条键；"
         "Q3 CSE 工作表边缘与排除卫生收口并收回 m16-review-016；"
         "S2 每个边界点三次独立递归探针证伪参数数二分模型，改为参数数+结构化 LET 深度代理量；"
-        "S3 收回 66 条 Q2 漏收键并逐条处置 216 条历史澄清探针。"
-        "旧 11 个答案键文件保持字节冻结。",
+        "S3 收回 66 条 Q2 漏收键并逐条处置 216 条历史澄清探针；"
+        "S5 20142 重探修复 RATE/COUPDAYS/TRANSPOSE/OFFSET/RANDARRAY，补测 5/6 参递归；"
+        "第二轮复审后增加确定函数 property 禁用、冻结字节 manifest 与 source-aware 对账；"
+        "第三轮复审后收回二维普通 TRANSPOSE，并钉死 freeze/spec/locale 根摘要与旧测试身份；"
+        "第五轮精确对账回收 137 条稳定键并锁定测试正文/夹具字节；"
+        "第六轮补正锁定 provenance registry、ADR policy scope 与 R1C1 锚点。"
+        "旧 79 个答案键文件保持字节冻结。",
         "",
     ])
-    (ROOT / "docs/support-matrix.md").write_text("\n".join(out))
+    rendered = "\n".join(out)
+    if check:
+        if rendered != old:
+            print("support matrix is stale; run scripts/generate_support_matrix.py")
+            return 1
+        return 0
+    (ROOT / "docs/support-matrix.md").write_text(rendered)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    raise SystemExit(main(args.check))

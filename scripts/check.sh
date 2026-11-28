@@ -23,6 +23,22 @@ if [ -z "$native_count" ] || [ "$native_count" != "$wasm_count" ]; then
   echo "dual-target test count mismatch: native='$native_count' wasm-gc='$wasm_count'" >&2
   exit 1
 fi
+native_tests=${native_count#Total tests: }
+native_tests=${native_tests%%,*}
+if [ "$native_tests" -lt 350 ]; then
+  echo "dual-target test count below frozen minimum 350: $native_tests" >&2
+  exit 1
+fi
+python3 scripts/check_test_inventory.py
+python3 scripts/generate_support_matrix.py --check
+if ! python3 scripts/audit-corpus.py --json _build/check-audit-corpus.json > /dev/null; then
+  cat _build/check-audit-corpus.json
+  exit 1
+fi
+if ! python3 scripts/audit-exclusions.py --json _build/check-audit-exclusions.json > /dev/null; then
+  cat _build/check-audit-exclusions.json
+  exit 1
+fi
 python3 scripts/audit-guard-selftest.py
 
 paths=()
