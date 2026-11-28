@@ -53,6 +53,13 @@ jobs:
       - name: Real Excel answer-key bench (exit 0 = pass, 1 = below fail-under, 2 = error)
         run: bash scripts/run-bench.sh
 
+      - name: Runnable examples (workspace members)
+        run: |
+          moon run examples/xlsx-demo --target native -- gen
+          moon run examples/xlsx-demo --target native -- run
+          moon run examples/array-demo --target native -- gen
+          moon run examples/array-demo --target native -- run
+
   # 浏览器冒烟单独成 job：不阻塞核心门禁（core 不 needs smoke）。
   # 仅本 job 在 CI 内临时使用 npx Playwright，项目本体保持零 npm 依赖。
   smoke:

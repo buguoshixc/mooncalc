@@ -22,10 +22,19 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 
 勾选「Iterative calculation」（Excel 默认 ≤100 次、最大变化 0.001），循环引用从 0 收敛到 ≈20/≈10；取消勾选回到 Excel 默认（环上 = 0）。
 
+## 环境要求
+
+- **MoonBit CLI**：`moon` + `moonc >= 1.0.0-rc1`（CI 钉 `1.0.0-rc1+3c0520448`，`moonc -v` 可查）。
+- **Python 3**：`scripts/check.sh` 的语料/清单审计使用。
+- **native 构建链**：GCC 或 Clang（`moon build --target native`）；wasm-gc 后端随 MoonBit CLI 提供。
+- **Node.js（可选）**：仅 `scripts/smoke.mjs` 的 headless 冒烟需要。
+- 首次克隆先 `moon update` 拉取 registry index；`moonbitlang/x` 等依赖由构建自动解析。
+
 ## 快速开始
 
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
+moon update   # 首次克隆：拉取 registry index
 
 # 全量验证：双目标构建 + 378 项单测 + 两个 corpus 审计 + 零 IO 守卫
 bash scripts/check.sh
@@ -87,6 +96,8 @@ import {
   "buguoshixc/mooncalc" @mooncalc,
 }
 ```
+
+> **放置位置**：该最小样例必须放在**可执行包**里（`moon.pkg` 的 `pkgtype(kind: "executable")`，例如 `cmd/main`）；直接放在模块根包会报 `Error: '.' is not a main package`。
 
 最小用法（内存网格 → 重算 → 读结果；文件 IO 与时钟注入由调用方负责）：
 
