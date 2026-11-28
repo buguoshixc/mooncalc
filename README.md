@@ -1,5 +1,7 @@
 # MoonCalc
 
+[![CI](https://github.com/buguoshixc/mooncalc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/buguoshixc/mooncalc/actions/workflows/ci.yml)
+
 **Excel 兼容的电子表格公式引擎，用 MoonBit 编写。**
 
 > 状态（2026-11-28，S5 第二十八轮补正后收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,872/14,872（100%）**，无未归因失败：13,846 match + 915 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
