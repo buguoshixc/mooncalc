@@ -14,6 +14,27 @@ test "W2 byte functions and text boundary profile" {
 }
 
 ///|
+test "W2 OFFSET rejects union bases as values and preserves valid references" {
+  let grid = @engine.new_grid()
+  grid.cells["A1"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+  grid.cells["B1"] = @engine.Cell::Literal(@value.Value::Num(2.0))
+  grid.cells["A2"] = @engine.Cell::Literal(@value.Value::Num(3.0))
+  assert_eq(
+    evg("=OFFSET((A1,B1),0,0)", grid),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(
+    evg("=OFFSET(1,0,0)", grid),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(evg("=OFFSET(A1,1,0)", grid), @value.Value::Num(3.0))
+  assert_eq(
+    evg("=AREAS(OFFSET(A:A,0,0))", grid),
+    @value.Value::Num(1.0),
+  )
+}
+
+///|
 test "W2 TEXTSPLIT omitted row delimiter and delimiter arrays" {
   let layout = @engine.new_array_layout()
   layout.set_dynamic("F1", "=TEXTSPLIT(\"aXbXc\",\"x\",,FALSE,1)")

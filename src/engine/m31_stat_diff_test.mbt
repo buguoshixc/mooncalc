@@ -19,6 +19,6 @@ test "KURT TREND scalar X and BINOM.INV follow Excel" {
   }
   assert_num(ev("=BINOM.INV(10,0.5,0.5)"), 5.0)
   assert_num(ev("=BINOM.INV(10,0.5,0)"), 0.0)
-  assert_num(ev("=BINOM.INV(10,0,0.5)"), 0.0)
-  assert_num(ev("=BINOM.INV(10,1,0.5)"), 0.0)
+  assert_err(ev("=BINOM.INV(10,0,0.5)"), @value.XlError::Num)
+  assert_err(ev("=BINOM.INV(10,1,0.5)"), @value.XlError::Num)
 }

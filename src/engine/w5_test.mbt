@@ -360,6 +360,17 @@ test "W5 TRANSPOSE swaps shape and normalizes source blanks" {
 }
 
 ///|
+test "W5 TRANSPOSE normal mode returns the top-left array value" {
+  let grid = w5_grid(3, 1, w5_nums([1.0, 2.0, 3.0]))
+  assert_eq(w5_eval("=TRANSPOSE(A1:A3)", grid), @value.Value::Num(1.0))
+  let grid2 = w5_grid(2, 2, w5_nums([1.0, 2.0, 3.0, 4.0]))
+  w5_assert_err("=TRANSPOSE(A1:B2)", grid2, @value.XlError::Value)
+  assert_eq(w5_eval("=1+TRANSPOSE(A1:A3)", grid), @value.Value::Num(2.0))
+  w5_assert_err("=SUM(TRANSPOSE(A1:A3))", grid, @value.XlError::Value)
+  w5_assert_err("=TRANSPOSE(1/0)", grid, @value.XlError::Div0)
+}
+
+///|
 test "W5 WRAPCOLS and WRAPROWS use distinct fill orders and validate width" {
   let grid = w5_grid(1, 7, w5_nums([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]))
   w5_assert_spill("=WRAPCOLS(A1:G1,3)", grid, 3, 3, [

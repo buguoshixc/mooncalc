@@ -113,6 +113,12 @@ fn w1_lgamma(x : Double) -> Double {
   if x <= 0.0 || !x.is_finite() {
     return x * 0.0 / 0.0
   }
+  if x == 0.5 {
+    return 0.5 * @math.ln(w1_pi)
+  }
+  if x == 1.0 || x == 2.0 {
+    return 0.0
+  }
   if x < 0.5 {
     return w1_ln(w1_pi / w1_sin_positive(x)) - w1_lgamma(1.0 - x)
   }
@@ -167,6 +173,10 @@ fn w1_log_choose(n : Int32, k : Int32) -> Double {
     return 0.0 * -1.0
   }
   let kk = if k < n - k { k } else { n - k }
+  if kk > 10000 {
+    return w1_lgamma(n.to_double() + 1.0) - w1_lgamma(k.to_double() + 1.0) -
+      w1_lgamma((n - k).to_double() + 1.0)
+  }
   let mut s = 0.0
   for i in 0..<kk {
     s += w1_ln((n - i).to_double()) - w1_ln((i + 1).to_double())
@@ -174,10 +184,32 @@ fn w1_log_choose(n : Int32, k : Int32) -> Double {
   s
 }
 
+fn w1_binom_log_pmf(k : Int32, n : Int32, p : Double) -> Double {
+  let a = k.to_double()
+  let b = (n - k).to_double()
+  let total = n.to_double()
+  let first = if k == 0 { 0.0 } else { a * @math.ln(a / (total * p)) }
+  let second = if k == n { 0.0 } else { b * @math.ln(b / (total * (1.0 - p))) }
+  let normalization = 0.5 * @math.ln(2.0 * w1_pi * a * b / total)
+  let correction = 1.0 / (12.0 * total) - 1.0 / (12.0 * a) - 1.0 / (12.0 * b) -
+    1.0 / (360.0 * total * total * total) + 1.0 / (360.0 * a * a * a) +
+    1.0 / (360.0 * b * b * b)
+  first + second - normalization + correction
+}
+
 ///|
 fn w1_binom_pmf(k : Int32, n : Int32, p : Double) -> Double {
   if k < 0 || k > n {
     return 0.0
+  }
+  if p == 0.0 {
+    return if k == 0 { 1.0 } else { 0.0 }
+  }
+  if p == 1.0 {
+    return if k == 0 { 0.0 / 0.0 } else if k == n { 1.0 } else { 0.0 }
+  }
+  if (if k < n - k { k } else { n - k }) > 10000 {
+    return w1_exp(w1_binom_log_pmf(k, n, p))
   }
   w1_exp(
     w1_log_choose(n, k) +
@@ -186,10 +218,57 @@ fn w1_binom_pmf(k : Int32, n : Int32, p : Double) -> Double {
   )
 }
 
+fn w1_binom_cdf(k : Int32, n : Int32, p : Double) -> Double {
+  if n == 2_147_483_647 {
+    return 0.0 / 0.0
+  }
+  if k < 0 {
+    return 0.0
+  }
+  if k >= n {
+    return 1.0
+  }
+  if p == 0.0 {
+    return 1.0
+  }
+  if p == 1.0 {
+    return 0.0
+  }
+  if n > 10000 {
+    return w1_beta_reg(1.0 - p, (n - k).to_double(), k.to_double() + 1.0)
+  }
+  let mut sum = 0.0
+  for i in 0..=k {
+    sum += w1_binom_pmf(i, n, p)
+  }
+  sum
+}
+
+fn w1_neg_binom_log_pmf(k : Int32, r : Int32, p : Double) -> Double {
+  let failures = k.to_double()
+  let q = 1.0 - p
+  if r == 1 {
+    return w1_ln(p) + failures * w1_ln(q)
+  }
+  let total = failures + r.to_double() - 1.0
+  let remaining = r.to_double() - 1.0
+  let first = if k == 0 { 0.0 } else { failures * @math.ln(total * q / failures) }
+  let second = remaining * @math.ln(total * p / remaining)
+  let normalization = 0.5 * @math.ln(2.0 * w1_pi * failures * remaining / total)
+  let correction = 1.0 / (12.0 * total) - 1.0 / (12.0 * failures) -
+    1.0 / (12.0 * remaining) - 1.0 / (360.0 * total * total * total) +
+    1.0 / (360.0 * failures * failures * failures) +
+    1.0 / (360.0 * remaining * remaining * remaining)
+  first + second - normalization + w1_ln(p) + correction
+}
+
 ///|
 fn w1_neg_binom_pmf(k : Int32, r : Int32, p : Double) -> Double {
   if k < 0 || r <= 0 {
     return 0.0
+  }
+  if k > 10000 {
+    return w1_exp(w1_neg_binom_log_pmf(k, r, p))
   }
   let failures = k + r
   w1_exp(
@@ -209,6 +288,26 @@ fn w1_hypgeom_pmf(k : Int32, n : Int32, big_n : Int32, draws : Int32) -> Double 
     w1_log_choose(big_n - n, draws - k) -
     w1_log_choose(big_n, draws),
   )
+}
+
+fn w1_hypgeom_cdf(k : Int32, n : Int32, big_n : Int32, draws : Int32) -> Double {
+  if k < 0 {
+    return 0.0
+  }
+  if k >= n || k >= draws {
+    return 1.0
+  }
+  let mut term = w1_hypgeom_pmf(0, n, big_n, draws)
+  let mut sum = term
+  for i in 0..<k {
+    if term == 0.0 {
+      return sum
+    }
+    term *= (n - i).to_double() * (draws - i).to_double() /
+      ((i + 1).to_double() * (big_n - n - draws + i + 1).to_double())
+    sum += term
+  }
+  if sum > 1.0 { 1.0 } else { sum }
 }
 
 // Continued fraction for the incomplete beta function (Lentz evaluation).
@@ -282,7 +381,7 @@ fn w1_log_beta_half(order : Double) -> Double {
     } else {
       w1_ln(w1_pi * central / scale)
     }
-  } else {
+  } else if order <= 10000.0 {
     let mut value = if integer_order { w1_ln(2.0) } else { w1_ln(w1_pi) }
     let mut compensation = 0.0
     let mut current = if integer_order { 1.0 } else { 0.5 }
@@ -295,7 +394,76 @@ fn w1_log_beta_half(order : Double) -> Double {
       current += 1.0
     }
     value
+  } else {
+    let a = order + 0.5
+    let x = 0.5 / a
+    let log_one_plus = if x < 1.0e-4 {
+      x - x * x / 2.0 + x * x * x / 3.0 - x * x * x * x / 4.0
+    } else {
+      @math.ln(1.0 + x)
+    }
+    let correction = 1.0 / (12.0 * a) + 1.0 / 6.0 - 1.0 / (12.0 * (a + 0.5)) -
+      1.0 / (360.0 * a * a * a) - 1.0 / 45.0 +
+      1.0 / (360.0 * (a + 0.5) * (a + 0.5) * (a + 0.5))
+    -(a - 0.5) * log_one_plus - 0.5 * @math.ln(a + 0.5) + 0.5 * @math.ln(2.0 * w1_pi) + correction
   }
+}
+
+fn w1_poly(x : Double, coefficients : Array[Double]) -> Double {
+  let mut result = 0.0
+  for coefficient in coefficients {
+    result = result * x + coefficient
+  }
+  result
+}
+
+fn w1_poly1(x : Double, coefficients : Array[Double]) -> Double {
+  let mut result = x + coefficients[0]
+  for index in 1..<coefficients.length() {
+    result = result * x + coefficients[index]
+  }
+  result
+}
+
+fn w1_erfc_cephes(x : Double) -> Double {
+  let z = x.abs()
+  if z < 1.0 {
+    let t = [9.60497373987051638749E0, 9.00260197203842689217E1,
+      2.23200534594684319226E3, 7.00332514112805075473E3, 5.55923013010394962768E4]
+    let u = [1.0, 3.35617141647503099647E1, 5.21357949780152679795E2,
+      4.59432382970980127987E3, 2.26290000613890934246E4, 4.92673942608635921086E4]
+    let erf = z * w1_poly(z * z, t) / w1_poly(z * z, u)
+    return if x < 0.0 { 1.0 + erf } else { 1.0 - erf }
+  }
+  let p = [2.46196981473530512524E-10, 5.64189564831068821977E-1,
+    7.46321056442269912687E0, 4.86371970985681366614E1, 1.96520832956077098242E2,
+    5.26445194995477358631E2, 9.34528527171957607540E2, 1.02755188689515710272E3,
+    5.57535335369399327526E2]
+  let q = [1.32281951154744992508E1, 8.67072140885989742329E1,
+    3.54937778887819891062E2, 9.75708501743205489753E2, 1.82390916687909736289E3,
+    2.24633760818710981792E3, 1.65666309194161350182E3, 5.57535340817727675546E2]
+  let r = [5.64189583547755073984E-1, 1.27536670759978104416E0,
+    5.01905042251180477414E0, 6.16021097993053585195E0, 7.40974269950448939160E0,
+    2.97886665372100240670E0]
+  let s = [1.0, 2.26052863220117276590E0, 9.39603524938001434673E0,
+    1.20489539808096656605E1, 1.70814450747565897222E1, 9.60896809063285878198E0,
+    3.36907645100081516050E0]
+  let y = if z < 8.0 {
+    w1_poly(z, p) / w1_poly1(z, q)
+  } else {
+    w1_poly1(z, r) / w1_poly1(z, s) / z
+  }
+  @math.exp(-z * z) * y
+}
+
+fn w1_beta_half_large_cdf(x : Double, order : Double) -> Double {
+  if x <= 0.0 {
+    return 0.0
+  }
+  if x >= 1.0 {
+    return 1.0
+  }
+  w1_erfc_cephes((order * (1.0 - x)).sqrt())
 }
 
 ///|
@@ -305,6 +473,23 @@ fn w1_beta_reg(x : Double, a : Double, b : Double) -> Double {
   }
   if x >= 1.0 {
     return 1.0
+  }
+  if b == 0.5 && a > 100000.0 {
+    return w1_beta_half_large_cdf(x, a)
+  }
+  if a == 0.5 && b > 100000.0 {
+    return 1.0 - w1_beta_half_large_cdf(1.0 - x, b)
+  }
+  if a + b > 10000.0 {
+    let mean = a / (a + b)
+    let variance = a * b / ((a + b) * (a + b) * (a + b + 1.0))
+    let z = (x - mean) / variance.sqrt()
+    if z >= 8.0 {
+      return 1.0
+    }
+    if z <= -8.0 {
+      return 0.0
+    }
   }
   let complement = x >= (a + 1.0) / (a + b + 2.0)
   let xx = if complement { 1.0 - x } else { x }
@@ -343,6 +528,18 @@ fn w1_gamma_reg_upper(x : Double, a : Double) -> Double {
   if x <= 0.0 {
     return 1.0
   }
+  if a > 1.0e12 {
+    return 1.0 - w1_gamma_reg(x, a)
+  }
+  if a > 10000.0 {
+    let z = (x - a) / a.sqrt()
+    if z <= -8.0 {
+      return 1.0
+    }
+    if z >= 8.0 {
+      return 0.0
+    }
+  }
   if x < a + 1.0 {
     return 1.0 - w1_gamma_reg(x, a)
   }
@@ -351,7 +548,7 @@ fn w1_gamma_reg_upper(x : Double, a : Double) -> Double {
   let mut c = 1.0 / tiny
   let mut d = 1.0 / b
   let mut h = d
-  for i in 1..<=500 {
+  for i in 1..<=2000 {
     let an = -i.to_double() * (i.to_double() - a)
     b += 2.0
     d = an * d + b
@@ -365,11 +562,11 @@ fn w1_gamma_reg_upper(x : Double, a : Double) -> Double {
     d = 1.0 / d
     let delta = d * c
     h *= delta
-    if (delta - 1.0).abs() < 1.0E-16 {
+    if (delta - 1.0).abs() < 1.0E-18 {
       break
     }
   }
-  w1_exp(-x + a * w1_ln(x) - w1_lgamma(a)) * h
+  @math.exp(-x + a * @math.ln(x) - w1_lgamma(a)) * h
 }
 
 ///|
@@ -377,11 +574,31 @@ fn w1_gamma_reg(x : Double, a : Double) -> Double {
   if x <= 0.0 {
     return 0.0
   }
+  if a > 1.0e12 {
+    let delta = (x - a) / a
+    let log_ratio = if delta.abs() < 1.0e-4 {
+      delta - delta * delta / 2.0 + delta * delta * delta / 3.0 - delta * delta * delta * delta / 4.0
+    } else {
+      @math.ln(x / a)
+    }
+    let z = (3.0 * @math.expm1(log_ratio / 3.0) + 1.0 / (3.0 * a)) * a.sqrt()
+    return w1_norm_cdf(z)
+  }
+  if a > 10000.0 {
+    let z = (x - a) / a.sqrt()
+    if z <= -8.0 {
+      return 0.0
+    }
+    if z >= 8.0 {
+      return 1.0
+    }
+  }
   if x < a + 1.0 {
     let mut term = 1.0 / a
     let mut sum = term
     let mut ap = a
-    for _ in 1..<=500 {
+    let limit = if a > 10000.0 { 100000 } else { 500 }
+    for _ in 1..<=limit {
       ap += 1.0
       term *= x / ap
       sum += term
@@ -428,7 +645,7 @@ fn w1_erf(x : Double) -> Double {
   if x > 0.0 {
     p
   } else {
-    p - 1.0
+    -p
   }
 }
 
@@ -443,8 +660,17 @@ fn w1_erfc(x : Double) -> Double {
 
 ///|
 fn w1_norm_cdf(z : Double) -> Double {
+  if z >= 8.0 {
+    return 1.0
+  }
+  if z <= -8.0 {
+    return 0.0
+  }
   if z == 0.0 {
     return 0.5
+  }
+  if z.abs() < 0.1 {
+    return 0.5 + 0.5 * w1_erf(z / w1_sqrt2)
   }
   0.5 * w1_erfc(-z / w1_sqrt2)
 }
@@ -517,6 +743,17 @@ fn w1_beta_inv(p : Double, a : Double, b : Double) -> Double {
   if p >= 1.0 {
     return 1.0
   }
+  if a == 0.5 && b == 0.5 {
+    let angle = w1_pi * p / 2.0
+    let (sine, _) = w3_sin_cos(angle)
+    return sine * sine
+  }
+  if b == 0.5 && a > 100000.0 {
+    return 1.0 - w1_gamma_inv(1.0 - p, 0.5) / a
+  }
+  if a == 0.5 && b > 100000.0 {
+    return w1_gamma_inv(p, 0.5) / b
+  }
   let mut lo = 0.0
   let mut hi = 1.0
   let mut x = p
@@ -539,6 +776,15 @@ fn w1_gamma_inv(p : Double, a : Double) -> Double {
   }
   if p >= 1.0 {
     return p
+  }
+  if p == 0.5 && a > 10000.0 {
+    return a - 1.0 / 3.0
+  }
+  if a >= 1.0e8 {
+    let z = w1_norm_inv(p)
+    let u = -1.0 / (9.0 * a) + z / (3.0 * a.sqrt())
+    let delta = 3.0 * u + 3.0 * u * u + u * u * u
+    return a * (1.0 + delta)
   }
   let mut lo = 0.0
   let mut hi = if a > 1.0 { a * 4.0 + 10.0 } else { 1.0 }
@@ -603,7 +849,7 @@ fn w1_beta_half_cf(x : Double, half_order : Double) -> Double {
   }
   d = 1.0 / d
   let mut h = d
-  for m in 1..<=500 {
+  for m in 1..<=5000 {
     let mf = m.to_double()
     let m2 = mf * 2.0
     let aa = mf * (b - mf) * x / ((qam + m2) * (a + m2))
@@ -629,21 +875,26 @@ fn w1_beta_half_cf(x : Double, half_order : Double) -> Double {
     d = 1.0 / d
     let delta = d * c
     h *= delta
-    if (delta - 1.0).abs() < 3.0E-15 {
+    if (delta - 1.0).abs() < 1.0E-17 {
       break
     }
   }
-  let integer_order = b == b.trunc()
-  let mut log_beta = if integer_order { @math.ln(2.0) } else { @math.ln(w1_pi) }
-  let mut compensation = 0.0
-  let mut current = if integer_order { 1.0 } else { 0.5 }
-  while current < b {
-    let term = @math.ln(current / (current + 0.5))
-    let adjusted = term - compensation
-    let next = log_beta + adjusted
-    compensation = (next - log_beta) - adjusted
-    log_beta = next
-    current += 1.0
+  let log_beta = if b <= 10000.0 {
+    let integer_order = b == b.trunc()
+    let mut value = if integer_order { @math.ln(2.0) } else { @math.ln(w1_pi) }
+    let mut compensation = 0.0
+    let mut current = if integer_order { 1.0 } else { 0.5 }
+    while current < b {
+      let term = @math.ln(current / (current + 0.5))
+      let adjusted = term - compensation
+      let next = value + adjusted
+      compensation = (next - value) - adjusted
+      value = next
+      current += 1.0
+    }
+    value
+  } else {
+    w1_log_beta_half(b)
   }
   @math.exp(a * @math.ln(x) + b * @math.ln(1.0 - x) - log_beta) * h / a
 }
@@ -717,23 +968,84 @@ fn w1_f_inv(p : Double, d1 : Double, d2 : Double) -> Double {
   if p >= 1.0 {
     return p
   }
-  let mut lo = 0.0
-  let mut hi = 1.0
-  for _ in 0..<30 {
-    if w1_f_cdf(hi, d1, d2) >= p {
-      break
-    }
-    hi *= 2.0
+  if d1 > 1.0e10 || d2 > 1.0e10 {
+    return 0.0 / 0.0
   }
-  for _ in 0..<100 {
-    let mid = (lo + hi) / 2.0
-    if w1_f_cdf(mid, d1, d2) < p {
-      lo = mid
+  if p > 0.5 {
+    return w1_f_inv_rt(1.0 - p, d1, d2)
+  }
+  if d1 == d2 && p == 0.5 {
+    return 1.0
+  }
+  if d1 == 1.0 && d2 == 1.0 {
+    let angle = w1_pi * p / 2.0
+    let (sine, cosine) = w3_sin_cos(angle)
+    return (sine / cosine) * (sine / cosine)
+  }
+  @math.exp(w1_f_inv_lower_log(p, d1, d2))
+}
+
+///|
+fn w1_f_inv_lower_log(p : Double, d1 : Double, d2 : Double) -> Double {
+  let ratio_log = w1_ln(d1 / d2)
+  let mut low = -745.0
+  let mut high = 709.0
+  for _ in 0..<220 {
+    let middle = (low + high) / 2.0
+    let log_ratio = ratio_log + middle
+    let z = if log_ratio > 0.0 {
+      1.0 / (1.0 + @math.exp(-log_ratio))
     } else {
-      hi = mid
+      let ratio = @math.exp(log_ratio)
+      ratio / (1.0 + ratio)
+    }
+    if w1_beta_reg(z, d1 / 2.0, d2 / 2.0) < p {
+      low = middle
+    } else {
+      high = middle
     }
   }
-  (lo + hi) / 2.0
+  (low + high) / 2.0
+}
+
+///|
+fn w1_f_inv_rt(alpha : Double, d1 : Double, d2 : Double) -> Double {
+  if alpha <= 0.0 {
+    return 0.0
+  }
+  if alpha >= 1.0 {
+    return 0.0
+  }
+  if d1 > 1.0e10 || d2 > 1.0e10 {
+    return 0.0 / 0.0
+  }
+  if d1 == d2 && alpha == 0.5 {
+    return 1.0
+  }
+  if d1 == 1.0 && d2 == 1.0 {
+    let angle = w1_pi * alpha / 2.0
+    let (sine, cosine) = w3_sin_cos(angle)
+    return (cosine / sine) * (cosine / sine)
+  }
+  let ratio_log = w1_ln(d1 / d2)
+  let mut low = -745.0
+  let mut high = 709.0
+  for _ in 0..<220 {
+    let middle = (low + high) / 2.0
+    let log_ratio = ratio_log + middle
+    let t = if log_ratio > 0.0 {
+      let inverse = @math.exp(-log_ratio)
+      inverse / (1.0 + inverse)
+    } else {
+      1.0 / (1.0 + @math.exp(log_ratio))
+    }
+    if w1_beta_reg(t, d2 / 2.0, d1 / 2.0) < alpha {
+      high = middle
+    } else {
+      low = middle
+    }
+  }
+  @math.exp((low + high) / 2.0)
 }
 
 ///|
@@ -1188,10 +1500,13 @@ fn fn_countblank(_ctx : Ctx, args : Array[Thunk]) -> Value {
       if r.is_union() {
         Value::Err(XlError::Value)
       } else {
-        let mut n = 0
         let rows = if r.full_height { @value.max_row } else { r.rows }
         let cols = if r.full_width { @value.max_col } else { r.cols }
-        n += rows * cols - r.cells.length()
+        if rows.to_int64() * cols.to_int64() > 2_147_483_647L {
+          return Value::Num(0.0)
+        }
+        let mut n : Int64 = 0
+        n += rows.to_int64() * cols.to_int64() - r.cells.length().to_int64()
         for c in r.cells {
           match c {
             Blank => n += 1
@@ -2260,6 +2575,9 @@ fn w1_dist_call(
   f : (Array[Double]) -> Double,
 ) -> Value {
   let calc = fn(vs : Array[Value]) -> Value {
+    if vs.length() < kinds.length() {
+      return Value::Err(XlError::Value)
+    }
     let ns : Array[Double] = []
     for i in 0..<kinds.length() {
       let d = if kinds[i] == 1 {
@@ -2295,8 +2613,10 @@ fn fn_beta_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     }
     if cumulative {
       w1_beta_reg(x, a, b)
-    } else if x == 0.0 || x == 1.0 {
-      0.0 / 0.0
+    } else if x == 0.0 {
+      if a > 1.0 { 0.0 } else { 0.0 / 0.0 }
+    } else if x == 1.0 {
+      if b > 1.0 { 0.0 } else { 0.0 / 0.0 }
     } else {
       w1_exp(
         (a - 1.0) * w1_ln(x) +
@@ -2337,11 +2657,7 @@ fn fn_binom_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
       return 0.0 / 0.0
     }
     if ns[3] != 0.0 {
-      let mut s = 0.0
-      for i in 0..<=k {
-        s += w1_binom_pmf(i, n, p)
-      }
-      s
+      w1_binom_cdf(k, n, p)
     } else {
       w1_binom_pmf(k, n, p)
     }
@@ -2379,11 +2695,9 @@ fn fn_binom_dist_range(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if vals.length() == 3 {
       return w1_binom_pmf(hi, n, p)
     }
-    let mut s = 0.0
-    for i in lo..<=hi {
-      s += w1_binom_pmf(i, n, p)
-    }
-    s
+    let upper = w1_binom_cdf(hi, n, p)
+    let lower = if lo == 0 { 0.0 } else { w1_binom_cdf(lo - 1, n, p) }
+    upper - lower
   })
 }
 
@@ -2402,18 +2716,24 @@ fn fn_binom_inv(_ctx : Ctx, args : Array[Thunk]) -> Value {
     let n = ns[0].trunc().to_int()
     let p = ns[1]
     let alpha = ns[2]
+    if p == 0.0 || p == 1.0 {
+      return 0.0 / 0.0
+    }
     if alpha == 0.0 {
       return 0.0
+    }
+    if alpha >= 1.0 {
+      return 0.0 / 0.0
+    }
+    if n == 2_147_483_647 {
+      return 0.0 / 0.0
     }
     let mut lo = 0
     let mut hi = n
     while lo < hi {
       let mid = lo + (hi - lo) / 2
-      let mut cdf = 0.0
-      for i in 0..=(mid) {
-        cdf += w1_binom_pmf(i, n, p)
-      }
-      if cdf >= alpha {
+      let cdf = w1_binom_cdf(mid, n, p)
+      if cdf > alpha {
         hi = mid
       } else {
         lo = mid + 1
@@ -2627,16 +2947,12 @@ fn fn_f_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if ns[3] != 0.0 {
       w1_f_cdf(x, d1, d2)
     } else if x == 0.0 {
-      if d2 <= 2.0 {
+      if d1 < 2.0 {
         0.0 / 0.0
+      } else if d1 == 2.0 {
+        1.0
       } else {
-        w1_exp(
-          (d2 / 2.0 - 1.0) * w1_ln(d2 / d1) +
-          w1_ln(d2 / d1) -
-          w1_lgamma(d2 / 2.0) -
-          w1_lgamma(d1 / 2.0) +
-          w1_lgamma((d1 + d2) / 2.0),
-        )
+        0.0
       }
     } else {
       w1_exp(
@@ -2695,7 +3011,7 @@ fn fn_f_inv_rt(_ctx : Ctx, args : Array[Thunk]) -> Value {
       ns[2] != ns[2].trunc() {
       return 0.0 / 0.0
     }
-    w1_f_inv(1.0 - ns[0], ns[1].trunc(), ns[2].trunc())
+    w1_f_inv_rt(ns[0], ns[1].trunc(), ns[2].trunc())
   })
 }
 
@@ -2742,13 +3058,7 @@ fn fn_gamma_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if ns[3] != 0.0 {
       w1_gamma_reg(x / b, a)
     } else if x == 0.0 {
-      if a == 1.0 {
-        1.0 / b
-      } else if a > 1.0 {
-        0.0
-      } else {
-        0.0 / 0.0
-      }
+      0.0 / 0.0
     } else {
       w1_exp((a - 1.0) * w1_ln(x / b) - x / b - w1_lgamma(a)) / b
     }
@@ -2812,15 +3122,14 @@ fn fn_hypgeom_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
       n > population {
       return 0.0 / 0.0
     }
+    if population > 1000000 || sample > 1000000 || n > 1000000 || ks > 100000 {
+      return 0.0 / 0.0
+    }
     if ns[4] != 0.0 {
       if ks >= n {
         return 1.0
       }
-      let mut s = 0.0
-      for i in 0..<=ks {
-        s += w1_hypgeom_pmf(i, sample, population, n)
-      }
-      s
+      w1_hypgeom_cdf(ks, sample, population, n)
     } else {
       w1_hypgeom_pmf(ks, sample, population, n)
     }
@@ -2871,14 +3180,18 @@ fn fn_negbinom_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
       return 0.0 / 0.0
     }
     if p == 1.0 {
-      return if k == 0 { 1.0 } else { 0.0 }
+      return 0.0 / 0.0
     }
     if ns[3] != 0.0 {
-      let mut s = 0.0
-      for i in 0..<=k {
-        s += w1_neg_binom_pmf(i, r, p)
+      if r.to_double() + k.to_double() > 10000.0 {
+        w1_beta_reg(p, r.to_double(), k.to_double() + 1.0)
+      } else {
+        let mut s = 0.0
+        for i in 0..<=k {
+          s += w1_neg_binom_pmf(i, r, p)
+        }
+        s
       }
-      s
     } else {
       w1_neg_binom_pmf(k, r, p)
     }
@@ -2945,34 +3258,37 @@ fn fn_phi(_ctx : Ctx, args : Array[Thunk]) -> Value {
 fn fn_poisson_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   w1_dist_call(vals, [0, 0, 1], ns => {
-    let k = ns[0].trunc().to_int()
+    let k = ns[0]
     let mu = ns[1]
-    if ns[0] != ns[0].trunc() || k < 0 || mu < 0.0 {
+    if k < 0.0 || mu < 0.0 {
       return 0.0 / 0.0
     }
+    let k = k.trunc()
     if mu == 0.0 {
-      return if k == 0 { 1.0 } else { 0.0 }
+      return if ns[2] != 0.0 || k == 0.0 { 1.0 } else { 0.0 }
     }
-    let pmf = w1_exp(
-      -mu + k.to_double() * w1_ln(mu) - w1_lgamma((k + 1).to_double()),
-    )
-    if ns[2] != 0.0 {
-      let mut s = 0.0
-      let mut term = w1_exp(-mu)
-      s = term
-      for i in 1..<=k {
-        term *= mu / i.to_double()
-        s += term
-      }
-      s
+    if ns[2] != 0.0 && k > mu + 50.0 * mu.sqrt() {
+      return 1.0
+    }
+    let log_pmf = if k > 10000.0 {
+      -mu + k * w1_ln(mu / k) + k - 0.5 * w1_ln(2.0 * w1_pi * k) +
+        1.0 / (12.0 * k) - 1.0 / (360.0 * k * k * k)
     } else {
-      pmf
+      -mu + k * w1_ln(mu) - w1_lgamma(k + 1.0)
+    }
+    if ns[2] != 0.0 {
+      w1_gamma_reg_upper(mu, k + 1.0)
+    } else {
+      w1_exp(log_pmf)
     }
   })
 }
 
 ///|
 fn fn_prob(_ctx : Ctx, args : Array[Thunk]) -> Value {
+  if args.length() < 3 {
+    return Value::Err(XlError::Value)
+  }
   let vals = eager(args)
   if direct_error(vals) is Some(e) {
     return Value::Err(e)
@@ -3094,7 +3410,7 @@ fn fn_t_dist_rt(_ctx : Ctx, args : Array[Thunk]) -> Value {
 fn fn_t_inv(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let vals = eager(args)
   w1_dist_call(vals, [0, 0], ns => {
-    if ns[0] <= 0.0 || ns[0] >= 1.0 || ns[1] < 1.0 || ns[1] != ns[1].trunc() {
+    if ns[0] <= 0.0 || ns[0] >= 1.0 || ns[1] < 1.0 || ns[1] != ns[1].trunc() || ns[1] >= 1.0e15 {
       return 0.0 / 0.0
     }
     if ns[0] < 0.5 {
@@ -3134,13 +3450,7 @@ fn fn_weibull_dist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if ns[3] != 0.0 {
       1.0 - w1_exp(-z)
     } else if x == 0.0 {
-      if ns[1] == 1.0 {
-        ns[1] / ns[2]
-      } else if ns[1] > 1.0 {
-        0.0
-      } else {
-        0.0 / 0.0
-      }
+      0.0
     } else {
       ns[1] / ns[2] * scaled.pow(ns[1] - 1.0) * w1_exp(-z)
     }

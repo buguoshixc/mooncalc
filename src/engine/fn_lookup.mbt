@@ -164,7 +164,11 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if rn < 1 || rn > range.cols {
       return Value::Err(XlError::Ref)
     }
-    let cell = range.cells[rn - 1]
+    let cell = if range.cells.length() == 0 && range.is_ref {
+      Value::Blank
+    } else {
+      range.cells[rn - 1]
+    }
     if range.is_ref {
       return Value::Range(
         RangeValue::reference(
@@ -186,6 +190,18 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Range(range)
   }
   if rn == 0 {
+    if range.cells.length() == 0 && range.is_ref {
+      return Value::Range(
+        RangeValue::reference(
+          range.sheet,
+          range.origin_row,
+          range.origin_col + (cn - 1),
+          range.rows,
+          1,
+          [],
+        ),
+      )
+    }
     let cells : Array[Value] = []
     for r in 0..<range.rows {
       cells.push(range.cells[r * range.cols + (cn - 1)])
@@ -202,6 +218,18 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
     )
   }
   if cn == 0 {
+    if range.cells.length() == 0 && range.is_ref {
+      return Value::Range(
+        RangeValue::reference(
+          range.sheet,
+          range.origin_row + (rn - 1),
+          range.origin_col,
+          1,
+          range.cols,
+          [],
+        ),
+      )
+    }
     let cells : Array[Value] = []
     for c in 0..<range.cols {
       cells.push(range.cells[(rn - 1) * range.cols + c])
@@ -214,6 +242,18 @@ fn fn_index(_ctx : Ctx, args : Array[Thunk]) -> Value {
         1,
         range.cols,
         cells,
+      ),
+    )
+  }
+  if range.cells.length() == 0 && range.is_ref {
+    return Value::Range(
+      RangeValue::reference(
+        range.sheet,
+        range.origin_row + rn - 1,
+        range.origin_col + cn - 1,
+        1,
+        1,
+        [],
       ),
     )
   }

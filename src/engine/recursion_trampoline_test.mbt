@@ -32,6 +32,8 @@ test "S2 recursion guard uses parameter and structural LET units" {
   g.names["SELF4"] = "=LAMBDA(a,b,c,d,IF(a=0,b+c+d,SELF4(a-1,b+1,c+1,d+1)))"
   g.names["SELFL"] = "=LAMBDA(n,LET(k,n,IF(k=0,0,SELFL(k-1)+1)))"
   g.names["SELFH"] = "=LAMBDA(n,IF(n=0,0,SELFH(n-1)+LEN(\"abcd\")+SQRT(4)))"
+  g.names["SELF5"] = "=LAMBDA(a,b,c,d,e,IF(a=0,b+c+d+e,SELF5(a-1,b+1,c+1,d+1,e+1)))"
+  g.names["SELF6"] = "=LAMBDA(a,b,c,d,e,f,IF(a=0,b+c+d+e+f,SELF6(a-1,b+1,c+1,d+1,e+1,f+1)))"
   assert_eq(recursion_eval("=SELF3(4094,0,0)", g), @value.Value::Num(8188.0))
   assert_eq(recursion_eval("=SELF3(4095,0,0)", g), @value.Value::Err(@value.XlError::Num))
   assert_eq(recursion_eval("=SELF4(3275,0,0,0)", g), @value.Value::Num(9825.0))
@@ -40,6 +42,10 @@ test "S2 recursion guard uses parameter and structural LET units" {
   assert_eq(recursion_eval("=SELFL(5460)", g), @value.Value::Err(@value.XlError::Num))
   assert_eq(recursion_eval("=SELFH(8190)", g), @value.Value::Num(49140.0))
   assert_eq(recursion_eval("=SELFH(8191)", g), @value.Value::Err(@value.XlError::Num))
+  assert_eq(recursion_eval("=SELF5(2728,0,0,0,0)", g), @value.Value::Num(10912.0))
+  assert_eq(recursion_eval("=SELF5(2729,0,0,0,0)", g), @value.Value::Err(@value.XlError::Num))
+  assert_eq(recursion_eval("=SELF6(2338,0,0,0,0,0)", g), @value.Value::Num(11690.0))
+  assert_eq(recursion_eval("=SELF6(2339,0,0,0,0,0)", g), @value.Value::Err(@value.XlError::Num))
 }
 
 ///|

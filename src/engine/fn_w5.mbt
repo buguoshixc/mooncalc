@@ -632,16 +632,10 @@ fn fn_transpose(ctx : Ctx, args : Array[Thunk]) -> Value {
       }
       return Value::Err(XlError::Value)
     }
-    return Value::Range(
-      RangeValue::reference(
-        ctx.current_sheet,
-        1,
-        1,
-        array.cols,
-        array.rows,
-        cells.map(dynamic_cell),
-      ),
-    )
+    if array.rows > 1 && array.cols > 1 {
+      return Value::Err(XlError::Value)
+    }
+    return dynamic_cell(cells[0])
   }
   w5_array(array.cols, array.rows, cells)
 }

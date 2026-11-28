@@ -50,6 +50,12 @@ fn parse_iter_or_die(s : String) -> Json {
     Ok(d) => d
     Err(m) => die("--iter max_change " + m)
   }
+  if n < 1 || n > 32767 {
+    die("--iter max_iterations must be between 1 and 32767")
+  }
+  if !c.is_finite() || c <= 0.0 {
+    die("--iter max_change must be finite and positive")
+  }
   let m : Map[String, Json] = Map::new()
   m["max_iterations"] = Json::number(n.to_double())
   m["max_change"] = Json::number(c)

@@ -180,6 +180,92 @@ test "W4 amortization validates periods and annuity-due timing" {
 }
 
 ///|
+test "W4 coupon bases use actual days and COUPDAYS uses the maturity-day schedule" {
+  let grid = @engine.new_grid()
+  assert_eq(
+    w4_finance_eval("=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,2)", grid),
+    @value.Value::Num(31.0),
+  )
+  assert_eq(
+    w4_finance_eval("=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,3)", grid),
+    @value.Value::Num(31.0),
+  )
+  assert_eq(
+    w4_finance_eval("=COUPDAYSNC(DATE(2020,3,15),DATE(2023,10,15),2,0)", grid),
+    @value.Value::Num(30.0),
+  )
+  assert_eq(
+    w4_finance_eval("=COUPDAYS(DATE(2024,2,29),DATE(2029,2,28),4,1)", grid),
+    @value.Value::Num(90.0),
+  )
+  assert_eq(
+    w4_finance_eval("=COUPDAYS(DATE(2024,2,29),DATE(2029,2,28),4,2)", grid),
+    @value.Value::Num(90.0),
+  )
+  assert_eq(
+    w4_finance_eval("=COUPNCD(DATE(2024,2,29),DATE(2029,2,28),4,1)", grid),
+    w4_finance_eval("=DATE(2024,5,31)", grid),
+  )
+}
+
+///|
+test "W4 RATE default guess preserves the Excel near-zero residue" {
+  w4_finance_close(
+    w4_finance_eval("=RATE(10,-100,1000)", @engine.new_grid()),
+    -1.963351707292562e-10,
+    1.0e-8,
+  )
+}
+
+///|
+test "W4 RATE matches Excel convergence and singular-root residuals" {
+  let grid = @engine.new_grid()
+  w4_finance_close(
+    w4_finance_eval("=RATE(2,-1,2,0,0,0.1)", grid),
+    -3.0620897159571124e-08,
+    1.0e-8,
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(10,-100,1000,0,0,0.05)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(10,-100,1000,0,0,0.2)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(10,-100,1000,0,0,0)", grid),
+    @value.Value::Num(0.0),
+  )
+  w4_finance_close(
+    w4_finance_eval("=RATE(360,-200000,2000000,0,0,0.1)", grid),
+    0.09999999999999988,
+    1.0e-12,
+  )
+}
+
+///|
+test "W4 RATE invalid and non-finite inputs return errors without panicking" {
+  let grid = @engine.new_grid()
+  assert_eq(
+    w4_finance_eval("=RATE()", grid),
+    @value.Value::Err(@value.XlError::Value),
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(10,-100,1000,0,0,1/0)", grid),
+    @value.Value::Err(@value.XlError::Div0),
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(1E308,-1,2)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+  assert_eq(
+    w4_finance_eval("=RATE(10,-100,1E308)", grid),
+    @value.Value::Err(@value.XlError::Num),
+  )
+}
+
+///|
 test "W4 solver rejects invalid guesses and boolean present values" {
   let grid = @engine.new_grid()
   assert_eq(
@@ -223,4 +309,21 @@ test "W4 long odd first coupon uses actual coupon schedule" {
     4.543789013753539,
     1.0e-10,
   )
+}
+
+///|
+test "VDB large periods terminate and preserve Excel zero" {
+  let grid = @engine.new_grid()
+  assert_eq(
+    w4_finance_eval("=VDB(1,0,1E20,1E20,1E20)", grid),
+    @value.Value::Num(0.0),
+  )
+  assert_eq(
+    w4_finance_eval("=VDB(1000,100,10,0,10)", grid),
+    @value.Value::Num(900.0),
+  )
+  match w4_finance_eval("=VDB(1000,0,1E20,0,1E20,2,TRUE)", grid) {
+    @value.Value::Num(value) => assert_true(value > 0.0 && value < 1000.0)
+    _ => panic()
+  }
 }

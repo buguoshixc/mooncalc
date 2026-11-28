@@ -92,6 +92,19 @@ test "iterative: deterministic" {
 }
 
 ///|
+test "iterative options enforce Excel resource bounds" {
+  let bounded = new_iter_options(max_iterations=2_147_483_647, max_change=0.0)
+  assert_eq(bounded.max_iterations, 32767)
+  assert_eq(bounded.max_change, 0.001)
+  let direct : IterOptions = { max_iterations: 2_147_483_647, max_change: 0.0 }
+  let out = recalc_iterative(grid([("A1", f("=A1/3+1"))]), { now: None, }, direct)
+  match out.cells["A1"].value {
+    Num(value) => assert_true((value - 1.5).abs() < 0.001)
+    _ => panic()
+  }
+}
+
+///|
 test "iterative: eval_formula_iterative channels" {
   let g = grid([("A1", f("=A1+1"))])
   match eval_formula_iterative("=A1", g, { now: None, }, new_iter_options()) {

@@ -19,7 +19,9 @@ pub fn new_iter_options(
   max_iterations~ : Int32 = 100,
   max_change~ : Double = 0.001,
 ) -> IterOptions {
-  { max_iterations, max_change, }
+  let bounded_iterations = if max_iterations < 1 { 1 } else if max_iterations > 32767 { 32767 } else { max_iterations }
+  let bounded_change = if max_change.is_finite() && max_change > 0.0 { max_change } else { 0.001 }
+  { max_iterations: bounded_iterations, max_change: bounded_change, }
 }
 
 ///|
@@ -59,7 +61,9 @@ pub fn recalc_iterative(
   // Excel fencepost (adjudicated by iter-self-diverge/single/max-count):
   // one initial calculation, then up to max_iterations additional passes;
   // convergence is checked after each iteration, never after the initial pass.
-  let max_passes = if iter.max_iterations < 1 { 1 } else { iter.max_iterations }
+  let max_iterations = if iter.max_iterations < 1 { 1 } else if iter.max_iterations > 32767 { 32767 } else { iter.max_iterations }
+  let max_change = if iter.max_change.is_finite() && iter.max_change > 0.0 { iter.max_change } else { 0.001 }
+  let max_passes = max_iterations
   let mut pass = 0
   while pass <= max_passes {
     let ctx = new_ctx(grid, options, Some(cache.entries))
@@ -88,7 +92,7 @@ pub fn recalc_iterative(
         Literal(_) => ()
       }
     }
-    if pass >= 1 && max_delta < iter.max_change {
+    if pass >= 1 && max_delta < max_change {
       break
     }
     pass += 1

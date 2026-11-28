@@ -148,6 +148,39 @@ test "bench random property bucket checks actual spill shape" {
   assert_eq(rep.buckets.get("random-property-mismatch"), Some(1))
 }
 
+test "bench rejects random properties on deterministic formulas" {
+  let records = corpus(
+    "{\"id\":\"fake-random\",\"formula\":\"=IF(\\\"RAND(\\\"=\\\"x\\\",0,T.INV.2T(0.05,10))\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"tinv\"]," +
+    "\"source\":\"manual\",\"anchor\":\"J1\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":1000," +
+    "\"max_inclusive\":true,\"integer\":false,\"min_unique\":0}}",
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 1)
+  assert_eq(rep.passed, 0)
+  assert_eq(rep.buckets.get("random-property-mismatch"), Some(1))
+}
+
+test "bench tolerances require matching formulas and unshadowed random calls" {
+  let records = corpus(
+    "{\"id\":\"fake-rate\",\"formula\":\"=SUM(A1:A2)\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"number\",\"value\":3.000000005},\"tags\":[\"RATE\"],\"source\":\"manual\"}," +
+    "{\"id\":\"fake-clock\",\"formula\":\"=SUM(A1:A2)\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"shadow-random\",\"formula\":\"=RAND()+SUM(A1:A2)\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"names\":{\"RAND\":\"=0.4\"},\"expected\":{\"type\":\"blank\",\"value\":null}," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":4,\"max_inclusive\":false," +
+    "\"integer\":false,\"min_unique\":0},\"source\":\"manual\"}",
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 3)
+  assert_eq(rep.passed, 0)
+  assert_eq(rep.buckets.get("financial-solver-tolerance"), None)
+  assert_eq(rep.buckets.get("clock-tolerance"), None)
+  assert_eq(rep.buckets.get("random-property"), None)
+}
+
 test "bench clock tolerance and filter" {
   let records = corpus(
     "{\"id\":\"c1\",\"formula\":\"=NOW()\",\"grid\":{},\"now\":46340.5," +
@@ -192,21 +225,163 @@ test "bench value-mismatch, error match, and source split" {
 
 test "bench financial solver bucket is whitelisted and absolutely bounded" {
   let tags = ["RATE", "IRR", "XIRR", "YIELD", "ODDFYIELD", "CUMIPMT", "CUMPRINC"]
+  let args = [
+    "RATE(1,0,1)", "IRR({-1,1})", "XIRR({-1,1},{0,365})",
+    "YIELD(1,2,0.1,100,100)", "ODDFYIELD(1,2,1,3,0.1,99,100)",
+    "CUMIPMT(0.1,1,1,1)", "CUMPRINC(0.1,1,1,1)",
+  ]
   let mut records_text = ""
-  for tag in tags {
+  for index, tag in tags {
     if records_text != "" {
       records_text += ","
     }
-    records_text += rec("fin-" + tag, "=1", "{\"type\":\"number\",\"value\":1.000000005}", "\"" + tag + "\"")
+    records_text += rec("fin-" + tag, "=1+IFERROR(" + args[index] + ",0)*0", "{\"type\":\"number\",\"value\":1.000000005}", "\"" + tag + "\"")
   }
   records_text += "," +
     rec("fin-outside", "=1", "{\"type\":\"number\",\"value\":1.00000002}", "\"RATE\"") + "," +
     rec("fin-nonlist", "=1", "{\"type\":\"number\",\"value\":1.000000005}", "\"PMT\"")
   let rep = run_bench(corpus(records_text), 1.0e-9, 1.0e-6, None)
   assert_eq(rep.total, 9)
-  assert_eq(rep.passed, 7)
-  assert_eq(rep.buckets.get("financial-solver-tolerance"), Some(7))
-  assert_eq(rep.buckets.get("value-mismatch"), Some(2))
+  assert_eq(rep.passed, 0)
+  assert_eq(rep.buckets.get("financial-solver-tolerance"), None)
+  assert_eq(rep.buckets.get("value-mismatch"), Some(9))
+}
+
+test "bench financial tolerance requires a sole solver call" {
+  let records = corpus(
+    rec("fin-direct", "=RATE(10,-100,1000,0,0,0)", "{\"type\":\"number\",\"value\":0.000000004803664829270744}", "\"rate\""),
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.passed, 1)
+  assert_eq(rep.buckets.get("financial-solver-tolerance"), Some(1))
+}
+
+test "bench eligibility rejects quoted names dead random branches and unrelated clocks" {
+  let records = corpus(
+    "{\"id\":\"quoted-rate\",\"formula\":\"='RATE('!A1\",\"grid\":{\"'RATE('!A1\":0.000000005}," +
+    "\"expected\":{\"type\":\"number\",\"value\":0},\"tags\":[\"RATE\"],\"source\":\"manual\"}," +
+    "{\"id\":\"dead-random\",\"formula\":\"=IF(RAND()<0,0,SUM(A1:A2))\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":100,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"unrelated-clock\",\"formula\":\"=SUM(B1:B2)\",\"grid\":{\"B1\":1,\"B2\":2.0000005," +
+    "\"Z1\":{\"formula\":\"=NOW()\"}},\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3}," +
+    "\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"dead-clock\",\"formula\":\"=NOW()*0+SUM(A1:A2)\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005}," +
+    "\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"ifna-random\",\"formula\":\"=IFNA(SUM(A1:A2),RAND())\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":3,\"max\":3,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"imfake\",\"formula\":\"=IMFAKE\",\"grid\":{\"names\":{\"IMFAKE\":\"\\\"1+2i\\\"\"}}," +
+    "\"expected\":{\"type\":\"text\",\"value\":\"1.0000000000001+2i\"},\"tags\":[],\"source\":\"manual\"}," +
+    "{\"id\":\"cancelled-clock\",\"formula\":\"=(NOW()-NOW())+SUM(A1:A2)\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005}," +
+    "\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"zero-random\",\"formula\":\"=RAND()*0+SUM(A1:A2)\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":3,\"max\":3,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"wrapped-zero-random\",\"formula\":\"=SUM(A1:A2)+RAND()*N(\\\"0\\\")\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":100,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"wrapped-zero-clock\",\"formula\":\"=SUM(A1:A2)+NOW()*N(\\\"0\\\")\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"unary-clock-cancel\",\"formula\":\"=SUM(A1:A2)+NOW()-+NOW()\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"projected-random\",\"formula\":\"=TYPE(RAND())+SUM(A1:A2)\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":100,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"count-random\",\"formula\":\"=COUNT(RAND())\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":1,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"count-clock\",\"formula\":\"=COUNT(NOW())\",\"grid\":{},\"now\":46000," +
+    "\"expected\":{\"type\":\"number\",\"value\":1.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"len-t-random\",\"formula\":\"=SUM(A1:A2)+LEN(T(RAND()))\",\"grid\":{\"A1\":1,\"A2\":2}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":3,\"max\":3,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"len-t-clock\",\"formula\":\"=SUM(A1:A2)+LEN(T(NOW()))\",\"grid\":{\"A1\":1,\"A2\":2},\"now\":46000," +
+    "\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"let-random-unused\",\"formula\":\"=LET(x,RAND(),1+2)\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":-100,\"max\":100,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"let-random-used\",\"formula\":\"=LET(x,RAND(),x)\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":1,\"max_inclusive\":false," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"let-clock-unused\",\"formula\":\"=LET(x,NOW(),1+2)\",\"grid\":{},\"now\":46000," +
+    "\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"isomitted-random\",\"formula\":\"=SUM(--ISOMITTED(RAND()),1)\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":100,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"isomitted-clock\",\"formula\":\"=--ISOMITTED(NOW())\",\"grid\":{},\"now\":45000," +
+    "\"expected\":{\"type\":\"number\",\"value\":0.0000000001},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"one-power-random\",\"formula\":\"=SUM(1^RAND(),1)\",\"grid\":{}," +
+    "\"expected\":{\"type\":\"blank\",\"value\":null},\"tags\":[\"rand\"],\"source\":\"manual\"," +
+    "\"property\":{\"kind\":\"random-range\",\"min\":0,\"max\":100,\"max_inclusive\":true," +
+    "\"integer\":false,\"min_unique\":0}}," +
+    "{\"id\":\"power-one-clock\",\"formula\":\"=POWER(1,NOW())\",\"grid\":{},\"now\":45000," +
+    "\"expected\":{\"type\":\"number\",\"value\":1.0000001},\"tags\":[\"clock\"],\"source\":\"manual\"}",
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 23)
+  assert_eq(rep.passed, 0)
+  assert_eq(rep.buckets.get("financial-solver-tolerance"), None)
+  assert_eq(rep.buckets.get("clock-tolerance"), None)
+  assert_eq(rep.buckets.get("complex-precision"), None)
+  assert_eq(rep.buckets.get("random-property"), None)
+  assert_eq(rep.buckets.get("random-property-mismatch"), Some(11))
+}
+
+test "registry arity errors do not panic and scoped clocks stay deterministic" {
+  for formula in ["=BINOM.DIST(0,1,0.5)", "=PROB({0},{1})"] {
+    let value = first_value(evaluate_json("{\"grid\":{},\"formula\":\"" + formula + "\"}"))
+    assert_eq(value.value("type").unwrap().as_string().unwrap(), "error")
+    assert_eq(value.value("value").unwrap().as_string().unwrap(), "#VALUE!")
+  }
+  let records = corpus(
+    rec("binom-arity", "=BINOM.DIST(0,1,0.5)", "{\"type\":\"error\",\"value\":\"#VALUE!\"}", "\"binom\"") + "," +
+    rec("prob-arity", "=PROB({0},{1})", "{\"type\":\"error\",\"value\":\"#VALUE!\"}", "\"prob\"") + "," +
+    "{\"id\":\"scoped-clock\",\"formula\":\"=S1!CLOCK\",\"grid\":{\"names\":{\"CLOCK\":\"=NOW()\",\"S1!CLOCK\":\"=2\"}},\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":2.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"cross-sheet-clock\",\"formula\":\"=S1!A1\",\"grid\":{\"S1!A1\":{\"formula\":\"=A1\"},\"A1\":{\"formula\":\"=NOW()\"}},\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":0.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}",
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 4)
+  assert_eq(rep.passed, 2)
+  assert_eq(rep.buckets.get("clock-tolerance"), None)
+}
+
+test "clock tolerance rejects dead branches and mixed arrays" {
+  let records = corpus(
+    "{\"id\":\"if-dead\",\"formula\":\"=IF(TRUE,SUM(A1:A2),NOW())\",\"grid\":{\"A1\":1,\"A2\":2},\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"ifs-dead\",\"formula\":\"=IFS(TRUE,SUM(A1:A2),TRUE,TODAY())\",\"grid\":{\"A1\":1,\"A2\":2},\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"choose-dead\",\"formula\":\"=CHOOSE(1,SUM(A1:A2),NOW())\",\"grid\":{\"A1\":1,\"A2\":2},\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"switch-dead\",\"formula\":\"=SWITCH(1,1,SUM(A1:A2),NOW())\",\"grid\":{\"A1\":1,\"A2\":2},\"now\":46000,\"expected\":{\"type\":\"number\",\"value\":3.0000005},\"tags\":[\"clock\"],\"source\":\"manual\"}," +
+    "{\"id\":\"mixed-array\",\"formula\":\"={1,NOW()}\",\"grid\":{},\"now\":46000,\"expected\":{\"type\":\"range\",\"rows\":1,\"cols\":2,\"values\":[{\"type\":\"number\",\"value\":1.0000005},{\"type\":\"number\",\"value\":46000}]},\"tags\":[\"clock\"],\"source\":\"manual\",\"array\":{\"kind\":\"dynamic\",\"anchor\":\"A1\",\"rows\":1,\"cols\":2}}",
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 5)
+  assert_eq(rep.passed, 0)
+  assert_eq(rep.buckets.get("clock-tolerance"), None)
+}
+
+test "complex tolerance preserves pure imaginary components" {
+  let records = corpus(
+    rec("imaginary-as-real", "=IMSUM(\\\"2i\\\",\\\"2i\\\")", "{\"type\":\"text\",\"value\":\"4\"}", "\"imsum\"") + "," +
+    rec("imaginary-equivalent", "=IMSUM(\\\"2j\\\",\\\"2j\\\")", "{\"type\":\"text\",\"value\":\"0+4j\"}", "\"imsum\""),
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 2)
+  assert_eq(rep.passed, 1)
+  assert_eq(rep.buckets.get("complex-precision"), Some(1))
+  assert_eq(rep.buckets.get("value-mismatch"), Some(1))
 }
 
 ///|
@@ -222,6 +397,40 @@ test "corpus decode validates schema and fields" {
     Ok(_) => panic()
   }
 }
+test "codec rejects overflowing and oversized array shapes" {
+  let inputs = [
+    "{\"schema\":\"mooncalc-corpus/1\",\"records\":[{\"id\":\"range-overflow\",\"formula\":\"=1\",\"grid\":{},\"expected\":{\"type\":\"range\",\"rows\":65536,\"cols\":65536,\"values\":[]},\"tags\":[],\"source\":\"manual\"}]}",
+    "{\"schema\":\"mooncalc-corpus/1\",\"records\":[{\"id\":\"array-overflow\",\"formula\":\"=1\",\"grid\":{},\"expected\":{\"type\":\"number\",\"value\":1},\"tags\":[],\"source\":\"manual\",\"array\":{\"kind\":\"dynamic\",\"anchor\":\"A1\",\"rows\":65536,\"cols\":65536}}]}",
+    "{\"schema\":\"mooncalc-corpus/1\",\"records\":[{\"id\":\"setup-overflow\",\"formula\":\"=1\",\"grid\":{},\"expected\":{\"type\":\"number\",\"value\":1},\"tags\":[],\"source\":\"manual\",\"setupArrays\":[{\"kind\":\"cse\",\"anchor\":\"A1\",\"formula\":\"=1\",\"rows\":65536,\"cols\":65536}]}]}",
+  ]
+  for input in inputs {
+    match corpus_from_json(jparse(input)) {
+      Err(_) => ()
+      Ok(_) => panic()
+    }
+  }
+}
+
+test "corpus rejects invalid iteration resource bounds" {
+  let settings = ["{\"max_iterations\":0,\"max_change\":0.001}",
+    "{\"max_iterations\":32768,\"max_change\":0.001}",
+    "{\"max_iterations\":100,\"max_change\":0}",
+    "{\"max_iterations\":100,\"max_change\":-1}"]
+  for iter in settings {
+    let input = "{\"schema\":\"mooncalc-corpus/1\",\"records\":[{\"id\":\"bad-iter\",\"formula\":\"=1\",\"grid\":{},\"expected\":{\"type\":\"number\",\"value\":1},\"tags\":[],\"source\":\"manual\",\"iter\":" + iter + "}]}"
+    match corpus_from_json(jparse(input)) {
+      Err(_) => ()
+      Ok(_) => panic()
+    }
+  }
+}
+
+test "non-finite numbers serialize as Excel errors" {
+  let value = @codec.value_to_json(@value.Value::Num(0.0 / 0.0))
+  assert_eq(value.value("type").unwrap().as_string().unwrap(), "error")
+  assert_eq(value.value("value").unwrap().as_string().unwrap(), "#NUM!")
+}
+
 test "strip_utf8_bom accepts Excel BOM and plain text" {
   let plain = "{\"schema\":\"mooncalc-corpus/1\",\"records\":[]}"
   assert_eq(strip_utf8_bom("\u{FEFF}" + plain), plain)

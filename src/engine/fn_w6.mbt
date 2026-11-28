@@ -64,7 +64,10 @@ fn w6_exp(x : Double) -> Double {
 
 ///|
 fn w6_ln(x : Double) -> Double {
-  if x <= 0.0 || x.is_nan() {
+  if !x.is_finite() {
+    return x
+  }
+  if x <= 0.0 {
     return 0.0 / 0.0
   }
   if x == 1.0 {
@@ -224,6 +227,10 @@ fn w6_log_choose(n : Int32, k : Int32) -> Double {
     return w6_ln(0.0)
   }
   let kk = if k < n - k { k } else { n - k }
+  if kk > 10000 {
+    return w6_log_gamma(n.to_double() + 1.0) - w6_log_gamma(k.to_double() + 1.0) -
+      w6_log_gamma((n - k).to_double() + 1.0)
+  }
   let mut choose = 1.0
   for i in 0..<kk {
     choose = choose * (n - i).to_double() / (i + 1).to_double()
@@ -528,7 +535,10 @@ fn w6_binomial_pmf(k : Int32, n : Int32, p : Double) -> Double {
     return if k == 0 { 1.0 } else { 0.0 }
   }
   if p == 1.0 {
-    return if k == n { 1.0 } else { 0.0 }
+    return if k == 0 { 0.0 / 0.0 } else if k == n { 1.0 } else { 0.0 }
+  }
+  if (if k < n - k { k } else { n - k }) > 10000 {
+    return w6_exp(w1_binom_log_pmf(k, n, p))
   }
   w6_exp(
     w6_log_choose(n, k) +
@@ -539,21 +549,7 @@ fn w6_binomial_pmf(k : Int32, n : Int32, p : Double) -> Double {
 
 ///|
 fn w6_binomial_cdf(k : Int32, n : Int32, p : Double) -> Double {
-  if k < 0 {
-    return 0.0
-  }
-  if k >= n {
-    return 1.0
-  }
-  let mut sum = 0.0
-  for i in 0..<=k {
-    sum += w6_binomial_pmf(i, n, p)
-  }
-  if sum > 1.0 {
-    1.0
-  } else {
-    sum
-  }
+  w1_binom_cdf(k, n, p)
 }
 
 ///|
@@ -697,9 +693,9 @@ fn fn_binomdist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Err(XlError::Num)
   }
   if cumulative {
-    Value::Num(w6_binomial_cdf(k, n, ns[2]))
+    w6_num_value(Ok(w6_binomial_cdf(k, n, ns[2])))
   } else {
-    Value::Num(w6_binomial_pmf(k, n, ns[2]))
+    w6_num_value(Ok(w6_binomial_pmf(k, n, ns[2])))
   }
 }
 
@@ -928,7 +924,7 @@ fn fn_critbinom(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return Value::Err(e)
   }
-  if p < 0.0 || p > 1.0 || alpha < 0.0 || alpha > 1.0 {
+  if p <= 0.0 || p >= 1.0 || alpha < 0.0 || alpha >= 1.0 || n == 2_147_483_647 {
     return Value::Err(XlError::Num)
   }
   let mut lo = 0
@@ -1097,8 +1093,12 @@ fn w6_gamma_pdf(x : Double, a : Double, scale : Double) -> Double {
     }
     return if a < 1.0 { 0.0 / 0.0 } else { 0.0 }
   }
+  let ratio = x / scale
+  if !ratio.is_finite() {
+    return 0.0 / 0.0
+  }
   w6_exp(
-    (a - 1.0) * w6_ln(x / scale) - x / scale - w6_log_gamma(a) - w6_ln(scale),
+    (a - 1.0) * w6_ln(ratio) - ratio - w6_log_gamma(a) - w6_ln(scale),
   )
 }
 
@@ -1121,15 +1121,15 @@ fn fn_gammadist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Err(XlError::Num)
   }
   if !cumulative && ns[0] == 0.0 {
-    return Value::Err(XlError::Num)
+    return if a > 1.0 { Value::Num(0.0) } else { Value::Err(XlError::Num) }
   }
-  Value::Num(
+  w6_num_value(Ok(
     if cumulative {
       w6_gamma_p(a, ns[0] / ns[2])
     } else {
       w6_gamma_pdf(ns[0], a, ns[2])
     },
-  )
+  ))
 }
 
 ///|
@@ -1221,7 +1221,7 @@ fn fn_lognormdist(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if ns[0] <= 0.0 || ns[2] <= 0.0 {
     return Value::Err(XlError::Num)
   }
-  Value::Num(w6_normal_cdf((w6_ln(ns[0]) - ns[1]) / ns[2]))
+  w6_num_value(Ok(w6_normal_cdf((w6_ln(ns[0]) - ns[1]) / ns[2])))
 }
 
 ///|
@@ -1289,10 +1289,16 @@ fn fn_negbinomdist(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if ns[2] <= 0.0 || ns[2] >= 1.0 {
     return Value::Err(XlError::Num)
   }
+  if f > 10000 {
+    return w6_num_value(Ok(w6_exp(w1_neg_binom_log_pmf(f, r, ns[2]))))
+  }
+  if f.to_int64() + r.to_int64() - 1 > 2_147_483_647L {
+    return Value::Err(XlError::Num)
+  }
   let logp = w6_log_choose(f + r - 1, f) +
     r.to_double() * w6_ln(ns[2]) +
     f.to_double() * w6_ln(1.0 - ns[2])
-  Value::Num(w6_exp(logp))
+  w6_num_value(Ok(w6_exp(logp)))
 }
 
 ///|
@@ -1329,19 +1335,19 @@ fn fn_normdist(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Err(XlError::Num)
   }
   let z = (ns[0] - ns[1]) / ns[2]
-  Value::Num(
+  w6_num_value(Ok(
     if cumulative {
       w6_normal_cdf(z)
     } else {
       w6_exp(-0.5 * z * z) / ((2.0 * w6_pi).sqrt() * ns[2])
     },
-  )
+  ))
 }
 
 ///|
 fn fn_normsdist(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match w6_num(args[0]()) {
-    Ok(z) => Value::Num(w6_normal_cdf(z))
+    Ok(z) => w6_num_value(Ok(w6_normal_cdf(z)))
     Err(e) => Value::Err(e)
   }
 }
@@ -1416,33 +1422,41 @@ fn fn_poisson(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if w6_arg_error(vals) is Some(e) {
     return Value::Err(e)
   }
-  let k = match w6_valid_int(vals[0], 0) {
-    Ok(v) => v
+  let k = match w6_num(vals[0]) {
+    Ok(value) => value
     Err(e) => return Value::Err(e)
   }
   let mean = match w6_num(vals[1]) {
-    Ok(v) => v
+    Ok(value) => value
     Err(e) => return Value::Err(e)
   }
   let cumulative = match w6_bool(vals[2]) {
-    Ok(v) => v
+    Ok(value) => value
     Err(e) => return Value::Err(e)
   }
-  if mean < 0.0 {
+  if k < 0.0 || mean < 0.0 {
     return Value::Err(XlError::Num)
   }
+  let k = k.trunc()
   if mean == 0.0 {
-    return Value::Num(if k == 0 { 1.0 } else { 0.0 })
+    return Value::Num(if cumulative || k == 0.0 { 1.0 } else { 0.0 })
   }
-  if cumulative {
-    Value::Num(w6_gamma_q((k + 1).to_double(), mean))
+  if cumulative && k > mean + 50.0 * mean.sqrt() {
+    return Value::Num(1.0)
+  }
+  let log_pmf = if k > 10000.0 {
+    -mean + k * w6_ln(mean / k) + k - 0.5 * w6_ln(2.0 * w6_pi * k) +
+      1.0 / (12.0 * k) - 1.0 / (360.0 * k * k * k)
   } else {
-    Value::Num(
-      w6_exp(
-        -mean + k.to_double() * w6_ln(mean) - w6_log_gamma((k + 1).to_double()),
-      ),
-    )
+    -mean + k * w6_ln(mean) - w6_log_gamma(k + 1.0)
   }
+  w6_num_value(Ok(
+    if cumulative {
+      w1_gamma_reg_upper(mean, k + 1.0)
+    } else {
+      w6_exp(log_pmf)
+    },
+  ))
 }
 
 ///|

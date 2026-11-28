@@ -64,6 +64,16 @@ pub(all) struct CaseRecord {
   property : CaseProperty?
 } derive(Show, Debug)
 
+pub fn validate_array_shape(rows : Int, cols : Int, allow_zero : Bool, label : String) -> Unit raise CodecError {
+  if rows < 0 || cols < 0 || (!allow_zero && (rows == 0 || cols == 0)) {
+    raise CodecError(label + " rows/cols must be " + (if allow_zero { "non-negative" } else { "positive" }))
+  }
+  if rows > @value.max_row || cols > @value.max_col ||
+      rows.to_int64() * cols.to_int64() > 16_777_216L {
+    raise CodecError(label + " exceeds the 16777216-cell array guard")
+  }
+}
+
 fn decode_setup_arrays(j : Json) -> Array[CaseSetupArray] raise CodecError {
   let arr = match j.as_array() {
     Some(a) => a
@@ -79,12 +89,7 @@ fn decode_setup_arrays(j : Json) -> Array[CaseSetupArray] raise CodecError {
     let formula = jstr(jfield(item, "formula"))
     let rows = jnum(jfield(item, "rows")).to_int()
     let cols = jnum(jfield(item, "cols")).to_int()
-    if rows < 0 || cols < 0 {
-      raise CodecError("setupArrays.rows/cols must be non-negative")
-    }
-    if kind == "cse" && (rows <= 0 || cols <= 0) {
-      raise CodecError("setupArrays cse rows/cols must be positive")
-    }
+    validate_array_shape(rows, cols, kind == "dynamic", "setupArrays")
     out.push({ kind, anchor, formula, rows, cols })
   }
   out
@@ -168,13 +173,20 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
   }
   let iter = match j.value("iter") {
     Some(ij) => {
-      let mi = match ij.value("max_iterations") {
-        Some(nj) => jnum(nj).to_int()
+      let mi_number = match ij.value("max_iterations") {
+        Some(nj) => jnum(nj)
         None => raise CodecError("iter.max_iterations required")
+      }
+      let mi = mi_number.to_int()
+      if !mi_number.is_finite() || mi < 1 || mi > 32767 || mi.to_double() != mi_number {
+        raise CodecError("iter.max_iterations must be an integer between 1 and 32767")
       }
       let mc = match ij.value("max_change") {
         Some(nj) => jnum(nj)
         None => raise CodecError("iter.max_change required")
+      }
+      if !mc.is_finite() || mc <= 0.0 {
+        raise CodecError("iter.max_change must be finite and positive")
       }
       let opts : @facade.IterOptions = { max_iterations: mi, max_change: mc }
       Some(opts)
@@ -190,9 +202,7 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
       let anchor = jstr(jfield(aj, "anchor"))
       let rows = jnum(jfield(aj, "rows")).to_int()
       let cols = jnum(jfield(aj, "cols")).to_int()
-      if rows <= 0 || cols <= 0 {
-        raise CodecError("array.rows/cols must be positive")
-      }
+      validate_array_shape(rows, cols, false, "array")
       Some({ kind, anchor, rows, cols })
     }
     None => None

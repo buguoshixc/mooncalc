@@ -14,6 +14,17 @@ fn if_cell(v : Value, row : Int32, col : Int32) -> Value {
     Range(r) =>
       if r.is_union() {
         Value::Err(XlError::Value)
+      } else if r.cells.length() == 0 && r.is_ref {
+        Value::Range(
+          RangeValue::reference(
+            r.sheet,
+            r.origin_row + (if row < r.rows { row } else { 0 }),
+            r.origin_col + (if col < r.cols { col } else { 0 }),
+            1,
+            1,
+            [],
+          ),
+        )
       } else if r.rows == 1 && r.cols == 1 {
         r.cells[0]
       } else if row < r.rows && col < r.cols {
@@ -183,6 +194,8 @@ fn fn_iferror(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Range(r) =>
       if r.is_union() {
         scalar_output(value)
+      } else if r.cells.length() == 0 && r.is_ref {
+        value
       } else {
         let cells : Array[Value] = []
         for row in 0..<r.rows {

@@ -61,10 +61,14 @@ fn lambda_let_units(expr : @syntax.Expr, _depth : Int32) -> Int32 {
 ///|
 fn lambda_depth_limit(def : LambdaDef) -> Int32 {
   let units = def.params.length() + def.let_units
-  if units <= 1 {
-    8190
-  } else {
-    16380 / (units + 1) - 1
+  match units {
+    0 | 1 => 8190
+    2 => 5459
+    3 => 4094
+    4 => 3275
+    5 => 2728
+    6 => 2338
+    _ => 16380 / (units + 1) - 2
   }
 }
 

@@ -238,11 +238,21 @@ fn fn_rept(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(s) => s
     Err(e) => return Value::Err(e)
   }
-  let n = match w2_int_arg(args[1]()) {
+  let count = match w2_number_arg(args[1]()) {
     Ok(n) => n
     Err(e) => return Value::Err(e)
   }
-  if n < 0 || (s.length() > 0 && n > 32767 / s.length()) {
+  if !count.is_finite() || count > 2_147_483_647.0 {
+    return Value::Err(XlError::Value)
+  }
+  let n = count.trunc().to_int()
+  if n < 0 {
+    return Value::Err(XlError::Value)
+  }
+  if s.length() == 0 {
+    return Value::Text("")
+  }
+  if n > 32767 / s.length() {
     return Value::Err(XlError::Value)
   }
   let mut out = ""
@@ -1343,7 +1353,13 @@ fn fn_indirect(ctx : Ctx, args : Array[Thunk]) -> Value {
   if !indirect_reference(expr) {
     return Value::Err(XlError::Ref)
   }
-  match eval_expr(ctx, expr) {
+  if ctx.dynamic_depth >= 256 {
+    return Value::Err(XlError::Num)
+  }
+  ctx.dynamic_depth += 1
+  let result = eval_expr(ctx, expr)
+  ctx.dynamic_depth -= 1
+  match result {
     Err(XlError::Name) => Value::Err(XlError::Ref)
     value => value
   }
@@ -1356,8 +1372,10 @@ fn fn_offset(ctx : Ctx, args : Array[Thunk]) -> Value {
     Err(e) => return Value::Err(e)
     _ => return Value::Err(XlError::Value)
   }
-  if base.is_union() || base.three_d {
+  if base.three_d {
     return Value::Err(XlError::Ref)
+  } else if base.is_union() {
+    return Value::Err(XlError::Value)
   }
   let row_delta = match w2_int_arg(args[1]()) {
     Ok(n) => n
@@ -1800,6 +1818,12 @@ fn fn_textsplit(_ctx : Ctx, args : Array[Thunk]) -> Value {
     if line.length() > ncols {
       ncols = line.length()
     }
+  }
+  if ncols == 0 {
+    if text == "" && cols.length() == 1 && cols[0] == "" {
+      return Value::Err(XlError::Value)
+    }
+    return Value::Err(XlError::Calc)
   }
   let cells : Array[Value] = []
   if implicit_rows {

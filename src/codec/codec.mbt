@@ -69,7 +69,12 @@ fn json_safe_text(s : String) -> String {
 
 pub fn value_to_json(v : Value) -> Json {
   match v {
-    Num(d) => obj([("type", Json::string("number")), ("value", Json::number(d))])
+    Num(d) =>
+      if d.is_finite() {
+        obj([("type", Json::string("number")), ("value", Json::number(d))])
+      } else {
+        obj([("type", Json::string("error")), ("value", Json::string("#NUM!"))])
+      }
     Text(s) => obj([("type", Json::string("text")), ("value", Json::string(json_safe_text(s)))])
     Bool(b) => obj([("type", Json::string("bool")), ("value", Json::boolean(b))])
     Err(e) =>
@@ -103,9 +108,7 @@ fn decode_value(j : Json) -> Value raise CodecError {
   if t == "range" {
     let rows = jnum(jfield(j, "rows")).to_int()
     let cols = jnum(jfield(j, "cols")).to_int()
-    if rows <= 0 || cols <= 0 {
-      raise CodecError("range rows/cols must be positive")
-    }
+    validate_array_shape(rows, cols, false, "range")
     let arr = match jfield(j, "values").as_array() {
       Some(a) => a
       None => raise CodecError("range.values must be an array")
@@ -211,6 +214,7 @@ fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
     Some(d) if d.is_finite() && d > 0.0 && d <= 16_384.0 => d.to_int()
     _ => raise CodecError("pivot cols must be a positive integer")
   }
+  validate_array_shape(rows, cols, false, "pivot")
   let source_json = match jfield(j, "source").as_array() {
     Some(a) => a
     None => raise CodecError("pivot source must be an array")
@@ -218,6 +222,11 @@ fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
   if source_json.length() < 2 {
     raise CodecError("pivot source needs a header and data row")
   }
+  let first_row = match source_json[0].as_array() {
+    Some(values) => values
+    None => raise CodecError("pivot source rows must be arrays")
+  }
+  validate_array_shape(source_json.length(), first_row.length(), false, "pivot source")
   let source : Array[Array[Value]] = []
   let mut width = -1
   for row in source_json {

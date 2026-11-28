@@ -197,7 +197,7 @@ fn w3_exp(x : Double) -> Double {
 
 ///|
 fn w3_ln(x : Double) -> Double {
-  if x.is_nan() || x < 0.0 {
+  if !x.is_finite() || x < 0.0 {
     return x
   }
   if x == 0.0 {
@@ -1076,30 +1076,57 @@ fn fn_combina(_ctx : Ctx, args : Array[Thunk]) -> Value {
   // Excel coerces a reference array to its top-left scalar here (unlike the
   // range-aggregating COMBIN family in some third-party implementations).
   let number = match vals[0] {
-    Range(r) => r.cells[0]
+    Range(r) => {
+      if r.cells.length() == 0 {
+        return Value::Err(XlError::Value)
+      }
+      r.cells[0]
+    }
     value => value
   }
-  let n = match w3_number(number) {
-    Ok(d) => d.trunc().to_int()
+  let n_raw = match w3_number(number) {
+    Ok(d) => d
     Err(e) => return Value::Err(e)
   }
-  let k = match w3_number_arg(vals, 1) {
-    Ok(d) => d.trunc().to_int()
+  let k_raw = match w3_number_arg(vals, 1) {
+    Ok(d) => d
     Err(e) => return Value::Err(e)
   }
-  if n < 0 || k < 0 || n > 100000 {
+  if !n_raw.is_finite() || !k_raw.is_finite() {
+    return Value::Err(XlError::Num)
+  }
+  let n_double = n_raw.trunc()
+  let k_double = k_raw.trunc()
+  if n_double > 0.0 && k_raw < 0.0 {
+    return Value::Err(XlError::Num)
+  }
+  if n_double < 0.0 || n_double > 2147483647.0 ||
+      k_double < 0.0 || k_double > 2147483647.0 {
+    return Value::Err(XlError::Num)
+  }
+  let n = n_double.to_int()
+  let k = k_double.to_int()
+  if n.to_int64() + k.to_int64() - 1L >= 2147483647L {
     return Value::Err(XlError::Num)
   }
   if k == 0 {
     return Value::Num(1.0)
   }
   if n == 0 {
-    return Value::Num(0.0)
+    return if k == 0 { Value::Num(1.0) } else { Value::Err(XlError::Num) }
   }
+  if n == 1 {
+    return Value::Num(1.0)
+  }
+  let kk = if k < n - 1 { k } else { n - 1 }
+  if kk > 100000 {
+    return Value::Err(XlError::Num)
+  }
+  let total = n + k - 1
   let mut result = 1.0
   let mut i = 1
-  while i <= k {
-    result = result * (n + i - 1).to_double() / i.to_double()
+  while i <= kk {
+    result = result * (total - kk + i).to_double() / i.to_double()
     if !result.is_finite() {
       return Value::Err(XlError::Num)
     }
@@ -1269,21 +1296,25 @@ fn fn_multinomial(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(ns) => ns
     Err(e) => return Value::Err(e)
   }
-  let mut total = 0
+  let mut total : Int64 = 0
   for n in nums {
     if n < 0 {
       return Value::Err(XlError::Num)
     }
-    total += n
+    total += n.to_int64()
   }
+  if total > 2_147_483_647L {
+    return Value::Err(XlError::Num)
+  }
+  let mut remaining = total.to_int()
   let mut result = 1.0
   for n in nums {
-    let choose = match w3_comb_value(total, n) {
+    let choose = match w3_comb_value(remaining, n) {
       Ok(d) => d
       Err(e) => return Value::Err(e)
     }
     result *= choose
-    total -= n
+    remaining -= n
   }
   Value::Num(@value.excel_precision(result))
 }
@@ -1294,10 +1325,16 @@ fn w3_comb_value(n : Int32, k : Int32) -> Result[Double, XlError] {
     return Err(XlError::Num)
   }
   let kk = if k < n - k { k } else { n - k }
+  if kk > 100000 {
+    return Err(XlError::Num)
+  }
   let mut result = 1.0
   let mut i = 1
   while i <= kk {
     result = result * (n - kk + i).to_double() / i.to_double()
+    if !result.is_finite() {
+      return Err(XlError::Num)
+    }
     i += 1
   }
   Ok(result)

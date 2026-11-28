@@ -1230,7 +1230,8 @@ fn w4_add_coupon_months(serial : Int32, months : Int32) -> Result[Int32, XlError
 }
 
 ///|
-fn w4_coupon_pair(
+fn w4_coupon_pair_with(
+  add_months : (Int32, Int32) -> Result[Int32, XlError],
   settlement : Int32,
   maturity : Int32,
   frequency : Int32,
@@ -1259,29 +1260,38 @@ fn w4_coupon_pair(
   if n <= 0 {
     return None
   }
-  let mut prev = match w4_add_coupon_months(maturity, -n * step) {
+  let mut prev = match add_months(maturity, -n * step) {
     Ok(v) => v
     Err(_) => return None
   }
-  let mut next = match w4_add_coupon_months(maturity, -(n - 1) * step) {
+  let mut next = match add_months(maturity, -(n - 1) * step) {
     Ok(v) => v
     Err(_) => return None
   }
   while next <= settlement {
     prev = next
-    next = match w4_add_coupon_months(prev, step) {
+    next = match add_months(prev, step) {
       Ok(v) => v
       Err(_) => return None
     }
   }
   while prev > settlement {
     next = prev
-    prev = match w4_add_coupon_months(prev, -step) {
+    prev = match add_months(prev, -step) {
       Ok(v) => v
       Err(_) => return None
     }
   }
   Some((prev, next))
+}
+
+///|
+fn w4_coupon_pair(
+  settlement : Int32,
+  maturity : Int32,
+  frequency : Int32,
+) -> (Int32, Int32)? {
+  w4_coupon_pair_with(w4_add_coupon_months, settlement, maturity, frequency)
 }
 
 ///|
@@ -1414,10 +1424,11 @@ fn fn_coupdays(_ctx : Ctx, args : Array[Thunk]) -> Value {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  match w4_coupon_values(s, m, f, b) {
-    Ok((_, _, _, e, _, _)) => w4_out(e)
-    Err(e) => w4_err(e)
+  let (pcd, ncd) = match w4_coupon_pair_with(w4_add_months, s, m, f) {
+    Some(v) => v
+    None => return Err(XlError::Num)
   }
+  w4_out(w4_coupon_days(pcd, ncd, f, b))
 }
 
 ///|
@@ -1433,10 +1444,10 @@ fn fn_coupdaysnc(_ctx : Ctx, args : Array[Thunk]) -> Value {
   match w4_coupon_values(s, m, f, b) {
     Ok((_, ncd, _, _, _, _)) =>
       w4_out(
-        if b == 1 {
-          (ncd - s).to_double()
-        } else {
-          w4_days360(s, ncd, true).to_double()
+        match b {
+          0 => w4_days360(s, ncd, false).to_double()
+          4 => w4_days360(s, ncd, true).to_double()
+          _ => (ncd - s).to_double()
         },
       )
     Err(e) => w4_err(e)
@@ -1929,7 +1940,23 @@ fn w4_solve(f : (Double) -> Double, guess : Double, lower : Double) -> Double? {
 }
 
 ///|
-fn w4_rate_solve(
+fn w4_rate_eval(
+  rate : Double,
+  n : Double,
+  p : Double,
+  pv : Double,
+  fv : Double,
+  typ : Int32,
+) -> Double {
+  if rate == 0.0 {
+    return pv + p * n + fv
+  }
+  let growth = (rate + 1.0).pow(n)
+  let timing = rate * typ.to_double() + 1.0
+  pv * growth + p * timing * (growth - 1.0) / rate + fv
+}
+
+fn w4_rate_legacy(
   n : Double,
   p : Double,
   pv : Double,
@@ -1937,36 +1964,85 @@ fn w4_rate_solve(
   typ : Int32,
   guess : Double,
 ) -> Double? {
-  if guess == 0.0 {
-    return if pv + n * p + fv == 0.0 { Some(0.0) } else { None }
-  }
-  let mut r = guess
+  let mut rate = guess
   for _ in 0..<20 {
-    if r == 0.0 {
+    if rate == 0.0 {
       return if pv + n * p + fv == 0.0 { Some(0.0) } else { None }
     }
-    let q = 1.0 + r
-    let growth = q.pow(n)
-    let previous = q.pow(n - 1.0)
-    let timing = r * typ.to_double() + 1.0
-    let f = fv + growth * pv + p * (growth - 1.0) * timing / r
-    let df = n * previous * pv -
-      p * (growth - 1.0) * timing / (r * r) +
-      n * p * previous * timing / r +
-      p * (growth - 1.0) * typ.to_double() / r
-    if !f.is_finite() || !df.is_finite() || df == 0.0 {
+    let growth = (1.0 + rate).pow(n)
+    let previous = (1.0 + rate).pow(n - 1.0)
+    let timing = rate * typ.to_double() + 1.0
+    let residual = fv + growth * pv + p * (growth - 1.0) * timing / rate
+    let derivative = n * previous * pv -
+      p * (growth - 1.0) * timing / (rate * rate) +
+      n * p * previous * timing / rate +
+      p * (growth - 1.0) * typ.to_double() / rate
+    if !residual.is_finite() || !derivative.is_finite() || derivative == 0.0 {
       return None
     }
-    let next = r - f / df
+    let next = rate - residual / derivative
     if !next.is_finite() || next <= -1.0 {
       return None
     }
-    if (next - r).abs() < 1.0e-7 {
+    if (next - rate).abs() < 1.0e-7 {
       return Some(next)
     }
-    r = next
+    rate = next
   }
   None
+}
+
+///|
+fn w4_rate_solve(
+  n : Double,
+  p : Double,
+  pv : Double,
+  fv : Double,
+  typ : Int32,
+  guess : Double,
+) -> (Double?, Double) {
+  if typ != 0 && typ != 1 {
+    return (w4_rate_legacy(n, p, pv, fv, typ, guess), 0.0)
+  }
+  if guess >= 1.0 {
+    return (w4_rate_legacy(n, p, pv, fv, typ, guess), 0.0)
+  }
+  if guess == 0.0 {
+    return (if pv + n * p + fv == 0.0 { Some(0.0) } else { None }, 0.0)
+  }
+  let mut rate0 = guess
+  let mut y0 = w4_rate_eval(rate0, n, p, pv, fv, typ)
+  let mut rate1 = if y0 > 0.0 {
+    rate0 * 0.5 + 2.0 * rate0 * rate0
+  } else {
+    rate0 * 2.0
+  }
+  let mut y1 = w4_rate_eval(rate1, n, p, pv, fv, typ)
+  for _ in 0..<40 {
+    if y1 == y0 {
+      rate0 = if rate1 > rate0 { rate0 - 0.00001 } else { rate0 + 0.00001 }
+      y0 = w4_rate_eval(rate0, n, p, pv, fv, typ)
+      if y1 == y0 {
+        return (None, y1)
+      }
+    }
+    rate0 = rate1 - (rate1 - rate0) * y1 / (y1 - y0)
+    y0 = w4_rate_eval(rate0, n, p, pv, fv, typ)
+    if y0.abs() < 0.0000001 {
+      return (Some(rate0), y0)
+    }
+    let previous_y = y0
+    y0 = y1
+    y1 = previous_y
+    let previous_rate = rate0
+    rate0 = rate1
+    rate1 = previous_rate
+  }
+  if typ == 1 {
+    (w4_rate_legacy(n, p, pv, fv, typ, guess), 0.0)
+  } else {
+    (None, y0)
+  }
 }
 
 ///|
@@ -2016,8 +2092,9 @@ fn fn_rate(_ctx : Ctx, args : Array[Thunk]) -> Value {
     fv.is_nan() {
     return Value::Err(XlError::Num)
   }
-  match w4_rate_solve(n, p, pv, fv, typ, guess) {
-    Some(v) => w4_out(v)
+  let (result, _) = w4_rate_solve(n, p, pv, fv, typ, guess)
+  match result {
+    Some(v) => if v <= -1.0 + 1.0e-12 { w4_err(XlError::Num) } else { w4_out(v) }
     None => w4_err(XlError::Num)
   }
 }
@@ -2721,26 +2798,22 @@ fn w4_dollar_conversion(args : Array[Thunk], fractional : Bool) -> Value {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  let f = match w4_int(vals[1]) {
+  let raw_f = match w4_number(vals[1]) {
     Ok(v) => v
     Err(e) => return w4_err(e)
   }
-  if f < 0 {
+  if raw_f < 0.0 {
     return Value::Err(XlError::Num)
   }
-  if f == 0 {
+  if raw_f < 1.0 {
     return Value::Err(XlError::Div0)
   }
+  let f = raw_f.trunc().to_int()
   let sign = if d < 0.0 { -1.0 } else { 1.0 }
   let a = d.abs()
   let whole = a.trunc()
   let frac = a - whole
-  let mut digits = if f == 1 { 0 } else { 1 }
-  let mut place = 10
-  while place <= f {
-    digits += 1
-    place *= 10
-  }
+  let digits = if f <= 1 { 0 } else { @math.log10(f.to_double()).ceil().to_int() }
   let scale = 10.0.pow(digits.to_double())
   let result = if fractional {
     // The numerator is encoded in the decimal positions afforded by the
@@ -2870,7 +2943,7 @@ fn fn_db(_ctx : Ctx, args : Array[Thunk]) -> Value {
   if cost < 0.0 ||
     salvage < 0.0 ||
     life <= 0.0 ||
-    per < 1.0 ||
+    per <= 0.0 ||
     per > life.trunc() ||
     month <= 0.0 ||
     month.trunc() > 12.0 {
@@ -2883,13 +2956,15 @@ fn fn_db(_ctx : Ctx, args : Array[Thunk]) -> Value {
     return Value::Num(if per.trunc() == 1.0 { cost } else { 0.0 })
   }
   let rate = round_excel(1.0 - (salvage / cost).pow(1.0 / life), 3, 0)
-  let period = per.trunc()
+  let period = if per.trunc() < 1.0 { 1.0 } else { per.trunc() }
   let months = month.trunc()
   let cap = cost - salvage
   fn accumulate(upto : Double) -> Double {
-    let mut total = 0.0
-    if upto >= 1.0 {
-      total = cost * rate * months / 12.0
+    if upto < 1.0 || rate <= 0.0 {
+      return 0.0
+    }
+    if upto <= 10000.0 {
+      let mut total = cost * rate * months / 12.0
       if total > cap {
         total = cap
       }
@@ -2898,10 +2973,28 @@ fn fn_db(_ctx : Ctx, args : Array[Thunk]) -> Value {
         total += (cost - total) * rate
         i += 1
       }
+      return total
     }
-    total
+    let decay = (1.0 - rate).pow(upto - 1.0)
+    let total = cost * (1.0 - (1.0 - rate).pow(upto)) +
+      cost * rate * (months / 12.0 - 1.0) * decay
+    if total > cap { cap } else { total }
   }
   w4_out(accumulate(period) - accumulate(period - 1.0))
+}
+
+fn vdb_ddb_book(book : Double, salvage : Double, rate : Double, periods : Double) -> Double {
+  let full = periods.floor()
+  let partial = periods - full
+  let exponent = if rate < 1.0e-8 {
+    -full * rate
+  } else {
+    full * @math.ln(1.0 - rate)
+  }
+  let after_full = book * @math.exp(exponent)
+  let capped = if after_full < salvage { salvage } else { after_full }
+  let after_partial = capped * (1.0 - rate * partial)
+  if after_partial < salvage { salvage } else { after_partial }
 }
 
 ///|
@@ -2951,6 +3044,9 @@ fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
     end > life {
     return Value::Err(XlError::Num)
   }
+  if start == end {
+    return Value::Num(0.0)
+  }
   if cost == 0.0 {
     return Value::Num(0.0)
   }
@@ -2961,8 +3057,20 @@ fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
   let mut book = cost
   let mut t = 0.0
   let mut switched = false
+  if start > 10000.0 && rate > 0.0 && rate < 1.0 {
+    book = vdb_ddb_book(book, salvage, rate, start)
+    t = start
+  }
+  let mut operations = 0
   while t < start - 1.0e-12 {
+    operations += 1
+    if operations > 100000 {
+      return Value::Err(XlError::Num)
+    }
     let dt = if t + 1.0 < start { 1.0 } else { start - t }
+    if dt <= 0.0 || t + dt <= t {
+      return Value::Err(XlError::Num)
+    }
     let dep = if book * rate * dt > book - salvage {
       book - salvage
     } else {
@@ -2972,11 +3080,24 @@ fn fn_vdb(_ctx : Ctx, args : Array[Thunk]) -> Value {
     t += dt
   }
   let initial = book
+  if no_switch && end - t > 10000.0 && rate > 0.0 && rate < 1.0 {
+    book = vdb_ddb_book(book, salvage, rate, end - t)
+    t = end
+  }
   while t < end - 1.0e-12 {
+    operations += 1
+    if operations > 100000 {
+      return Value::Err(XlError::Num)
+    }
     let dt = if t + 1.0 < end { 1.0 } else { end - t }
+    if dt <= 0.0 || t + dt <= t {
+      return Value::Err(XlError::Num)
+    }
     let ddb = book * rate * dt
     let sl = (book - salvage) / (life - t) * dt
-    let dep = if !no_switch && !switched && sl >= ddb {
+    let dep = if t + dt >= life {
+      book - salvage
+    } else if !no_switch && !switched && sl >= ddb {
       switched = true
       if sl > book - salvage {
         book - salvage

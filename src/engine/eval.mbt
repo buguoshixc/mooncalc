@@ -161,6 +161,7 @@ struct Ctx {
   mut env : Array[Map[String, Value]]
   mut call_depth : Int32
   mut let_depth : Int32
+  mut dynamic_depth : Int32
   function_names : Array[String]
   /// Reference-metadata functions must not read or allocate their range cells.
   mut reference_only : Bool
@@ -195,6 +196,7 @@ fn new_ctx(
     env: [],
     call_depth: 0,
     let_depth: 0,
+    dynamic_depth: 0,
     function_names: [],
     reference_only: false,
   }
@@ -309,7 +311,7 @@ fn materialize_range(
         // geometry only. A single cell is still bounded and preserves scalar
         // arguments used by reference-producing functions such as OFFSET.
         let cells = if rows == 1 && cols == 1 {
-          [cell_value(ctx, @value.sheet_key(sheet, lo))]
+          [ensure_cell_value(ctx, @value.sheet_key(sheet, lo))]
         } else {
           []
         }
@@ -324,7 +326,7 @@ fn materialize_range(
       for r in lo.row..<=hi.row {
         for c in lo.col..<=hi.col {
           let a : CellAddr = { row: r, col: c, abs_row: false, abs_col: false, }
-          cells.push(cell_value(ctx, @value.sheet_key(sheet, a)))
+          cells.push(ensure_cell_value(ctx, @value.sheet_key(sheet, a)))
         }
       }
       let v = Value::Range(
@@ -564,7 +566,11 @@ fn cell_value(ctx : Ctx, key : String) -> Value {
               _ => Value::Num(0.0)
             }
           } else {
-            r
+            match r {
+              Range(rv) if rv.is_ref && rv.rows == 1 && rv.cols == 1 && rv.cells.length() == 1 =>
+                rv.cells[0]
+              _ => r
+            }
           }
         }
       }
@@ -572,6 +578,172 @@ fn cell_value(ctx : Ctx, key : String) -> Value {
   }
   ctx.cache[key] = v
   v
+}
+
+fn dependency_name_reference(ctx : Ctx, name : String, sheet : String) -> (String, String, String)? {
+  let local_key = if sheet == "" { name } else { sheet + "!" + name }
+  match ctx.grid.names.get(local_key) {
+    Some(text) => Some((text, sheet, local_key))
+    None =>
+      match ctx.grid.names.get(name) {
+        Some(text) => Some((text, "", name))
+        None => {
+          let suffix = "!" + name
+          let mut found_key = ""
+          let mut found_text = ""
+          let mut count = 0
+          for key, text in ctx.grid.names {
+            if key.has_suffix(suffix) {
+              found_key = key
+              found_text = text
+              count += 1
+            }
+          }
+          if count != 1 {
+            None
+          } else {
+            Some((found_text, @value.split_key(found_key).0, found_key))
+          }
+        }
+      }
+  }
+}
+
+fn direct_dependency_refs(ctx : Ctx, key : String, cache : ParseCache) -> Array[String] {
+  let refs : Array[String] = []
+  let src = match ctx.grid.cells.get(key) {
+    Some(Formula(text)) => text
+    _ => return refs
+  }
+  let expr = if ctx.grid.reference_style == "r1c1" {
+    let (_, text) = @value.split_key(key)
+    let host = match @value.parse_addr(text) {
+      Some(addr) => (addr.row, addr.col)
+      None => (0, 0)
+    }
+    try @syntax.parse_with_mode(src, "r1c1", host.0, host.1) catch {
+      _ => return refs
+    } noraise {
+      value => Some(value)
+    }
+  } else {
+    cache.parse(src)
+  }
+  match expr {
+    None => refs
+    Some(root) => {
+      let pending : Array[(@syntax.Expr, String)] = [(root, @value.split_key(key).0)]
+      let names_seen : Map[String, Bool] = Map::new()
+      while pending.length() > 0 {
+        let (current, sheet) = pending.pop().unwrap()
+        match current {
+          @syntax.Expr::Ref(addr) => refs.push(@value.sheet_key(sheet, addr))
+          @syntax.Expr::Sheet(name, inner) => pending.push((inner, name))
+          @syntax.Expr::Name(name) => {
+            match dependency_name_reference(ctx, name, sheet) {
+              Some((text, defining_sheet, resolved_key)) => {
+                if !names_seen.contains(resolved_key) {
+                  names_seen[resolved_key] = true
+                  match parse_name_body(text) {
+                    Some(body) => pending.push((body, defining_sheet))
+                    None => ()
+                  }
+                }
+              }
+              None => ()
+            }
+          }
+          @syntax.Expr::Lit(_) | @syntax.Expr::Range(_, _) | @syntax.Expr::WholeCols(_) |
+          @syntax.Expr::WholeRows(_) | @syntax.Expr::Sheet3D(_, _, _) | @syntax.Expr::Spill(_) => ()
+          @syntax.Expr::Unary(_, inner) | @syntax.Expr::Implicit(inner) => pending.push((inner, sheet))
+          @syntax.Expr::Binary(_, left, right) => {
+            pending.push((left, sheet))
+            pending.push((right, sheet))
+          }
+          @syntax.Expr::Call(_, args) => {
+            for arg in args {
+              pending.push((arg, sheet))
+            }
+          }
+          @syntax.Expr::Invoke(inner, args) => {
+            pending.push((inner, sheet))
+            for arg in args {
+              pending.push((arg, sheet))
+            }
+          }
+          @syntax.Expr::ArrayLit(rows) => {
+            for row in rows {
+              for cell in row {
+                pending.push((cell, sheet))
+              }
+            }
+          }
+          @syntax.Expr::Intersect(left, right) | @syntax.Expr::Union(left, right) => {
+            pending.push((left, sheet))
+            pending.push((right, sheet))
+          }
+        }
+      }
+      refs
+    }
+  }
+}
+
+fn ensure_cell_value(ctx : Ctx, key : String) -> Value {
+  if ctx.cache.get(key) is Some(_) || ctx.spill.get(key) is Some(_) || ctx.on_stack.contains(key) {
+    return cell_value(ctx, key)
+  }
+  let parse_cache = new_parse_cache()
+  let frames : Array[(String, Bool)] = [(key, false)]
+  let state : Map[String, Int] = Map::new()
+  let path : Array[String] = []
+  let order : Array[String] = []
+  while frames.length() > 0 {
+    let (current, expanded) = frames.pop().unwrap()
+    if expanded {
+      if state.get(current) == Some(1) {
+        state[current] = 2
+        let _ = path.pop()
+        order.push(current)
+      }
+      continue
+    }
+    if ctx.cache.get(current) is Some(_) || ctx.spill.get(current) is Some(_) {
+      state[current] = 2
+      continue
+    }
+    if state.get(current) == Some(2) || state.get(current) == Some(1) {
+      continue
+    }
+    state[current] = 1
+    path.push(current)
+    frames.push((current, true))
+    let refs = direct_dependency_refs(ctx, current, parse_cache)
+    let mut index = refs.length()
+    while index > 0 {
+      index -= 1
+      let dependency = refs[index]
+      if state.get(dependency) == Some(1) {
+        let mut start = 0
+        while start < path.length() && path[start] != dependency {
+          start += 1
+        }
+        for cycle_index in start..<path.length() {
+          let member = path[cycle_index]
+          ctx.circular[member] = true
+          ctx.cache[member] = Value::Num(0.0)
+        }
+      } else if state.get(dependency) != Some(2) && ctx.cache.get(dependency) is None {
+        frames.push((dependency, false))
+      }
+    }
+  }
+  for dependency in order {
+    if ctx.cache.get(dependency) is None && ctx.spill.get(dependency) is None {
+      let _ = cell_value(ctx, dependency)
+    }
+  }
+  cell_value(ctx, key)
 }
 
 ///|
@@ -683,6 +855,8 @@ fn scalar_output_at(ctx : Ctx, v : Value) -> Value {
         }
       } else if r.is_ref {
         implicit_intersect(ctx, r)
+      } else if r.cells.length() == 0 {
+        Value::Err(XlError::Calc)
       } else {
         r.cells[0]
       }
@@ -838,7 +1012,7 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
     None =>
       // 锚点没有溢出区域时 Excel 仍会先取锚点的值：锚点本身是错误就传播该错误
       // （探针 s09 #SPILL!、s13 #DIV/0!），否则才是 #REF!（s08 字面量锚点）。
-      match cell_value(ctx, key) {
+      match ensure_cell_value(ctx, key) {
         Value::Err(e) => return Value::Err(e)
         _ => return Value::Err(XlError::Ref)
       }
@@ -854,7 +1028,7 @@ fn eval_spill(ctx : Ctx, sub : @syntax.Expr) -> Value {
       }
       let k = @value.sheet_key(r.sheet, a)
       let cv = if rr == 0 && cc == 0 {
-        cell_value(ctx, k)
+        ensure_cell_value(ctx, k)
       } else {
         match ctx.spill.get(k) {
           Some(x) => x
@@ -926,6 +1100,10 @@ fn apply_binary_elementwise(
 ) -> Value {
   let rows = if a.rows > b.rows { a.rows } else { b.rows }
   let cols = if a.cols > b.cols { a.cols } else { b.cols }
+  if rows <= 0 || cols <= 0 || rows > @value.max_row || cols > @value.max_col ||
+      rows.to_int64() * cols.to_int64() > 16_777_216L {
+    return Value::Err(XlError::Value)
+  }
   let cells : Array[Value] = []
   for rr in 0..<rows {
     for cc in 0..<cols {
@@ -937,6 +1115,12 @@ fn apply_binary_elementwise(
     }
   }
   Value::Range(RangeValue::array(rows, cols, cells))
+}
+
+test "broadcast output enforces the shared array cell guard" {
+  let left = RangeValue::array(2048, 8192, [])
+  let right = RangeValue::array(1, 16384, [])
+  assert_eq(apply_binary_elementwise(@syntax.BinOp::Add, left, right, false), Value::Err(XlError::Value))
 }
 
 ///|
@@ -1362,7 +1546,7 @@ fn eval_expr(ctx : Ctx, e : @syntax.Expr) -> Value {
       match env_lookup(ctx, addr.key()) {
         Some(value) => value
         None =>
-          match cell_value(ctx, @value.sheet_key(ctx.current_sheet, addr)) {
+          match ensure_cell_value(ctx, @value.sheet_key(ctx.current_sheet, addr)) {
             Range(r) =>
               if r.is_ref && r.rows == 1 && r.cols == 1 {
                 // A formula such as A1=A2 is still a scalar formula at A1. Keep
@@ -1875,7 +2059,7 @@ pub fn eval_at_key(
     }
     None => ()
   }
-  let v = scalar_output_at(ctx, cell_value(ctx, k))
+  let v = scalar_output_at(ctx, ensure_cell_value(ctx, k))
   { value: v, circular: ctx.circular.contains(k), }
 }
 
@@ -1944,7 +2128,7 @@ fn cell_scalar_at(ctx : Ctx, key : String) -> Value {
   ctx.host_row = host.row
   ctx.host_col = host.col
   ctx.mode = Normal
-  let v = scalar_output_at(ctx, cell_value(ctx, key))
+  let v = scalar_output_at(ctx, ensure_cell_value(ctx, key))
   ctx.current_sheet = saved_sheet
   ctx.host_row = saved_row
   ctx.host_col = saved_col

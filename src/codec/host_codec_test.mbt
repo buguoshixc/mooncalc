@@ -15,6 +15,16 @@ test "grid codec decodes web and pivot host-service side contracts" {
 }
 
 ///|
+test "pivot source dimensions obey the shared array cell guard" {
+  try {
+    @codec.validate_array_shape(4098, 4097, false, "pivot source")
+    panic()
+  } catch {
+    _ => ()
+  }
+}
+
+///|
 test "grid codec rejects malformed pivot cache metadata" {
   let input = "{\"pivotCaches\":[{\"anchor\":\"E1\",\"rows\":0,\"cols\":2,\"source\":[[\"Sales\"],[1]],\"fields\":[{\"name\":\"Sales\",\"role\":\"data\"}],\"data_field\":\"Sales\",\"aggregation\":\"sum\"}]}"
   let json = jparse(input)

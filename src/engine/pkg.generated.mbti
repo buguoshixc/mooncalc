@@ -89,6 +89,7 @@ pub fn w1_test_call(String, Array[@value.Value], Grid) -> @value.Value
 pub(all) struct ArrayLayout {
   cse : Map[String, CseSpec]
   dynamic : Map[String, String]
+  // private fields
 }
 pub fn ArrayLayout::set_cse(Self, String, String, Int32, Int32) -> Unit
 pub fn ArrayLayout::set_dynamic(Self, String, String) -> Unit
@@ -183,6 +184,8 @@ pub(all) struct ExplainStep {
 
 type FmtCond
 
+type FmtLocale
+
 type FmtSection
 
 type FmtTok
@@ -211,7 +214,15 @@ pub(all) struct IterOptions {
   max_change : Double
 }
 
+type LambdaActive
+
 type LambdaDef
+
+type LambdaLetState
+
+type LambdaTask
+
+type LocaleNames
 
 pub struct ParseCache {
   // private fields

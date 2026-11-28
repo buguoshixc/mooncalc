@@ -195,6 +195,31 @@ test "randarray shape and numeric properties" {
 }
 
 ///|
+test "randarray defaults to a 1x1 random number in normal and dynamic modes" {
+  let grid = @engine.new_grid()
+  for _ in 0..<64 {
+    match dyn_eval("=RANDARRAY()", grid) {
+      Num(v) => assert_true(v >= 0.0 && v < 1.0)
+      _ => panic()
+    }
+  }
+  let layout = @engine.new_array_layout()
+  layout.set_dynamic("D4", "=RANDARRAY()")
+  layout.set_dynamic("J4", "=RANDARRAY(,,5,9,TRUE)")
+  let out = @engine.recalc_arrays(grid, layout, { now: None, })
+  assert_eq(out.ranges["D4"], (1, 1))
+  assert_eq(out.ranges["J4"], (1, 1))
+  match out.values["D4"] {
+    Num(v) => assert_true(v >= 0.0 && v < 1.0)
+    _ => panic()
+  }
+  match out.values["J4"] {
+    Num(v) => assert_true(v >= 5.0 && v <= 9.0 && v == v.trunc())
+    _ => panic()
+  }
+}
+
+///|
 test "randarray errors and spill blocking match Excel" {
   assert_eq(
     dyn_eval("=RANDARRAY(0)", @engine.new_grid()),

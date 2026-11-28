@@ -309,6 +309,214 @@ test "references: blank outside grid, ranges, scalarization" {
 }
 
 ///|
+test "deep cell dependencies use an explicit evaluation stack" {
+  let grid = @engine.new_grid()
+  grid.cells["A1"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+  for row in 2..=50000 {
+    grid.cells["A" + row.to_string()] = @engine.Cell::Formula("=A" + (row - 1).to_string())
+  }
+  let out = @engine.eval_at_key("A50000", grid, { now: None, })
+  assert_num(out.value, 1.0)
+}
+
+///|
+test "reference-returning formula chains do not nest ranges" {
+  let base_grid = grid([("A1", @engine.Cell::Formula("=INDEX(A2,1)")), ("A2", lit(1.0))])
+  assert_num(evg("=INDEX(A1,1)", base_grid), 1.0)
+  for kind in 0..<2 {
+    let chain = @engine.new_grid()
+    for row in 1..<50000 {
+      let next = "A" + (row + 1).to_string()
+      let formula = if kind == 0 { "=INDEX(" + next + ",1)" } else { "=OFFSET(" + next + ",0,0)" }
+      chain.cells["A" + row.to_string()] = @engine.Cell::Formula(formula)
+    }
+    chain.cells["A50000"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+    assert_num(@engine.eval_at_key("A1", chain, { now: None, }).value, 1.0)
+  }
+}
+
+///|
+test "dynamic indirect chains are bounded without native recursion" {
+  let short = @engine.new_grid()
+  short.cells["A1"] = @engine.Cell::Formula("=INDIRECT(\"A2\")")
+  short.cells["A2"] = @engine.Cell::Formula("=INDIRECT(\"A3\")")
+  short.cells["A3"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+  assert_num(@engine.eval_at_key("A1", short, { now: None, }).value, 1.0)
+  let long = @engine.new_grid()
+  for row in 1..<20000 {
+    long.cells["A" + row.to_string()] = @engine.Cell::Formula("=INDIRECT(\"A\"&(ROW()+1))")
+  }
+  long.cells["A20000"] = @engine.Cell::Literal(@value.Value::Num(1.0))
+  assert_err(@engine.eval_at_key("A1", long, { now: None, }).value, @value.XlError::Num)
+  let cycle = @engine.new_grid()
+  cycle.cells["A1"] = @engine.Cell::Formula("=INDIRECT(\"A2\")")
+  cycle.cells["A2"] = @engine.Cell::Formula("=INDIRECT(\"A1\")")
+  assert_num(@engine.eval_at_key("A1", cycle, { now: None, }).value, 0.0)
+}
+
+///|
+test "empty TEXTSPLIT results follow Excel errors without panicking" {
+  assert_err(ev("=TEXTSPLIT(\"\",\"\",,TRUE)"), @value.XlError::Value)
+  assert_err(ev("=TEXTSPLIT(\"a\",\"a\",,TRUE)"), @value.XlError::Calc)
+  assert_err(ev("=TEXTSPLIT(1,1,1,1,1,1)"), @value.XlError::Calc)
+  let grid = @engine.new_grid()
+  grid.cells["A1"] = @engine.Cell::Formula("=TEXTSPLIT(\"\",\"\",,TRUE)")
+  assert_err(@engine.eval_at_key("A1", grid, { now: None, }).value, @value.XlError::Value)
+}
+
+///|
+test "metadata consumers tolerate geometry-only ranges" {
+  let base_grid = grid([("A1", lit(1.0)), ("A2", lit(2.0))])
+  assert_num(evg("=AREAS(INDEX(OFFSET(A1,0,0,2,1),1))", base_grid), 1.0)
+  assert_num(evg("=AREAS(INDEX(INDIRECT(\"A1:A2\"),1))", base_grid), 1.0)
+  let _ = evg("=AREAS(IFERROR(OFFSET(A1,0,0,2,1),A1:A2))", base_grid)
+  let branches = grid([("A1", lit(1.0)), ("A2", lit(1.0)), ("B1", lit(10.0)), ("B2", lit(20.0))])
+  assert_num(evg("=AREAS(IF(A1:A2,B1:B2,B1:B2))", branches), 1.0)
+}
+
+///|
+test "extreme numeric inputs terminate with Excel-compatible results" {
+  assert_err(ev("=ASINH(1E155)"), @value.XlError::Num)
+  assert_err(ev("=ASINH(1E308)"), @value.XlError::Num)
+  assert_err(ev("=ASINH(-1E308)"), @value.XlError::Num)
+  assert_err(ev("=ACOSH(1E155)"), @value.XlError::Num)
+  assert_err(ev("=ACOSH(1E308)"), @value.XlError::Num)
+  assert_eq(ev("=REPT(\"\",2147483647)"), @value.Value::Text(""))
+  assert_err(ev("=REPT(\"\",1E308)"), @value.XlError::Value)
+  let empty = @engine.new_grid()
+  assert_num(evg("=COUNTBLANK(A:XFD)", empty), 0.0)
+  assert_num(evg("=COUNTBLANK(B:XFD)", empty), 0.0)
+  assert_num(evg("=COUNTBLANK(A:C)", empty), 3145728.0)
+  let one = grid([("A1", lit(1.0))])
+  assert_num(evg("=COUNTBLANK(A:C)", one), 3145727.0)
+  assert_num(ev("=NORMSDIST(1E308)"), 1.0)
+  assert_num(ev("=NORMSDIST(-1E308)"), 0.0)
+  assert_num(ev("=NORMDIST(1E308,0,1,TRUE)"), 1.0)
+  assert_num(ev("=LOGNORMDIST(1E308,0,1)"), 1.0)
+}
+
+///|
+test "large distribution densities terminate with Excel results" {
+  assert_err(ev("=GAMMADIST(1E308,2,1E-308,FALSE)"), @value.XlError::Num)
+  let expected = 2.5231325213893734e-5
+  for formula in ["=BINOM.DIST(500000000,1000000000,0.5,FALSE)",
+                  "=BINOMDIST(500000000,1000000000,0.5,FALSE)"] {
+    match ev(formula) {
+      Num(value) => assert_true((value - expected).abs() < 1.0e-12)
+      _ => panic()
+    }
+  }
+}
+
+///|
+test "large cumulative distributions terminate at Excel boundaries" {
+  for formula in ["=BINOM.DIST(2147483647,2147483647,0.5,TRUE)",
+                  "=BINOM.DIST.RANGE(2147483647,0.5,0,2147483647)",
+                  "=BINOM.INV(2147483647,0.5,0.5)",
+                  "=CRITBINOM(2147483647,0.5,0.5)",
+                  "=MULTINOMIAL(1000000000,1000000000)"] {
+    assert_err(ev(formula), @value.XlError::Num)
+  }
+  assert_num(ev("=BINOM.DIST(1000000000,1000000000,0.5,TRUE)"), 1.0)
+  assert_num(ev("=POISSON.DIST(2147483647,1000000000,TRUE)"), 1.0)
+  assert_num(ev("=POISSON(2147483647,1000000000,TRUE)"), 1.0)
+  assert_num(ev("=NEGBINOM.DIST(2147483640,1000000000,0.5,TRUE)"), 1.0)
+  assert_num(ev("=NEGBINOMDIST(2147483640,1000000000,0.5)"), 0.0)
+}
+
+///|
+test "distribution endpoints and bounded numeric loops follow Excel" {
+  assert_num(ev("=BINOM.DIST(5,10,0,FALSE)"), 0.0)
+  assert_num(ev("=BINOM.DIST(5,10,1,FALSE)"), 0.0)
+  assert_num(ev("=BINOM.DIST(10,10,0,FALSE)"), 0.0)
+  assert_err(ev("=BINOM.DIST(0,10,1,FALSE)"), @value.XlError::Num)
+  assert_err(ev("=BINOMDIST(0,10,1,FALSE)"), @value.XlError::Num)
+  assert_err(ev("=NEGBINOM.DIST(0,10,1,FALSE)"), @value.XlError::Num)
+  assert_err(ev("=NEGBINOM.DIST(1,10,1,TRUE)"), @value.XlError::Num)
+  assert_num(ev("=BETA.DIST(0,2,1,FALSE)"), 0.0)
+  assert_num(ev("=BETA.DIST(1,1,2,FALSE)"), 0.0)
+  assert_err(ev("=BETA.DIST(0,1,1,FALSE)"), @value.XlError::Num)
+  assert_err(ev("=GAMMA.DIST(0,1,1,FALSE)"), @value.XlError::Num)
+  assert_num(ev("=GAMMADIST(0,2,1,FALSE)"), 0.0)
+  assert_err(ev("=F.DIST(0,1,3,FALSE)"), @value.XlError::Num)
+  assert_num(ev("=F.DIST(0,2,3,FALSE)"), 1.0)
+  assert_num(ev("=F.DIST(0,3,3,FALSE)"), 0.0)
+  assert_num(ev("=WEIBULL.DIST(0,1,1,FALSE)"), 0.0)
+  assert_num(ev("=WEIBULL.DIST(0,0.5,1,FALSE)"), 0.0)
+  assert_num(ev("=POISSON.DIST(1,0,TRUE)"), 1.0)
+  assert_num(ev("=POISSON(2,0,TRUE)"), 1.0)
+  assert_num(ev("=COMBINA(1,1000000000)"), 1.0)
+  assert_num(ev("=DB(1,0.5,1000000000,1000000000,1)"), 0.0)
+  assert_num(ev("=DOLLARDE(1.5,10)"), 1.5)
+  assert_num(ev("=DOLLARFR(1.5,10)"), 1.5)
+  assert_num(ev("=DOLLARDE(1.5,100)"), 1.5)
+  match ev("=DOLLARDE(1.5,2147483647)") {
+    Num(value) => assert_true((value - 3.3283064376228984).abs() < 1.0e-12)
+    _ => panic()
+  }
+  match ev("=DOLLARFR(1.5,2147483647)") {
+    Num(value) => assert_true((value - 1.10737418235).abs() < 1.0e-12)
+    _ => panic()
+  }
+  assert_num(ev("=BINOM.DIST(10000,1000000000,0.5,TRUE)"), 0.0)
+  assert_num(ev("=NEGBINOM.DIST(10000,1000000000,0.5,TRUE)"), 0.0)
+  assert_err(ev("=HYPGEOM.DIST(1000000,1,1000001,2147483647,TRUE)"), @value.XlError::Num)
+  assert_err(ev("=T.INV(0.499999,1000000000000000)"), @value.XlError::Num)
+  match ev("=BETA.DIST(0.999999999999999,1000000000000000,0.5,TRUE)") {
+    Num(value) => assert_true((value - 0.15746519965630312).abs() < 1.0e-12)
+    _ => panic()
+  }
+  match ev("=BETA.INV(0.5,1000000000000000,0.5)") {
+    Num(value) => assert_true((value - 0.99999999999999978).abs() < 1.0e-12)
+    _ => panic()
+  }
+}
+
+///|
+test "large statistical kernels and inverse endpoints follow Excel" {
+  assert_num(ev("=GAMMA.DIST(1E15,1E15,1,TRUE)"), 0.50000000420522084)
+  assert_num(ev("=GAMMA.DIST(2E15,1E15,1,TRUE)"), 1.0)
+  assert_num(ev("=GAMMA.DIST(5E14,1E15,1,TRUE)"), 0.0)
+  assert_num(ev("=POISSON.DIST(1E15,1E15,TRUE)"), 0.50000000841044168)
+  assert_num(ev("=POISSON(9E14,1E15,TRUE)"), 0.0)
+  match ev("=F.INV(0.999999999999999,1,1)") {
+    Num(value) => assert_true((value - 4.0593338235273057e29).abs() / value < 1.0e-12)
+    _ => panic()
+  }
+  match ev("=F.INV.RT(1E-15,1,2)") {
+    Num(value) => assert_true(value > 0.0 && value.is_finite())
+    _ => panic()
+  }
+  match ev("=F.INV(1E-15,1,1)") {
+    Num(value) => assert_true((value - 2.4674011002723396e-30).abs() / value < 1.0e-12)
+    _ => panic()
+  }
+  assert_err(ev("=F.INV(0.5,1E11,1E11)"), @value.XlError::Num)
+  assert_num(ev("=HYPGEOM.DIST(9999,500000,500000,1000000,TRUE)"), 0.0)
+  assert_num(ev("=HYPGEOM.DIST(100000,500000,500000,1000000,TRUE)"), 0.0)
+  assert_num(ev("=BINOM.INV(1,0.5,0.5)"), 1.0)
+  assert_err(ev("=BINOM.INV(1,0,0.5)"), @value.XlError::Num)
+  assert_err(ev("=BINOM.INV(100,0.5,1)"), @value.XlError::Num)
+  assert_num(ev("=CRITBINOM(0,0.5,0.5)"), 0.0)
+  assert_err(ev("=CRITBINOM(1,0.5,1)"), @value.XlError::Num)
+  assert_err(ev("=CRITBINOM(100,1,0.5)"), @value.XlError::Num)
+  assert_num(ev("=CRITBINOM(1,0.5,0.5)"), 1.0)
+  assert_err(ev("=COMBINA(0,1)"), @value.XlError::Num)
+  assert_num(ev("=COMBINA(0,0)"), 1.0)
+  assert_num(ev("=DB(1000,100,10,0.5,12)"), 206.0)
+  assert_err(ev("=DOLLARDE(1.5,-0.5)"), @value.XlError::Num)
+  match ev("=BETA.INV(1E-15,0.5,0.5)") {
+    Num(value) => assert_true((value - 2.4674011002723396e-30).abs() / value < 1.0e-12)
+    _ => panic()
+  }
+  assert_num(ev("=--OR(TRUE,RAND()<0.5)"), 1.0)
+  match @engine.eval_formula("=--OR(TRUE,NOW()>0)", @engine.new_grid(), { now: Some(1.0), }) {
+    Ok(out) => assert_num(out.value, 1.0)
+    Err(_) => panic()
+  }
+}
+
+///|
 test "registry: unknown function, arity, case-insensitive names" {
   assert_err(ev("=FOO(1)"), @value.XlError::Name)
   assert_err(ev("=IF(1)"), @value.XlError::Value)
