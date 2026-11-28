@@ -919,3 +919,46 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - 修复 COMBINA 截断后 n 判定与 n>100000 任意拒绝；Gamma 逆增加中位数稳定分支并扩大有界近均值级数；非稳态校验改用 entered、要求随机/时钟重复结果不同、拒绝 POWER(x,0)，w3 窄例外保留源/ID/公式与字符串字面量精确性。
 - 新增 E124–E126；当前 126/126 夹具。R28 极端数值扩探不再纳入收口范围，既有 ADR 0023/0024/0025 scope 不再扩展。
 - 最终门禁：377/377 双目标、14,800/14,800、126/126 夹具、4,662 dispositions、139 meta、1,062 SHA、97 冻结文件；两审计零错误/红旗/漏收。
+
+## 附录C 收口残留处理（T0–T4，2026-11-28）
+
+前置审计确认附录C 收口基本属实，留下 1 个实质残留（R28-03 中形 `GAMMA.INV`）、4 处过期数字与 1 个环境问题。本节按用户指令 T0→T4 连续推进，除硬停止条件外未中断；未 push、未发布、未改 CI、未派发新复审轮次。
+
+### T0 环境修复（/tmp 满）
+
+- `/tmp` 为 7.7G tmpfs 且 100% 满，bash/terminal 通道全部 ENOSPC，`moon check` SIGABRT、python 重定向写空文件。
+- 经用户明确批准，删除 24 个历次复审临时目录（`mooncalc-restored-*`/`mooncalc-restore-*`/`mooncalc-r5-*`/`r7`/`r9`/`r12`/`review*`/`final-*`/`adversarial-*`/`independent-*`/`s6-*`/`s8-*`/`mooncalc-formulas`，合计约 7.76G）与 19 个 0 字节 `esbuild-*`；保留 `/tmp/qoder-*` 运行时目录。清理后 118M/2%，shell/python/moon/git 全部恢复，无需 TMPDIR 兜底。
+
+### T1 过期数字同步
+
+- `项目申报书.md:47/:173` 352→377；`:127/:160` 日期→2026-11-28；附录C 补「另有已公开数值差异域与有意解析分歧」句。
+- `docs/adr/0009-full-conformance-endpoint.md:36` 日期、`:40` 语料行 14,473→14,800 与终态桶＋109 条句、`:89` S5 行改为已完成与终态数字。
+- 历史文档（`execution-log`、`review-s5-independent.md`、`复审补充说明.md`、里程碑时点行）按铁律 10 原样保留。commit `89fb1d7`。
+
+### T2 R28-03 中形 Gamma 逆残留（实质项）
+
+- 探针 `corpus/probes/s5_gamma_midshape.tsv`：9 个 shape × 9 个概率 × 3 次独立重复 = 243 条；实机指纹 16.0.20625.20142 / zh-CN，三次重复逐位一致（unstable=0）。
+- 判定：60 位十进制裁判（Stirling `lgamma`＋级数/连分式＋Newton）显示 Excel 全网格相对误差 ≤1.2E-16（正确舍入），旧核在 `A=1E4..1E7` 偏差 2E-12…8.4E-9——是核缺陷而非 Excel 表征差，故修核，**不扩披露域**，不触发硬停止条件 3。
+- 根因：前因子 `exp(-x+a·ln x-lgamma(a))` 在 `a>=1E4` 灾难性抵消；级数/连分式上限 500 不足以覆盖 `x≈a` 的收敛长度（a=1e7 需 1,971 次、a=3e7 需 2,847 次）；`p==0.5` 捷径 `a-1/3` 在 `a<1E8` 偏差 `0.0197/a`。
+- 修法：稳定对数前因子 `a(log1p(d)-d)+0.5·ln a-0.5·ln(2π)-stirlerr(a)`，`a>=1E4` 路径级数/连分式上限 100000/8000，捷径收紧到 `a>=1E8`；全部固定上限、有界可终止（ADR 0023）。
+- 结果：`A∈[1E4,3E7]` 的 72 个实机键全部进桶（最大相对差 7.45E-16，worst 1E7-p0.5）；`A=1E8` 的 9 点（27 条重复）仍属 ADR 0025 披露域，按 `POLICY-SCOPES.json` 逐源逐 ID 固定——披露域因此**收窄**为 `A>=1E8`。
+- 语料：`corpus/cases/s5_gamma_midshape.json` 新增 72 条（22 条落 match、50 条落 excel-precision），分母 14,800→14,872；历史 97 个 cases JSON 字节未动，冻结清单扩到 98。
+- 口径修正：「109 条稳定差异键」原为字面常量，重算为 `POLICY-SCOPES.json` 枚举条目（id＋mode-scope）＝136（本轮 +27 条 `A=1E8` 重复探针）；矩阵生成器改为从策略文件与测试基线派生数字，不再硬编码（同时修正测试计数 377→378）。
+- 发现：`scripts/audit-corpus.py`/`audit-exclusions.py` 不能自注册进 `PROVENANCE-REGISTRY.json`（注册表 sha 与脚本内 pin 互相依赖，不收敛）；答案键 case id 必须与探针 id 完全相同（F12 精确匹配），重复 run 走 `covered-elsewhere` 指向首轮键。commit `bbb819c`。
+
+### T3 终验
+
+- `bash scripts/check.sh` → `ALL CHECKS PASS`；双目标 `378/378`；测试清单 378/378 正文＋82 helper；守卫夹具 126/126。
+- `bench --fail-under 1.0`：14,872/14,872、`no diffs`；桶 match 13,846 + excel-precision 915 + financial-solver-tolerance 65 + random-property 41 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
+- 审计：`audit-corpus` 140 results/sidecars、1,068 当前 SHA、98 冻结文件、零错误；`audit-exclusions` 4,833 dispositions、140 注册来源、0 未对账、0 错误/红旗；矩阵 `--check` 无 diff。
+- 端到端：xlsx-demo 65/65、array-demo 56/56、smoke 39/39、release perf 100,000 格 8 场景 OK（AST cache 2.58×）；增量等价 fuzz 含于单测。commit `66d9679`。
+
+### 发现×commit 对照
+
+| 发现 / 处理 | commit |
+| --- | --- |
+| T1 过期数字（352/14,473/日期） | `89fb1d7` |
+| R28-03 中形 Gamma 残留修核＋72 键＋27 条留证＋口径派生 | `bbb819c` |
+| T3 终验记录 | `66d9679` |
+| T4 本节 | 本 commit |
+
