@@ -37,7 +37,7 @@ MoonCalc 的最终验收终点是：**对上述目标标准中的公式语言与
 
 | 项 | 当前状态 | 证据 |
 | --- | --- | --- |
-| 真实 Excel 答案键 | **14,800/14,800（100%）**：M10–M34、Q1–Q3、S2–S5 与复审补正全部批次；13,824 match + 865 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **109 条稳定差异键按 ADR 公开留证、不计入精确分母**（ADR 0018/0024/0025，范围见 `POLICY-SCOPES.json`） | `corpus/cases/`、`corpus/reports/real.json` |
+| 真实 Excel 答案键 | **14,872/14,872（100%）**：M10–M34、Q1–Q3、S2–S5 与复审补正全部批次；13,846 match + 915 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（ADR 0018/0024/0025，范围见 `POLICY-SCOPES.json`） | `corpus/cases/`、`corpus/reports/real.json` |
 | 交集/并集/`@`/隐式交集 | 已实现；空交集 `#NULL!`、单格/多格交集、并集聚合、`@`、行/列/二维隐式交集均有答案键；`D4#` 为引用通道 | `corpus/cases/arrays.json`（261 条）、`docs/semantics.md` M9/M9.1 节 |
 | 数组字面量/逐元素运算/广播 | 已实现；`{1,2;3,4}`、标量/单行/单列广播、越界 `#N/A` 有答案键 | 同上 |
 | CSE 多格公式 | 已实现：选区填充/截断/广播/`#N/A`/标量填充；`ArrayLayout` 侧契约 | `examples/array-demo`、`src/engine/array_test.mbt` |
@@ -86,7 +86,7 @@ MoonCalc 的最终验收终点是：**对上述目标标准中的公式语言与
 | Q3（已完成，2026-11-27） | CSE 边界与排除卫生 | 10 条边缘键 + m16-review-016 收回；排除守卫零错误零红旗；当前 14,267/14,267、342/342 |
 | S2（已完成，2026-11-27） | 递归护栏再标定 | 72 条三次独立边界键；参数数+结构化 LET 深度代理量；当前 14,339/14,339、343/343 |
 | S3（已完成，2026-11-27） | Q2 漏收与全仓探针销账 | 收回 66 条 Q2 唯一键；216 条历史澄清探针逐条处置；当前 14,405/14,405、343/343 |
-| S5（已完成，2026-11-28） | 独立复审补正与全量终验 | 68 条新键＋二十八轮补正；双目标 377/377、全量 14,800/14,800、夹具 126/126；独立结论见 `docs/review-s5-independent.md` |
+| S5（已完成，2026-11-28） | 独立复审补正与全量终验 | 68 条新键＋二十八轮补正；双目标 378/378、全量 14,872/14,872、夹具 126/126；独立结论见 `docs/review-s5-independent.md` |
 
 里程碑可以并行/调整顺序，但**不得把未完成项从验收分母移出**；未通过项必须作为公开缺口列出。
 

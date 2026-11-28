@@ -283,6 +283,7 @@ test	src/engine/w1_regression_qr_test.mbt	W1 LOGEST QR keeps statistics on the l
 test	src/engine/w1_regression_qr_test.mbt	W1 LOGEST QR pads a missing constant and rejects zero-residual F	ae8514c1338ea5dc8155983b448ca2fc14594b1b76532cac7b724c199f0edc8a
 test	src/engine/w1_test.mbt	W1 distribution densities and cumulative probabilities	51ad0a5787fb56661ab611c06cd3b8d86d14f7424df7f33abe1ae8fb73bd381d
 test	src/engine/w1_test.mbt	W1 distribution inverse and tail kernels	2763c3c44ecb07571c159e3686609af6601fd9469ae65482632ca172d749dd54
+test	src/engine/w1_test.mbt	W1 gamma inverse mid-shape kernel keeps 20142 precision	55c812017fb3f07c69a9e5833518c4d54693f2fd8fe5cdc2c66445adf39d65e6
 test	src/engine/w1_test.mbt	W1 normal and Student distributions	2c862b672ba9e1fc1df35ab91cf916424ecaf5ae36b9525fb0d7c38c87eeaca3
 test	src/engine/w1_test.mbt	W1 descriptive statistics use Excel reference channels	c07474ad8a3d100b911061619a67fb47799fc7e334fb0728a9e30d9078ae1e96
 test	src/engine/w1_test.mbt	W1 conditional aggregates and order statistics	cfeb1a00db069e9fe77a8c0e4cb0d0d54290da3248d7792628de00e10343f3a8

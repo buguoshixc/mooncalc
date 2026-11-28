@@ -199,6 +199,37 @@
             "repeat-gamma-1e8-p001",
             "repeat-gamma-5e9-p999"
           ]
+        },
+        "s5_gamma_midshape.results.json": {
+          "ids": [
+            "s5-gmid-1e8-p001-r1",
+            "s5-gmid-1e8-p001-r2",
+            "s5-gmid-1e8-p001-r3",
+            "s5-gmid-1e8-p01-r1",
+            "s5-gmid-1e8-p01-r2",
+            "s5-gmid-1e8-p01-r3",
+            "s5-gmid-1e8-p1-r1",
+            "s5-gmid-1e8-p1-r2",
+            "s5-gmid-1e8-p1-r3",
+            "s5-gmid-1e8-p25-r1",
+            "s5-gmid-1e8-p25-r2",
+            "s5-gmid-1e8-p25-r3",
+            "s5-gmid-1e8-p5-r1",
+            "s5-gmid-1e8-p5-r2",
+            "s5-gmid-1e8-p5-r3",
+            "s5-gmid-1e8-p75-r1",
+            "s5-gmid-1e8-p75-r2",
+            "s5-gmid-1e8-p75-r3",
+            "s5-gmid-1e8-p9-r1",
+            "s5-gmid-1e8-p9-r2",
+            "s5-gmid-1e8-p9-r3",
+            "s5-gmid-1e8-p99-r1",
+            "s5-gmid-1e8-p99-r2",
+            "s5-gmid-1e8-p99-r3",
+            "s5-gmid-1e8-p999-r1",
+            "s5-gmid-1e8-p999-r2",
+            "s5-gmid-1e8-p999-r3"
+          ]
         }
       }
     }

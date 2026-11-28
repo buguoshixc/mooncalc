@@ -2,8 +2,8 @@
 
 状态截至 2026-11-28（S5 第二十八轮补正后收口）。**目标标准**：桌面 Excel 2024 / 2611 （Build 16.0.20625.20142，zh-CN）公式语言与计算语义，承诺完整符合性（[ADR 0009](adr/0009-full-conformance-endpoint.md)、[ADR 0010](adr/0010-excel-2611-version-repin.md)、[ADR 0015](adr/0015-excel-20625-20142-repin.md)）。
 
-**权威语料**：`corpus/cases/` **14,800/14,800（100%）**；桶计数：match 13824 + excel-precision 865 + random-property 41 + financial-solver-tolerance 65 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
-另有 **109 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](adr/POLICY-SCOPES.json)）。
+**权威语料**：`corpus/cases/` **14,872/14,872（100%）**；桶计数：match 13846 + excel-precision 915 + random-property 41 + financial-solver-tolerance 65 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。报告：`corpus/reports/real.json`。
+另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](adr/POLICY-SCOPES.json)）。
 
 - 目录 × registry × 矩阵：**510 注册 = 498 已实现 + 12 书面降级**；官方 521 候选中 11 项在钉死版本未注册。
 - 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。
@@ -436,7 +436,7 @@
 | FREQUENCY | 已实现 | 0 | 16/16 | — |
 | GAMMA | 已实现 | 0 | 15/15 | — |
 | GAMMA.DIST | 已实现 | 0 | 20/20 | — |
-| GAMMA.INV | 已实现 | 0 | 32/32 | — |
+| GAMMA.INV | 已实现 | 0 | 104/104 | — |
 | GAMMALN | 已实现 | 0 | 15/15 | — |
 | GAMMALN.PRECISE | 已实现 | 0 | 15/15 | — |
 | GAUSS | 已实现 | 0 | 15/15 | — |
@@ -625,6 +625,6 @@ M9 新增标准数组语义。逐项契约、探针与答案键见 [semantics.md
 
 ## 汇总
 
-- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **377/377**（native + wasm-gc）。
-- 权威语料 **14,800/14,800（100%）**：match 13824 + excel-precision 865 + random-property 41 + financial-solver-tolerance 65 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
+- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **378/378**（native + wasm-gc）。
+- 权威语料 **14,872/14,872（100%）**：match 13846 + excel-precision 915 + random-property 41 + financial-solver-tolerance 65 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1。
 - M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；M14 全量复核收口；M15 数字开头表名、分数/locale/General TEXT 收口；M16 空工作表、整轴 INDEX 与 CSE/动态拓扑依赖收口；M17 毫秒/era/会计格式与多 locale TEXT 收口；M18 新增 16 种语言的月份/星期名称表；M19 日本 era 与 DBNum1–4 数字/日期/时间格式收口；M20 24 种 locale 的 AM/PM 文本收口；M21 空分段、条件符号、多百分号与填充符边界收口；M22 再新增 16 种 locale 的月份/星期与 AM/PM；M23 240 组差分审计并修复有序整数占位；M24 300 组深度差分收口完整整数占位对齐与分组首段；M25 300 组舍入/日期/非法格式边界收口；M26 300 组标量算术/比较/聚合/惰性差分全过；M27 查找/引用/日期差分修复 INDEX 负索引与空白 VLOOKUP；M28 数学/工程/复数差分修复 MROUND/空白条件并新增复数精度桶；M29 文本差分修复 LENB 窄字符与 NUMBERVALUE 百分号分隔符；M30 逻辑/信息/数据库 155 条有效差分全过；M31 统计差分修复 KURT、TREND 标量 X 与 BINOM.INV；M32 日期/时间差分修复 TIME 上限、TIMEVALUE 取模与时钟舍入；M33 动态数组差分修复 TAKE/DROP 模式边界并注册 SINGLE；M34 LAMBDA 差分收口词法作用域、Unicode/单元格形参、MAP 广播、回调标量化、MAKEARRAY 整数维度与 512 层原生递归保护；Q1 MAP 混合形状按实机通用索引规则收口并收回 20 条失败键；Q2 LAMBDA 显式续体栈对齐实机递归边界并收回 6 条键；Q3 CSE 工作表边缘与排除卫生收口并收回 m16-review-016；S2 每个边界点三次独立递归探针证伪参数数二分模型，改为参数数+结构化 LET 深度代理量；S3 收回 66 条 Q2 漏收键并逐条处置 216 条历史澄清探针；S5 20142 重探修复 RATE/COUPDAYS/TRANSPOSE/OFFSET/RANDARRAY，补测 5/6 参递归；第二轮复审后增加确定函数 property 禁用、冻结字节 manifest 与 source-aware 对账；第三轮复审后收回二维普通 TRANSPOSE，并钉死 freeze/spec/locale 根摘要与旧测试身份；第五轮精确对账回收 137 条稳定键并锁定测试正文/夹具字节；第六轮补正锁定 provenance registry、ADR policy scope 与 R1C1 锚点。旧 79 个答案键文件保持字节冻结。

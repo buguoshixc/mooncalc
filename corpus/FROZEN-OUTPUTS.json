@@ -74,6 +74,7 @@
     "corpus/cases/s5_distribution_termination.json",
     "corpus/cases/s5_endpoint_loops.json",
     "corpus/cases/s5_exclusion_reclaimed.json",
+    "corpus/cases/s5_gamma_midshape.json",
     "corpus/cases/s5_historical_reclaimed.json",
     "corpus/cases/s5_metadata_empty.json",
     "corpus/cases/s5_numeric_guards.json",
@@ -197,6 +198,7 @@
     "corpus/cases/w6_reclaimed.json": "9cac9f2c33d9ebdb171e0a54efde1695945e2e5712ac1debd0569219dd345d70",
     "corpus/cases/webservice.json": "7d664c51c7980099294e914fd3a5c6eeabf1fd54c42aabef59931ceccac4d50a",
     "corpus/cases/s5_r26_numerics.json": "4e2709db38c44df15242e068e0b9d715b7972bdb9973a49ed7ef0200e7872b8b",
-    "corpus/cases/s5_r27_numerics.json": "062893a7781770a2dd42690971ea403ba90585da0886d3ac61d918603f7ad227"
+    "corpus/cases/s5_r27_numerics.json": "062893a7781770a2dd42690971ea403ba90585da0886d3ac61d918603f7ad227",
+    "corpus/cases/s5_gamma_midshape.json": "a085e5aefa8216dc9d579ec8b49bb3776f2d97e3ee24aa9676be7fd4e30944ec"
   }
 }

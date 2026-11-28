@@ -1,25 +1,25 @@
 {
-  "total": 14800,
-  "passed": 14800,
+  "total": 14872,
+  "passed": 14872,
   "rate": 1,
   "tol": 1e-9,
   "clock_tol": 0.000001,
   "by_source": {
     "excel-desktop": {
-      "total": 14800,
-      "passed": 14800,
+      "total": 14872,
+      "passed": 14872,
       "rate": 1
     }
   },
   "by_tag": {
     "probe": {
-      "total": 13616,
-      "passed": 13616,
+      "total": 13688,
+      "passed": 13688,
       "rate": 1
     },
     "normal": {
-      "total": 12127,
-      "passed": 12127,
+      "total": 12199,
+      "passed": 12199,
       "rate": 1
     },
     "w1": {
@@ -4283,8 +4283,8 @@
       "rate": 1
     },
     "s5": {
-      "total": 395,
-      "passed": 395,
+      "total": 467,
+      "passed": 467,
       "rate": 1
     },
     "vdb-large": {
@@ -4412,6 +4412,11 @@
       "passed": 39,
       "rate": 1
     },
+    "gamma-midshape": {
+      "total": 72,
+      "passed": 72,
+      "rate": 1
+    },
     "metadata-empty": {
       "total": 3,
       "passed": 3,
@@ -4469,8 +4474,8 @@
     }
   },
   "buckets": {
-    "match": 13824,
-    "excel-precision": 865,
+    "match": 13846,
+    "excel-precision": 915,
     "random-property": 41,
     "financial-solver-tolerance": 65,
     "clock-tolerance": 3,

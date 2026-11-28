@@ -24,6 +24,22 @@ CATEGORIES = {
     "Cube": "Cube",
     "Add-in and Automation": "加载项与自动化",
 }
+
+def divergence_key_count():
+    """POLICY-SCOPES enumerated ids plus mode-scoped entries."""
+    policy = json.loads((ROOT / "docs/adr/POLICY-SCOPES.json").read_text())
+    total = 0
+    for node in policy["adrs"].values():
+        for scope in node.get("sources", {}).values():
+            total += len(scope["ids"]) if "ids" in scope else 1
+    return total
+
+
+def baseline_test_count():
+    lines = (ROOT / "scripts/baseline-tests.txt").read_text().splitlines()
+    return sum(1 for line in lines if line.startswith("test\t"))
+
+
 DEGRADED = {
     "CALL", "REGISTER.ID", "CUBEKPIMEMBER", "CUBEMEMBER",
     "CUBEMEMBERPROPERTY", "CUBERANKEDMEMBER", "CUBESET", "CUBESETCOUNT",
@@ -157,7 +173,7 @@ def main(check : Bool = False) -> Int:
         "",
         f"**权威语料**：`corpus/cases/` **{report['total']:,}/{report['passed']:,}（100%）**；"
         f"桶计数：{bucket_text}。报告：`corpus/reports/real.json`。",
-        "另有 **109 条稳定差异键按 ADR 公开留证、不计入精确分母**（"
+        f"另有 **{divergence_key_count()} 条稳定差异键按 ADR 公开留证、不计入精确分母**（"
         "[ADR 0018](adr/0018-whitespace-before-call-divergence.md)、"
         "[ADR 0024](adr/0024-half-order-beta-tail-divergence.md)、"
         "[ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md)，范围见 "
@@ -204,7 +220,7 @@ def main(check : Bool = False) -> Int:
         "",
         "## 汇总",
         "",
-        "- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **377/377**"
+        f"- **510/510 已注册**：498 已实现 + 12 书面降级；`moon test` **{baseline_test_count()}/{baseline_test_count()}**"
         "（native + wasm-gc）。",
         f"- 权威语料 **{report['total']:,}/{report['passed']:,}（100%）**：{bucket_text}。",
         "- M10 全部 440 个新增函数收口；M13 1904/locale/非 BMP/迭代易失收口；"

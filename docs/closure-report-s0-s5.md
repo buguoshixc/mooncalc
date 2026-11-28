@@ -53,12 +53,12 @@
 
 ## 3. 当前诚实分母与桶计数
 
-- 精确分母：**14,800 / 14,800（100%）**。
-- 桶：match **13,824**；excel-precision **865**；random-property **41**；financial-solver-tolerance **65**；clock-tolerance **3**；surrogate-representation **1**；complex-precision **1**。
-- 另有 **109 条稳定差异键按 ADR 公开留证、不计入精确分母**：[ADR 0018](adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md)；范围由 [POLICY-SCOPES.json](adr/POLICY-SCOPES.json) 固定。
-- 双目标测试：native **377/377**，wasm-gc **377/377**；测试正文 **377**、helper **82**，清单攻击 **3/3** 被抓。
+- 精确分母：**14,872 / 14,872（100%）**。
+- 桶：match **13,846**；excel-precision **915**；random-property **41**；financial-solver-tolerance **65**；clock-tolerance **3**；surrogate-representation **1**；complex-precision **1**。
+- 另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**：[ADR 0018](adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md)；范围由 [POLICY-SCOPES.json](adr/POLICY-SCOPES.json) 固定。
+- 双目标测试：native **378/378**，wasm-gc **378/378**；测试正文 **378**、helper **82**，清单攻击 **3/3** 被抓。
 - 守卫夹具：**126/126** 被抓；基线 clean。
-- 审计：139 results + 139 sidecars，1,062 当前 SHA，97 冻结文件，4,662 dispositions，零错误/红旗/未对账探针。
+- 审计：140 results + 140 sidecars，1,068 当前 SHA，98 冻结文件，4,833 dispositions，零错误/红旗/未对账探针。
 - 端到端：xlsx-demo **65/65**，array-demo **56/56**，headless smoke **39/39**；release perf 100,000 格 8 场景全 OK。
 
 ## 4. 本轮不再处理

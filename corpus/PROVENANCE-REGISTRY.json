@@ -17,7 +17,7 @@
     "corpus/probes/m16_to_corpus.py": "4f1692ae887658facf1cd7fbea7986b2353ee00f84a682c02ef10b1740912b38",
     "corpus/probes/m33_to_corpus.py": "97377df3778227f24ffd32fb71d69f504f960479734c693eb8d896a0f0b2f990",
     "corpus/probes/m34_to_corpus.py": "bbf541641d96dd6c44cf752f58c21b062b872f5f3858910b9c088e1f7d8dbe2b",
-    "corpus/FROZEN-OUTPUTS.json": "9ea035cd3ab404a462d062d33b0f6b8f780d968987c9660d422987dd6ea7bc87",
+    "corpus/FROZEN-OUTPUTS.json": "ce97f173ddf0aeea0599892e797dc5fa79aa10074820ed99505f8cd12f08c743",
     "corpus/probes/arrays.results.json.meta.json": "b845a6b4dbee61093219f95a70b080cb2a669bb2c528eed21b1641507acdaa13",
     "corpus/probes/catalog.results.json": "d0eb0663a3e107e5773de9d6d462e1f2fce766e6499a33ad81107d5d82840ce6",
     "corpus/probes/catalog.results.json.meta.json": "dfe0a2fbbcd8cf885b7a990417b46c955cba27e522091a683964db8a29f129ad",
@@ -148,8 +148,8 @@
     "corpus/cases/refs.skipped.txt": "30b49b93eca4c8ee74d77bcc0f8630338b57d44c55011677fd87af8fc8ff29a2",
     "corpus/spec/MANIFEST.json": "8e49e2a542a00422840170cdf466ba028bd74a2118bb698b21ffa2dacd16df16",
     "corpus/dispositions/source-aliases.json": "f9c6b4c834d6c7bb7071fdbb9c2de443d4f56664b6691a462890ff7369d41136",
-    "scripts/baseline-tests.txt": "334817a485b8be1d81492ce49f134cf039da7e3e796493036a65d1bf636b4dbb",
-    "scripts/check_test_inventory.py": "c70ef7719a3ed74a31ed3ec9d7dd1b8c3cc5b6e4e469b5ba4b51a5c1ac57de7e",
+    "scripts/baseline-tests.txt": "8001605185cb1d7b1de89bcd768e608c63b97a84aed9554016610cb51c231140",
+    "scripts/check_test_inventory.py": "d53426ce2998de7d01815aab92874022ca7085b7287d8c2db8c53acc123398a3",
     "corpus/probes/s5_exclusion_reprobe.tsv": "5393441018b42fcc5ce9be1f273ddedb1bfa5b4905ae49de2539859fcb8dffe1",
     "corpus/probes/s5_exclusion_reprobe.results.json.meta.json": "db2b0b3634b273b4c3b254a59c89cbf2f878785a76f7d83b70c58a8360963201",
     "corpus/probes/s5_exclusion_reclaim_to_corpus.py": "a10376bd6e843f09a9b725e2111631f3087f4ba400e5b3c997195303802a7ef4",
@@ -605,13 +605,13 @@
     "corpus/spec/stat.tsv": "9dd4ac7b26f93d54ca15959b4b76d8fc38eaf0c788841b5017c3d014534181b5",
     "corpus/spec/text.tsv": "b3a932137dea68d7f743c41419d7af1bf722868e51d5dd49967f058b198f1d29",
     "scripts/check.sh": "b94e5688442541d6235f73477442f9a9fd6ad2faf53cbf209d04bd20e128f76c",
-    "scripts/generate_support_matrix.py": "c9c9f0d6373b879beb0e0af44ba9a5010a7c946f8286d6271a880a78aefaff8c",
+    "scripts/generate_support_matrix.py": "f504e40fde9fff99d42a6bd66ef1d46364009d2e5dd1ea38dc89ed4d5ed4213a",
     "corpus/reports/mbtexcel-probes.json": "c4f73e49ea69e39d743b3ae981ec0a631ab14b0dbe94687a22f5b200a6e5fd90",
     "corpus/reports/mbtexcel.json": "94e46b1a398cfe8a91ab51326db72716bd6bfe29c07fe1fd95d6eac2486a9178",
     "corpus/reports/provisional.json": "4458556d35c0d8392ce4ae024d5c46e4a39a040aa7e18f04cbd07db282978e87",
     "corpus/reports/q0-audit-corpus.json": "11dea37aabaf79b7ae300adb70bfec925bf2dfa3e42578020d571d5889025dcd",
     "corpus/reports/q0-audit-exclusions.json": "3196b1b5e92514bcc549ce129cc5fe2760907c1150eb5dee7ace83852cec8355",
-    "corpus/reports/real.json": "53603117f2d775db66a3fcaef224317a0685f3714e44d9846b9a05f3af5235cd",
+    "corpus/reports/real.json": "29544c468fe82c421b074998045d989cad5f805a52633b0ace3ebdcf4f599e1b",
     "corpus/cases/s5_textsplit_empty.json": "419e4ed10b90e2b0ab5298392e91086e6ef77917ecc1c9c738b7d49ca02be065",
     "corpus/probes/s5_textsplit_empty.results.json": "aff03fd15dcc6d8e52099a733200435cf0a1e97e414f7fcf767cac73651f8a7a",
     "corpus/probes/s5_textsplit_empty.results.json.meta.json": "75c3aa8c2e2b3b4d52f6f4c7e6ed076401779c315c64ebab7bc3b8e75bd5df69",
@@ -668,9 +668,9 @@
     "corpus/probes/s5_endpoint_loops.results.json.meta.json": "7cb1be06d1a91e151419e8959de64671140a5da351ddfb55ff29f205d0b9a028",
     "corpus/probes/s5_endpoint_loops.tsv": "950e4806ddac11810187040bfd62392ee9a67e3c7d9caeeda91592b60180bdfe",
     "corpus/probes/s5_endpoint_loops_to_corpus.py": "68544ce517e02ee246faa76e93324cec340d1fbbd34da6953b986332dd167aff",
-    "docs/support-matrix.md": "39a8292820bc11e7bf64e43c71d6f9ee4f3c9b6d2d16bac287068e960f43250a",
+    "docs/support-matrix.md": "722131266d2a1e45988a958077eeb4db420c82e20f5308f9f9e1812eab1f012b",
     "docs/review-s5-independent.md": "4bd62087d400af61904205d758ac870a6fa1468702800dada02ed2a45db09cdb",
-    "docs/adr/0025-extreme-inverse-kernel-divergence.md": "6404298f50f7074aa2bbb82bfe98c62731ac6c9ea5d6ddd7e15a8fc844129f4c",
+    "docs/adr/0025-extreme-inverse-kernel-divergence.md": "6995254daeb15372c68ad18de79019dd21fb917c48c7825621bbbbd0b27cb69a",
     "corpus/probes/s5_stat_edges.results.json": "47b9fa27a9c06567d27d5b3060d19455af231ae01284185d9062c69b812d6c2b",
     "corpus/probes/s5_stat_edges.results.json.meta.json": "331e006ac661fcda0126e832172bde08d59337797159839305d7b1a9f212a6ef",
     "corpus/probes/s5_f_df_bounds.results.json": "4aca534f898735e2c46a58dbd88c79802d74224915c30b0e4beb07feab37b0a6",
@@ -690,7 +690,7 @@
     "corpus/probes/s5_r26_numerics_to_corpus.py": "b953ab5f255d9c94bc8df2e6e8783a5b97428f57ab7c56fcb6e594c5c79b7199",
     "corpus/cases/s5_r26_numerics.json": "4e2709db38c44df15242e068e0b9d715b7972bdb9973a49ed7ef0200e7872b8b",
     "corpus/cases/s5_r26_numerics.skipped.txt": "a05b3e54f5a302289759e3891e204acf43f1eb67250af840e5fe18ae2597cbf0",
-    "docs/adr/POLICY-SCOPES.json": "88e38e925aaa758f9bf543a8bee301a9fed36a8e3817bfbb8dcf8a136cb6ab8c",
+    "docs/adr/POLICY-SCOPES.json": "4119e944c8d0eaf01e1dafeb4c54a1dc6ac99164258cafd2bc8f7ce4439deafe",
     "docs/adr/0024-half-order-beta-tail-divergence.md": "906b964cc5cd103ad401f342e0d63089ccad9e0d285085e1ddc449c929c07486",
     "corpus/probes/s5_r27_numerics.tsv": "d2185055e0b5787f3faba8117c8f1b175bfadcd7f21b6b7df1fc8790d07235e9",
     "corpus/probes/s5_r27_numerics.results.json": "bb9ac807962316966a24ccfedf304fcb0311aaba80b90cd3674616925f9618b8",
@@ -703,7 +703,13 @@
     "corpus/cases/s5_r27_numerics.skipped.txt": "97afd115c30f79c5d53675a236f7fae2520689d28d2ea0cf48613abd51b1a2c1",
     "corpus/probes/s5_r28_volatile_repeat.results.json": "80defbb2883e65a10fcf403efbf73b678be2c8b9c2c4cf0058bdf6807fe6e9ff",
     "corpus/probes/s5_r28_volatile_repeat.results.json.meta.json": "0e95bba2a2270e4a4c30b026dbe4787d6fd0056ab3735b2c7f8481a9dc80936c",
-    "docs/closure-report-s0-s5.md": "18d0096e777441ea536db76c8db5f17e4ec7ec52b331f7819fe9045b95dbac38"
+    "docs/closure-report-s0-s5.md": "47785bc26f180d75d99a0331f9545bbdf60b48d084c96b13e297ce09ac729a64",
+    "corpus/probes/s5_gamma_midshape.tsv": "8703fd3768701da26da0feb214b90aad75fe578bf2f4d86ddc1affda0ac9efd3",
+    "corpus/probes/s5_gamma_midshape.results.json": "3c98ab6c3f69c23aeb0b65ffe3dfc4fc2547369f3f4139fbd54e694cbcd57318",
+    "corpus/probes/s5_gamma_midshape.results.json.meta.json": "0412aaf874e626f698d3a90f00200cb98b6cd64071617913a56379f64b17779c",
+    "corpus/probes/s5_gamma_midshape_to_corpus.py": "319830420a4ec20db4229a8fcecd50f1183950751151663d0ce1efe9fa9cf7e9",
+    "corpus/cases/s5_gamma_midshape.json": "a085e5aefa8216dc9d579ec8b49bb3776f2d97e3ee24aa9676be7fd4e30944ec",
+    "corpus/dispositions/s5_gamma_midshape.json": "232cc68f6cbe0e6ce66027bbe494804e93128395ca85e5e722c00db0c01f662f"
   },
   "superseded": [
     {
@@ -1520,6 +1526,96 @@
       "path": "scripts/generate_support_matrix.py",
       "sha256": "e67b169be9e04702c589a70d9ce7981b34e22d99ab8ce366cdd84f4c5681e491",
       "reason": "第二十四轮复审补正前中间形态；当前值见 current"
+    },
+    {
+      "path": "docs/adr/POLICY-SCOPES.json",
+      "sha256": "88e38e925aaa758f9bf543a8bee301a9fed36a8e3817bfbb8dcf8a136cb6ab8c",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "corpus/FROZEN-OUTPUTS.json",
+      "sha256": "9ea035cd3ab404a462d062d33b0f6b8f780d968987c9660d422987dd6ea7bc87",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "corpus/probes/s5_gamma_midshape_to_corpus.py",
+      "sha256": "393c5d5653635040f2ee875c3f5752ae854a82eae0562cf20edd8ffb26aa3e1d",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/audit-corpus.py",
+      "sha256": "00c0bde951b6aada8f8e61ca44bbba36eacaba6c04ff5f6342d47240a9e7d971",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/audit-exclusions.py",
+      "sha256": "eed258d6d6c9a9eda600028e0356f4dec77d7ccfee78c3593604fe7278439e3b",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/audit-corpus.py",
+      "sha256": "83199286b005406776f54ca5941d57de3458cd7da7bc20e26f626667454b478c",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/audit-exclusions.py",
+      "sha256": "8225c42c15b80833fbf954ab9873561d5f6e59db453aae9e2133c2bbfe8d7137",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "corpus/probes/s5_gamma_midshape_to_corpus.py",
+      "sha256": "71d7c7086202c62be07c2dc426126ef62f0e33720d638ac9bf8ec677a0a334bd",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "corpus/cases/s5_gamma_midshape.json",
+      "sha256": "3eaa54eb6663649c5648d0466cdad37f98530cb35b25a930dfaa2598fbe53f51",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "corpus/dispositions/s5_gamma_midshape.json",
+      "sha256": "e5d7ce4f722f5e7ad6751fcdd761d843e3cfc346c69c169329dc3a1d71152dd8",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "corpus/FROZEN-OUTPUTS.json",
+      "sha256": "823742e74ac044bae149307e80d1a707357c9699c87b8756c8c7c0adfea748ff",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/baseline-tests.txt",
+      "sha256": "334817a485b8be1d81492ce49f134cf039da7e3e796493036a65d1bf636b4dbb",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "corpus/reports/real.json",
+      "sha256": "53603117f2d775db66a3fcaef224317a0685f3714e44d9846b9a05f3af5235cd",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/check_test_inventory.py",
+      "sha256": "c70ef7719a3ed74a31ed3ec9d7dd1b8c3cc5b6e4e469b5ba4b51a5c1ac57de7e",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "docs/support-matrix.md",
+      "sha256": "39a8292820bc11e7bf64e43c71d6f9ee4f3c9b6d2d16bac287068e960f43250a",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "docs/adr/0025-extreme-inverse-kernel-divergence.md",
+      "sha256": "6404298f50f7074aa2bbb82bfe98c62731ac6c9ea5d6ddd7e15a8fc844129f4c",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "docs/closure-report-s0-s5.md",
+      "sha256": "18d0096e777441ea536db76c8db5f17e4ec7ec52b331f7819fe9045b95dbac38",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/generate_support_matrix.py",
+      "sha256": "c9c9f0d6373b879beb0e0af44ba9a5010a7c946f8286d6271a880a78aefaff8c",
+      "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
     }
   ]
 }

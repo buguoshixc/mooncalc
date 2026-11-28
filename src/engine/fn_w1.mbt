@@ -570,6 +570,50 @@ fn w1_gamma_reg_upper(x : Double, a : Double) -> Double {
 }
 
 ///|
+/// Stirling-series correction `log Gamma(a) - ((a - 0.5) * log(a) - a + 0.5 * log(2*pi))`.
+/// It is below double precision for `a >= 1e4`, which is the range where the
+/// plain `-x + a*log(x) - log Gamma(a)` exponent cancels catastrophically.
+fn w1_stirling_corr(a : Double) -> Double {
+  let inv = 1.0 / a
+  let inv2 = inv * inv
+  inv / 12.0 *
+  (1.0 +
+    inv2 *
+    (-1.0 / 30.0 + inv2 * (1.0 / 105.0 + inv2 * (-1.0 / 140.0 + inv2 / 99.0))))
+}
+
+///|
+/// `log(1 + d) - d`, evaluated as a series near zero so that the result keeps
+/// full relative accuracy when `|d|` is small (the direct difference loses it).
+fn w1_gamma_log_ratio(d : Double) -> Double {
+  if d.abs() > 0.25 {
+    return @math.ln(1.0 + d) - d
+  }
+  let mut term = -0.5 * d * d
+  let mut sum = term
+  let mut k = 2
+  while k < 60 {
+    term = -term * d * k.to_double() / (k + 1).to_double()
+    let next = sum + term
+    if next == sum {
+      break
+    }
+    sum = next
+    k += 1
+  }
+  sum
+}
+
+///|
+/// Stable `log(x^a * exp(-x) / Gamma(a))` for `a >= 1e4`. Writing
+/// `x = a * (1 + d)` removes the `a*log(x) - x - log Gamma(a)` cancellation:
+/// the remaining magnitude is `O(1)` instead of `O(a*log(a))`.
+fn w1_gamma_log_pref(x : Double, a : Double) -> Double {
+  a * w1_gamma_log_ratio((x - a) / a) + 0.5 * @math.ln(a) - 0.9189385332046727 -
+  w1_stirling_corr(a)
+}
+
+///|
 fn w1_gamma_reg(x : Double, a : Double) -> Double {
   if x <= 0.0 {
     return 0.0
@@ -597,7 +641,7 @@ fn w1_gamma_reg(x : Double, a : Double) -> Double {
     let mut term = 1.0 / a
     let mut sum = term
     let mut ap = a
-    let limit = if a > 10000.0 { 100000 } else { 500 }
+    let limit = if a >= 1.0e4 { 100000 } else { 2000 }
     for _ in 1..<=limit {
       ap += 1.0
       term *= x / ap
@@ -606,14 +650,19 @@ fn w1_gamma_reg(x : Double, a : Double) -> Double {
         break
       }
     }
-    sum * w1_exp(-x + a * w1_ln(x) - w1_lgamma(a))
+    if a >= 1.0e4 {
+      sum * @math.exp(w1_gamma_log_pref(x, a))
+    } else {
+      sum * w1_exp(-x + a * w1_ln(x) - w1_lgamma(a))
+    }
   } else {
     let tiny = 1.0E-300
     let mut b = x + 1.0 - a
     let mut c = 1.0 / tiny
     let mut d = 1.0 / b
     let mut h = d
-    for i in 1..<=500 {
+    let limit = if a >= 1.0e4 { 8000 } else { 500 }
+    for i in 1..<=limit {
       let an = -i.to_double() * (i.to_double() - a)
       b += 2.0
       d = an * d + b
@@ -631,7 +680,11 @@ fn w1_gamma_reg(x : Double, a : Double) -> Double {
         break
       }
     }
-    1.0 - w1_exp(-x + a * w1_ln(x) - w1_lgamma(a)) * h
+    if a >= 1.0e4 {
+      1.0 - @math.exp(w1_gamma_log_pref(x, a)) * h
+    } else {
+      1.0 - w1_exp(-x + a * w1_ln(x) - w1_lgamma(a)) * h
+    }
   }
 }
 
@@ -777,7 +830,10 @@ fn w1_gamma_inv(p : Double, a : Double) -> Double {
   if p >= 1.0 {
     return p
   }
-  if p == 0.5 && a > 10000.0 {
+  // `a - 1/3` is exact for `p = 0.5` only up to `O(1/(27*a))`, i.e. for the
+  // extreme `a >= 1e8` regime documented in ADR 0025. Below that the
+  // bisection resolves the median to double precision.
+  if p == 0.5 && a >= 1.0e8 {
     return a - 1.0 / 3.0
   }
   if a >= 1.0e8 {

@@ -216,6 +216,28 @@ test "W1 distribution inverse and tail kernels" {
 }
 
 ///|
+test "W1 gamma inverse mid-shape kernel keeps 20142 precision" {
+  // Real Excel 2611 Build 20625 16.0.20625.20142; see corpus/cases/s5_gamma_midshape.json.
+  let cases : Array[(Double, Double, Double)] = [
+    (0.5, 10000.0, 9999.666668642047),
+    (0.5, 100000.0, 99999.6666668642),
+    (0.5, 1000000.0, 999999.6666666864),
+    (0.001, 10000000.0, 9990230.677189464),
+  ]
+  for entry in cases {
+    let (p, shape, expected) = entry
+    match w1_test_call("fn_gamma_inv", [w1_test_n(p), w1_test_n(shape), w1_test_n(1)]) {
+      Value::Num(actual) =>
+        assert_true(
+          (actual - expected).abs() <= 1.0e-14 * expected,
+          msg="GAMMA.INV(\{p},\{shape},1) drifted: \{actual}",
+        )
+      _ => assert_true(false, msg="expected number for GAMMA.INV")
+    }
+  }
+}
+
+///|
 test "W1 normal and Student distributions" {
   w1_test_close(
     w1_test_call("fn_norm_dist", [

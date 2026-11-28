@@ -20,11 +20,11 @@ _spec.loader.exec_module(_audit_exclusions)
 analyze_exclusions = _audit_exclusions.analyze
 
 ROOT = Path(__file__).resolve().parents[1]
-FROZEN_MANIFEST_SHA256 = "9ea035cd3ab404a462d062d33b0f6b8f780d968987c9660d422987dd6ea7bc87"
+FROZEN_MANIFEST_SHA256 = "ce97f173ddf0aeea0599892e797dc5fa79aa10074820ed99505f8cd12f08c743"
 LOCALE_EVIDENCE_SHA256 = "ebf163e7e31d3d0e2fe4968a7c282a74bbc583b8db067ac6438a29fa9bb6e9dd"
 GENERATOR_SHA256 = "7f88173ef3fd88164ac5fa38cdde613e4fedbb89482b6aadb7230a2c62d797cd"
 ITER_VOLATILE_CLOCK_SHA256 = "3f733c72814eed528c53795634d54f71d269c56a12099276f4689c025f3d1844"
-PROVENANCE_REGISTRY_SHA256 = "b042bec7ad97b201b70620a3e3dac4275ef59fd794a80dc7ab8a4bf242e2dd71"
+PROVENANCE_REGISTRY_SHA256 = "026821d305187e1f822b0607fb3b61061d7a4cb1931af97d531b23c129259c0c"
 PATH_RE = re.compile(
     r"(?<![\w.-])(?:[\w.-]+/)*[\w][\w.-]*\.(?:py|json|jsonl|md|tsv|bas|ps1|xlsm|txt|mbt|csv)"
 )

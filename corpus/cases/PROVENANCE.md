@@ -4,10 +4,10 @@
 
 ## 当前汇总（2026-11-28）
 
-- 诚实分母 **14,800/14,800（100%）**，97 个 JSON 文件；所有历史 cases JSON 字节保持冻结。
+- 诚实分母 **14,872/14,872（100%）**，98 个 JSON 文件；所有历史 cases JSON 字节保持冻结。
 - S5 累计新增 395 条复审补正键：68 条语义/递归/历史重探、2 条排除重裁、135 条第五轮
   精确对账回收、1 条 CSE spill 回收、43 条第二十五轮统计边界键、33 条第二十六轮数值/审计边界键与 33 条第二十七轮边界键；另有 18 条 PivotTable 20142 重探补全原始缓存证据。
-- 当前桶：match 13,824、excel-precision 865、financial-solver-tolerance 65、
+- 当前桶：match 13,846、excel-precision 915、financial-solver-tolerance 65、
   random-property 41、clock-tolerance 3、surrogate-representation 1、complex-precision 1。
 - 目标环境：历史 2610；M10–M34 为 2611 / 16.0.20625.20108；Q1 起为 2611 /
   16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–S5 节。
@@ -1146,4 +1146,11 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
 - COMBINA 在 `n>0,k<0` 时于截断前返回 #NUM!，同时保留 `COMBINA(0,-0.5)=1` 的实机控制语义。
 - ADR 0025 移除“1E8..5E9 全段一致”的错误表述，公开 `A>=1E8` 表征差、`A>=9E9` 非单调核，以及 F 逆 `p<=1E-300`/近一极端域；scope 按 R27 实际失败 ID 固定。
 - IF 非稳态随机例外收紧到既有 `w3-rand-013` 的源/ID/公式；clock 非稳态拒绝控制流。E119 补足 ADR 证据，E122/E123 证明常数 IF-RAND/IF-NOW 均被拒绝。
-- 当前 138 个 meta/results 来源、1,059 个当前 SHA、97/97 冻结文件；精确探针对账零漏收。
+- 当前 138 个 meta/results 来源、1,059 个当前 SHA、97/98 冻结文件；精确探针对账零漏收。
+
+## S5 第二十八轮中形 GAMMA 逆核精度补正（2026-11-28）
+
+- `s5_gamma_midshape.json`：72 条 20142 稳定键（`A∈{1E4,3E4,1E5,3E5,1E6,3E6,1E7,3E7}` × `p∈{0.001…0.999}`，每点三次独立重复取首轮），全部进入精确分母；22 条落 match、50 条落 excel-precision。
+- 探针 `s5_gamma_midshape.tsv`（243 条 = 9 个 A × 9 个 p × 3 次重复）指纹 `16.0.20625.20142` / zh-CN；三次重复逐位一致，`A=1E8` 的 9 点（27 条）按 ADR 0025 留证并在 `POLICY-SCOPES.json` 逐 ID 固定。
+- 60 位十进制裁判核对：Excel 全网格相对误差 ≤1.2E-16（正确舍入）；旧核在 `A=1E4..1E7` 偏差 2E-12…8E-9。修法为稳定对数前因子＋`stirlerr`、放大级数与连分式上限、`p==0.5` 捷径收紧到 `A>=1E8`（ADR 0025 第二十八轮补正）。
+- 精确探针对账零漏收；当前 140 个 meta/results 来源、1,068 个当前 SHA、98/98 冻结文件。
