@@ -1,0 +1,163 @@
+# 赛事验收准备记录（A0–A5，2026-11-28）
+
+本文只记录本次「验收准备」的实测证据：三个验收缺口的关闭过程、命令与结果。
+工具链细节见 [toolchain.md](toolchain.md)，历史执行日志见
+[execution-log-m10-m14.md](execution-log-m10-m14.md)（本文不续写该文件）。
+
+## 0. 三个缺口与关闭位置
+
+| 缺口 | 关闭动作 | 证据 |
+| --- | --- | --- |
+| ① `moonc` 低于 `1.0.0-rc1` | 升级并钉版本（A1、A3） | `moonc -v` = `v1.0.0-rc1+3c0520448`；两个 workflow 均钉该版本 |
+| ② 收口提交未推送 | 经 `scripts/push.sh` 推送（A5） | `1295e6b..85fd459`，GitHub main = 本地 HEAD |
+| ③ mooncakes 发布版本过期（0.4.0） | 发布 0.5.0（A4） | `moon search mooncalc` = `buguoshixc/mooncalc@0.5.0`；全新目录装包可用 |
+
+## 1. 环境与基线（A0）
+
+- 仓库 `/home/buguoshixc/mooncalc`，开工时 `git status --porcelain` 为空；
+  HEAD `b32b2f1`，`origin/main` `1295e6b`（领先 15 个提交）。
+- `/tmp` 为 7.7G tmpfs，实测占用 0%（此前满盘已清理），无需 `TMPDIR` 覆盖。
+- 旧工具链：`moon 0.1.20261104 (940aa18 2026-11-04)`、
+  `moonc v0.10.20+65efd5b93 (2026-11-05)`；整目录备份在 `~/.moon.bak-0.10.20`（421 MB）。
+- 旧工具链基线（作为升级后对照）：`bash scripts/check.sh` = ALL CHECKS PASS，
+  native 与 wasm-gc 均 **378/378**，守卫夹具 126/126；带护栏 bench
+  （`ulimit -v 4000000` + `timeout 900 … --fail-under 1.0`）退出 0、**no diffs**、
+  **14,872/14,872**（桶计数见 §3）。
+
+## 2. 工具链升级（A1）
+
+- 版本来源：`https://cli.moonbitlang.cn/version.json`（国际源 `cli.moonbitlang.com` 同）：
+  `moon 0.1.20261126 (ccd306a 2026-11-26)`、`moonc v1.0.0-rc1+3c0520448 (2026-11-26)`、
+  `moonrun 0.1.20261126`。stable 通道已满足 `>= 1.0.0-rc1`，**不需要 dev/nightly**。
+- 安装（钉版本，非 TTY 可用）：
+
+  ```bash
+  curl -fsSL https://cli.moonbitlang.cn/install/unix.sh | bash -s -- 1.0.0-rc1+3c0520448
+  moon update
+  moon version   # moon 0.1.20261126 (ccd306a 2026-11-26)
+  moonc -v       # v1.0.0-rc1+3c0520448 (2026-11-26)
+  ```
+
+- CDN 目录以 **moonc 版本**命名（不是 moon 版本）：`binaries/<version>/moonbit-<target>.tar.gz`、
+  `cores/core-<version>.tar.gz`；版本串中的 `+` 需 `%2B`（安装脚本内部已转义）。
+  `binaries/0.1.20261126/…` 之类为 404。`moon upgrade` 需要交互终端，本环境无 TTY，
+  故走安装脚本钉版本路径。
+
+## 3. 迁移与全量复验（A2）
+
+moonc 1.0 的破坏性变更只有一处硬错误，其余为要求迁移的弃用项：
+
+- `cmd/main/perf.mbt`：派生 `Show` 的 `to_string` 不再能当方法直调
+  （`impl is no longer invocable as a method unless explicitly promoted via extend`），
+  改为 `Show::to_string(o.value)`。
+- `cmd/main/main.mbt`：`@sys.get_cli_args()` → `@env.args()`（1 处）、
+  `@sys.exit(n)` → `@env.exit(n)`（9 处）。`@env` 是 core 包 `moonbitlang/core/env`；
+  native 下 `@env.args()` **包含 argv[0]**，而 `cmd/main/args.mbt` 的 `parse_args`
+  本就以 `argv[1]` 取子命令，故无需偏移。
+- `cmd/main/moon.pkg`：删除 `"moonbitlang/x/sys" @sys`，新增 `"moonbitlang/core/env" @env`
+  （`moonbitlang/x/fs` 仍只由 IO 壳层使用）。
+- 未变：`web/moon.pkg` 的 `use-js-builtin-string` 链接选项仍被接受，playground 加载契约不变。
+- 编译告警：新工具链 817 条（旧 852 条），全为 deprecated/stdlib 提示，不阻断门禁；
+  未做大范围告警清理以避免无关语义风险。
+
+升级后复验（全部实跑，非引用旧报告）：
+
+| 项 | 命令 | 结果 |
+| --- | --- | --- |
+| 门禁 | `bash scripts/check.sh` | ALL CHECKS PASS；native = wasm-gc = **378/378**（≥350）；清单/矩阵 `--check`/两审计/守卫自测/零 IO grep 全绿 |
+| 答案键语料 | 带护栏 `bench --corpus corpus/cases --report _build/a2-bench-new.json --fail-under 1.0` | 退出 0、**no diffs**、**14,872/14,872** |
+| xlsx-demo | `moon run examples/xlsx-demo --target native -- gen` / `run` | **65/65** |
+| array-demo | `moon run examples/array-demo --target native -- gen` / `run` | **56/56** |
+| headless smoke | `bash scripts/build-playground.sh` + `node scripts/smoke.mjs` | **39 PASS** |
+| release perf | `moon build --target native --release` + `perf --cells 100000` | **8/8 场景 OK** |
+
+桶计数（升级前后逐项一致）：match 13,846 + excel-precision 915 +
+financial-solver-tolerance 65 + random-property 41 + clock-tolerance 3 +
+surrogate-representation 1 + complex-precision 1 = **14,872**。
+
+## 4. CI 钉版本与版本/文档同步（A3）
+
+- `.github/workflows/ci.yml`（core、smoke 两个 job）与 `pages.yml`：
+  `MOONBIT_VERSION: "1.0.0-rc1+3c0520448"`，安装步骤
+  `curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOONBIT_VERSION"`
+  （不再装 `latest`）；缓存 key 仍用该 env。CI 逻辑覆盖 check/build/test/bench/smoke 不变。
+- `ci.yml` 的 Verify 步骤新增断言：`moonc -v` 必须以 `v${MOONBIT_VERSION}` 开头，
+  不一致直接失败（本地正/反向各验证一次）。
+- `moon.mod`：`0.4.0` → **`0.5.0`**；`examples/xlsx-demo/moon.mod`、
+  `examples/array-demo/moon.mod` 依赖改为 `buguoshixc/mooncalc@0.5.0`
+  （`moon.work` 仍解析本地 workspace）。`examples/compare` 不依赖 mooncalc，未动。
+- README 发布节：0.4.0/M8 → **0.5.0 / S5 收口版**（510 个注册函数＝498 已实现＋12 书面降级，
+  真实 Excel 答案键语料 14,872/14,872）；mooncakes 链接改为实际路由
+  `https://mooncakes.io/docs/buguoshixc/mooncalc`（旧的 `/buguoshixc/mooncalc` 命中的是
+  站点 "Page not found" 外壳）。
+- `docs/toolchain.md`：**追加**「2026-11-28 工具链复核」节（版本、CDN 命名规则、迁移点、
+  复验结果）；M0 历史记录原样保留。
+- `python3 scripts/generate_support_matrix.py --check` 无 diff（check.sh 内包含）。
+
+## 5. mooncakes 发布（A4）
+
+- `moon publish --dry-run`：`Check passed`，服务端 `202 Accepted`。
+- `moon publish`：退出 0，打包 `_build/publish/buguoshixc-mooncalc-0.5.0.zip`，
+  解包后再 `moon check` 通过，服务端 **`200 OK`**。
+- `moon update && moon search mooncalc`：显示 `buguoshixc/mooncalc@0.5.0`，摘要随 0.5.0 刷新
+  （更新注册表索引前会短暂看到 `summary from v0.4.0` 的缓存文本）。
+- 全新目录装包验证：
+
+  ```bash
+  moon new tmp-verify && cd tmp-verify
+  moon add buguoshixc/mooncalc     # 解析到 0.5.0
+  # moon.pkg: import { "buguoshixc/mooncalc" @mooncalc },  pkgtype(kind: "executable")
+  # main: new_grid + Cell::Literal/Formula + recalc + eval_formula
+  # 输出：B1 = Num(42) / SUM(1,2,3)*2 = {value: Num(12), circular: false}
+  ```
+
+  验证后临时目录已删除。
+
+## 6. 推送与线上确认（A5）
+
+- `bash scripts/push.sh` → `1295e6b..85fd459  main -> main`（共 **17** 个提交：
+  另一 agent 的 15 个收口提交 + 本次 2 个）。
+- GitHub main HEAD = 本地 HEAD = `85fd45978f656c0e54f349d8416e05137cd805fd`；
+  `pushedAt` = `2026-11-28T08:49:01Z`。
+- Actions：**CI run `46127564149` success（5m11s）**、
+  **Pages run `46127564174` success（36s）**。
+- 在线 playground：`https://buguoshixc.github.io/mooncalc/` 返回 200，
+  `/web.wasm` 返回 200 且大小 1,613,002 字节，与本地 `playground/web.wasm` 一致。
+- mooncakes：`https://mooncakes.io/docs/buguoshixc/mooncalc` 展示 0.5.0（README 内容为本次发布版本）。
+
+## 7. 本次提交范围
+
+本 agent 的两个提交只改以下 10 个文件（`git diff --name-only b32b2f1..HEAD`）：
+
+```
+.github/workflows/ci.yml          cmd/main/main.mbt
+.github/workflows/pages.yml       cmd/main/moon.pkg
+README.md                         cmd/main/perf.mbt
+docs/toolchain.md                 examples/array-demo/moon.mod
+examples/xlsx-demo/moon.mod       moon.mod
+```
+
+范围红线文件（`项目申报书.md`、`docs/adr/0009-*`、`docs/semantics.md`、`corpus/**`、
+`src/engine/fn_w1.mbt`、`docs/execution-log-m10-m14.md`、`docs/review-s5-independent.md`）
+**未由本 agent 修改**；`corpus/cases/*.json` 字节未动，单测数量保持 378/378（只增不减），
+零 IO 守卫仍绿。
+
+## 8. 复现清单（判分侧可逐条重跑）
+
+```bash
+export PATH="$HOME/.moon/bin:$PATH"
+bash scripts/check.sh                       # 期望 ALL CHECKS PASS，378/378
+bash scripts/run-bench.sh corpus/cases --report _build/rerun.json --fail-under 1.0
+moon run examples/xlsx-demo --target native -- gen && moon run examples/xlsx-demo --target native -- run
+moon run examples/array-demo --target native -- gen && moon run examples/array-demo --target native -- run
+bash scripts/build-playground.sh && node scripts/smoke.mjs
+moon build --target native --release
+_build/native/release/build/buguoshixc/mooncalc/cmd/main/main.exe perf --cells 100000
+```
+
+## 9. 说明与残余风险
+
+- 工具链锁在 `1.0.0-rc1+3c0520448`（release candidate）：CI 用同一钉版本安装，
+  因此结果可复现；rc 后续若有新构建，需要同步改 `MOONBIT_VERSION` 与 `docs/toolchain.md`。
+- `moon search` 的包摘要在注册表索引更新后才刷新，属平台缓存行为，不影响装包与页面。
+- 817 条 deprecated 告警为既有（旧工具链 852 条）的提示级信息，未纳入本次范围。
