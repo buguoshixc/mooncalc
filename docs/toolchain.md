@@ -49,3 +49,25 @@
 - 可达路由：`api.github.com`（HTTPS 200，~0.3s）、`ssh.github.com:443` 与 `github.com:22`（TCP 通）。
 - 解法：经 gh API 注册**仓库级 write deploy key**（`~/.ssh/mooncalc_deploy`，key id 169865712），用 `scripts/push.sh` 走 `ssh://git@ssh.github.com:443` 推送，commit SHA 完整保真；fetch 同样被阻断，脚本推送后手动同步 `refs/remotes/origin/main`。
 - gh CLI 已认证（buguoshixc，repo scope），API 调用不受影响。
+
+## 2026-11-28 工具链复核：moonc 1.0.0-rc1（赛事验收补齐，A1–A2）
+
+- 升级命令（钉版本，无需 TTY）：`curl -fsSL https://cli.moonbitlang.cn/install/unix.sh | bash -s -- 1.0.0-rc1+3c0520448`；国际源 `cli.moonbitlang.com` 同版本同路径实测 200。`moon upgrade` 需要交互终端，本会话无 TTY，故走安装脚本钉版本路径。
+- 版本核实（`https://cli.moonbitlang.cn/version.json`）：**moon 0.1.20261126 (ccd306a 2026-11-26)**、**moonc v1.0.0-rc1+3c0520448 (2026-11-26)**、moonrun 0.1.20261126；升级后 `moon update` 成功（registry index + symbols）。
+- 发布目录以 **moonc 版本**命名而非 moon 版本：`binaries/<version>/moonbit-<target>.tar.gz` 与 `cores/core-<version>.tar.gz`；版本串里的 `+` 需转义为 `%2B`（安装脚本内部已做 `version=${version//+/%2B}`）。`0.1.20261126` 这类 moon 日期串在 CDN 上为 404。
+- 旧工具链整目录备份 `~/.moon.bak-0.10.20`（421 MB），便于回退对照。
+- CI：`ci.yml` 与 `pages.yml` 的 `MOONBIT_VERSION` 均钉为 `1.0.0-rc1+3c0520448`，安装步骤改为 `bash -s -- "$MOONBIT_VERSION"`；`ci.yml` 的 Verify 步骤断言 `moonc -v` 与 `MOONBIT_VERSION` 一致，不一致直接失败。
+
+### 迁移点（moonc 1.0 的破坏性变更）
+
+- `cmd/main/main.mbt`：`@sys.get_cli_args()` → `@env.args()`、`@sys.exit(n)` → `@env.exit(n)`（9 处）。`@env` 来自 core 包 `moonbitlang/core/env`，**native 下保留 argv[0]**，因此 `cmd/main/args.mbt` 用 `argv[1]` 取子命令的既有逻辑不变。
+- `cmd/main/moon.pkg`：删除 `"moonbitlang/x/sys" @sys`，新增 `"moonbitlang/core/env" @env`（`moonbitlang/x/fs` 仍只由 IO 壳层使用）。
+- `cmd/main/perf.mbt`：派生 `Show` 的 `to_string` 不再可当方法直接调用（`impl is no longer invocable as a method unless explicitly promoted via extend`），改为 `Show::to_string(o.value)`。
+- 未变：`web/moon.pkg` 的 `use-js-builtin-string` 链接选项仍被接受；playground 的加载契约与 smoke 流程无需改动。
+
+### 升级后复验（全部实跑，2026-11-28）
+
+- `bash scripts/check.sh` → **ALL CHECKS PASS**：native 与 wasm-gc 均 **378/378**（冻结下限 350），测试清单、矩阵 `--check`、两项审计、守卫自测、零 IO grep 全绿。
+- 带护栏 bench（`ulimit -v 4000000` + `timeout 900`）→ 退出 0、**no diffs**、14,872/14,872：match 13,846 + excel-precision 915 + financial-solver-tolerance 65 + random-property 41 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1；与旧工具链 0.10.20 的桶计数逐项一致。
+- xlsx-demo **65/65**、array-demo **56/56**、headless smoke **39 PASS**、release perf **8 场景 OK**（`perf --cells 100000`）。
+- 编译告警：新工具链 817 条（旧 852 条），全为 deprecated/stdlib 提示，不阻断门禁；未做大范围告警清理，以免引入与本迁移无关的语义风险。

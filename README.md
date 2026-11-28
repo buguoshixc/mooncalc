@@ -74,7 +74,7 @@ moon run examples/array-demo --target native -- run
 
 ## 作为 mooncakes 库使用
 
-已发布：[mooncakes.io/buguoshixc/mooncalc](https://mooncakes.io/buguoshixc/mooncalc)（**0.4.0**，M8 版；API 文档由平台依据 `///` 注释自动生成）。
+已发布：[mooncakes.io/docs/buguoshixc/mooncalc](https://mooncakes.io/docs/buguoshixc/mooncalc)（**0.5.0**，S5 收口版：510 个注册函数＝498 已实现＋12 书面降级，真实 Excel 答案键语料 14,872/14,872；API 文档由平台依据 `///` 注释自动生成）。
 
 ```bash
 moon add buguoshixc/mooncalc

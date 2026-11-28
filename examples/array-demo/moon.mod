@@ -11,5 +11,5 @@ description = "MoonCalc xlsx array-formula read-calc-write demo (intersection/CS
 import {
   "moonbitlang/x@0.5.7",
   "moonbitlang/mbtexcel@0.3.2",
-  "buguoshixc/mooncalc@0.4.0",
+  "buguoshixc/mooncalc@0.5.0",
 }
