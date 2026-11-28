@@ -399,7 +399,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
   超组合步上限及 `T.INV(df>=1E15)` 按 [ADR 0023](adr/0023-distribution-operation-bounds.md) 返回 `#NUM!`。
   DB 使用闭式累积；DOLLARDE/DOLLARFR 使用 overflow-safe 十进制缩放。极端半阶 beta 尾部
   `A*(1-x)≈10` 的窄数值差异按 [ADR 0024](adr/0024-half-order-beta-tail-divergence.md) 公开；
-  极端 Gamma/F 逆函数核差异按 [ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md) 公开。
+  极端 Gamma/F 逆函数核差异按 [ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md) 公开；中形 Gamma 逆（`A∈[1E4,3E7]`）已在第二十八轮补齐到精确桶，披露域收窄为 `A>=1E8`。
 
 ## 数值对照策略（bench）
 
