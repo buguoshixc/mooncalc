@@ -176,15 +176,17 @@ Excel 优先级（高→低）：
   其末值；有效区域外直接为 `#N/A`，不调用回调。首实参可为标量（按 1×1），后续实参须为
   数组或引用，后续标量返回 `#VALUE!`；字面量数组与引用适用同一规则。
 - `REDUCE`/`SCAN` 的回调结果按标量归一；省略累加器仍校验 callable，但不调用回调。
-- `MAKEARRAY` 维度须为正整数，文本数字与布尔按数值转换，小数返回 `#VALUE!`。
+- `MAKEARRAY` 维度须为正整数，文本数字与布尔按数值转换，小数返回 `#VALUE!`；与 MAP 共用
+  16,777,216 格资源护栏，超限返回 `#VALUE!`，这是引擎限制而非 Excel 行为（ADR 0017）。
 - `MAP` 复用 `sequence_max_cells=16,777,216` 结果单元资源护栏；超过时返回 `#VALUE!`。
-  这是引擎为避免失控分配的限制，不是 Excel 行为；差异窗口为结果超过 16,777,216 格。
+  这是引擎为避免失控分配的限制，不是 Excel 行为；差异窗口为结果超过 16,777,216 格
+  （ADR 0017）。
 - LAMBDA 递归使用显式续体栈，不消耗原生调用栈。实机护栏按 `units=参数个数+体内结构化
-  LET 最大深度` 标定：`units≤1` 最多 8,190 层，否则 `floor(16380/(units+1))-1` 层；
-  外层 LET 再从限值减 1。已测 1/2/3/4 参上限为 8,190/5,459/4,094/3,275，体内一层 LET
-  为 5,459，重体/字符串/数组/互递归不改变已测单参上限；超限与无基例环返回 `#NUM!`。
-  这是引擎资源护栏，不是 Excel 内部实现（ADR 0016 S2 修订）。5 参以上、多层 LET 与
-  未测分支结构只按代理量外推，属于公开差异窗口；LET 自引用递归按实机返回 `#NAME?`。
+  LET 最大深度` 标定：1–6 参上限为 8,190/5,459/4,094/3,275/2,728/2,338；体内一层 LET
+  为 5,459，重体/字符串/数组/互递归不改变已测单参上限；外层 LET 再从限值减 1。
+  超限与无基例环返回 `#NUM!`。这是引擎资源护栏，不是 Excel 内部实现（ADR 0016 S2/S5
+  修订）。6 参以上、体内多层 LET 与未测分支结构只按资源模型外推，属于公开差异窗口；
+  LET 自引用递归按实机返回 `#NAME?`。
 
 ### 逻辑（7）
 IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（数字/布尔参与、文本空白忽略，无逻辑值 → `#VALUE!`）；NOT 走 to_bool。
@@ -216,7 +218,8 @@ IF / IFERROR / IFS / SWITCH 惰性；AND/OR 急切、引用参数见双通道（
   空白/错误保持类型区别（空白与 0、空文本均不同），保留首次出现顺序。`exactly_once=TRUE`
   只保留恰好出现一次的行/列；无结果→`#CALC!`。
 - **RANDARRAY**：维度截断，0→`#CALC!`、负值→`#VALUE!`；默认 `[0,1)` 连续值，
-  `whole=TRUE` 时在截断后的整数端点间均匀取值（含两端）；`min>max`→`#VALUE!`。
+  无实参返回 1×1（普通公式取该标量）；`whole=TRUE` 时在截断后的整数端点间均匀取值
+  （含两端）；`min>max`→`#VALUE!`。
   精确随机值不作答案键，改用 `random-property` 桶检查形状、区间、整数性、均值与
   最少不同值数量（ADR 0011）。spill 阻塞仍为 `#SPILL!`。
 - **ROWS/COLUMNS**：标量/错误外均返回 1；区域返回行/列数，整列/整行保留 Excel 完整
@@ -376,12 +379,27 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 - 锚点没有 spill 区域时：锚点值为错误则传播该错误（`#SPILL!` s09、`#DIV/0!` s13），否则 `#REF!`（s08）。
 - CSE 锚点的选区、1×1 动态锚点的单格 spill 都构成可被 `#` 引用的区域（s10/s11/s20/s21/s22）。
 - CSE 与动态锚点共用依赖图并按拓扑顺序求值（M16）：直接锚点、CSE 选区 follower、普通公式前驱、spill follower 与嵌套 `INDIRECT` 均纳入；软依赖只在不会闭合硬依赖环时加入。布局录入顺序决定无依赖溢出冲突的胜者。硬锚点环与 CSE follower 自环按 Excel 默认返回 0 并标 `circular:true`；`ROWS/COLUMNS/AREAS/ISREF/CELL("address")` 等元数据引用不制造值依赖。
+- **动态引用深度护栏**：同一求值上下文内嵌套 `INDIRECT` 超过 256 层返回 `#NUM!`；静态 Ref/名称依赖使用显式栈，不受此限。该引擎资源限制与 Excel 内部实现不同，差异窗口与理由见 [ADR 0021](adr/0021-dynamic-reference-depth-guard.md)。
 
 ### 有意分歧
 
-- `=SUM (A1:A2)` / `=SUM  (A1:A2)`：真实 Excel 判 `#NAME?`；本引擎按用户明确要求把 `Ident + 空白 + (` 识别为函数调用（`SUM (A1)` 合法）。该条不进入权威答案键分母，探针与 PROVENANCE 书面记录。
+- `=SUM (A1:A2)` / `=SUM  (A1:A2)`：真实 Excel 判 `#NAME?`；本引擎按用户明确要求把 `Ident + 空白 + (` 识别为函数调用（`SUM (A1)` 合法）。该条不进入权威答案键分母，探针、PROVENANCE 与 [ADR 0018](adr/0018-whitespace-before-call-divergence.md) 书面记录。
 
 默认重算（迭代关闭，Excel 默认）下环上单元格 = 0 并标 `circular:true`；启用迭代计算走 opt-in API（见「迭代计算」一节）。跨表/名称/整列整行的增量与解释为“不可枚举即回退全量/降级披露”，不改变结果语义。
+
+### 财务求解与券期（S5）
+
+- `RATE` 使用割线法并以残差绝对值 `<1e-7` 收敛；近零根按 ADR 0014 的绝对 `1e-8`
+  桶披露。guess=.05/.2 的实机不收敛案例返回 `#NUM!`，不放宽错误类型。
+- `COUPDAYS` 按 maturity 日直接平移并自然截断短月；`COUPNCD`/`DURATION` 等保留既有
+  月末锚点规则。两者差异由 20142 实机探针裁定，不互相外推。
+- `VDB` 的 `start==end` 返回 0；大期间 DDB 使用闭式快进，无法快进的长循环受 100,000 期
+  与有限进展护栏约束返回 `#NUM!`。该资源差异窗口见 [ADR 0022](adr/0022-vdb-large-period-termination.md)。
+- 累积二项/负二项/Poisson 使用有界 CDF 与尾饱和；Hypergeometric 大参数、COMBINA/MULTINOMIAL
+  超组合步上限及 `T.INV(df>=1E15)` 按 [ADR 0023](adr/0023-distribution-operation-bounds.md) 返回 `#NUM!`。
+  DB 使用闭式累积；DOLLARDE/DOLLARFR 使用 overflow-safe 十进制缩放。极端半阶 beta 尾部
+  `A*(1-x)≈10` 的窄数值差异按 [ADR 0024](adr/0024-half-order-beta-tail-divergence.md) 公开；
+  极端 Gamma/F 逆函数核差异按 [ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md) 公开。
 
 ## 数值对照策略（bench）
 

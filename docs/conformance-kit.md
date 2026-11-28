@@ -1,7 +1,8 @@
 # 一致性验收套件（Conformance Kit）
 
-> 版本：2026-11-27　语料：`mooncalc-corpus/1`，**14,405 条答案键**（桌面 Excel 生成，81 个 JSON 文件；历史批 2610，M10–M34 与 Q1–Q3 新批 2611）
+> 版本：2026-11-28　语料：`mooncalc-corpus/1`，**14,800 条答案键**（桌面 Excel 生成，97 个 JSON 文件；历史批 2610，M10–M34 与 Q1–S5 新批 2611）
 > 角色：把“以真实 Excel 为唯一裁判”的验收方法做成可复用基础设施。MoonCalc 是第一个接入者，不是套件的所有者；任何引擎（包括 `mbtexcel`）都可以接入，且不需要引用 MoonCalc 的代码或数字。
+> 披露：另有 **109 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](../docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](../docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](../docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围由 [POLICY-SCOPES.json](../docs/adr/POLICY-SCOPES.json) 固定）。
 
 ## 1. 为什么需要一把公开的尺子
 
@@ -20,7 +21,7 @@ MoonBit 生态里“有没有公式引擎”已经有答案：`moonbitlang/mbtex
 | 部件 | 位置 | 说明 |
 | --- | --- | --- |
 | 语料 schema | [`corpus/schema.md`](../corpus/schema.md) | `mooncalc-corpus/1`；多工作表 / 定义名称 / 整列整行 / 数组布局 / 随机性质为向后兼容扩展 |
-| 答案键 | [`corpus/cases/`](../corpus/cases/) | 14,405 条，81 个 JSON 文件；来源、生成器与 SHA-256 见 [PROVENANCE.md](../corpus/cases/PROVENANCE.md) |
+| 答案键 | [`corpus/cases/`](../corpus/cases/) | 14,800 条，97 个 JSON 文件；来源、生成器与 SHA-256 见 [PROVENANCE.md](../corpus/cases/PROVENANCE.md) |
 | 生成器（旧批） | [`corpus/excel/generate_corpus.bas`](../corpus/excel/generate_corpus.bas) + [`run_batch.ps1`](../corpus/excel/run_batch.ps1) | 桌面 Excel VBA：保留旧入口，新增 `GenerateCorpusBatch` 参数化批入口；驱动负责 COM 卫生与版本指纹 |
 | 生成器（M9/M12 探针批） | [`corpus/probes/run_probes.ps1`](../corpus/probes/run_probes.ps1) / [`run_probes2.ps1`](../corpus/probes/run_probes2.ps1) + 对应 `*_to_corpus.py` | COM 逐例探针；v4 每例新建工作簿并记录完整文件版本；转换器只复制 Excel 结果，随函数性质记录不计算精确随机期望 |
 | 桶与归因规则 | [`corpus/schema.md`](../corpus/schema.md) §比较策略 + 本文件 §2.2 | 精确/容差/性质/类型/解析/崩溃/不可比，全部单列 |
@@ -39,13 +40,15 @@ MoonBit 生态里“有没有公式引擎”已经有答案：`moonbitlang/mbtex
   - M12 动态数组批 140 条（`dynamic.tsv`）→ Excel 2611 导出 135 条有效公式结果，5 条录入非法；128 条转主分母（14 条随机性质），5 条 Formula2 内联数组常量非稳态探针与 2 条 TRANSPOSE 交互另记 `dynamic.skipped.txt`。
   - M11 引用批 82 条（`m11.tsv`）→ Excel 2611 导出 81 条有效公式结果，1 条越界 R1C1 拒录；81 条全部转主分母。
   - S2 递归护栏批 72 条（8 形态×3 边界点×3 次独立工作簿运行）全部转主分母；3/4 参与体内 LET 边界按实机再标定。
-  - 验收分母 = `corpus/cases/` 全部 81 个 JSON 文件的 14,405 条记录；拒录/排除不进入分母但逐条留证。
-- 当前逐文件指纹（2026-11-24 由仓库字节重算；`sha256sum corpus/cases/*.json` 可复核）：
+  - S3 从全部 Q2 批次收回 66 条尚未入键的唯一 id；stable2/3 只作稳定性复跑，不重复计数。
+  - S5 新增 286 条复审补正键：24 条语义重探、18 条 5/6 参递归、26 条历史重探、2 条排除重裁、135 条第五轮精确对账回收、1 条 CSE spill 回收、6 条空 TEXTSPLIT、3 条元数据 Range、16 条数值护栏、2 条 VDB 大期间、3 条分布护栏、11 条分布终止与 39 条端点/循环实机键。
+  - 验收分母 = `corpus/cases/` 全部 97 个 JSON 文件的 14,800 条记录；拒录/排除不进入分母但逐条留证。
+- 代表性当前文件指纹（2026-11-28 由仓库字节重算；完整清单见 PROVENANCE 与机器可读注册表）：
 
 | 文件 | 条数 | SHA-256 |
 | --- | --- | --- |
 | `date.json` | 113 | `f408050cc8dd02a2a4adf50e2375d743f935825e48e8aa6331d823816820b9b4` |
-| `dynamic.json` | 128 | `12f507308cbbcf6542892c0e23d9f45f40724ac772ea4277d30aaab8b8e31a54` |
+| `dynamic.json` | 135 | `274dde4e04d43249bf1ee4819c772376af3d5509c54af81ea40cd41e4291af18` |
 | `m11.json` | 81 | `589c85833350248dd7b3627d0957e1b836fdca4120d16aed8267b1bd4c454f99` |
 | `arrays.json` | 261 | `6119c6fca8c17b7693c6d54580b07e8d120e39c1c5c673e024714f3553fb9471` |
 | `generic.json` | 237 | `e7ee6fb5244a6d85f0eb4a8eba43698b5bede45d46e18a1d4e105badd04df88b` |
@@ -55,12 +58,27 @@ MoonBit 生态里“有没有公式引擎”已经有答案：`moonbitlang/mbtex
 | `math.json` | 168 | `0418ab5950e31d63f96760c7e0601a7bac0c96768c01de48b947ce1f66813196` |
 | `refs.json` | 98 | `1415b4da47ba0e7f197717f9636b2760ef85b6f92a437f6678e6467d82903eb7` |
 | `sequence.json` | 75 | `e490fe012068be584cab61a57a747c9e4320010369b86cfc12db8bdfe8aa2abf` |
+| `s2_recursion_guard.json` | 72 | `4ee55c8113c93c4148b832e34c4ef0abe57915db9b205dc262ba13fe1d4bfdae` |
+| `s3_q2_reclaimed.json` | 66 | `410798d39414023116b3b792ef93a5f19c2b1d2a42acda84681caaa1491f9c5c` |
+| `s5_review_reclaimed.json` | 24 | `3fc1e82567c3d1bba87aed140d173cc53395541d3e074d0deca58e0537911932` |
+| `s5_recursion_extra.json` | 18 | `af0cbd1a85c8092a57f623d5e4f59f479ce649cb5a189a5e9592eacd5be7d587` |
+| `s5_historical_reclaimed.json` | 26 | `c4f6f79759ea1fc62dc86d0da005badb3090e7923560acc47a923469c36c7bed` |
+| `s5_exclusion_reclaimed.json` | 2 | `e3b9fa05877c0542e77bbe9ed126da65dc4cd724ccb2274c0f415dcfb961a360` |
+| `s5_r5_reclaimed.json` | 135 | `87e7ffa1d9058b6e1e9b4be3a62ab2c42fa2884fd7435f76b7bd402849089e89` |
+| `s5_r5_spill_reclaimed.json` | 1 | `a6f80f2d1ed6cc8381d869e06b7d4c47305e7bdee6547145773983d691ae7d4d` |
+| `s5_textsplit_empty.json` | 6 | `419e4ed10b90e2b0ab5298392e91086e6ef77917ecc1c9c738b7d49ca02be065` |
+| `s5_metadata_empty.json` | 3 | `c80d73de990acd8fbdfc443095f2322592c0ea42831828a3c2fed54527321935` |
+| `s5_numeric_guards.json` | 16 | `4b5342efdd9328cb02e20dce9c9513643db90f148f108d069a1707e379f2c9ba` |
+| `s5_vdb_large.json` | 2 | `15e6628ef66a6fb95a45f9d1087728a61b44d3c37f54d9e20f761016294d466f` |
+| `s5_distribution_guards.json` | 3 | `e5e55d0d0dc5cfce659c968e32cc2923f2c07721300c06207364713ec52d7367` |
+| `s5_distribution_termination.json` | 11 | `f3a62d82a6e089d43d5be53ebe8dde34be004fcde755a4d28c0392261d2d11ce` |
+| `s5_endpoint_loops.json` | 39 | `9588a2a73179d0256cab8c22640183d9cd874e3d4b25993b006c8de8135c8617` |
 | `stat.json` | 131 | `33b268f6924a43ffc9de3656c8c2150e57fe1f595b6165a6219363b0e7ad5465` |
 | `text.json` | 266 | `53cb234ed7670ccf57de134517e91cf7e7f6aea6083abc0d04fab1d0797532ce` |
 
-> 探针侧指纹（同一时点重算）：`corpus/probes/spill_ref.tsv` `7aa2e6c7ebd1337e68f708fd5a925ee0ec07d29dfd7bbdf382729bc1587be69c`、`spill_ref.results.json` `f1a64bf01a27a6299f314ebf5bfd87828926e96f28d2946d722104efc445ca6d`、`arrays_to_corpus.py` `67f6ebe437a32238324ca2b8c6e31986c7284aa6d166da8fe2f74269011b00ba`、`sequence.tsv` `a17a127634b5ddeba676c435584e9911d1cd8aba8cfde45b20f222a0966ddcd7`、`sequence.results.json` `7bda9408a906616b96e65a837e5ad4e85391ba551c1b2fc1af9a49fdf70b1638`、`sequence.results.json.meta.json` `a306589b6804161cfbe77caac7ea8884e40aed34637efc4235cbacc1ddc81f94`、`sequence_to_corpus.py` `c53d307971c410bf39bce873b3ba54e46479657ef030638788089a14d4442dea`、`run_probes.ps1`（v3）`6c0f849de7f0e8d7925dec5f088b723b3f61977e0601498deb393aac8f09de44`；`arrays.tsv`/`arrays.results.json` 仍为 `09831d1b…`/`5fde606a…`。M9/M9.1 历史批由 v1/v2 生成，v3 的独立指纹见 PROVENANCE。
+> 探针侧指纹（同一时点重算）：`corpus/probes/spill_ref.tsv` `7aa2e6c7ebd1337e68f708fd5a925ee0ec07d29dfd7bbdf382729bc1587be69c`、`spill_ref.results.json` `f1a64bf01a27a6299f314ebf5bfd87828926e96f28d2946d722104efc445ca6d`、`arrays_to_corpus.py` `a417664757f5c6f997d7053bd3d26a041dd11d5420f9ea3f91ff1dffcc6146d5`、`sequence.tsv` `a17a127634b5ddeba676c435584e9911d1cd8aba8cfde45b20f222a0966ddcd7`、`sequence.results.json` `7bda9408a906616b96e65a837e5ad4e85391ba551c1b2fc1af9a49fdf70b1638`、`sequence.results.json.meta.json` `a306589b6804161cfbe77caac7ea8884e40aed34637efc4235cbacc1ddc81f94`、`sequence_to_corpus.py` `c7596799717a8c7c383a944c81ed185fc05f4128d60d0f42d9cb4ed3b9dbe868`、`run_probes.ps1`（v3）`6c0f849de7f0e8d7925dec5f088b723b3f61977e0601498deb393aac8f09de44`；`arrays.tsv` `09831d1b802dd8aa83a5559c4f0638a35f36e040f145651380c2b74f2567052c`、`arrays.results.json` `5fde606afa4ea9375bc51e83664bb8db4decc38c40d940689c665e5613b6a078`。M9/M9.1 历史批由 v1/v2 生成，v3 的独立指纹见 PROVENANCE。
 
-> 注：[PROVENANCE.md](../corpus/cases/PROVENANCE.md) 的逐文件表记录首次导出批次；其中 `iter.json` 一行写的是 17:09 的旧哈希 `49c146b3…`，该文件在 17:33 因控制组用例重生成（见该文件「M7 裁定记录」），以上表为重算后的仓库字节。其余 cases 文件（含 M8/M9/M9.1/SEQUENCE 新增批）与各自 PROVENANCE 节一致。该旧哈希行属于源文档的已知滞后，本套件不改动已冻结的语料与溯源文件。
+> 注：[PROVENANCE.md](../corpus/cases/PROVENANCE.md) 的逐文件表记录首次导出批次；其中 `iter.json` 一行写的是 17:09 的旧哈希 `49c146b3…`，该文件在 17:33 因控制组用例重生成（见该文件「M7 裁定记录」），以上表为重算后的仓库字节。其余 cases 文件（含 M8/M9/M9.1/SEQUENCE 新增批）与各自 PROVENANCE 节一致。该旧哈希行属于源文档的已知滞后；本套件不改动已冻结的答案键，当前重算值以本节及末尾 S5 补充为准。
 
 ### 2.2 桶规则（分类顺序即优先级）
 
@@ -68,10 +86,10 @@ MoonBit 生态里“有没有公式引擎”已经有答案：`moonbitlang/mbtex
 | --- | --- | --- | --- |
 | `match` | 值与类型精确相等（数值按 Double） | ✅ | 默认要求 |
 | `excel-precision` | 数值相对差 ≤ `1e-14` | ✅ | Excel/VBA 只能以 15 位有效数字序列化答案，此量级是表征差 |
-| `clock-tolerance` | 带 `clock` 标签且数值绝对差 ≤ `clock-tol`（默认 `1e-6` 天） | ✅ | `now` 由生成器在同一次重算中捕获 |
+| `clock-tolerance` | 带 `clock` 标签且同记录注入 `now`，数值绝对差 ≤ `clock-tol`（默认 `1e-6` 天） | ✅ | `now` 由生成器在同一次重算中捕获 |
 | `surrogate-representation` | 文本按孤代理对归一后相等 | ✅ | VBA 把半代理对序列化为 U+FFFD |
 | `complex-precision` | `IM*` 复数文本实部/虚部绝对差均 ≤1e-12 | ✅ | 近零分量跨库尾差（ADR 0013） |
-| `financial-solver-tolerance` | 7 个白名单财务标签且数值绝对差 ≤1e-8 | ✅ | Excel 迭代求根/余额差分精度（ADR 0014） |
+| `financial-solver-tolerance` | 7 个白名单财务标签存在对应真实函数调用且数值绝对差 ≤1e-8 | ✅ | Excel 迭代求根/余额差分精度（ADR 0014） |
 | `random-property` | 随机结果的形状/范围/整数性/分布性质满足 `property` | ✅ | ADR 0011；不混入 match |
 | `random-property-mismatch` | 随机性质不满足 | ❌ | 单列失败并保留实际值 |
 | `numeric-tolerance` | 相对差介于 `1e-14` 与 `tol`（默认 `1e-9`）之间 | ❌ | 单列计失败，避免把“差不多”混进通过 |
@@ -113,7 +131,7 @@ MoonBit 生态里“有没有公式引擎”已经有答案：`moonbitlang/mbtex
 1. 复制 `examples/compare/` 或自写适配器（只需要被测引擎的“建工作簿 + 写格 + 单格求值”三件事）。
 2. 把 `--corpus` 指向本仓库的 `corpus/cases`（只读）。
 3. 输出报告 JSON，字段至少包含：`engine`（名称/版本/工具链）、`total`、`passed`、`failed`、`rate`、`tolerances`、`buckets`、`by_source`、`by_tag`、`failures`、`attribution`、`rerun`（确切命令）。
-4. 用同一桶规则与 [`corpus/reports/real.json`](../corpus/reports/real.json)（MoonCalc 的 14,405/14,405）对照；差异逐条归因。
+4. 用同一桶规则与 [`corpus/reports/real.json`](../corpus/reports/real.json)（MoonCalc 的 14,800/14,800）对照；差异逐条归因。
 5. 报告放在你自己的仓库/发布页即可；套件不要求注册、授权或联系维护者。
 
 ### 3.3 复跑命令（2026-11-18 已实跑验证）
@@ -121,7 +139,7 @@ MoonBit 生态里“有没有公式引擎”已经有答案：`moonbitlang/mbtex
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
 
-# 1) 被测引擎（示例：MoonCalc 自身，14,405/14,405）
+# 1) 被测引擎（示例：MoonCalc 自身，14,800/14,800）
 bash scripts/run-bench.sh
 
 # 2) 第三方引擎（示例：mbtexcel 0.3.2，独立适配器；写 _build，不覆盖权威报告）
@@ -139,11 +157,11 @@ mkdir -p _build/conformance
 
 | 引擎 | 通过 | 失败 | 通过率 | 覆盖 |
 | --- | --- | --- | --- | --- |
-| 桌面 Excel（判官/答案键生成者） | 14,405 | 0 | 100% | 全部答案键 |
-| MoonCalc（本仓库） | **14,405** | 0 | **100%** | 桶：13,465 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate + 1 complex-precision |
+| 桌面 Excel（判官/答案键生成者） | 14,800 | 0 | 100% | 全部答案键 |
+| MoonCalc（本仓库） | **14,800** | 0 | **100%** | 桶：13,824 match + 865 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate + 1 complex-precision |
 | mbtexcel 0.3.2（参考适配器） | 1,023 | 244 | 80.74% | **旧 1,267 条**；桶分解见 §3.3；33 条时钟不可比；数组批未纳入（适配器待扩展） |
 
-语义探针另计：M9 时点 239 条有效探针中 MoonCalc 236 通过（2 条 `SUM (` 有意分歧 + 1 条不稳定覆盖探针，历史记录）；M9.1 的 25 条 spill 引用探针中 23 条当时转主分母，s12/s21 已在 M12 收回；SEQUENCE 75 条、M12 128 条、M11 81 条、M10–M34、Q1–Q3、S2 与 S3 收回键已进入主分母。历史澄清/研究探针不重复计入主分母，216 条在 `corpus/dispositions/probe-dispositions.json` 逐条处置；当前 14,405 条包含全部已收录答案键。
+语义探针另计：M9 时点 239 条有效探针中 MoonCalc 236 通过（2 条 `SUM (` 有意分歧 + 1 条不稳定覆盖探针，历史记录）；M9.1 的 25 条 spill 引用探针中 23 条当时转主分母，s12 已在 M12 收回，s21 在第五轮用 20142 CSE 重探收回；SEQUENCE 75 条、M12 128 条、M11 81 条、M10–M34、Q1–Q3、S2/S3/S5 收回键已进入主分母。历史澄清/研究/复跑探针不重复计入主分母；处置账合计 4,662 条，其中 `probe-dispositions.json` 承载 216 条历史澄清记录；当前 14,800 条包含全部已收录答案键。
 
 **复跑核验（2026-11-18）**：用上述命令重跑 mbtexcel 适配器，`total`/`passed`/`failed`/`buckets`/`by_source` 与权威报告逐项一致，失败 id 集合与按 id 的桶完全一致；唯一变化是 33 条 `clock` 记录的 `actual` 值（宿主时钟，报告已在 `attribution.clock` 声明）。这条“除时钟外可复现”的性质由适配器自身保证，不是维护者的口头承诺。
 
@@ -168,7 +186,7 @@ sha256sum corpus/reports/real.json corpus/reports/mbtexcel.json corpus/reports/m
 # mbtexcel.json          94e46b1a398cfe8a91ab51326db72716bd6bfe29c07fe1fd95d6eac2486a9178
 # mbtexcel-probes.json   c4f73e49ea69e39d743b3ae981ec0a631ab14b0dbe94687a22f5b200a6e5fd90
 
-# 本套件自身的数字：MoonCalc 14,405/14,405；mbtexcel 1,023/1,267（旧批，§3.3 命令）
+# 本套件自身的数字：MoonCalc 14,800/14,800；mbtexcel 1,023/1,267（旧批，§3.3 命令）
 ```
 
 ## 6. 相关文档

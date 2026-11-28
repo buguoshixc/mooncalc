@@ -29,3 +29,9 @@
 - `mooncalc-corpus/1` 向后兼容增加可选 `property` 字段，见 `corpus/schema.md`。
 - bench 对性质记录使用实际 spill 形状，避免按期望形状截断后漏报形状错误。
 - 后续随机函数复用同一桶，不新造兼容性例外。
+
+## S5 修订：RANDARRAY 无实参
+
+Excel 2024 / 2611 / Build 20625 / 16.0.20625.20142 / zh-CN 三次独立探针确认
+`RANDARRAY()` 返回 1×1、值域 `[0,1)` 的随机标量。答案键使用 `random-range` 性质断言，
+不固定三次随机值；普通公式取该标量。

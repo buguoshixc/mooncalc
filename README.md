@@ -2,7 +2,7 @@
 
 **Excel 兼容的电子表格公式引擎，用 MoonBit 编写。**
 
-> 状态（2026-11-27，Q5 全量复核）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,267/14,267（100%）**，无未归因失败：13,327 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
+> 状态（2026-11-28，S5 第二十八轮补正后收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,800/14,800（100%）**，无未归因失败：13,824 match + 865 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **109 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
 
 ## 这是什么
 
@@ -27,7 +27,7 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 ```bash
 export PATH="$HOME/.moon/bin:$PATH"
 
-# 全量验证：双目标构建 + 343 项单测 + 零 IO 守卫
+# 全量验证：双目标构建 + 377 项单测 + 两个 corpus 审计 + 零 IO 守卫
 bash scripts/check.sh
 
 # CLI：求值一个含引用链/错误传播/循环引用的网格
@@ -120,14 +120,14 @@ fn main {
 
 | 层 | 数字 | 性质 |
 |---|---|---|
-| 单元/快照测试 | 343/343（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数/引用完整性/1904/财务边界） |
+| 单元/快照测试 | 377/377（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数/引用完整性/1904/财务边界） |
 | 过渡语料 bench | 34/34（100%） | source: manual，**非权威**，仅证明流程 |
-| 用例规格 | 旧 1,277 条 + M9 238 + spill 25 + SEQUENCE 75 + M12 140 + M11 82 + M10–M34 各新批 + Q1–Q3/S2 与复审补正新批 | 权威答案键 14,405 条；拒录/排除逐条保留在对应 `*.skipped.txt`、disposition 与 PROVENANCE |
-| **真实 Excel 语料** | **14,405/14,405（100%）** | 13,465 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision，0 条未归因失败，见 `corpus/reports/real.json` |
+| 用例规格 | 旧 1,277 条 + M9 238 + spill 25 + SEQUENCE 75 + M12 140 + M11 82 + M10–M34 各新批 + Q1–Q3/S2–S5 与复审补正新批 | 权威答案键 14,800 条；拒录/排除逐条保留在对应 `*.skipped.txt`、disposition 与 PROVENANCE |
+| **真实 Excel 语料** | **14,800/14,800（100%）** | 13,824 match + 865 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision，0 条未归因失败，见 `corpus/reports/real.json` |
 
 比较策略：默认精确相等；**15 位有效数字表征差**（相对差 ≤1e-14）单列 `excel-precision` 桶并通过；`clock` 用例按**绝对天数**容差（默认 1e-6 天）单列 `clock-tolerance` 桶；**孤代理对表征差**单列 `surrogate-representation` 桶；**随机函数性质**单列 `random-property` 桶（ADR 0011）；**迭代财务函数**仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 使用绝对差 ≤1e-8 的 `financial-solver-tolerance` 桶（ADR 0014）；**复数函数**仅 `IM*` 文本的实部/虚部绝对差均 ≤1e-12 时使用 `complex-precision` 桶（ADR 0013），容差外仍失败。相对差 <1e-9 仍单列 `numeric-tolerance` 桶计失败并归因。权威报告：`corpus/reports/real.json`。
 
-这把尺子不只量 MoonCalc：schema、14,405 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，新批尚未纳入该适配器（不把旧分母数字冒充新分母）。
+这把尺子不只量 MoonCalc：schema、14,800 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，新批尚未纳入该适配器（不把旧分母数字冒充新分母）。
 
 ## 设计要点
 
@@ -228,7 +228,7 @@ WEBSERVICE/GETPIVOTDATA 为宿主注入实现。逐函数状态与用例数：[d
 
 ## 语料生成（用户侧动作）
 
-权威语料已由桌面 Excel 生成并放入 `corpus/cases/`（**14,405 条**，含 M10–M34 各批、Q1–Q3、S2 与复审补正新批与回收键）。历史规格批用 [corpus/excel/generate_corpus.bas](corpus/excel/generate_corpus.bas)，新批可用参数化入口 `GenerateCorpusBatch` 与 [corpus/excel/run_batch.ps1](corpus/excel/run_batch.ps1)；M10–M34 与 Q1–Q3 探针用 [corpus/probes/run_probes3.ps1](corpus/probes/run_probes3.ps1) v5.1。拒录/排除项见对应 `*.skipped.txt` 与 `corpus/excluded/`；来源、版本与 SHA-256 见 [corpus/cases/PROVENANCE.md](corpus/cases/PROVENANCE.md)。重新生成后：
+权威语料已由桌面 Excel 生成并放入 `corpus/cases/`（**14,800 条**，含 M10–M34 各批、Q1–Q3、S2–S5 与复审补正新批与回收键）。历史规格批用 [corpus/excel/generate_corpus.bas](corpus/excel/generate_corpus.bas)，新批可用参数化入口 `GenerateCorpusBatch` 与 [corpus/excel/run_batch.ps1](corpus/excel/run_batch.ps1)；M10–M34 与 Q1–S5 探针用 [corpus/probes/run_probes3.ps1](corpus/probes/run_probes3.ps1) v5.2。拒录/排除项见对应 `*.skipped.txt` 与 `corpus/excluded/`；来源、版本与 SHA-256 见 [corpus/cases/PROVENANCE.md](corpus/cases/PROVENANCE.md)。重新生成后：
 
 ```bash
 exe=$(find _build/native/debug/build -path "*/cmd/main/main.exe" | head -1)
@@ -248,7 +248,20 @@ exe=$(find _build/native/debug/build -path "*/cmd/main/main.exe" | head -1)
 - [ADR 0009：完整符合性终点——Excel 2024 公式语言](docs/adr/0009-full-conformance-endpoint.md)
 - [ADR 0010：答案键目标版本重钉到 Excel 2611](docs/adr/0010-excel-2611-version-repin.md)
 - [ADR 0011：随机函数性质断言桶](docs/adr/0011-random-property-assertions.md)
+- [ADR 0012：宿主依赖函数书面降级](docs/adr/0012-offline-host-function-degradation.md)
 - [ADR 0013：复数文本精度桶](docs/adr/0013-complex-precision-bucket.md)
+- [ADR 0014：财务求解容差桶](docs/adr/0014-financial-solver-tolerance-bucket.md)
+- [ADR 0015：Excel 文件版本重钉到 20142](docs/adr/0015-excel-20625-20142-repin.md)
+- [ADR 0016：LAMBDA 显式栈与递归护栏](docs/adr/0016-lambda-explicit-stack-recursion-limits.md)
+- [ADR 0017：数组单元资源护栏](docs/adr/0017-array-resource-guard.md)
+- [ADR 0018：函数名前置空白的真实 Excel 分歧](docs/adr/0018-whitespace-before-call-divergence.md)
+- [ADR 0019：Evaluate 研究模式与单元格公式分母分离](docs/adr/0019-evaluate-research-mode-boundary.md)
+- [ADR 0020：历史宿主证据规范化与缓存补全](docs/adr/0020-historical-host-evidence-normalization.md)
+- [ADR 0021：动态引用嵌套深度护栏](docs/adr/0021-dynamic-reference-depth-guard.md)
+- [ADR 0022：VDB 大期间终止与资源护栏](docs/adr/0022-vdb-large-period-termination.md)
+- [ADR 0023：分布与组合调用操作上限](docs/adr/0023-distribution-operation-bounds.md)
+- [ADR 0024：极端半阶 beta 尾部数值差异](docs/adr/0024-half-order-beta-tail-divergence.md)
+- [ADR 0025：极端逆函数数值核差异](docs/adr/0025-extreme-inverse-kernel-divergence.md)
 - [Excel 函数目录与 M10 分母](docs/function-catalog.md)
 - [工具链实测记录](docs/toolchain.md)
 - [重算性能基准](docs/performance.md)

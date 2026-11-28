@@ -2,15 +2,15 @@
 
 本目录 `corpus/cases/*.json` 由真实桌面 Excel 计算生成，来源可复现。
 
-## 当前汇总（2026-11-27）
+## 当前汇总（2026-11-28）
 
-- 诚实分母 **14,405/14,405（100%）**，81 个 JSON 文件；Q1–Q3 与复审补正新增 455 条
-  （396 MAP、20 递归、10 CSE、27 条 M34/M16 收回、2 条 W6 收回），S2 再新增 72 条递归护栏键，
-  S3 收回 66 条 Q2 漏收键。所有历史 cases JSON 字节保持冻结。
-- 当前桶：match 13,465、excel-precision 849、financial-solver-tolerance 48、
-  random-property 38、clock-tolerance 3、surrogate-representation 1、complex-precision 1。
+- 诚实分母 **14,800/14,800（100%）**，97 个 JSON 文件；所有历史 cases JSON 字节保持冻结。
+- S5 累计新增 395 条复审补正键：68 条语义/递归/历史重探、2 条排除重裁、135 条第五轮
+  精确对账回收、1 条 CSE spill 回收、43 条第二十五轮统计边界键、33 条第二十六轮数值/审计边界键与 33 条第二十七轮边界键；另有 18 条 PivotTable 20142 重探补全原始缓存证据。
+- 当前桶：match 13,824、excel-precision 865、financial-solver-tolerance 65、
+  random-property 41、clock-tolerance 3、surrogate-representation 1、complex-precision 1。
 - 目标环境：历史 2610；M10–M34 为 2611 / 16.0.20625.20108；Q1 起为 2611 /
-  16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–Q5 节。
+  16.0.20625.20142（ADR 0015）。新批 spec/results/meta/converter/cases SHA 见文末 Q1–S5 节。
 
 ## 生成环境
 
@@ -43,7 +43,7 @@
 | `stat.json` | 131 | `33b268f6924a43ffc9de3656c8c2150e57fe1f595b6165a6219363b0e7ad5465` |
 | `text.json` | 266 | `53cb234ed7670ccf57de134517e91cf7e7f6aea6083abc0d04fab1d0797532ce` |
 | **合计** | **1,169** | — |
-| `logic.skipped.txt` | 2 | `72c6e717925681be9ab3226f70c7ed42f1f54a324f53f5ef51801b3f5e67a324` |
+| `logic.skipped.txt` | 2 | `e532f1360da46197c6675a0171a7ee8d79d35fd08947d52fa11e7714757986ff` |
 
 ## 基准结果
 
@@ -1044,3 +1044,106 @@ generator 已按上表产出 103 条；随后按“声明子集语义”裁定�
   `corpus/FROZEN-OUTPUTS.json` 列出受保护答案键，audit-exclusions F8 拒绝空 EXCLUDED
   转换器默认写回这些文件；reclaim 入口仍显式写新文件。
 - 修改后的四个转换器与冻结注册表 SHA 已登记；旧默认写回形态保留为 superseded。
+
+### S5 独立复审补正：20142 重探、冻结全量化与 locale 证据（2026-11-27）
+
+- 首轮独立复审为 RED。其列出的 10 条非随机差异已用指定 Excel 2024 / 2611 / Build 20625 /
+  16.0.20625.20142 / zh-CN 重探，每条三次独立工作簿运行：COUPDAYSNC、COUPDAYS、三条
+  RATE、TRANSPOSE、OFFSET 并集共 7 类稳定差异保持存在并修复；RANDARRAY() 三次均为
+  `[0,1)` 标量，转性质键；两条 `SUM (` 既有有意分歧仍为 `#NAME?`，逐条保留处置。
+- `s5_review_reclaimed.json` 24 条 = 21 条确定值 + 3 条 RANDARRAY 性质；6 条 SUM-space
+  探针写入 `corpus/dispositions/s5_review_divergences.json`，不静默排除。
+- `s5_recursion_extra.json` 18 条补测 5/6 参：最大 2,728/2,338，再深一层 `#NUM!`，每点
+  三次一致；ADR 0016 追加 S5 修订，6 参以上仍明确为外推差异窗口。
+- 新增 `s5_locale_fingerprint.json`：真实 COM `LanguageSettings.LanguageID(1)=2052`
+  （zh-CN）；runner v5.2 起 sidecar 记录 UI language id。历史 meta 不伪造 locale 字段。
+- `corpus/FROZEN-OUTPUTS.json` 扩为全部 84 个权威 cases JSON 并附字节摘要；所有生成器默认输出改到
+  `_build/`，实跑默认入口后 cases 零改动。S5 spec/results/meta/converter/cases/disposition
+  与 locale/runner SHA 见机器可读注册表。
+- 第二轮独立复审 RED 后，确定函数禁止随机 property，orphan case、evidence alias、source collision、
+  条件 EXCLUDED、helper discard、spec/results 错位与冻结重排均补夹具；check.sh 强制两个审计。
+  26 条历史公式用 20142 normal/evaluate 重裁：24 条 TEXT 的普通公式均为 `#VALUE!`，
+  Evaluate 差异属宿主 API 研究；`f1-rate-g-100` 普通公式收回 1 条 RATE 键。
+- 第三轮独立复审 RED 后，收回二维普通 `TRANSPOSE(A1:B2)=#VALUE!` 稳定键；随机性质识别跳过
+  字符串字面量，非稳态必须引用 ADR/PROVENANCE，source 别名逐条处置，freeze/spec/locale
+  manifest 以审计脚本内钉死摘要作为信任根；旧 342 个测试身份与至少 52 个夹具进入门禁。
+
+## S5 第四轮复审后的补充
+
+- `s5_historical_reclaimed.json`：20142/zh-CN 正常模式重新探测 26 个稳定键（1 个二维 TRANSPOSE、24 个 TEXT 色值/分数键及 1 个 RATE），均为真实 Excel 答案，无手写预期；Evaluate 研究键在 `s5_historical_reprobe.json` 按模式差异登记。
+- ADR 0018 记录 `SUM (...)` 与 `SUM(...)` 在指定调用上下文中的真实差异；既有 6 条 corpus 不变。
+- 第四轮修复后冻结清单覆盖 84/84 个权威 case JSON；469 条 clarification 必须有具体 case_ids，无覆盖证据不能排除稳定键。
+
+## S5 第五轮精确对账回收（2026-11-28）
+
+- `s5_exclusion_reclaimed.json`：2 条 20142 稳定键（refs-names-027、p126）；六条历史 spec-only 拒录重探中五条 entered=None，refs-names-027 与 p126 均稳定，旧非稳态排除撤销。
+- `s5_r5_reclaimed.json`：135 条 20142 稳定键，全部由 `s5_r5_reclaim.results.json` 转换，期望值不计算；覆盖 W3/F1/catalog/历史数组与 M16 等此前无精确 case 的研究键。
+- `s5_r5_spill_reclaimed.json`：1 条 20142 CSE `ROWS(D4#)` 稳定键；撤销旧 s21 错误别名。
+- `s5_pivot_reprobe.results.json`：18 条 20142 live PivotTable 结果在原始 JSON 中记录实际缓存契约；旧结果缺缓存的证据限制按 ADR 0020 披露。
+- 所有原 79 个历史 cases JSON 与 1295e6b 逐字节相同；当前冻结清单 87/87。
+
+## S5 第十六轮空 TEXTSPLIT 实机裁定（2026-11-28）
+
+- `s5_textsplit_empty.json`：6 条 20142/zh-CN 答案键（dynamic/normal 各三条）。`TEXTSPLIT("","",,TRUE)` 为 #VALUE!；`TEXTSPLIT("a","a",,TRUE)` 与六参数数值形式为 #CALC!。
+- 修复标量输出对空 Range 的越界；函数在构造空矩阵前按实机返回上述错误。当前冻结清单 88/88。
+
+## S5 第十七轮元数据 Range 与 arity 契约（2026-11-28）
+
+- `s5_metadata_empty.json`：3 条 20142 稳定键，INDEX/OFFSET、INDEX/INDIRECT 与 IF 范围元数据均为 AREAS=1；IFERROR/OFFSET 变体被 Excel Formula/Formula2 拒录，按 entered=None 留证。
+- 修复元数据空 Range 的 INDEX/IF/IFERROR 解引用；`T` 纳入 volatile 值不敏感投影。
+- 修正 Excel arity spec 与 gen_w1 的 BINOM.DIST/PROB；新增 510 项 runtime-arity 可信清单并由 audit-corpus 与 registry 交叉核验。当前冻结清单 89/89。
+
+## S5 第二十轮数值护栏实机裁定（2026-11-28）
+
+- `s5_numeric_guards.json`：16 条稳定键、10 条 entered=None 拒录。ASINH/ACOSH 1E155 为 #NUM!；REPT 空文本最大 Int32 为 ""；全表 COUNTBLANK 为 0，A:C 为 3,145,728；ISOMITTED 与常数一幂均为确定值。
+- 1E308 的 ASINH/ACOSH、REPT、NORMSDIST/NORMDIST/LOGNORMDIST 在 20142 Formula 入口被拒录，原样留证；引擎对同类极端有限输入返回 #NUM! 或饱和 CDF，不产生 NaN 字符串。
+- 修复 ln 非有限循环、REPT 空文本短路、COUNTBLANK Int64/Excel 溢出口径、ISOMITTED 与常数一幂 volatile 资格。当前冻结清单 90/90。
+
+## S5 第二十一轮 VDB 大期间实机键（2026-11-28）
+
+- `s5_vdb_large.json`：2 条 20142 稳定键（1E20 起点=终点返回 0；普通控制返回 900），1 条 1E308 拒录。
+- VDB 大期间 DDB 闭式快进、start=end 直接返回、有限进展/100,000 期护栏见 ADR 0022；期末未达 salvage 时按实机控制收尾。
+- 当前冻结清单 91/91。
+
+## S5 第二十二轮分布护栏实机键（2026-11-28）
+
+- `s5_distribution_guards.json`：3 条 20142 实机键。GAMMADIST 溢出比率为 #NUM!；现代/legacy BINOM.DIST 大规模密度均为 2.5231325213893734E-05。
+- 修复 w6_ln 非有限循环、gamma 密度比率校验，以及大二项系数的稳定 log-PMF/Stirling 修正；小参数路径保持原实现。
+- 当前冻结清单 92/92。
+
+## S5 第二十三轮分布终止实机键（2026-11-28）
+
+- `s5_distribution_termination.json`：11 条稳定键、1 条 legacy BINOMDIST 拒录。最大二项累积/范围/逆/临界为 #NUM!；大 Poisson CDF 为 1；大负二项现代累积为 1、legacy PMF 为 0；MULTINOMIAL/HYPGEOM 大参为 #NUM!。
+- 修复累积二项 beta CDF、Poisson 上 gamma 参数顺序与尾饱和、负二项 beta CDF/稳定 PMF、Multinomial 非有限早停；审计只识别显式定界/表格/标签 SHA，科学计数法不再误登记。
+- 当前冻结清单 93/93。
+
+## S5 第二十四轮端点与循环实机键（2026-11-28）
+
+- `s5_endpoint_loops.json`：39 条稳定键、3 条留证（1 条 T.INV 1E308 拒录，2 条极端半阶 beta 尾部差异见 ADR 0024）。
+- 修复二项/负二项 p=0/1、beta/gamma/F/Weibull/Poisson 零边界；COMBINA 对称、DB 闭式、DOLLAR 十进制缩放；累积分布与半阶 beta 有界核。
+- ADR 0023 披露分布/组合操作上限，ADR 0024 披露两条窄尾部数值差异；当前冻结清单 94/94。
+
+## S5 第二十五轮统计边界与重复来源（2026-11-28）
+
+- `s5_stat_edges.json`：40 条 20142/zh-CN 稳定键，另保留 8 条排除记录；期望值全部来自真实 Excel 结果转换。
+- 大 shape gamma/Poisson 使用 Wilson–Hilferty 与正确尾饱和；F 逆函数使用解析 `(1,1)` 尾与对数二分；累积超几何改为有界 PMF 递推。
+- 二项/临界二项端点、COMBINA、DB、DOLLAR 与半阶 beta 尾按实机矩阵修正；五条极端 Gamma/F 逆函数数值核差异见 ADR 0025，不以硬编码答案或放宽容差掩盖。
+- `s5-or-clock` 原始未注入时钟记录由同 ID 的独立 `s5_or_clock.results.json` 重探证实非稳态；仅注入 `now` 的重复运行答案键进入基准。
+- `s5-finv-df13` 在两个独立结果源中公式数字字面量不同但语义与答案相同；两条精确源记录均保留，`corpus/dispositions/s5_stat_edges_source_reuse.json` 显式登记来源复用。
+- 当前 135 个 meta/results 来源、1,043 个当前 SHA、95/95 冻结文件；精确探针对账零漏收。
+
+## S5 第二十六轮数值核与审计绕过（2026-11-28）
+
+- `s5_r26_numerics.json`：33 条 20142 稳定键、24 条 documented-divergence；覆盖 F 右尾逆、Gamma 逆阈值/概率 holdout、半阶 beta 尾、COMBINA Int32 边界与 OR/AND 错误传播。
+- F 右尾改为直接尾概率对数反演，消除 `1-alpha` 抵消；`(1,1)` 使用解析尾。Gamma 逆在 `A>=1E8` 使用稳定 Wilson–Hilferty 展开，`A>=9E9` 的实机非单调核按 ADR 0025 公开降级。
+- ADR 0024 补充 `A*(1-X)>=100` 的半阶 beta 渐近尾差异；ADR 0025 按实际 Gamma 域与极端 `F.INV.RT(2,1)` 分支逐源固定 scope。
+- 审计新增 E118–E121：伪造双来源重复记录、死 volatile 非稳态、disposition 路径别名扩分母、iter 绕过 clock 依赖；非稳态资格复用 random/clock 结果依赖分析，重复 case 按完整记录身份对账。
+- 当前 136 个 meta/results 来源、1,050 个当前 SHA、96/96 冻结文件；精确探针对账零漏收。
+
+## S5 第二十七轮边界与 volatile 证据（2026-11-28）
+
+- `s5_r27_numerics.json`：33 条 20142 稳定键、44 条 documented-divergence；另有 8 条独立重复运行键并入同一文件，覆盖 COMBINA 负分数、F 极端尾、Gamma 概率 holdout 与 beta 邻点。
+- COMBINA 在 `n>0,k<0` 时于截断前返回 #NUM!，同时保留 `COMBINA(0,-0.5)=1` 的实机控制语义。
+- ADR 0025 移除“1E8..5E9 全段一致”的错误表述，公开 `A>=1E8` 表征差、`A>=9E9` 非单调核，以及 F 逆 `p<=1E-300`/近一极端域；scope 按 R27 实际失败 ID 固定。
+- IF 非稳态随机例外收紧到既有 `w3-rand-013` 的源/ID/公式；clock 非稳态拒绝控制流。E119 补足 ADR 证据，E122/E123 证明常数 IF-RAND/IF-NOW 均被拒绝。
+- 当前 138 个 meta/results 来源、1,059 个当前 SHA、97/97 冻结文件；精确探针对账零漏收。

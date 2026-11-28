@@ -168,8 +168,8 @@ number→JSON 数字；text→字符串；bool→true/false；error→错误名�
 - `tags`：族名 + 边界类别；`clock` 标签的记录允许配置容差（报告披露）。
 - `property`：随机函数性质断言（可选）。记录仍计入总分母；通过桶为
   `random-property`，失败桶为 `random-property-mismatch`，不混入 `match`。
-- `source`：`excel-desktop`（权威）或 `manual`（过渡，非权威）。
-  **bench 报告按 source 分栏；manual 通过率不得作为对外指标。**
+- `source`：权威 `corpus/cases/*.json` 必须为 `excel-desktop`。`manual` 只允许出现在
+  `corpus/provisional/` 等过渡目录，不得进入权威分母或函数覆盖。
 
 ## 用例规格 TSV（corpus/spec/*.tsv，AI 编写，Excel 填期望值）
 
@@ -233,10 +233,19 @@ id	formula	grid	now	tags	iter	names
 ```
 
 `category` 当前为 `clarification`、`stability-repeat`、`covered-elsewhere`、
-`non-stationary`、`duplicate-id`、`excel-rejected`。前四类中的证据型类别必须给出真实
-文件且文件含该 id 或对应性质断言；`covered-elsewhere` 可改为 `case_ids` 指向已存在答案键；
-`excel-rejected` 必须对回 results 的全部运行 `entered=None`。同一 id 在不同 source 重复
-出现时按 `(source,id)` 去重，不伪造全局唯一性。
+`non-stationary`、`duplicate-id`、`excel-rejected`、`spec-rejected`、`documented-divergence`。证据型类别必须给出真实
+文件且文件含该 id 或对应性质断言；`documented-divergence` 必须引用 ADR/PROVENANCE 的书面分歧；`covered-elsewhere` 可改为 `case_ids` 指向已存在答案键；
+`excel-rejected` 必须对回 results 的全部运行 `entered=None`；`spec-rejected` 必须引用真实历史
+VBA spec 行。随机 `property` 只允许 RAND/RANDBETWEEN/RANDARRAY（可被 INT 等确定运算包裹），
+不得用于确定函数。`corpus/FROZEN-OUTPUTS.json` 同时保存全部 cases 文件路径与 SHA-256，
+审计拒绝任何字节重排或内容篡改。freeze/spec/locale manifest 的自身 SHA-256 另由审计脚本
+钉死，重签 manifest 不能绕过信任根；历史 spec fallback 只接受 manifest 内的文件且 generator
+SHA 同时匹配。`covered-elsewhere` 在
+disposition JSON 中使用 `case_ids` 字段；在 skipped TSV 的原因文本中必须写
+`case_ids=[id1,id2]`，审计逐个验证真实存在。probe→case 校验按
+`source + id + formula + grid + expected` 精确匹配；数组 anchor/setupArrays 与随机 property
+分别校验，不允许裸 id 或后缀别名跨来源串账。同一 id 在不同 source 重复出现时按
+`(source,id)` 去重，不伪造全局唯一性。
 
 ### 数组 / SEQUENCE 批（独立生成器）
 

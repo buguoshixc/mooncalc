@@ -626,7 +626,7 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
   surrogate-representation 1、complex-precision 1；无 diff。
 - xlsx-demo **65/65**、array-demo **56/56**、headless Chromium smoke **39/39**、perf sanity
   10,000 格各场景全 OK（AST cache 4.25×）。
-- 首轮独立对抗复审抽查 30 个新键 30/30 一致，Q1 留出 240/240、Q2 边界 79/79、实现无逐键特判；
+- 首轮独立对抗复审抽查 30 个新键 31/31 一致，Q1 留出 240/240、Q2 边界 79/79、实现无逐键特判；
   但发现 W6 转换器硬编码跳过 2 条稳定 TINV 键，且守卫漏报 skipped 内重复 id、硬编码 skip、
   缺失 spec/溯源目标与文件版本漂移。
 - 补正：删除 TINV 硬编码分支，收回 `w6-tinv-017/018` 到 `w6_reclaimed.json`；恢复 7 份历史
@@ -725,3 +725,197 @@ R2–R5 的历史修复曾集中保全在 `658176c`，这是已发生的事实�
 - ADR 0016 追加 S4 修订：命名 LAMBDA 每层 callable id 更新，最近 16 帧签名检测不是命名
   递归 `#NUM!` 的来源；实际机制是深度护栏。保留原描述并标注证伪，不改已验证行为。
 - `.gitignore` 增加 `__pycache__/`；本轮质量收口计划文档入库。
+
+## 2026-11-27 S5：独立复审 RED 与补正后全量终验
+
+- 第一轮全新上下文独立复审为 RED：答案键未逐条对回 results、12/12 新绕过可漏报、冻结输出
+  保护不完整、10 条历史差异未用 20142 重探、5 参以上递归未探针、数组护栏缺 ADR。
+- 主会话用指定 COM 重探 10 条差异（30 行、全部 entered≠None、Build 20625 / 20142）：
+  修复 COUPDAYSNC/COUPDAYS、三条 RATE、TRANSPOSE、OFFSET 并集；RANDARRAY() 转性质键；
+  两条 SUM-space 仍为用户明确要求的有意分歧，6 条逐条处置。新 `s5_review_reclaimed.json` 24 条。
+- 补测 5/6 参递归 18 条，每点三次一致：最大 2,728/2,338；新 `s5_recursion_extra.json`。
+  ADR 0016 追加 S5 修订；新增 ADR 0017 披露共享 16,777,216 格数组护栏。
+- 审计真化：probe→case 改为 source+id+formula+grid+expected 精确匹配；证据按 source 销账；
+  EXCLUDED 动态变异、helper/generator discard、tag 冒领覆盖、handwritten source、probe-spec 冒充、
+  冻结计算路径均由 E18–E52 锁定。夹具 **52/52** 被抓，干净镜像不误报。
+- 冻结注册表扩到全部 84 个 cases JSON 并附字节摘要；所有生成器默认输出改到 `_build/`，默认入口实跑后
+  cases 零改动。新增真实 COM UI language=2052 证据，runner v5.2 起记录 zh-CN。
+- `bash scripts/check.sh`：native 与 wasm-gc 均 **351/351**，汇总行机械一致且不低于 350；
+  两个 corpus 审计与 52 个作弊夹具进入门禁。增量等价 fuzz 300/200/100 轮全过。
+- 带护栏全量 bench：**14,449/14,449（100%）**，全部 `source=excel-desktop`；match 13,502、
+  excel-precision 849、financial-solver-tolerance 52、random-property 41、clock-tolerance 3、
+  surrogate-representation 1、complex-precision 1，0 失败。
+- xlsx-demo **65/65**、array-demo **56/56**、headless Chromium smoke **39/39**；release perf
+  100,000 格 8 个场景全 OK，AST cache 2.67×。
+- audit-corpus：**508 SHA / 113 meta / 6 汇总行零错误**；14,449 唯一 id、0 覆盖缺口；
+  audit-exclusions **4,634 disposition、0 漏收、0 错误、0 红旗**；冻结 manifest 84/84 字节摘要一致。
+- catalog×registry×matrix 函数名 **510=510**，498 已实现 + 12 降级；每已实现函数 ≥15 公式覆盖。
+  矩阵连续复跑无 diff；79 个历史 cases JSON 与 1295e6b 逐字节相同。
+- 第一轮原始结论与补正证据已写入 `docs/review-s5-independent.md`；第二轮全新上下文
+  独立对抗复审仍为 RED，指出确定键伪装随机性质、7 类新绕过、审计未进门禁及历史差异未重裁。
+  主会话已补性质白名单、字节冻结 manifest、source-aware duplicate、spec/results 对齐、门禁审计/
+  测试下限，并用 20142 重裁 26 条历史公式；第三轮全新上下文复审 RED 后，又收回二维普通
+  TRANSPOSE 稳定键、修复随机性质字符串绕过、非稳态 ADR 证据、source 别名、可信根摘要、
+  spec occurrence 计数、旧测试身份与夹具下限。第四轮全新上下文复审为 RED，其新发现已补正；第五轮至第二十四轮复审均为 RED，其新发现已补正；第二十五轮复审已派，最终结论待返回。
+
+## S5 第四轮复审修复与第五轮前状态
+
+- 第四轮独立复审仍为红：新增 14 类执行侧绕过、错误容差放行、稳定正常键遗漏、可同步删除的测试基线及未披露的 trusted-code 边界。
+- 修复：精确 spec 网格、冻结目录全集、条件/EXCLUDED 修改与 exec/globals().update/match-case、GeneratorExp/islice/break/helper 丢弃检测；RATE/clock 必须由真实调用或注入 now 证明；RAND/RANDBETWEEN/RANDARRAY 影子禁止 property。
+- 证据：20142 正常模式新增 24 TEXT 色值/分数键及 1 个 2D TRANSPOSE 键；SUM 前置空格差异登记 ADR 0018；469 条 clarification 绑定具体 case_ids。
+- 固定可信常量：freeze/spec/locale/baseline-tests/registry。第五轮前：352/352（原生、wasm-gc）、14,473/14,473、65/65、dispositions 4,634、508 SHA/113 meta、审计零错误/红旗、84 个冻结文件 SHA 全通过。
+
+## S5 第五轮复审修复与第六轮前状态
+
+- 第五轮独立复审为 RED：false covered-elsewhere、自证非稳态、spec-only 拒录、不透明 helper 过滤、三个 bench 容差/性质伪造、可复制夹具、可清空测试正文。
+- 修复：精确 source occurrence→case 对账；独立重复/volatile 证据；原始记录流过滤 fail closed；AST/引用依赖检查；E1–E72 全字节摘要；354 个测试的路径与词法正文哈希。
+- 真实 Excel：六条历史规格拒录重探（五条 entered=None，refs-names-027 稳定回收）；137 条稳定历史键重探（135 回收、2 时钟非稳态）；s21 CSE 回收；18 条 PivotTable 缓存证据重探。
+- 当前：native/wasm-gc 354/354；guarded bench 14,611/14,611；114/114 夹具；测试正文/helper 攻击 3/3；4,661 dispositions；130 meta、1026 SHA、94 冻结文件；两审计零错误/红旗。xlsx-demo 65/65、array-demo 56/56、headless smoke 39/39；release perf 100,000 格 6 场景全 OK，AST cache 2.44×。`corpus/reports/real.json` 已同步为当前 14,611 条报告。
+
+## S5 第六轮复审修复与第七轮前状态
+
+- 第六轮独立复审为 RED：伪造独立 Excel 重复、自证/无关 ADR 分歧、R1C1 锚点误判，以及 matrix/registry 过期。
+- 修复：钉死 PROVENANCE-REGISTRY 全文件 SHA；非稳态重复比较 formula/setup/options/mode/anchor；新增可信 ADR policy scope 文件；保守拒绝 R1C1/relative names/dynamic host/宿主敏感锚点差异。
+- 新增 E73–E76：R1C1 锚点、registry 重签、无关 ADR、重复语义不一致。当前 76/76 夹具、测试正文攻击 2/2、354/354 双目标、14,611/14,611、两审计零错误/红旗。
+
+## S5 第七轮复审修复与第八轮前状态
+
+- 第七轮独立复审为 RED：未注册自签 results source 可伪造非稳态；ADR 全局通配 ID 可跨源销账。
+- 修复：results/meta 强制 hash-verified registry 成员；确定性公式必须有真实 volatile/environment 语义才能非稳态；取消 `("*",item)`，ADR 与 alias 只记精确 source occurrence。
+- 新增 E77–E78；当前 78/78 夹具、354/354 双目标、14,611/14,611、两审计零错误/红旗/漏收。
+
+## S5 第八轮复审修复与第九轮前状态
+
+- 第八轮独立复审为 RED：32 位数组形状溢出、死时钟依赖、IFNA 死随机回退、IM 前缀复数容差伪造。
+- 修复：统一 16,777,216 格 Int64 形状护栏并覆盖 range/array/setupArrays/pivot/bench；时钟与随机结果依赖分析；IFNA fail closed；复数容差显式顶层函数白名单。
+- 新增 E79–E81 与 codec 溢出回归；当前 355/355 双目标、14,611/14,611、81/81 夹具、测试正文攻击 2/2、两审计零错误/红旗/漏收。
+
+## S5 第九轮复审修复与第十轮前状态
+
+- 第九轮独立复审为 RED：纯虚数解析、时钟抵消、审计侧随机死依赖、记录循环别名。
+- 修复：复数后缀显式解析；volatile 减法抵消抑制；审计随机结果依赖镜像；loaded-results 别名数据流 fail closed。
+- 新增 E82–E84 与复数回归；当前 356/356 双目标、14,611/14,611、84/84 夹具、测试正文攻击 2/2、两审计零错误/红旗/漏收。
+
+## S5 第十轮复审修复与第十一轮前状态
+
+- 第十轮独立复审为 RED：N("0") 隐藏随机/时钟依赖、一元正号时钟抵消、测试 helper 可空实现。
+- 修复：volatile 算术未证明常量 fail closed；一元正号规范化与加法抵消识别；356 个测试正文 + 80 个 helper declaration 全部纳入可信基线。
+- 新增 E85–E87 与 noop-helpers 攻击；当前 356/356 双目标、14,611/14,611、87/87 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十一轮复审修复与第十二轮前状态
+
+- 第十一轮独立复审为 RED：entered 极性反转、死控制分支、混合数组时钟容差、PivotTable source 尺寸。
+- 修复：转换器按 present/missing 极性上下文分析；clock control selector/condition 依赖；数组保守禁用时钟容差；Pivot source 物化前实际尺寸护栏。
+- 新增 E88–E96 与时钟数组/Pivot 护栏回归；当前 358/358 双目标、14,611/14,611、96/96 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十二轮复审修复与第十三轮前状态
+
+- 第十二轮独立复审为 RED：BINOM.DIST/PROB 参数契约错误导致进程中止；作用域名称/跨表公式误授权时钟容差。
+- 修复：registry 最小值 4/3 + 函数入口防御；bench/audit 统一作用域名称解析与定义表保留。
+- 新增 E97–E98 与 eval/bench 参数回归；当前 359/359 双目标、14,611/14,611、98/98 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十三轮复审修复与第十四轮前状态
+
+- 第十三轮独立复审为 RED：广播结果越界、TYPE 吞噬随机值、迭代次数无上限。
+- 修复：广播分配前资源护栏；随机非值投影 fail closed；CLI/codec/core 迭代边界统一。
+- 新增 E99–E100 与广播/迭代回归；当前 362/362 双目标、14,611/14,611、100/100 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十四轮复审修复与第十五轮前状态
+
+- 第十四轮独立复审为 RED：深层单元格依赖爆栈、透明 iterable 包装、值不敏感投影。
+- 修复：显式依赖 DFS 与直接 Ref/Name 后序求值；透明构造器识别；COUNT/ROWS 等 projection 拒绝。
+- 新增 E101–E103 与 50,000 格双目标回归；当前 363/363 双目标、14,611/14,611、103/103 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十五轮复审修复与第十六轮前状态
+
+- 第十五轮独立复审为 RED：动态 INDIRECT 深链爆栈、sorted/生成器包装绕过。
+- 修复：ADR 0021 动态引用 256 层护栏；透明 sorted/reversed/GeneratorExp 数据流识别。
+- 新增 E104–E105 与动态链双目标回归；当前 364/364 双目标、14,611/14,611、105/105 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十六轮复审修复与第十七轮前状态
+
+- 第十六轮独立复审为 RED：TEXTSPLIT 全空结果导致标量边界 abort。
+- 实机裁定：空文本+空分隔符 #VALUE!；非空全删与六参数数值形式 #CALC!；6 条 20142 键回收。
+- 修复函数空矩阵错误与标量空 Range 防御；当前 365/365 双目标、14,617/14,617、105/105 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十七轮复审修复与第十八轮前状态
+
+- 第十七轮独立复审为 RED：元数据空 Range 解引用、T() volatile 洗涤、arity 清单过期。
+- 修复：geometry-only reference 消费；T projection 拒绝；Excel/runtime arity 清单分离并交叉核验。
+- 新增 E106–E107 与 3 条元数据实机键；当前 366/366 双目标、14,620/14,620、107/107 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十八轮复审修复与第十九轮前状态
+
+- 第十八轮独立复审为 RED：INDEX/OFFSET 引用返回链递归嵌套 Range。
+- 修复：公式格边界规范化 1×1 reference，外层恢复当前格身份；ADR 0021 增补。
+- 新增 50,000 层双目标回归；当前 367/367 双目标、14,620/14,620、107/107 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第十九轮复审修复与第二十轮前状态
+
+- 第十九轮独立复审为 RED：未使用 LET 随机绑定取得 property。
+- 修复：LET volatile 资格在绑定依赖分析支持前保守 fail closed；E108–E110 覆盖 used/unused。
+- 当前 367/367 双目标、14,620/14,620、110/110 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第二十轮复审修复与第二十一轮前状态
+
+- 第二十轮独立复审为 RED：ASINH/ACOSH 挂死、REPT 空文本循环、COUNTBLANK 溢出、ISOMITTED、常数一幂、NaN 序列化。
+- 实机重探 16 条稳定数值护栏键并留证 10 条拒录；修复有限值/CDF、Int64、空文本与 volatile 资格。
+- 新增 E111–E114；当前 369/369 双目标、14,636/14,636、114/114 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第二十一轮复审修复与第二十二轮前状态
+
+- 第二十一轮独立复审为 RED：VDB 大期间无进展循环。
+- 实机 0/900 控制键回收；闭式快进、start=end、有限进展/100,000 期护栏与 ADR 0022。
+- 当前 370/370 双目标、14,638/14,638、114/114 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第二十二轮复审修复与第二十三轮前状态
+
+- 第二十二轮独立复审为 RED：GAMMADIST 溢出比率挂死、大规模二项密度线性循环。
+- 实机 3 条分布键回收；非有限 ln/ratio 防护与稳定大参数 log-PMF。
+- 当前 371/371 双目标、14,641/14,641、114/114 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第二十三轮复审修复与第二十四轮前状态
+
+- 第二十三轮独立复审为 RED：累积二项/泊松/负二项/MULTINOMIAL 终止、legacy POISSON 溢出、科学计数法 SHA 误判。
+- 11 条实机终止键回收；有界 CDF/尾饱和/稳定 PMF/组合护栏与显式 SHA 定界。
+- 当前 372/372 双目标、14,652/14,652、114/114 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第二十四轮复审修复与第二十五轮前状态
+
+- 第二十四轮独立复审为 RED：分布端点、COMBINA/DB/DOLLAR、累积分布阈值、Hypergeometric 与半阶 beta 扫描。
+- 39 条实机端点/循环键回收；ADR 0023 操作上限、ADR 0024 两条窄尾部差异。
+- 当前 373/373 双目标、14,691/14,691、114/114 夹具、3/3 inventory 攻击、两审计零错误/红旗/漏收。
+
+## S5 第二十五轮复审修复与第二十六轮前状态
+
+- 第二十五轮独立复审为 RED：大 shape gamma/Poisson、极端 F 逆函数、累积超几何终止、二项端点、COMBINA/DB/DOLLAR、半阶 beta 尾与 OR volatile 资格。
+- 20142 重探 47 条边界候选，回收 40 条稳定键；5 条极端 Gamma/F 逆函数差异按 ADR 0025 留证，原始未注入 NOW 记录由独立同 ID 重探证明非稳态。
+- 修复 Wilson–Hilferty 尾饱和、Poisson Double 计数、F 解析/对数逆、超几何递推、端点矩阵与半阶 beta 解析尾；E115–E117 覆盖 OR 资格、时钟资格和伪造单来源重复授权。
+- 重复 ID 只在至少两个真实结果源与显式 disposition 同时存在时授权；非稳态排除允许同 ID 的独立稳定重复答案键，但必须有独立 volatile 证据。
+- 当前 374/374 双目标、14,731/14,731、117/117 夹具、3/3 inventory 攻击、4,662 dispositions、135 meta、1,043 SHA、95 冻结文件；两审计零错误/红旗/漏收。
+- 端到端复跑：xlsx-demo 65/65、array-demo 56/56、headless smoke 39/39；release perf 100,000 格 8 场景全 OK，AST cache 2.62×。
+
+## S5 第二十六轮复审修复与第二十七轮前状态
+
+- 第二十六轮独立复审为 RED：F 右尾 `1-alpha` 抵消、Gamma 逆实际差异域、半阶 beta 渐近尾、COMBINA Int32 边界，以及重复记录/路径别名/死 volatile/iter clock 四类审计绕过。
+- 20142 重探 57 条候选，回收 33 条稳定键；F 直接右尾对数逆与 `(1,1)` 解析尾、Gamma 稳定 Wilson–Hilferty 展开、COMBINA 原始 Double/Int64 边界校验已实现。
+- ADR 0024 扩为 `A*(1-X)` 约 10 与 `>=100` 两段；ADR 0025 公开 `A>=9E9` Gamma 非单调核、两条 `1E8` 表征差与极端 `F.INV.RT(2,1)` 分支，scope 逐源固定。
+- 完整 case 记录身份对账、disposition 规范路径去重、非稳态 volatile 结果依赖、冻结 legacy iter clock 哈希授权均已纳入；E118–E121 覆盖四种新攻击。
+- 当前 377/377 双目标、14,767/14,767、121/121 夹具、3/3 inventory 攻击、4,662 dispositions、136 meta、1,050 SHA、96 冻结文件；两审计零错误/红旗/漏收。
+- 端到端复跑：xlsx-demo 65/65、array-demo 56/56、headless smoke 39/39；release perf 100,000 格 8 场景全 OK，AST cache 2.49×。
+
+## S5 第二十七轮复审修复与第二十八轮前状态
+
+- 第二十七轮独立复审为 NOT GREEN：COMBINA 负分数截断、F 极端尾、Gamma 域披露不足，以及常数 IF volatile 非稳态绕过。
+- 导入 69 条新实机探针与 8 条独立重复探针，回收 33 条稳定键；COMBINA 在截断前校验 `n>0,k<0`，保留 `COMBINA(0,-0.5)=1`。
+- ADR 0025 公开 Gamma `A>=1E8` 表征差、`A>=9E9` 非单调核，以及 F 逆 `p<=1E-300`/近一极端域；44 条 R27 差异键逐源固定 scope。
+- IF 随机例外收紧到既有 `w3-rand-013` 源/ID/公式，clock 非稳态拒绝控制流；E119 修复证据，E122/E123 覆盖常数 IF-RAND/IF-NOW。
+- 当前 377/377 双目标、14,800/14,800、123/123 夹具、3/3 inventory 攻击、4,662 dispositions、138 meta、1,059 SHA、97 冻结文件；两审计零错误/红旗/漏收。
+- 端到端复跑：xlsx-demo 65/65、array-demo 56/56、headless smoke 39/39；release perf 100,000 格 8 场景全 OK，AST cache 2.61×。
+
+## S5 第二十八轮补正与用户指令收口
+
+- 第二十八轮返回六项发现；按用户指令不再派发第二十九轮。
+- 修复 COMBINA 截断后 n 判定与 n>100000 任意拒绝；Gamma 逆增加中位数稳定分支并扩大有界近均值级数；非稳态校验改用 entered、要求随机/时钟重复结果不同、拒绝 POWER(x,0)，w3 窄例外保留源/ID/公式与字符串字面量精确性。
+- 新增 E124–E126；当前 126/126 夹具。R28 极端数值扩探不再纳入收口范围，既有 ADR 0023/0024/0025 scope 不再扩展。
+- 最终门禁：377/377 双目标、14,800/14,800、126/126 夹具、4,662 dispositions、139 meta、1,062 SHA、97 冻结文件；两审计零错误/红旗/漏收。

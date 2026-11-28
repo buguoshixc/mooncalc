@@ -27,3 +27,17 @@ RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 在 Excel 内部使用迭代求�
   `bench financial solver bucket is whitelisted and absolutely bounded`，覆盖 7 个白名单标签、
   1e-8 内通过、1e-8 外失败与非白名单失败。
 - 语义与 schema 交叉链接：`docs/semantics.md`、`corpus/schema.md`。
+
+## S5 修订：20142 重探与求解器顺序
+
+独立复审指出的三条 RATE 与两条债券日期差异已在 Excel 2024 / 2611 / Build 20625 /
+16.0.20625.20142 / zh-CN 三次重探：`RATE(...,guess=.05/.2)` 均 `#NUM!`，
+`RATE(2,-1,2,0,0,.1)` 为 `-3.0620897159571124e-08`。RATE 改用割线法，第二个初值为
+`0.5*guess+2*guess²`（残差正）或 `2*guess`（残差负），残差绝对值 `<1e-7` 收敛；
+期初支付（type=1）割线不收敛时保留旧牛顿路径；guess≥1 也走旧牛顿路径，以维持
+`RATE(10,-100,1000,0,0,1)` 的实机近零根。近零根仍按本 ADR 的
+绝对 `1e-8` 桶披露，不把尾差冒充精确 match。
+
+COUPDAYS 使用 maturity 日直接平移、短月自然截断的券期表；COUPNCD/DURATION 等保留
+既有月末锚点规则。实机 `COUPDAYS(2024-02-29,2029-02-28,4,1)=90`，而
+`DURATION(...)=4.543789013753539`、`COUPNCD(...)=2024-05-31`，不能共用一套月末规则。

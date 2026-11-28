@@ -1,0 +1,17 @@
+{
+  "schema": "mooncalc-spec-manifest/1",
+  "files": {
+    "corpus/spec/arity.tsv": "b7643fee46491bdd8aaf7737745e10ec8621ef32ea2e80780ae0157e69a9af6b",
+    "corpus/spec/catalog.tsv": "34ddebaeffa6962203def5b83607ad3df094c47ea11dcd60cbdccde0c57224e3",
+    "corpus/spec/date.tsv": "386be6aadb178d3b5b646caca8dde39efaba108d08c95e2d44c3b6d1e9343a50",
+    "corpus/spec/generic.tsv": "0a8aae940aa72a4c518e1d3139d4057151718a99862a1f665138baf231463c7f",
+    "corpus/spec/iter.tsv": "811ed4627c3d7c77fc82e86f845ee10a577d011032b8d1da65d34d17bd4916fd",
+    "corpus/spec/logic.tsv": "53f7d547d54d37c1829f5de771a2c3ac929effbbeef39c354d360178dcfd64d1",
+    "corpus/spec/lookup.tsv": "6280ab211e7d33ad01ebefe625eb97cbf79a3a156e606234dc710733ca43d623",
+    "corpus/spec/math.tsv": "d89461de6376eca29f18e288fc79eb57f9258c6e0c19c6c9507228ff138ced3c",
+    "corpus/spec/refs.tsv": "df87933be10b632465993de2e408587e36b80ed4c02d86f8a5219e4a7b0c7dbb",
+    "corpus/spec/stat.tsv": "9dd4ac7b26f93d54ca15959b4b76d8fc38eaf0c788841b5017c3d014534181b5",
+    "corpus/spec/text.tsv": "b3a932137dea68d7f743c41419d7af1bf722868e51d5dd49967f058b198f1d29",
+    "corpus/spec/runtime-arity.tsv": "b2db22b572befe5f6e724d1180254af64617204a33d63f83fe98316a7ca83ba4"
+  }
+}

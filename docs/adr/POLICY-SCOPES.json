@@ -1,0 +1,206 @@
+{
+  "schema": "mooncalc-adr-policy-scopes/1",
+  "adrs": {
+    "0018": {
+      "sources": {
+        "s5_review_reprobe.results.json": {
+          "ids": [
+            "s5-review-sum-space1-r1",
+            "s5-review-sum-space1-r2",
+            "s5-review-sum-space1-r3",
+            "s5-review-sum-space2-r1",
+            "s5-review-sum-space2-r2",
+            "s5-review-sum-space2-r3"
+          ]
+        },
+        "arrays.results.json": {
+          "ids": [
+            "p014",
+            "p015"
+          ]
+        },
+        "probes.results.json": {
+          "ids": [
+            "p014",
+            "p015"
+          ]
+        }
+      }
+    },
+    "0019": {
+      "sources": {
+        "m15_text_reference.results.json": {
+          "modes": [
+            "evaluate"
+          ]
+        },
+        "m15_text_reference2.results.json": {
+          "modes": [
+            "evaluate"
+          ]
+        },
+        "m15_text_reference3.results.json": {
+          "modes": [
+            "evaluate"
+          ]
+        },
+        "m15_text_reference6.results.json": {
+          "modes": [
+            "evaluate"
+          ]
+        },
+        "host_evaluate.results.json": {
+          "modes": [
+            "evaluate"
+          ]
+        },
+        "s5_historical_reprobe.results.json": {
+          "modes": [
+            "evaluate"
+          ]
+        }
+      }
+    },
+    "0020": {
+      "sources": {
+        "pivot_live.results.json": {
+          "ids": [
+            "pivot-001",
+            "pivot-002",
+            "pivot-003",
+            "pivot-004",
+            "pivot-005",
+            "pivot-006",
+            "pivot-007",
+            "pivot-008",
+            "pivot-009",
+            "pivot-010",
+            "pivot-011",
+            "pivot-012",
+            "pivot-013",
+            "pivot-014",
+            "pivot-015",
+            "pivot-016",
+            "pivot-017",
+            "pivot-018"
+          ]
+        }
+      }
+    },
+    "0024": {
+      "sources": {
+        "s5_endpoint_loops.results.json": {
+          "ids": [
+            "s5-beta-half-a16",
+            "s5-beta-half-x14"
+          ]
+        },
+        "s5_r26_numerics.results.json": {
+          "ids": [
+            "r26-beta-tail-1e15",
+            "r26-beta-tail-1e16"
+          ]
+        },
+        "s5_beta_half_neighbors.results.json": {
+          "ids": [
+            "s5-beta-half-a16",
+            "s5-beta-half-x14"
+          ]
+        }
+      }
+    },
+    "0025": {
+      "sources": {
+        "s5_r26_numerics.results.json": {
+          "ids": [
+            "r26-finvrt-1e-20-21",
+            "r26-finvrt-1e20-21",
+            "r26-gamma-inv-1e10-p5",
+            "r26-gamma-inv-1e11-p5",
+            "r26-gamma-inv-1e12-p1",
+            "r26-gamma-inv-1e12-p5",
+            "r26-gamma-inv-1e12-p9",
+            "r26-gamma-inv-1e13-p5",
+            "r26-gamma-inv-1e14-p1",
+            "r26-gamma-inv-1e14-p5",
+            "r26-gamma-inv-1e14-p9",
+            "r26-gamma-inv-1e15-p1",
+            "r26-gamma-inv-1e15-p9",
+            "r26-gamma-inv-1e15-scale2-p5",
+            "r26-gamma-inv-1e8-p1",
+            "r26-gamma-inv-1e8-p9",
+            "r26-gamma-inv-a11e10",
+            "r26-gamma-inv-a11e9",
+            "r26-gamma-inv-a2e10",
+            "r26-gamma-inv-a5e10",
+            "r26-gamma-inv-a9e10",
+            "r26-gamma-inv-a9e9"
+          ]
+        },
+        "s5_stat_edges.results.json": {
+          "ids": [
+            "s5-gamma-inv-large",
+            "s5-gamma-inv-large-p1"
+          ]
+        },
+        "s5_f_order.results.json": {
+          "ids": [
+            "s5-finvrt-2-1-tail"
+          ]
+        },
+        "s5_r27_numerics.results.json": {
+          "ids": [
+            "r27-finv-near1-21",
+            "r27-finv-p1e300-11",
+            "r27-finv-p1e300-12",
+            "r27-finvrt-a1e300-11",
+            "r27-finvrt-a1e300-12",
+            "r27-finvrt-a1e300-21",
+            "r27-finvrt-a1e300-22",
+            "r27-finvrt-a1e300-23",
+            "r27-finvrt-near1-11",
+            "r27-finvrt-near1-12",
+            "r27-gamma-1e10-p001",
+            "r27-gamma-1e10-p1",
+            "r27-gamma-1e10-p5",
+            "r27-gamma-1e10-p9",
+            "r27-gamma-1e10-p999",
+            "r27-gamma-1e11-p001",
+            "r27-gamma-1e11-p1",
+            "r27-gamma-1e11-p5",
+            "r27-gamma-1e11-p9",
+            "r27-gamma-1e11-p999",
+            "r27-gamma-1e15-p001",
+            "r27-gamma-1e15-p1",
+            "r27-gamma-1e15-p5",
+            "r27-gamma-1e15-p9",
+            "r27-gamma-1e15-p999",
+            "r27-gamma-1e8-p001",
+            "r27-gamma-1e8-p01",
+            "r27-gamma-1e8-p1",
+            "r27-gamma-1e8-p9",
+            "r27-gamma-1e8-p99",
+            "r27-gamma-1e8-p999",
+            "r27-gamma-5e9-p999",
+            "r27-gamma-9e9-p001",
+            "r27-gamma-9e9-p01",
+            "r27-gamma-9e9-p1",
+            "r27-gamma-9e9-p5",
+            "r27-gamma-9e9-p9",
+            "r27-gamma-9e9-p99"
+          ]
+        },
+        "s5_r27_repeat.results.json": {
+          "ids": [
+            "repeat-finv-11",
+            "repeat-finv-12",
+            "repeat-finvrt-11",
+            "repeat-finvrt-near1-12",
+            "repeat-gamma-1e8-p001",
+            "repeat-gamma-5e9-p999"
+          ]
+        }
+      }
+    }
+  }
+}
