@@ -1,7 +1,7 @@
 type Json = @json.Json
 
 fn main {
-  let args = match parse_args(@sys.get_cli_args()) {
+  let args = match parse_args(@env.args()) {
     Ok(a) => a
     Err(msg) => die(msg)
   }
@@ -16,7 +16,7 @@ fn main {
 
 fn[T] die(msg : String) -> T {
   println(msg)
-  @sys.exit(2)
+  @env.exit(2)
   panic()
 }
 
@@ -113,8 +113,8 @@ fn run_eval(a : Args) -> Unit {
   }
   let j = try @json.parse(response) catch { _ => die("internal: bad response") }
   match j.value("ok") {
-    Some(ok) => if ok.as_bool() == Some(true) { @sys.exit(0) } else { @sys.exit(2) }
-    None => @sys.exit(2)
+    Some(ok) => if ok.as_bool() == Some(true) { @env.exit(0) } else { @env.exit(2) }
+    None => @env.exit(2)
   }
 }
 
@@ -147,8 +147,8 @@ fn run_explain(a : Args) -> Unit {
   }
   let j = try @json.parse(response) catch { _ => die("internal: bad response") }
   match j.value("ok") {
-    Some(ok) => if ok.as_bool() == Some(true) { @sys.exit(0) } else { @sys.exit(2) }
-    None => @sys.exit(2)
+    Some(ok) => if ok.as_bool() == Some(true) { @env.exit(0) } else { @env.exit(2) }
+    None => @env.exit(2)
   }
 }
 
@@ -188,5 +188,5 @@ fn run_bench_cmd(a : Args) -> Unit {
   } else {
     rep.passed.to_double() / rep.total.to_double()
   }
-  if rate >= a.fail_under { @sys.exit(0) } else { @sys.exit(1) }
+  if rate >= a.fail_under { @env.exit(0) } else { @env.exit(1) }
 }

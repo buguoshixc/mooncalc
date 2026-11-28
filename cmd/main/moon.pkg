@@ -1,9 +1,9 @@
 import {
   "moonbitlang/core/bench" @bench,
+  "moonbitlang/core/env" @env,
   "moonbitlang/core/json" @json,
   "moonbitlang/core/string" @string,
   "moonbitlang/x/fs" @fs,
-  "moonbitlang/x/sys" @sys,
   "buguoshixc/mooncalc" @facade,
   "buguoshixc/mooncalc/src/codec" @codec,
 }

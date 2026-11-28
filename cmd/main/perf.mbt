@@ -11,7 +11,7 @@ struct PerfRow {
 fn perf_check(out : @facade.RecalcOutput, key : String, expected : Double) -> String {
   match out.cells.get(key) {
     Some(o) if o.value == @facade.Value::Num(expected) => "OK " + key + "=" + expected.to_string()
-    Some(o) => "FAIL " + key + ": got " + o.value.to_string()
+    Some(o) => "FAIL " + key + ": got " + Show::to_string(o.value)
     None => "FAIL missing " + key
   }
 }
