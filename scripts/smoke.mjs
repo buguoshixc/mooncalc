@@ -82,11 +82,15 @@ try {
     ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true } }));
   });
   while (Date.now() < deadline) {
+    // The CDP target can appear before smoke.html is parsed, so #done may be
+    // null for the first probe; treat that as still loading and retry.
     const state = await evaluate(
-      'JSON.stringify({done: document.getElementById("done").textContent,' +
-      ' items: [...document.querySelectorAll("#results li")].map(li => li.textContent)})',
+      'JSON.stringify((() => { const d = document.getElementById("done");' +
+      ' return {done: d ? d.textContent : null,' +
+      ' items: [...document.querySelectorAll("#results li")].map(li => li.textContent)}; })())',
     );
     const { done, items: list } = JSON.parse(state);
+    if (done === null) { await sleep(250); continue; }
     if (done !== 'RUNNING') { verdict = done; items = list; break; }
     await sleep(250);
   }
