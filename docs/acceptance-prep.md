@@ -165,3 +165,12 @@ _build/native/release/build/buguoshixc/mooncalc/cmd/main/main.exe perf --cells 1
   因此结果可复现；rc 后续若有新构建，需要同步改 `MOONBIT_VERSION` 与 `docs/toolchain.md`。
 - `moon search` 的包摘要在注册表索引更新后才刷新，属平台缓存行为，不影响装包与页面。
 - 817 条 deprecated 告警为既有（旧工具链 852 条）的提示级信息，未纳入本次范围。
+
+## 10. 追加：smoke 竞态修复（2026-11-29）
+
+- 现象：`0c466ad` 的 CI attempt 1 在 smoke job 失败（`TypeError: Cannot read properties of null (reading 'textContent')`，随后 `timed out waiting for verdict`）；同次 core job 已通过，attempt 2 用同一份代码重跑通过。
+- 根因：`scripts/smoke.mjs` 的第一探直接读 `document.getElementById("done").textContent`；CDP page target 可能先于 `smoke.html` 解析出现，`#done` 尚未存在，`evaluate()` 抛异常后脚本直接 `exit 1`，不重试。属测试脚本加载竞态，不是引擎回归。
+- 修复：`931c682 fix(ci): retry smoke probe until #done is parsed` 把探测表达式改为 IIFE；`#done` 为 `null` 时按“仍在加载”处理，250 ms 后重试。正常路径与超时行为不变。
+- 本地复验（2026-11-29）：串行 30/30 + 3/3 通过；8 路并发 24 次中修复前 1 次失败（与 CI 同报错），修复后 32/32 通过；`bash scripts/build-playground.sh && node scripts/smoke.mjs` = `SMOKE PASS`。
+- 线上：CI run `46210757613` success（core + smoke，attempt 1），Pages run `46210757612` success；`931c682` 的 commit check-runs（core/smoke/deploy/build）全 success。判分时仍可按 §6 对照 main 上最近两次 Actions 运行。
+- 范围：仅 `scripts/smoke.mjs`（+6/−2）；引擎、语料与其他脚本未改。
