@@ -425,6 +425,9 @@ fn w1_poly1(x : Double, coefficients : Array[Double]) -> Double {
   result
 }
 
+// Coefficient tables T/U/P/Q/R/S are ported from Cephes ndtr.c (BSD 3-Clause);
+// see NOTICE.md at the repository root.
+
 fn w1_erfc_cephes(x : Double) -> Double {
   let z = x.abs()
   if z < 1.0 {

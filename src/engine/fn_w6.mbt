@@ -438,6 +438,9 @@ fn w6_poly_leading_one(x : Double, coefficients : Array[Double]) -> Double {
   y
 }
 
+// Coefficient tables P0/Q0/P1/Q1/P2/Q2 are ported from Cephes ndtri.c
+// (BSD 3-Clause); see NOTICE.md at the repository root.
+
 ///|
 fn w6_normal_inverse(p : Double) -> Double {
   if p <= 0.0 || p >= 1.0 {

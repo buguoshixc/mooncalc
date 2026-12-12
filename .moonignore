@@ -1,4 +1,5 @@
-# MoonCalc 发布包清单：只保留库本体（src/ + web/ + facade.mbt + 清单 + README/LICENSE）。
+# MoonCalc 发布包清单：只保留库本体（src/ + web/ + facade.mbt + 清单 + README/LICENSE）
+# 与随包分发的许可 / 数值来源文档（NOTICE.md、NUMERICS-PROVENANCE.md）。
 # `.moonignore` 覆盖同目录的 `.gitignore`，因此构建产物与本地缓存在这里显式排除。
 # 语法同 .gitignore；不导出任何非库文件。
 
@@ -25,3 +26,9 @@ examples/
 docs/
 CONTEXT.md
 项目申报书.md
+
+# 随包分发的许可与数值来源文档：显式放行，避免后续新增的通配排除（如 *.md）误删。
+# ADR 0026 位于被排除的 docs/ 目录下，无法按文件重新纳入，故在包内以
+# NUMERICS-PROVENANCE.md 汇总 DLMF/A&S 公式引用与第三方声明。
+!NOTICE.md
+!NUMERICS-PROVENANCE.md

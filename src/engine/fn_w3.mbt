@@ -2039,7 +2039,7 @@ fn w3_bessel(args : Array[Thunk], kind : Int32) -> Value {
     return Value::Err(XlError::Num)
   }
   if kind == 1 || kind == 3 {
-    let phase = if nu == 0.0 { 0.785398164 } else { 2.356194491 }
+    let phase = if nu == 0.0 { w3_pi / 4.0 } else { 3.0 * w3_pi / 4.0 }
     if w3_abs(x) - phase > 134217727.0 {
       return Value::Err(XlError::Num)
     }
