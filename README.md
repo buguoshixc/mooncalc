@@ -4,7 +4,7 @@
 
 **Excel 兼容的电子表格公式引擎，用 MoonBit 编写。**
 
-> 状态（2026-11-28，S5 第二十八轮补正后收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,872/14,872（100%）**，无未归因失败：13,846 match + 915 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
+> 状态（2026-12-09，Bessel 净室重写与 ADR 0026 披露桶收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,872/14,872（100%）**，无未归因失败：13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
 
 ## 这是什么
 
@@ -85,7 +85,7 @@ moon run examples/array-demo --target native -- run
 
 ## 作为 mooncakes 库使用
 
-已发布：[mooncakes.io/docs/buguoshixc/mooncalc](https://mooncakes.io/docs/buguoshixc/mooncalc)（**0.5.0**，S5 收口版：510 个注册函数＝498 已实现＋12 书面降级，真实 Excel 答案键语料 14,872/14,872；API 文档由平台依据 `///` 注释自动生成）。
+已发布：[mooncakes.io/docs/buguoshixc/mooncalc](https://mooncakes.io/docs/buguoshixc/mooncalc)（**0.5.1**，S5 收口＋Bessel 净室重写整改（ADR 0026）：510 个注册函数＝498 已实现＋12 书面降级，真实 Excel 答案键语料 14,872/14,872；API 文档由平台依据 `///` 注释自动生成）。
 
 ```bash
 moon add buguoshixc/mooncalc
@@ -136,9 +136,9 @@ fn main {
 | 单元/快照测试 | 378/378（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数/引用完整性/1904/财务边界） |
 | 过渡语料 bench | 34/34（100%） | source: manual，**非权威**，仅证明流程 |
 | 用例规格 | 旧 1,277 条 + M9 238 + spill 25 + SEQUENCE 75 + M12 140 + M11 82 + M10–M34 各新批 + Q1–Q3/S2–S5 与复审补正新批 | 权威答案键 14,872 条；拒录/排除逐条保留在对应 `*.skipped.txt`、disposition 与 PROVENANCE |
-| **真实 Excel 语料** | **14,872/14,872（100%）** | 13,846 match + 915 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision，0 条未归因失败，见 `corpus/reports/real.json` |
+| **真实 Excel 语料** | **14,872/14,872（100%）** | 13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision，0 条未归因失败，见 `corpus/reports/real.json` |
 
-比较策略：默认精确相等；**15 位有效数字表征差**（相对差 ≤1e-14）单列 `excel-precision` 桶并通过；`clock` 用例按**绝对天数**容差（默认 1e-6 天）单列 `clock-tolerance` 桶；**孤代理对表征差**单列 `surrogate-representation` 桶；**随机函数性质**单列 `random-property` 桶（ADR 0011）；**迭代财务函数**仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 使用绝对差 ≤1e-8 的 `financial-solver-tolerance` 桶（ADR 0014）；**复数函数**仅 `IM*` 文本的实部/虚部绝对差均 ≤1e-12 时使用 `complex-precision` 桶（ADR 0013），容差外仍失败。相对差 <1e-9 仍单列 `numeric-tolerance` 桶计失败并归因。权威报告：`corpus/reports/real.json`。
+比较策略：默认精确相等；**15 位有效数字表征差**（相对差 ≤1e-14）单列 `excel-precision` 桶并通过；`clock` 用例按**绝对天数**容差（默认 1e-6 天）单列 `clock-tolerance` 桶；**孤代理对表征差**单列 `surrogate-representation` 桶；**随机函数性质**单列 `random-property` 桶（ADR 0011）；**迭代财务函数**仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 使用绝对差 ≤1e-8 的 `financial-solver-tolerance` 桶（ADR 0014）；**Bessel 函数**仅顶层 BESSELI/BESSELJ/BESSELK/BESSELY 使用相对差 ≤1e-6 的 `bessel-legacy-approximation` 桶（ADR 0026）；**复数函数**仅 `IM*` 文本的实部/虚部绝对差均 ≤1e-12 时使用 `complex-precision` 桶（ADR 0013），容差外仍失败。相对差 <1e-9 仍单列 `numeric-tolerance` 桶计失败并归因。权威报告：`corpus/reports/real.json`。
 
 这把尺子不只量 MoonCalc：schema、14,872 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，新批尚未纳入该适配器（不把旧分母数字冒充新分母）。
 
@@ -275,6 +275,7 @@ exe=$(find _build/native/debug/build -path "*/cmd/main/main.exe" | head -1)
 - [ADR 0023：分布与组合调用操作上限](docs/adr/0023-distribution-operation-bounds.md)
 - [ADR 0024：极端半阶 beta 尾部数值差异](docs/adr/0024-half-order-beta-tail-divergence.md)
 - [ADR 0025：极端逆函数数值核差异](docs/adr/0025-extreme-inverse-kernel-divergence.md)
+- [ADR 0026：Bessel 近似精度披露桶与净室重写](docs/adr/0026-bessel-legacy-approximation-bucket.md)
 - [Excel 函数目录与 M10 分母](docs/function-catalog.md)
 - [工具链实测记录](docs/toolchain.md)
 - [重算性能基准](docs/performance.md)

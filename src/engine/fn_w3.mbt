@@ -2052,7 +2052,7 @@ fn w3_bessel(args : Array[Thunk], kind : Int32) -> Value {
       return Value::Num(if nu == 0.0 { 1.0 } else { 0.0 })
     }
     if kind == 1 {
-      return Value::Num(if nu == 0.0 { 1.00000000283141 } else { 0.0 })
+      return Value::Num(if nu == 0.0 { 1.0 } else { 0.0 })
     }
   }
   let out = if kind == 0 {
@@ -2071,471 +2071,487 @@ fn w3_bessel(args : Array[Thunk], kind : Int32) -> Value {
   }
 }
 
-// Excel 2611 retains the Numerical Recipes legacy integer-order kernels.
-// Their truncated coefficients, ACC=40 backward-recurrence starts, and domain
-// switches deliberately differ from correctly rounded libm values.
+// Clean-room Bessel kernels from public formulas only: DLMF 10.2.1 and
+// 10.17.3 for J, DLMF 10.8.1 with the Neumann expansions for Y, DLMF 10.25.2
+// for I, DLMF 10.31.1 / 10.40.2 for K.  No third-party coefficient tables are
+// used; every constant below is a mathematical constant or a series factor
+// derived from those references.
 
 ///|
-fn w3_bessel_flush(x : Double) -> Double {
-  if x.abs() < 2.2250738585072014e-308 {
-    0.0
+let w3_pi_half_lo : Double = 6.123233995736766e-17
+
+///|
+let w3_euler_lo : Double = -4.942915152430645e-18
+
+///|
+let w3_half_sqrt2 : Double = 0.7071067811865476
+
+// Double-double helpers (Knuth two-sum, Dekker two-product, Dekker division).
+// Only the K series needs them: at x = 16 its leading terms cancel by 5e12.
+
+///|
+fn w3_dd_two_sum(a : Double, b : Double) -> (Double, Double) {
+  let s = a + b
+  let bb = s - a
+  (s, (a - (s - bb)) + (b - bb))
+}
+
+///|
+fn w3_dd_quick_two_sum(a : Double, b : Double) -> (Double, Double) {
+  let s = a + b
+  (s, b - (s - a))
+}
+
+///|
+fn w3_dd_add(a : (Double, Double), b : (Double, Double)) -> (Double, Double) {
+  let (s, e) = w3_dd_two_sum(a.0, b.0)
+  w3_dd_quick_two_sum(s, e + (a.1 + b.1))
+}
+
+///|
+fn w3_dd_sub(a : (Double, Double), b : (Double, Double)) -> (Double, Double) {
+  w3_dd_add(a, (-b.0, -b.1))
+}
+
+///|
+fn w3_dd_mul(a : (Double, Double), b : (Double, Double)) -> (Double, Double) {
+  let (p, e) = w3_two_product(a.0, b.0)
+  w3_dd_quick_two_sum(p, e + (a.0 * b.1 + a.1 * b.0))
+}
+
+///|
+fn w3_dd_div(a : (Double, Double), b : (Double, Double)) -> (Double, Double) {
+  let q1 = a.0 / b.0
+  let r1 = w3_dd_sub(a, w3_dd_mul((q1, 0.0), b))
+  let q2 = r1.0 / b.0
+  let r2 = w3_dd_sub(r1, w3_dd_mul((q2, 0.0), b))
+  let q3 = r2.0 / b.0
+  let (s, e) = w3_dd_quick_two_sum(q1, q2)
+  w3_dd_add((s, e), (q3, 0.0))
+}
+
+///|
+fn w3_dd_ln(x : Double) -> (Double, Double) {
+  let mut m = x
+  let mut k = 0
+  while m > 1.5 {
+    m /= 2.0
+    k += 1
+  }
+  while m < 0.75 {
+    m *= 2.0
+    k -= 1
+  }
+  let mdd = (m, 0.0)
+  let y = w3_dd_div(w3_dd_sub(mdd, (1.0, 0.0)), w3_dd_add(mdd, (1.0, 0.0)))
+  let y2 = w3_dd_mul(y, y)
+  let mut term = y
+  let mut total = (0.0, 0.0)
+  let mut j = 1
+  while j < 400 {
+    let c = w3_dd_div(term, (j.to_double(), 0.0))
+    total = w3_dd_add(total, c)
+    if w3_abs(c.0) <= 1.0e-35 * w3_max(w3_abs(total.0), 1.0e-300) {
+      j = 400
+    } else {
+      term = w3_dd_mul(term, y2)
+      j += 2
+    }
+  }
+  let scaled = w3_dd_mul((2.0, 0.0), total)
+  w3_dd_add(scaled, w3_dd_mul((k.to_double(), 0.0), (w3_ln2, w3_ln2_lo)))
+}
+
+// sin/cos with a double-double quadrant reduction.  w3_sin_cos cannot be used
+// here: it carries Excel's deliberate quadrant residual, which the Bessel
+// asymptotics would amplify to ~4e-15 at x = 100.
+
+///|
+fn w3_bessel_sin_cos(x : Double) -> (Double, Double) {
+  let q = w3_round_nearest(x / (w3_pi / 2.0)).to_int()
+  let qd = q.to_double()
+  let product = w3_two_product(qd, w3_pi / 2.0)
+  let (s, err) = w3_dd_two_sum(x, -product.0)
+  let r = s + (err - product.1 - qd * w3_pi_half_lo)
+  let r2 = r * r
+  let mut sin_term = r
+  let mut sin_sum = r
+  let mut cos_term = 1.0
+  let mut cos_sum = 1.0
+  let mut sin_comp = 0.0
+  let mut cos_comp = 0.0
+  let mut n = 1
+  while n < 60 {
+    sin_term = -sin_term * r2 / (2 * n * (2 * n + 1)).to_double()
+    cos_term = -cos_term * r2 / ((2 * n - 1) * (2 * n)).to_double()
+    let sin_adj = sin_term - sin_comp
+    let cos_adj = cos_term - cos_comp
+    let sn = sin_sum + sin_adj
+    let cn = cos_sum + cos_adj
+    sin_comp = sn - sin_sum - sin_adj
+    cos_comp = cn - cos_sum - cos_adj
+    if sn == sin_sum && cn == cos_sum {
+      n = 60
+    } else {
+      sin_sum = sn
+      cos_sum = cn
+      n += 1
+    }
+  }
+  let quadrant = (q % 4 + 4) % 4
+  if quadrant == 0 {
+    (sin_sum, cos_sum)
+  } else if quadrant == 1 {
+    (cos_sum, -sin_sum)
+  } else if quadrant == 2 {
+    (-sin_sum, -cos_sum)
   } else {
-    x
+    (-cos_sum, sin_sum)
   }
 }
 
+// DLMF 10.17.3 splits the asymptotic series into P (even) and Q (odd); the
+// series is divergent, so it is truncated at its smallest term.
+
 ///|
-fn w3_bessel_exp(x : Double) -> Double {
-  // Keep the power-of-two scale representable when exp(x) itself is finite.
-  if x > 709.0 {
-    2.0 * w3_exp(x - w3_ln2)
+fn w3_bessel_asym_pq(n : Int, z : Double) -> (Double, Double) {
+  let nd = n.to_double()
+  let four_n2 = 4.0 * nd * nd
+  let mut a = 1.0
+  let mut p = 1.0
+  let mut q = 0.0
+  let mut previous = 1.0
+  let mut k = 1
+  while k < 4000 {
+    let odd = 2.0 * k.to_double() - 1.0
+    a = a * (four_n2 - odd * odd) / (k.to_double() * 8.0 * z)
+    let magnitude = w3_abs(a)
+    if (magnitude > previous && k > 2) || magnitude < 1.0e-20 {
+      k = 4000
+    } else {
+      previous = magnitude
+      if k % 2 == 1 {
+        q += (if (k - 1) / 2 % 2 == 1 { -1.0 } else { 1.0 }) * a
+      } else {
+        p += (if k / 2 % 2 == 1 { -1.0 } else { 1.0 }) * a
+      }
+      k += 1
+    }
+  }
+  (p, q)
+}
+
+// cos and sin of omega = x - (2n+1)pi/4 by the addition formula, so the
+// quadrant constants are exact and no precision is lost in the subtraction.
+
+///|
+fn w3_bessel_omega(x : Double, n : Int) -> (Double, Double) {
+  let (sx, cx) = w3_bessel_sin_cos(x)
+  let r = n % 4
+  if r == 0 {
+    ((cx + sx) * w3_half_sqrt2, (sx - cx) * w3_half_sqrt2)
+  } else if r == 1 {
+    ((sx - cx) * w3_half_sqrt2, -(sx + cx) * w3_half_sqrt2)
+  } else if r == 2 {
+    (-(cx + sx) * w3_half_sqrt2, (cx - sx) * w3_half_sqrt2)
   } else {
-    w3_exp(x)
+    ((cx - sx) * w3_half_sqrt2, (sx + cx) * w3_half_sqrt2)
   }
 }
 
 ///|
-fn w3_bessel_i0(x : Double) -> Double {
-  let ax = w3_abs(x)
-  if ax < 3.75 {
-    let y = x / 3.75 * (x / 3.75)
-    return 1.0 +
-      y *
-      (
-        3.5156229 +
-        y *
-        (
-          3.0899424 +
-          y * (1.2067492 + y * (0.2659732 + y * (0.0360768 + y * 0.0045813)))
-        )
-      )
-  }
-  let y = 3.75 / ax
-  w3_bessel_exp(ax) /
-  ax.sqrt() *
-  (
-    0.39894228 +
-    y *
-    (
-      0.01328592 +
-      y *
-      (
-        0.00225319 +
-        y *
-        (
-          -0.00157565 +
-          y *
-          (
-            0.00916281 +
-            y *
-            (
-              -0.02057706 +
-              y * (0.02635537 + y * (-0.01647633 + y * 0.00392377))
-            )
-          )
-        )
-      )
-    )
-  )
+fn w3_bessel_j_asym(n : Int, x : Double) -> Double {
+  let (cw, sw) = w3_bessel_omega(x, n)
+  let (p, q) = w3_bessel_asym_pq(n, x)
+  (2.0 / (w3_pi * x)).sqrt() * (cw * p - sw * q)
 }
 
 ///|
-fn w3_bessel_i1(x : Double) -> Double {
-  let ax = w3_abs(x)
-  if ax < 3.75 {
-    let y = x / 3.75 * (x / 3.75)
-    return ax *
-      (
-        0.5 +
-        y *
-        (
-          0.87890594 +
-          y *
-          (
-            0.51498869 +
-            y *
-            (0.15084934 + y * (0.02658733 + y * (0.00301532 + y * 0.00032411)))
-          )
-        )
-      )
+fn w3_bessel_y_asym(n : Int, x : Double) -> Double {
+  let (cw, sw) = w3_bessel_omega(x, n)
+  let (p, q) = w3_bessel_asym_pq(n, x)
+  (2.0 / (w3_pi * x)).sqrt() * (sw * p + cw * q)
+}
+
+// DLMF 10.40.2 with the same optimal truncation.
+
+///|
+fn w3_bessel_k_asym(n : Int, x : Double) -> Double {
+  let nd = n.to_double()
+  let four_n2 = 4.0 * nd * nd
+  let mut term = 1.0
+  let mut sum = 1.0
+  let mut previous = 1.0
+  let mut k = 1
+  while k < 4000 {
+    let odd = 2.0 * k.to_double() - 1.0
+    term = term * (four_n2 - odd * odd) / (k.to_double() * 8.0 * x)
+    let magnitude = w3_abs(term)
+    if (magnitude > previous && k > 2) || magnitude < 1.0e-20 {
+      k = 4000
+    } else {
+      previous = magnitude
+      sum += term
+      k += 1
+    }
   }
-  let y = 3.75 / ax
-  let mut ans = 0.02282967 +
-    y * (-0.02895312 + y * (0.01787654 - y * 0.00420059))
-  ans = 0.39894228 +
-    y *
-    (
-      -0.03988024 +
-      y * (-0.00362018 + y * (0.00163801 + y * (-0.01031555 + y * ans)))
-    )
-  ans *= w3_bessel_exp(ax) / ax.sqrt()
-  if x < 0.0 {
-    -ans
+  (w3_pi / (2.0 * x)).sqrt() * w3_exp(-x) * sum
+}
+
+// DLMF 10.25.2: every term is positive, so compensated summation reaches full
+// precision without any downward recurrence.
+
+///|
+fn w3_bessel_i_order(x : Double, n : Int) -> Double {
+  let ax = w3_abs(x)
+  if ax == 0.0 {
+    return if n == 0 { 1.0 } else { 0.0 }
+  }
+  let h = ax / 2.0
+  let mut t = 1.0
+  let mut k = 1
+  while k <= n {
+    t = t * h / k.to_double()
+    if t == 0.0 {
+      return 0.0
+    }
+    k += 1
+  }
+  let h2 = h * h
+  let mut sum = t
+  let mut comp = 0.0
+  let mut m = 0
+  while m < 20000 {
+    m += 1
+    t = t * (h2 / (m.to_double() * (n + m).to_double()))
+    let adj = t - comp
+    let next = sum + adj
+    comp = next - sum - adj
+    sum = next
+    if t == 0.0 || (m > n && t < 1.0e-20 * sum) {
+      break
+    }
+  }
+  if x < 0.0 && n % 2 == 1 {
+    -sum
   } else {
-    ans
+    sum
   }
 }
 
+// DLMF 10.2.1 for the far-small-argument tail, where a downward recurrence
+// would overflow before its first rescale.
+
 ///|
-fn w3_bessel_j0(x : Double) -> Double {
-  let ax = w3_abs(x)
-  if ax < 8.0 {
-    let y = x * x
-    let a = 57568490574.0 +
-      y *
-      (
-        -13362590354.0 +
-        y *
-        (651619640.7 + y * (-11214424.18 + y * (77392.33017 - y * 184.9052456)))
-      )
-    let b = 57568490411.0 +
-      y *
-      (
-        1029532985.0 +
-        y * (9494680.718 + y * (59272.64853 + y * (267.8532712 + y)))
-      )
-    return a / b
+fn w3_bessel_j_small(ax : Double, n : Int) -> Double {
+  let h = ax / 2.0
+  let mut t = 1.0
+  let mut k = 1
+  while k <= n {
+    t = t * h / k.to_double()
+    if t == 0.0 {
+      return 0.0
+    }
+    k += 1
   }
-  let z = 8.0 / ax
-  let y = z * z
-  let xx = ax - 0.785398164
-  let a = 1.0 +
-    y *
-    (
-    // Excel's legacy transcription slips the first coefficient's last digit.
-      -0.001098628267 +
-      y * (0.00002734510407 + y * (-0.000002073370639 + y * 0.0000002093887211))
-    )
-  let b = -0.01562499995 +
-    y *
-    (
-      0.0001430488765 +
-      y *
-      (-0.000006911147651 + y * (0.0000007621095161 - y * 0.0000000934935152))
-    )
-  (0.636619772 / ax).sqrt() * (w3_cos(xx) * a - z * w3_sin(xx) * b)
+  let h2 = h * h
+  let mut sum = t
+  let mut m = 0
+  while m < 64 {
+    m += 1
+    t = -t * (h2 / (m.to_double() * (n + m).to_double()))
+    let next = sum + t
+    if next == sum || t == 0.0 {
+      break
+    }
+    sum = next
+  }
+  sum
 }
 
 ///|
-fn w3_bessel_j1(x : Double) -> Double {
-  let ax = w3_abs(x)
-  if ax < 8.0 {
-    let y = x * x
-    let a = x *
-      (
-        72362614232.0 +
-        y *
-        (
-          -7895059235.0 +
-          y *
-          (
-            242396853.1 +
-            y * (-2972611.439 + y * (15704.48260 - y * 30.16036606))
-          )
-        )
-      )
-    let b = 144725228442.0 +
-      y *
-      (
-        2300535178.0 +
-        y * (18583304.74 + y * (99447.43394 + y * (376.9991397 + y)))
-      )
-    return a / b
+fn w3_bessel_y_small(ax : Double, n : Int) -> Double {
+  let lg = w3_ln(ax / 2.0) + w3_euler
+  let j0 = w3_bessel_j_small(ax, 0)
+  if n == 0 {
+    return (2.0 / w3_pi) * lg * j0
   }
-  let z = 8.0 / ax
-  let y = z * z
-  let xx = ax - 2.356194491
-  let a = 1.0 +
-    y *
-    (
-      0.00183105 +
-      // Excel repeats the y^2 coefficient in place of the published y^3 term.
-      y *
-      (
-        -0.00003516396496 +
-        y *
-        (-0.00003516396496 + y * (0.000002457520174 - y * 0.000000240337019))
-      )
-    )
-  let b = 0.04687499995 +
-    y *
-    (
-      -0.0002002690873 +
-      y * (0.000008449199096 + y * (-0.00000088228987 + y * 0.000000105787412))
-    )
-  let mut ans = (0.636619772 / ax).sqrt() *
-    (w3_cos(xx) * a - z * (w3_sin(xx) * b))
-  if x < 0.0 {
-    ans = -ans
-  }
-  ans
+  let j1 = w3_bessel_j_small(ax, 1)
+  (2.0 / w3_pi) * (-j0 / ax + lg * j1)
 }
+
+// One downward Miller pass yielding J_0, J_1, J_n, and the two Neumann
+// expansions that turn the same array into Y_0 and Y_1 (DLMF 10.8.1).  The
+// normalization is J_0 + 2 sum_{j>=1} J_{2j} = 1; the starting order is
+// calibrated against mpmath as max(n, |x|) + 100 + 20*sqrt(|x|).
+
+///|
+fn w3_bessel_miller(
+  ax : Double,
+  n : Int,
+) -> (Double, Double, Double, Double, Double) {
+  let mut m = (if n > ax.to_int() { n } else { ax.to_int() }) + 100 +
+    (20.0 * ax.sqrt()).to_int()
+  if m % 2 == 1 {
+    m += 1
+  }
+  let tox = 2.0 / ax
+  let mut f_next = 0.0
+  let mut f_cur = 1.0
+  let mut even_sum = 0.0
+  let mut even_comp = 0.0
+  let mut y0_sum = 0.0
+  let mut y0_comp = 0.0
+  let mut y1_sum = 0.0
+  let mut y1_comp = 0.0
+  let mut f0 = 0.0
+  let mut f1 = 0.0
+  let mut fn_target = 0.0
+  let mut j = m
+  while j > 0 {
+    let mut f_prev = j.to_double() * tox * f_cur - f_next
+    if w3_abs(f_prev) > 1.0e200 {
+      f_prev *= 1.0e-200
+      f_cur *= 1.0e-200
+      f_next *= 1.0e-200
+      even_sum *= 1.0e-200
+      even_comp *= 1.0e-200
+      y0_sum *= 1.0e-200
+      y0_comp *= 1.0e-200
+      y1_sum *= 1.0e-200
+      y1_comp *= 1.0e-200
+      f0 *= 1.0e-200
+      f1 *= 1.0e-200
+      fn_target *= 1.0e-200
+    }
+    if j % 2 == 0 {
+      let k = j / 2
+      let term = 2.0 * f_cur - even_comp
+      let next = even_sum + term
+      even_comp = next - even_sum - term
+      even_sum = next
+      let sign = if k % 2 == 1 { 1.0 } else { -1.0 }
+      let term1 = sign * (f_prev - f_next) / k.to_double() - y1_comp
+      let next1 = y1_sum + term1
+      y1_comp = next1 - y1_sum - term1
+      y1_sum = next1
+    } else {
+      let k = (j - 1) / 2
+      if k >= 1 {
+        let sign = if k % 2 == 1 { 1.0 } else { -1.0 }
+        let term0 = 2.0 * sign * f_prev / k.to_double() - y0_comp
+        let next0 = y0_sum + term0
+        y0_comp = next0 - y0_sum - term0
+        y0_sum = next0
+      }
+    }
+    if j == 1 {
+      f0 = f_prev
+      let term = f_prev - even_comp
+      let next = even_sum + term
+      even_comp = next - even_sum - term
+      even_sum = next
+    }
+    if j == 2 {
+      f1 = f_prev
+    }
+    if j - 1 == n {
+      fn_target = f_prev
+    }
+    f_next = f_cur
+    f_cur = f_prev
+    j -= 1
+  }
+  let norm = 1.0 / even_sum
+  let lg = w3_ln(ax / 2.0) + w3_euler
+  let y0 = (2.0 / w3_pi) * (lg * f0 * norm + y0_sum * norm)
+  let y1 = (2.0 / w3_pi) *
+    (-(1.0 / ax) * f0 * norm + lg * f1 * norm - y1_sum * norm)
+  (f0 * norm, f1 * norm, fn_target * norm, y0, y1)
+}
+
+///|
+fn w3_bessel_y01(x : Double) -> (Double, Double) {
+  if x < 1.0e-8 {
+    return (w3_bessel_y_small(x, 0), w3_bessel_y_small(x, 1))
+  }
+  if x > 30.0 {
+    return (w3_bessel_y_asym(0, x), w3_bessel_y_asym(1, x))
+  }
+  let (_, _, _, y0, y1) = w3_bessel_miller(x, 1)
+  (y0, y1)
+}
+
+// K_0 from DLMF 10.31.1 / A&S 9.6.11, accumulated in double-double because the
+// harmonic and logarithmic pieces cancel by up to 5e12 on the series domain.
 
 ///|
 fn w3_bessel_k0(x : Double) -> Double {
-  if x <= 2.0 {
-    let y = x * x / 4.0
-    return -w3_ln(x / 2.0) * w3_bessel_i0(x) +
-      (
-        -0.57721566 +
-        y *
-        (
-          0.42278420 +
-          y *
-          (
-            0.23069756 +
-            y *
-            (0.03488590 + y * (0.00262698 + y * (0.00010750 + y * 0.0000074)))
-          )
-        )
-      )
+  if x > 17.0 {
+    return w3_bessel_k_asym(0, x)
   }
-  let y = 2.0 / x
-  w3_exp(-x) /
-  x.sqrt() *
-  (
-    1.25331414 +
-    y *
-    (
-      -0.07832358 +
-      y *
-      (
-        0.02189568 +
-        y *
-        (-0.01062446 + y * (0.00587872 + y * (-0.00251540 + y * 0.00053208)))
-      )
+  let c = w3_dd_add((w3_euler, w3_euler_lo), w3_dd_ln(x / 2.0))
+  let (p, e) = w3_two_product(x, x)
+  let q = (p / 4.0, e / 4.0)
+  let mut t = (1.0, 0.0)
+  let mut harmonic = (0.0, 0.0)
+  let mut sum = (0.0, 0.0)
+  let mut k = 0
+  while k <= 8000 {
+    let term = w3_dd_mul(w3_dd_sub(harmonic, c), t)
+    sum = w3_dd_add(sum, term)
+    if k > 4 && w3_abs(term.0) <= 1.0e-35 * w3_max(w3_abs(sum.0), 1.0e-300) {
+      break
+    }
+    k += 1
+    harmonic = w3_dd_add(harmonic, w3_dd_div((1.0, 0.0), (k.to_double(), 0.0)))
+    t = w3_dd_div(
+      w3_dd_mul(t, q),
+      (k.to_double() * k.to_double(), 0.0),
     )
-  )
+  }
+  sum.0
 }
+
+// Wronskian I_0 K_1 + I_1 K_0 = 1/x (DLMF 10.28.2); its cancellation factor
+// stays near 2, unlike the direct K_1 series.
 
 ///|
 fn w3_bessel_k1(x : Double) -> Double {
-  if x <= 2.0 {
-    let y = x * x / 4.0
-    return w3_ln(x / 2.0) * w3_bessel_i1(x) +
-      1.0 /
-      x *
-      (
-        1.0 +
-        y *
-        (
-          0.15443144 +
-          y *
-          (
-            -0.67278579 +
-            y *
-            (
-              -0.18156897 +
-              y * (-0.01919402 + y * (-0.00110404 - y * 0.00004686))
-            )
-          )
-        )
-      )
+  if x > 17.0 {
+    return w3_bessel_k_asym(1, x)
   }
-  let y = 2.0 / x
-  w3_exp(-x) /
-  x.sqrt() *
-  (
-    1.25331414 +
-    y *
-    (
-      0.23498619 +
-      y *
-      (
-        -0.03655620 +
-        y * (0.01504268 + y * (-0.00780353 + y * (0.00325614 - y * 0.00068245)))
-      )
-    )
-  )
-}
-
-///|
-fn w3_bessel_y0(x : Double) -> Double {
-  if x < 8.0 {
-    let y = x * x
-    let a = -2957821389.0 +
-      y *
-      (
-        7062834065.0 +
-        y *
-        (
-          -512359803.6 +
-          y * (10879881.29 + y * (-86327.92757 + y * 228.4622733))
-        )
-      )
-    let b = 40076544269.0 +
-      y *
-      (
-        745249964.8 +
-        y * (7189466.438 + y * (47447.26470 + y * (226.1030244 + y)))
-      )
-    return a / b + 0.636619772 * w3_bessel_j0(x) * w3_ln(x)
-  }
-  let z = 8.0 / x
-  let y = z * z
-  let xx = x - 0.785398164
-  let a = 1.0 +
-    y *
-    (
-      -0.001098628627 +
-      y * (0.00002734510407 + y * (-0.000002073370639 + y * 0.0000002093887211))
-    )
-  let b = -0.01562499995 +
-    y *
-    (
-      0.0001430488765 +
-      y *
-      (-0.000006911147651 + y * (0.0000007621095161 - y * 0.0000000934945152))
-    )
-  (0.636619772 / x).sqrt() * (w3_sin(xx) * a + z * w3_cos(xx) * b)
-}
-
-///|
-fn w3_bessel_y1(x : Double) -> Double {
-  if x < 8.0 {
-    let y = x * x
-    let a = x *
-      (
-        -4900604943000.0 +
-        y *
-        (
-          1275274390000.0 +
-          y *
-          (
-            -51534381390.0 +
-            y * (734926455.1 + y * (-4237922.726 + y * 8511.937935))
-          )
-        )
-      )
-    let b = 24995805700000.0 +
-      y *
-      (
-        424441966400.0 +
-        y *
-        (
-          3733650367.0 +
-          y * (22459040.02 + y * (102042.605 + y * (354.9632885 + y)))
-        )
-      )
-    return a / b + 0.636619772 * (w3_bessel_j1(x) * w3_ln(x) - 1.0 / x)
-  }
-  let z = 8.0 / x
-  let y = z * z
-  let xx = x - 2.356194491
-  let a = 1.0 +
-    y *
-    (
-      0.00183105 +
-      y * (-0.00003516396496 + y * (0.000002457520174 - y * 0.000000240337019))
-    )
-  let b = 0.04687499995 +
-    y *
-    (
-      -0.0002002690873 +
-      y * (0.000008449199096 + y * (-0.00000088228987 + y * 0.000000105787412))
-    )
-  (0.636619772 / x).sqrt() * (w3_sin(xx) * a + w3_cos(xx) * b * z)
+  let k0 = w3_bessel_k0(x)
+  let i0 = w3_bessel_i_order(x, 0)
+  let i1 = w3_bessel_i_order(x, 1)
+  (1.0 / x - i1 * k0) / i0
 }
 
 ///|
 fn w3_bessel_i(x : Double, nu : Double) -> Double {
-  let n = nu.trunc().to_int()
-  if n == 0 {
-    return w3_bessel_i0(x)
-  }
-  if n == 1 {
-    return w3_bessel_i1(x)
-  }
-  if x == 0.0 {
-    return 0.0
-  }
-  let ax = w3_abs(x)
-  let tox = 2.0 / ax
-  let mut bip = 0.0
-  let mut ans = 0.0
-  let mut bi = 1.0
-  let mut j = 2 * (n + (40.0 * n.to_double()).sqrt().to_int())
-  while j > 0 {
-    let bim = bip + j.to_double() * tox * bi
-    bip = bi
-    bi = bim
-    if w3_abs(bi) > 1.0e10 {
-      ans *= 1.0e-10
-      bi *= 1.0e-10
-      bip *= 1.0e-10
-    }
-    if j == n {
-      ans = bip
-    }
-    j -= 1
-  }
-  ans *= w3_bessel_i0(x) / bi
-  if x < 0.0 && n % 2 == 1 {
-    -ans
-  } else {
-    ans
-  }
+  w3_bessel_i_order(x, nu.trunc().to_int())
 }
 
 ///|
 fn w3_bessel_j(x : Double, nu : Double) -> Double {
   let n = nu.trunc().to_int()
-  if x == 0.0 {
-    return if n == 0 { 1.00000000283141 } else { 0.0 }
-  }
   let ax = w3_abs(x)
-  if n == 0 {
-    return w3_bessel_j0(x)
+  if ax == 0.0 {
+    return if n == 0 { 1.0 } else { 0.0 }
   }
-  if n == 1 {
-    return w3_bessel_j1(x)
-  }
-  let tox = 2.0 / ax
-  let mut ans = 0.0
-  if ax > n.to_double() {
-    let mut bjm = w3_bessel_j0(ax)
-    let mut bj = w3_bessel_j1(ax)
-    let mut j = 1
-    while j < n {
-      let bjp = j.to_double() * tox * bj - bjm
-      bjm = bj
-      bj = bjp
-      j += 1
-    }
-    ans = bj
+  let mut value = if ax < 1.0e-8 {
+    w3_bessel_j_small(ax, n)
+  } else if ax > 30.0 &&
+    (4.0 * n.to_double() * n.to_double() - 1.0) / (8.0 * ax) <= 0.05 {
+    w3_bessel_j_asym(n, ax)
   } else {
-    let m = 2 * ((n + (40.0 * n.to_double()).sqrt().to_int()) / 2)
-    let mut jsum = false
-    let mut bjp = 0.0
-    let mut sum = 0.0
-    let mut bj = 1.0
-    let mut j = m
-    while j > 0 {
-      let bjm = j.to_double() * tox * bj - bjp
-      bjp = bj
-      bj = bjm
-      if w3_abs(bj) > 1.0e10 {
-        bj *= 1.0e-10
-        bjp *= 1.0e-10
-        ans *= 1.0e-10
-        sum *= 1.0e-10
-      }
-      if jsum {
-        sum += bj
-      }
-      jsum = !jsum
-      if j == n {
-        ans = bjp
-      }
-      j -= 1
-    }
-    ans /= 2.0 * sum - bj
+    let (_, _, jn, _, _) = w3_bessel_miller(ax, n)
+    jn
   }
   if x < 0.0 && n % 2 == 1 {
-    -ans
-  } else {
-    ans
+    value = -value
   }
+  value
 }
 
 ///|
@@ -2547,9 +2563,10 @@ fn w3_bessel_k(x : Double, nu : Double) -> Double {
   if n == 1 {
     return w3_bessel_k1(x)
   }
-  let tox = 2.0 / x
+  // DLMF 10.29.2 upward recurrence, stable for K.
   let mut bkm = w3_bessel_k0(x)
   let mut bk = w3_bessel_k1(x)
+  let tox = 2.0 / x
   let mut j = 1
   while j < n {
     let bkp = bkm + j.to_double() * tox * bk
@@ -2564,14 +2581,16 @@ fn w3_bessel_k(x : Double, nu : Double) -> Double {
 fn w3_bessel_y(x : Double, nu : Double) -> Double {
   let n = nu.trunc().to_int()
   if n == 0 {
-    return w3_bessel_y0(x)
+    return w3_bessel_y01(x).0
   }
   if n == 1 {
-    return w3_bessel_y1(x)
+    return w3_bessel_y01(x).1
   }
+  // DLMF 10.6.1 upward recurrence.
+  let (y0, y1) = w3_bessel_y01(x)
+  let mut bym = y0
+  let mut by = y1
   let tox = 2.0 / x
-  let mut by = w3_bessel_y1(x)
-  let mut bym = w3_bessel_y0(x)
   let mut j = 1
   while j < n {
     let byp = j.to_double() * tox * by - bym
@@ -2607,29 +2626,12 @@ fn w3_erf_pair(x : Double) -> (Double, Double) {
     }
     (sum, 1.0 - sum)
   } else {
-    let q0 = if z > 16.0 {
-      let num = [
-        0.0025465291507224333, 0.022255175677805633, 0.12576669612334676, 0.46212370807529407,
-        1.224350916430729, 2.302857616690908, 3.0076650786628667, 2.481518602470922,
-        1.0001666513688992,
-      ]
-      let den = [
-        0.004513605399641127, 0.03944627183270594, 0.22517246755925643, 0.8388160818923082,
-        2.279306526289092, 4.471532191673217, 6.310184387183285, 6.07899452238681,
-        3.6109180444465694, 1.0,
-      ]
-      let mut n = num[0]
-      for c in num[1:] {
-        n = n * x.abs() + c
-      }
-      let mut d = den[0]
-      for c in den[1:] {
-        d = d * x.abs() + c
-      }
-      w3_exp(-z) * (n / d)
-    } else {
-      w6_gamma_q(0.5, z)
-    }
+    // Q(1/2, z) = sqrt(z) e^-z / sqrt(pi) times the DLMF 8.9.2 continued
+    // fraction.  Assembling the prefactor here rather than inside w6_gamma_q
+    // keeps -z from cancelling against ln(z)/2, which costs ~1e-14 at z=100.
+    let q0 = w3_exp(-z) * z.sqrt() /
+      1.7724538509055160272981674833411451827975494561224 *
+      w6_gamma_cf(0.5, z)
     let q = if x < 0.0 { 2.0 - q0 } else { q0 }
     (if x < 0.0 { -(1.0 - q0) } else { 1.0 - q0 }, q)
   }

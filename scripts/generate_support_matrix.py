@@ -46,6 +46,7 @@ DEGRADED = {
     "CUBEVALUE", "RTD", "IMAGE", "STOCKHISTORY",
 }
 SOLVER = {"RATE", "IRR", "XIRR", "YIELD", "ODDFYIELD", "CUMIPMT", "CUMPRINC"}
+BESSEL = {"BESSELI", "BESSELJ", "BESSELK", "BESSELY"}
 NOTES = {
     "DATE": "1900/1904 双纪元；1900 保留 Lotus 幻影日",
     "INDEX": "整轴完整网格边界；负索引 #VALUE!",
@@ -87,6 +88,10 @@ NOTES = {
     "MIDB": "贴线复核；UTF-16 码元语义",
     "ERF.PRECISE": "贴线复核；含补键",
     "RANK": "贴线复核；兼容别名",
+    "BESSELI": "公开公式净室重写（DLMF 10.25.2 全正幂级数）",
+    "BESSELJ": "公开公式净室重写（DLMF 10.2.1 级数 / 10.17.3 渐近 / Miller 递推）",
+    "BESSELK": "公开公式净室重写（DLMF 10.31.1 级数 / 10.40.2 渐近）",
+    "BESSELY": "公开公式净室重写（DLMF 10.8.1 Neumann 级数 / 10.17.3 渐近）",
 }
 
 
@@ -165,7 +170,7 @@ def main(check : Bool = False) -> Int:
     out = [
         "# 函数/语义支持矩阵（498 已实现 + 12 书面降级）",
         "",
-        "状态截至 2026-11-28（S5 第二十八轮补正后收口）。**目标标准**：桌面 Excel 2024 / 2611 "
+        "状态截至 2026-12-09（Bessel 净室重写与 ADR 0026 披露桶收口）。**目标标准**：桌面 Excel 2024 / 2611 "
         "（Build 16.0.20625.20142，zh-CN）公式语言与计算语义，承诺完整符合性"
         "（[ADR 0009](adr/0009-full-conformance-endpoint.md)、"
         "[ADR 0010](adr/0010-excel-2611-version-repin.md)、"
@@ -184,6 +189,8 @@ def main(check : Bool = False) -> Int:
         "- 「规格用例」按公式调用计数（含嵌套）；「权威语料」按标签或公式调用去重计数，"
         "每个已实现函数至少 15 条。随机性质按 ADR 0011，降级项按 ADR 0012 豁免。",
         "- `financial-solver-tolerance` 仅七个迭代财务标签、绝对差 ≤1e-8；"
+        "`bessel-legacy-approximation` 仅顶层 BESSELI/J/K/Y、相对差 ≤1e-6"
+        "（[ADR 0026](adr/0026-bessel-legacy-approximation-bucket.md)）；"
         "其余通过桶与失败桶见 `corpus/schema.md`。",
         "",
     ]
@@ -211,6 +218,8 @@ def main(check : Bool = False) -> Int:
                 note = NOTES.get(name, "—")
             if name in SOLVER:
                 note = "Excel 迭代精度桶披露；" + note
+            if name in BESSEL:
+                note = "Excel Bessel 近似精度桶披露（ADR 0026）；" + note
             out.append(
                 f"| {name} | {status} | {specs[name]} | {corpus[name]}/{corpus[name]} | {note} |"
             )

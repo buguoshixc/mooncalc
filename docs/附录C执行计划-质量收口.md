@@ -17,7 +17,8 @@ bench 13,812/13,812；xlsx-demo 65/65、array-demo 56/56、smoke 39、perf 全 O
 audit-corpus.py 267 个 SHA / 90 个 meta 指纹匹配；旧 11 个历史 cases 字节冻结；
 矩阵可复现（510 注册＝498 实现＋12 降级，catalog×registry×matrix 精确相等）；
 每函数 ≥15 条标签键达标且标签与公式对应；32 个转换器均只复制实机期望值；
-数值函数为真实级数/连分式（Bessel 复刻 Excel 自身多项式误差，逐键 ≤5e-15）；
+数值函数为真实级数/连分式；Bessel 核函数已于 2026-12-09 按公开公式（DLMF / A&S）净室重写，
+Excel legacy 近似误差改由 ADR 0026 的 `bessel-legacy-approximation` 桶披露；
 逆分布尾部约定正确；12 项降级各有三次稳定探针 + 离线键 + 论证；WEBSERVICE/GETPIVOTDATA
 为真实宿主注入；非测试代码无硬编码答案、无用例 id 特判。
 

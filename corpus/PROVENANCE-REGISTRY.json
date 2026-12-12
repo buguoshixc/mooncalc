@@ -148,8 +148,8 @@
     "corpus/cases/refs.skipped.txt": "30b49b93eca4c8ee74d77bcc0f8630338b57d44c55011677fd87af8fc8ff29a2",
     "corpus/spec/MANIFEST.json": "8e49e2a542a00422840170cdf466ba028bd74a2118bb698b21ffa2dacd16df16",
     "corpus/dispositions/source-aliases.json": "f9c6b4c834d6c7bb7071fdbb9c2de443d4f56664b6691a462890ff7369d41136",
-    "scripts/baseline-tests.txt": "8001605185cb1d7b1de89bcd768e608c63b97a84aed9554016610cb51c231140",
-    "scripts/check_test_inventory.py": "d53426ce2998de7d01815aab92874022ca7085b7287d8c2db8c53acc123398a3",
+    "scripts/baseline-tests.txt": "9f5f3bb2adae55da287b5f89dbc7f4bbd1eb79be9d962853cbc947b9a454d42e",
+    "scripts/check_test_inventory.py": "04f4f6686116956ec5a686307b805a3084ca8206c32092e5b2ed8223238ae958",
     "corpus/probes/s5_exclusion_reprobe.tsv": "5393441018b42fcc5ce9be1f273ddedb1bfa5b4905ae49de2539859fcb8dffe1",
     "corpus/probes/s5_exclusion_reprobe.results.json.meta.json": "db2b0b3634b273b4c3b254a59c89cbf2f878785a76f7d83b70c58a8360963201",
     "corpus/probes/s5_exclusion_reclaim_to_corpus.py": "a10376bd6e843f09a9b725e2111631f3087f4ba400e5b3c997195303802a7ef4",
@@ -605,13 +605,13 @@
     "corpus/spec/stat.tsv": "9dd4ac7b26f93d54ca15959b4b76d8fc38eaf0c788841b5017c3d014534181b5",
     "corpus/spec/text.tsv": "b3a932137dea68d7f743c41419d7af1bf722868e51d5dd49967f058b198f1d29",
     "scripts/check.sh": "b94e5688442541d6235f73477442f9a9fd6ad2faf53cbf209d04bd20e128f76c",
-    "scripts/generate_support_matrix.py": "f504e40fde9fff99d42a6bd66ef1d46364009d2e5dd1ea38dc89ed4d5ed4213a",
+    "scripts/generate_support_matrix.py": "ba0562d8238f1bd449b3c82d3369c2624b0b21436ab23c1b947cba46d10a9b00",
     "corpus/reports/mbtexcel-probes.json": "c4f73e49ea69e39d743b3ae981ec0a631ab14b0dbe94687a22f5b200a6e5fd90",
     "corpus/reports/mbtexcel.json": "94e46b1a398cfe8a91ab51326db72716bd6bfe29c07fe1fd95d6eac2486a9178",
     "corpus/reports/provisional.json": "4458556d35c0d8392ce4ae024d5c46e4a39a040aa7e18f04cbd07db282978e87",
     "corpus/reports/q0-audit-corpus.json": "11dea37aabaf79b7ae300adb70bfec925bf2dfa3e42578020d571d5889025dcd",
     "corpus/reports/q0-audit-exclusions.json": "3196b1b5e92514bcc549ce129cc5fe2760907c1150eb5dee7ace83852cec8355",
-    "corpus/reports/real.json": "29544c468fe82c421b074998045d989cad5f805a52633b0ace3ebdcf4f599e1b",
+    "corpus/reports/real.json": "f4bdac203eb0db0e5dcf8693b2e2b5801d8921a51033ea3ce0fa6dd425ccfad5",
     "corpus/cases/s5_textsplit_empty.json": "419e4ed10b90e2b0ab5298392e91086e6ef77917ecc1c9c738b7d49ca02be065",
     "corpus/probes/s5_textsplit_empty.results.json": "aff03fd15dcc6d8e52099a733200435cf0a1e97e414f7fcf767cac73651f8a7a",
     "corpus/probes/s5_textsplit_empty.results.json.meta.json": "75c3aa8c2e2b3b4d52f6f4c7e6ed076401779c315c64ebab7bc3b8e75bd5df69",
@@ -668,7 +668,7 @@
     "corpus/probes/s5_endpoint_loops.results.json.meta.json": "7cb1be06d1a91e151419e8959de64671140a5da351ddfb55ff29f205d0b9a028",
     "corpus/probes/s5_endpoint_loops.tsv": "950e4806ddac11810187040bfd62392ee9a67e3c7d9caeeda91592b60180bdfe",
     "corpus/probes/s5_endpoint_loops_to_corpus.py": "68544ce517e02ee246faa76e93324cec340d1fbbd34da6953b986332dd167aff",
-    "docs/support-matrix.md": "722131266d2a1e45988a958077eeb4db420c82e20f5308f9f9e1812eab1f012b",
+    "docs/support-matrix.md": "9c4df15ed8dac3a7b6a3e787a38c89ddeded2d60420d41a6c1fde5fb48533dfa",
     "docs/review-s5-independent.md": "4bd62087d400af61904205d758ac870a6fa1468702800dada02ed2a45db09cdb",
     "docs/adr/0025-extreme-inverse-kernel-divergence.md": "6995254daeb15372c68ad18de79019dd21fb917c48c7825621bbbbd0b27cb69a",
     "corpus/probes/s5_stat_edges.results.json": "47b9fa27a9c06567d27d5b3060d19455af231ae01284185d9062c69b812d6c2b",
@@ -709,7 +709,8 @@
     "corpus/probes/s5_gamma_midshape.results.json.meta.json": "0412aaf874e626f698d3a90f00200cb98b6cd64071617913a56379f64b17779c",
     "corpus/probes/s5_gamma_midshape_to_corpus.py": "319830420a4ec20db4229a8fcecd50f1183950751151663d0ce1efe9fa9cf7e9",
     "corpus/cases/s5_gamma_midshape.json": "a085e5aefa8216dc9d579ec8b49bb3776f2d97e3ee24aa9676be7fd4e30944ec",
-    "corpus/dispositions/s5_gamma_midshape.json": "232cc68f6cbe0e6ce66027bbe494804e93128395ca85e5e722c00db0c01f662f"
+    "corpus/dispositions/s5_gamma_midshape.json": "232cc68f6cbe0e6ce66027bbe494804e93128395ca85e5e722c00db0c01f662f",
+    "docs/adr/0026-bessel-legacy-approximation-bucket.md": "04f7e3038c2de28aed6530a83183a52c0fbffed7ee3da677a062c2e7bb27e5cc"
   },
   "superseded": [
     {
@@ -1621,6 +1622,31 @@
       "path": "docs/closure-report-s0-s5.md",
       "sha256": "47785bc26f180d75d99a0331f9545bbdf60b48d084c96b13e297ce09ac729a64",
       "reason": "第二十八轮中形 Gamma 逆核精度收口前形态；当前值见 current"
+    },
+    {
+      "path": "scripts/baseline-tests.txt",
+      "sha256": "8001605185cb1d7b1de89bcd768e608c63b97a84aed9554016610cb51c231140",
+      "reason": "Bessel 净室重写整改（ADR 0026）前中间形态；当前值见 current"
+    },
+    {
+      "path": "scripts/check_test_inventory.py",
+      "sha256": "d53426ce2998de7d01815aab92874022ca7085b7287d8c2db8c53acc123398a3",
+      "reason": "Bessel 净室重写整改（ADR 0026）前中间形态；当前值见 current"
+    },
+    {
+      "path": "scripts/generate_support_matrix.py",
+      "sha256": "f504e40fde9fff99d42a6bd66ef1d46364009d2e5dd1ea38dc89ed4d5ed4213a",
+      "reason": "Bessel 净室重写整改（ADR 0026）前中间形态；当前值见 current"
+    },
+    {
+      "path": "corpus/reports/real.json",
+      "sha256": "29544c468fe82c421b074998045d989cad5f805a52633b0ace3ebdcf4f599e1b",
+      "reason": "Bessel 净室重写整改（ADR 0026）前中间形态；当前值见 current"
+    },
+    {
+      "path": "docs/support-matrix.md",
+      "sha256": "722131266d2a1e45988a958077eeb4db420c82e20f5308f9f9e1812eab1f012b",
+      "reason": "Bessel 净室重写整改（ADR 0026）前中间形态；当前值见 current"
     }
   ]
 }

@@ -90,6 +90,7 @@ MoonBit 生态里“有没有公式引擎”已经有答案：`moonbitlang/mbtex
 | `surrogate-representation` | 文本按孤代理对归一后相等 | ✅ | VBA 把半代理对序列化为 U+FFFD |
 | `complex-precision` | `IM*` 复数文本实部/虚部绝对差均 ≤1e-12 | ✅ | 近零分量跨库尾差（ADR 0013） |
 | `financial-solver-tolerance` | 7 个白名单财务标签存在对应真实函数调用且数值绝对差 ≤1e-8 | ✅ | Excel 迭代求根/余额差分精度（ADR 0014） |
+| `bessel-legacy-approximation` | 顶层 `BESSELI`/`BESSELJ`/`BESSELK`/`BESSELY` 调用且数值相对差 ≤1e-6 | ✅ | Excel legacy Bessel 近似误差，实测最大 4.728e-07（ADR 0026） |
 | `random-property` | 随机结果的形状/范围/整数性/分布性质满足 `property` | ✅ | ADR 0011；不混入 match |
 | `random-property-mismatch` | 随机性质不满足 | ❌ | 单列失败并保留实际值 |
 | `numeric-tolerance` | 相对差介于 `1e-14` 与 `tol`（默认 `1e-9`）之间 | ❌ | 单列计失败，避免把“差不多”混进通过 |
@@ -158,7 +159,7 @@ mkdir -p _build/conformance
 | 引擎 | 通过 | 失败 | 通过率 | 覆盖 |
 | --- | --- | --- | --- | --- |
 | 桌面 Excel（判官/答案键生成者） | 14,872 | 0 | 100% | 全部答案键 |
-| MoonCalc（本仓库） | **14,872** | 0 | **100%** | 桶：13,846 match + 915 excel-precision + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate + 1 complex-precision |
+| MoonCalc（本仓库） | **14,872** | 0 | **100%** | 桶：13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate + 1 complex-precision |
 | mbtexcel 0.3.2（参考适配器） | 1,023 | 244 | 80.74% | **旧 1,267 条**；桶分解见 §3.3；33 条时钟不可比；数组批未纳入（适配器待扩展） |
 
 语义探针另计：M9 时点 239 条有效探针中 MoonCalc 236 通过（2 条 `SUM (` 有意分歧 + 1 条不稳定覆盖探针，历史记录）；M9.1 的 25 条 spill 引用探针中 23 条当时转主分母，s12 已在 M12 收回，s21 在第五轮用 20142 CSE 重探收回；SEQUENCE 75 条、M12 128 条、M11 81 条、M10–M34、Q1–Q3、S2/S3/S5 收回键已进入主分母。历史澄清/研究/复跑探针不重复计入主分母；处置账合计 4,833 条，其中 `probe-dispositions.json` 承载 216 条历史澄清记录；当前 14,872 条包含全部已收录答案键。

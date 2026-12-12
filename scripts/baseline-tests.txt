@@ -16,6 +16,7 @@ test	src/codec/codec_test.mbt	bench eligibility rejects quoted names dead random
 test	src/codec/codec_test.mbt	registry arity errors do not panic and scoped clocks stay deterministic	a53ec47c0fbbad79c345cdcfe89e4f5745c51cad9e557f0ca9653c58a116dc81
 test	src/codec/codec_test.mbt	clock tolerance rejects dead branches and mixed arrays	7272b8b3cfc289b969b4cd32465c6227e15b131a7ecef9b0d5487189ce40e53b
 test	src/codec/codec_test.mbt	complex tolerance preserves pure imaginary components	a6640c2f5add79a45bf1df82c98a27c88f570d0e2ac8cb8f508e37fccc91ff3b
+test	src/codec/codec_test.mbt	bench bessel legacy bucket is whitelisted and relatively bounded	de20e61cd54995c7cd54e27881de0f3a90c96349f45b0001168e2bba869812f7
 test	src/codec/codec_test.mbt	corpus decode validates schema and fields	a934dc8e321bb96b952e1a1f488137c21e14e6765d5c10b69571cfab3a5c6d7e
 test	src/codec/codec_test.mbt	codec rejects overflowing and oversized array shapes	c357544a8d27211e50b8ffece1d4dc8d86f3da9d341ab82f2b797ac173d17d62
 test	src/codec/codec_test.mbt	corpus rejects invalid iteration resource bounds	a44601655c077b39265ec66e288bc5cfd1b45ee1b353c754a0537c76bdd4a22c
@@ -295,13 +296,13 @@ test	src/engine/w1_test.mbt	W1 distribution arrays preserve shape and errors	b5b
 test	src/engine/w1_test.mbt	W1 probability test and standard error	78ee56e5693786ee13bf5003cc69705b088743d47bf5b43610c9086e93870709
 test	src/engine/w1_test.mbt	W1 R1 coercion and boundary regressions	498c510538cfd07385e40c448b317a74c83ba11a003f86fc95fac2cd9402bf87
 test	src/engine/w1_test.mbt	W1 R1 regression lookup and frequency regressions	838ef2863475ee0c253d15b0111a5a8bc578123b3679d27872e126d185af75ee
-test	src/engine/w3_bessel_test.mbt	W3 Bessel I preserves legacy seed and normalized backward recurrence	040164719292eeb78fd4750372978bca070ffbdae86ee34eb5dc5c795c6b1d91
-test	src/engine/w3_bessel_test.mbt	W3 Bessel J preserves forward and Miller recurrence switches	d7b43b11664ea8bfcad5710316fed2f546ac593b565e66c5e703f991dc543f03
-test	src/engine/w3_bessel_test.mbt	W3 Bessel Y and K preserve rational seeds and forward recurrence	27d3173da012cac0de9e1d525ec8bc997502ce368354fb29c139c6e88f6afc59
+test	src/engine/w3_bessel_test.mbt	W3 Bessel I matches the DLMF 10.25.2 power series	069f6ff1601ce3388c045df50b40fc95577b8fee2b929e96bfcadede94e00b23
+test	src/engine/w3_bessel_test.mbt	W3 Bessel J matches Miller recurrence and DLMF 10.17.3 asymptotics	211a55229d8e864abe54e7c9e81cbc19449a053544521135110cb18ef79d249d
+test	src/engine/w3_bessel_test.mbt	W3 Bessel Y and K match Neumann series and DLMF 10.31.1 / 10.40.2	77cb824bb4710b5a644980dda355cb1dcc45e323ecdedc96d93c0ce39a809c56
 test	src/engine/w3_test.mbt	W3 trig and inverse trig honor Excel domains	2a07a69d11bc7d72eb791165897e29d9d2eb0226393cf01dfc20e2502c184805
 test	src/engine/w3_test.mbt	W3 legacy numerical kernels and scalarization regressions	cd8f0ebf4dfefc078f19d7b278079a0740510b99baea8c50cc554ae8a82d68ad
 test	src/engine/w3_test.mbt	W3 complex text follows Excel binary64 evaluation order	ad16c59f6c36f6545f49c51f683e068662a75d99bb86e891b245f0272ac6090e
-test	src/engine/w3_test.mbt	W3 Bessel regressions use Excel legacy approximations	7aa6a686f20972f33959162b8775a9cc1dc60c32ab830137ce3ee246caee4530
+test	src/engine/w3_test.mbt	W3 Bessel kernels match mpmath truth	d99f1094c4a5d1037afe63f03067f575fffef980f10fc61902cbc6f5a5844b62
 test	src/engine/w3_test.mbt	W3 aggregate mapping strict sums and radix regressions	7ec856cac8f7411f1f04ad68f2efde691a565e4c01e05063619adb4e9fbe4a53
 test	src/engine/w3_test.mbt	W3 log exponential and angle conversions	fc612649aa6e1256fc75c15086558afabbcc427458111d34535f478bebaf676d
 test	src/engine/w3_test.mbt	W3 rounding families preserve sign and mode semantics	d6c318f871355563112c80d929d50ddfca77a4b72b8ce0d5895907c35617908e
@@ -309,7 +310,7 @@ test	src/engine/w3_test.mbt	W3 combinatorics and integer helpers	0e717cef984b9e9
 test	src/engine/w3_test.mbt	W3 base conversion uses signed widths and padding	ab755328bd3f2b93fec80e40592bea73f3bf677ed99eb46f76a9ab276c3d1ba9
 test	src/engine/w3_test.mbt	W3 bitwise operations validate 48-bit integers	d7f76358f2adb38739c675c30abf4ee4297adad587e9966556c203d975ad37eb
 test	src/engine/w3_test.mbt	W3 complex text parsing arithmetic and formatting	34cf4c990567235db185bc0310469e62e01f11baba15258ea0803fc69f540865
-test	src/engine/w3_test.mbt	W3 ERF and Bessel numerical families	7d4e50fc7c67e5e051dfd9a6eff3826c7fc66c238b8175e4918c4a1955da4f6e
+test	src/engine/w3_test.mbt	W3 ERF and Bessel numerical families	f319b0dc3d50093afeafdc93cc5db10cdc3d64ffa0aa4db6517abd327308473b
 test	src/engine/w3_test.mbt	W3 matrices preserve shape and reject singular inputs	d74befd8cc30dc7e8b8553ece04a7a0d4a5319acc6442a1bc9053e155cf1fc6e
 test	src/engine/w3_test.mbt	W3 aggregate and subtotal handle errors and nested totals	071fad3d9e5204fbd49eb568cbf3fca75c2784c0627b2f9346fb35d4b71417e0
 test	src/engine/w3_test.mbt	W3 conditional and paired sums use Excel channels	9c08c5b981657e28b5dd68f8c446c072af1d04c10e7bdfcf67ce70e654e6ac74

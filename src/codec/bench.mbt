@@ -11,9 +11,11 @@ pub(all) struct CaseResult {
   source : String
   /// 标签。
   tags : Array[String]
-  /// 是否通过（含 clock-tolerance / excel-precision 两个披露桶）。
+  /// 是否通过（含 clock-tolerance / excel-precision /
+  /// bessel-legacy-approximation 三个披露桶）。
   passed : Bool
-  /// 归因桶：match / clock-tolerance / excel-precision / numeric-tolerance /
+  /// 归因桶：match / clock-tolerance / excel-precision /
+  /// bessel-legacy-approximation / numeric-tolerance /
   /// value-mismatch / type-mismatch / parse-error。
   bucket : String
   /// 期望值 JSON。
@@ -58,6 +60,9 @@ fn bump(m : Map[String, (Int, Int)], key : String, passed : Bool) -> Unit {
 let excel_precision_tol : Double = 1.0e-14
 let financial_solver_tol : Double = 1.0e-8
 let complex_precision_tol : Double = 1.0e-12
+// Excel's BESSEL* answer keys come from its own low-order approximations, which
+// deviate from correctly rounded values by up to 4.7e-7 relative (ADR 0026).
+let bessel_legacy_tol : Double = 1.0e-6
 
 fn expr_has_call(expr : @syntax.Expr, name : String) -> Bool {
   match expr {
@@ -157,6 +162,19 @@ fn complex_precision_case(formula : String) -> Bool {
       "IMPRODUCT", "IMREAL", "IMSEC", "IMSECH", "IMSIN", "IMSINH", "IMSQRT", "IMSUB",
       "IMSUM", "IMTAN",
     ].contains(name)
+    _ => false
+  }
+}
+
+fn bessel_legacy_case(formula : String) -> Bool {
+  let expr = try {
+    @syntax.parse(formula)
+  } catch {
+    _ => return false
+  }
+  match expr {
+    @syntax.Expr::Call(name, _) =>
+      ["BESSELI", "BESSELJ", "BESSELK", "BESSELY"].contains(name)
     _ => false
   }
 }
@@ -564,7 +582,8 @@ fn compare_scalar(
   clock_tol : Double,
   is_clock : Bool,
   financial_solver : Bool,
-  complex_precision : Bool
+  complex_precision : Bool,
+  bessel_legacy : Bool
 ) -> (Bool, String, String) {
   match (expected, actual) {
     (Num(a), Num(b)) =>
@@ -577,6 +596,13 @@ fn compare_scalar(
           true,
           "excel-precision",
           "within 15-significant-digit Excel representation",
+        )
+      } else if bessel_legacy && rel_diff(a, b) <= bessel_legacy_tol {
+        (
+          true,
+          "bessel-legacy-approximation",
+          "within Excel legacy Bessel approximation, relative diff " +
+          rel_diff(a, b).to_string(),
         )
       } else if financial_solver && (a - b).abs() <= financial_solver_tol {
         (
@@ -848,6 +874,7 @@ fn compare_actual(
   }
   let financial_solver = financial_solver_case(rec.tags, rec.formula)
   let complex_precision = complex_precision_case(rec.formula)
+  let bessel_legacy = bessel_legacy_case(rec.formula)
   let (passed, bucket, detail) = match (rec.expected, actual) {
     (Range(e), Range(a)) => {
       if e.rows != a.rows || e.cols != a.cols {
@@ -865,7 +892,7 @@ fn compare_actual(
         for i in 0..<e.cells.length() {
           let (p, b, d) = compare_scalar(
             e.cells[i], a.cells[i], tol, clock_tol, is_clock, financial_solver,
-            complex_precision,
+            complex_precision, bessel_legacy,
           )
           if !p {
             ok = false
@@ -882,7 +909,7 @@ fn compare_actual(
     }
     _ => compare_scalar(
       rec.expected, actual, tol, clock_tol, is_clock, financial_solver,
-      complex_precision,
+      complex_precision, bessel_legacy,
     )
   }
   { ..base, passed, bucket, actual: value_to_json(actual), detail }

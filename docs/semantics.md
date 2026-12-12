@@ -407,6 +407,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 - **excel-precision**（通过，单列披露）：数值相对差 ≤ 1e-14。来源是 Excel/VBA 只能以 **15 位有效数字**序列化答案（`CStr`），因此 15 位表征差不算行为差异（当前 1,731 条中 16 条，历史 M5 首条为 `SQRT`）。
 - **clock-tolerance**（通过，单列披露）：用例带 `clock` 标签且数值**绝对差 ≤ `--clock-tol`（默认 1e-6 天 ≈0.086 s）**。`now` 由生成器在同一重算中经 `=NOW()` 辅助格捕获（见 `corpus/cases/PROVENANCE.md`），派生运算的尾差在此容差内（当前 3 条）。
 - **financial-solver-tolerance**（通过，单列披露）：仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 标签，数值**绝对差 ≤ 1e-8**。Excel 对这些函数使用迭代求根/余额差分，答案键保留实机非精确根；桶边界与白名单见 ADR 0014。该桶不放宽公式语义，容差外的差异仍归入 numeric-tolerance 或 value-mismatch。
+- **bessel-legacy-approximation**（通过，单列披露）：仅顶层 `BESSELI`/`BESSELJ`/`BESSELK`/`BESSELY` 调用，数值**相对差 ≤ 1e-6**（当前 70 条，实测最大 Excel legacy 偏差 4.728e-07）。核函数已按 DLMF / A&S 公开公式净室重写，Excel 自身的低阶近似误差不再复刻；桶边界、白名单与逐键真值表见 ADR 0026。嵌套调用与非 Bessel 公式不豁免，容差外仍归入 numeric-tolerance 或 value-mismatch。
 - **numeric-tolerance**（失败）：相对差介于 1e-14 与 `--tol`（默认 1e-9）之间，单独归因。
 - **value-mismatch / type-mismatch / parse-error**：失败并逐条列出 expected/actual。
 

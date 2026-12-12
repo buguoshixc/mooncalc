@@ -384,6 +384,23 @@ test "complex tolerance preserves pure imaginary components" {
   assert_eq(rep.buckets.get("value-mismatch"), Some(1))
 }
 
+test "bench bessel legacy bucket is whitelisted and relatively bounded" {
+  let records = corpus(
+    rec("bessel-i", "=BESSELI(1,0)", "{\"type\":\"number\",\"value\":1.2660658480342601}", "\"besseli\"") + "," +
+    rec("bessel-j", "=BESSELJ(0,0)", "{\"type\":\"number\",\"value\":1.00000000283141}", "\"besselj\"") + "," +
+    rec("bessel-k", "=BESSELK(1,2)", "{\"type\":\"number\",\"value\":1.6248388844172295}", "\"besselk\"") + "," +
+    rec("bessel-y", "=BESSELY(0.5,0)", "{\"type\":\"number\",\"value\":-0.44451873376270784}", "\"bessely\"") + "," +
+    rec("bessel-outside", "=BESSELJ(0,0)", "{\"type\":\"number\",\"value\":1.00001}", "\"besselj\"") + "," +
+    rec("bessel-nested", "=1+BESSELJ(0,0)*0", "{\"type\":\"number\",\"value\":1.00001}", "\"besselj\"") + "," +
+    rec("bessel-unrelated", "=1", "{\"type\":\"number\",\"value\":1.00001}", "\"besselj\""),
+  )
+  let rep = run_bench(records, 1.0e-9, 1.0e-6, None)
+  assert_eq(rep.total, 7)
+  assert_eq(rep.passed, 4)
+  assert_eq(rep.buckets.get("bessel-legacy-approximation"), Some(4))
+  assert_eq(rep.buckets.get("value-mismatch"), Some(3))
+}
+
 ///|
 test "corpus decode validates schema and fields" {
   match corpus_from_json(jparse("{\"schema\":\"other/1\",\"records\":[]}")) {

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE_TESTS_SHA256 = "8001605185cb1d7b1de89bcd768e608c63b97a84aed9554016610cb51c231140"
+BASELINE_TESTS_SHA256 = "9f5f3bb2adae55da287b5f89dbc7f4bbd1eb79be9d962853cbc947b9a454d42e"
 
 
 def tokens(source : str):

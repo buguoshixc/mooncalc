@@ -135,16 +135,16 @@ test "W3 complex text follows Excel binary64 evaluation order" {
 }
 
 ///|
-test "W3 Bessel regressions use Excel legacy approximations" {
-  w3_test_close(w3_test_ev("=BESSELI(1,0)"), 1.2660658480342601, 1.0e-14)
-  w3_test_close(w3_test_ev("=BESSELI(1.9,2)"), 0.6032724354874498, 1.0e-14)
-  w3_test_close(w3_test_ev("=BESSELJ(1,0)"), 0.7651976837548592, 1.0e-14)
-  w3_test_close(w3_test_ev("=BESSELJ(2.5,1.9)"), 0.4970941025044218, 1.0e-14)
-  w3_test_close(w3_test_ev("=BESSELK(0.5,0)"), 0.9244190350213235, 1.0e-14)
-  w3_test_close(w3_test_ev("=BESSELY(0.5,0)"), -0.44451873376270784, 1.0e-14)
-  w3_test_close(w3_test_ev("=BESSELK(100,0)"), 4.656628697971076e-45, 1.0e-58)
-  w3_test_close(w3_test_ev("=BESSELY(100,0)"), -0.0772443133567247, 1.0e-14)
-  w3_test_close(w3_test_ev("=BESSELI(-2.5,3)"), -0.4743704128646217, 1.0e-14)
+test "W3 Bessel kernels match mpmath truth" {
+  w3_test_close(w3_test_ev("=BESSELI(1,0)"), 1.2660658777520084, 1.0e-13)
+  w3_test_close(w3_test_ev("=BESSELI(1.9,2)"), 0.6032724329434783, 1.0e-13)
+  w3_test_close(w3_test_ev("=BESSELJ(1,0)"), 0.7651976865579666, 1.0e-13)
+  w3_test_close(w3_test_ev("=BESSELJ(2.5,1.9)"), 0.49709410246427405, 1.0e-13)
+  w3_test_close(w3_test_ev("=BESSELK(0.5,0)"), 0.9244190712276659, 1.0e-13)
+  w3_test_close(w3_test_ev("=BESSELY(0.5,0)"), -0.44451873350670656, 1.0e-13)
+  w3_test_close(w3_test_ev("=BESSELK(100,0)"), 4.656628229175902e-45, 1.0e-58)
+  w3_test_close(w3_test_ev("=BESSELY(100,0)"), -0.07724431336508315, 1.0e-13)
+  w3_test_close(w3_test_ev("=BESSELI(-2.5,3)"), -0.4743704087780356, 1.0e-13)
   assert_eq(
     w3_test_ev("=BESSELY(-1,2)"),
     @value.Value::Err(@value.XlError::Num),
@@ -306,10 +306,10 @@ test "W3 ERF and Bessel numerical families" {
   w3_test_close(w3_test_ev("=ERF(1)"), 0.8427007929497149, 2.0e-15)
   w3_test_close(w3_test_ev("=ERF(0.5,1.5)"), 0.44560526866226424, 2.0e-15)
   w3_test_close(w3_test_ev("=ERFC(-5)"), 1.9999999999984626, 2.0e-14)
-  w3_test_close(w3_test_ev("=BESSELI(1.5,2)"), 0.33783462087443816, 2.0e-13)
-  w3_test_close(w3_test_ev("=BESSELJ(1.5,2)"), 0.23208767901744795, 1.0e-8)
-  w3_test_close(w3_test_ev("=BESSELK(1.5,2)"), 0.5836559741666656, 2.0e-12)
-  w3_test_close(w3_test_ev("=BESSELY(1.5,2)"), -0.9321937606262339, 2.0e-12)
+  w3_test_close(w3_test_ev("=BESSELI(1.5,2)"), 0.33783461833568074, 2.0e-13)
+  w3_test_close(w3_test_ev("=BESSELJ(1.5,2)"), 0.23208767214421472, 2.0e-13)
+  w3_test_close(w3_test_ev("=BESSELK(1.5,2)"), 0.5836559632566508, 2.0e-12)
+  w3_test_close(w3_test_ev("=BESSELY(1.5,2)"), -0.9321937597629739, 2.0e-12)
   assert_eq(w3_test_ev("=BESSELK(0,1)"), @value.Value::Err(@value.XlError::Num))
 }
 

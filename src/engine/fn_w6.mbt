@@ -258,17 +258,12 @@ fn w6_gamma_p(a : Double, x : Double) -> Double {
   w1_gamma_reg(x, a)
 }
 
+// Continued-fraction factor of DLMF 8.9.2, without the z^a e^-z / Gamma(a)
+// prefactor.  Callers that can assemble that prefactor without cancellation
+// (ERF/ERFC) use this directly; everything else goes through w6_gamma_q.
+
 ///|
-fn w6_gamma_q(a : Double, x : Double) -> Double {
-  if x <= 0.0 {
-    return 1.0
-  }
-  // Evaluate the upper tail directly: 1-P loses all significant digits for
-  // small Poisson/chi-square probabilities.
-  if x < a + 1.0 {
-    return 1.0 - w1_gamma_reg(x, a)
-  }
-  let log_front = -x + a * w1_ln(x) - w1_lgamma(a)
+fn w6_gamma_cf(a : Double, x : Double) -> Double {
   let mut b = x + 1.0 - a
   let mut c = 1.0 / w6_tiny
   let mut d = 1.0 / b
@@ -291,7 +286,20 @@ fn w6_gamma_q(a : Double, x : Double) -> Double {
       break
     }
   }
-  w1_exp(log_front) * h
+  h
+}
+
+///|
+fn w6_gamma_q(a : Double, x : Double) -> Double {
+  if x <= 0.0 {
+    return 1.0
+  }
+  // Evaluate the upper tail directly: 1-P loses all significant digits for
+  // small Poisson/chi-square probabilities.
+  if x < a + 1.0 {
+    return 1.0 - w1_gamma_reg(x, a)
+  }
+  w1_exp(-x + a * w1_ln(x) - w1_lgamma(a)) * w6_gamma_cf(a, x)
 }
 
 // Regularized incomplete beta via the modified Lentz continued fraction.
