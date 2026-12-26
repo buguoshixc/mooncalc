@@ -287,7 +287,7 @@ exe=$(find _build/native/debug/build -path "*/cmd/main/main.exe" | head -1)
 - [函数支持矩阵](https://github.com/buguoshixc/mooncalc/blob/main/docs/support-matrix.md)
 - [与 mbtexcel 0.3.2 的差分对照（2026-11-17 历史快照）](https://github.com/buguoshixc/mooncalc/blob/main/docs/comparison-mbtexcel.md)
 
-过程与验收记录（历史快照，口径以各文件日期为准）：
+过程与验收记录（历史快照，口径以各文件日期为准；S5 收口报告与独立复审的字节哈希已登记在语料溯源注册表，因此原文保留当时 378/377 项单测与 match 13,846 + excel-precision 915 的桶计数；ADR 0026 收口后的权威口径以本 README 为准：**379 项单测、13,840 match + 851 excel-precision + 70 bessel-legacy-approximation**）：
 
 - [验收准备记录（A0–A5，2026-11-28）](https://github.com/buguoshixc/mooncalc/blob/main/docs/acceptance-prep.md)
 - [S0–S5 收口报告（2026-11-28）](https://github.com/buguoshixc/mooncalc/blob/main/docs/closure-report-s0-s5.md)
