@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the native CLI and run bench. Usage: scripts/run-bench.sh [corpus-dir] [extra flags...]
+# Build the native CLI and run bench. Usage: scripts/run-bench.sh [corpus-dir|case-file] [extra flags...]
 set -euo pipefail
 export PATH="$HOME/.moon/bin:$PATH"
 cd "$(dirname "$0")/.."

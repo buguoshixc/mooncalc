@@ -141,6 +141,11 @@ pub fn eval_formula_at(
   @engine.eval_formula_at(formula, host_key, grid, options)
 }
 
+/// 求值单条公式（不写回网格），返回顶层结果。
+///
+/// 独立公式默认以 `ZZ1` 为宿主格（与真实 Excel 答案键口径一致）；隐式交集/`@` 依该宿主坐标。
+/// 解析失败返回 `Err(ParseError)`；求值阶段的错误值（如 `#DIV/0!`）作为 `Ok` 中的 `Value::Err` 返回。
+/// 顶层结果按标量上下文归一化：`Blank`→0，多格区域按值模型规则处理。
 pub fn eval_formula(
   formula : String,
   grid : Grid,

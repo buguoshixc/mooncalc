@@ -1,5 +1,7 @@
 # MoonCalc S0–S5 收口报告
 
+> **历史快照**：本文保留 2026-11-28 S5 收口时点的数字（378 项单测；桶计数 match 13,846 + excel-precision 915，当时 70 条 Bessel 键归入 excel-precision）。2026-12-09 Bessel 净室重写与 [ADR 0026](adr/0026-bessel-legacy-approximation-bucket.md) 披露桶收口后，当前口径为 **379 项单测**、**14,872/14,872**（13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 其余容差桶）；最新状态见根 [README.md](../README.md)。
+
 - 日期：2026-11-28
 - 起点：`1295e6b`
 - 终点：S5 第二十八轮补正后的工作树；按用户指令不再派发第二十九轮或后续复审。
@@ -76,4 +78,3 @@
 - 审计：`audit-corpus` 14,872 记录、140 results/sidecars、1,068 当前 SHA、98 冻结文件、零错误；`audit-exclusions` 4,833 dispositions、140 注册来源、0 未对账、0 错误/红旗；矩阵 `--check` 无 diff。
 - 端到端：xlsx-demo **65/65**、array-demo **56/56**、playground smoke **39/39**、release perf 100,000 格 8 场景 OK（AST cache 2.58×）。
 - Gamma 残留域：`A∈[1E4,3E7]` 的 72 点全部进桶（最大相对差 7.5E-16），`A>=1E8` 仍按 [ADR 0025](adr/0025-extreme-inverse-kernel-divergence.md) 留证；披露域收窄、未新增 scope，109→136 的差异键计数按 `POLICY-SCOPES.json` 枚举条目重算。
-

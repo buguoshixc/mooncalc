@@ -157,15 +157,24 @@ fn run_bench_cmd(a : Args) -> Unit {
     Some(d) => d
     None => die("bench requires --corpus\n" + usage())
   }
-  let entries = try @fs.read_dir(dir) catch { _ => die("cannot read directory: " + dir) }
-  let names : Array[String] = Array::from_iter(entries.iter())
-  names.sort()
+  // --corpus accepts either a directory of *.json case files or one case file.
+  let dir_is_dir = try @fs.is_dir(dir) catch { _ => false }
+  let paths : Array[String] = if dir_is_dir {
+      let entries = try @fs.read_dir(dir) catch { _ => die("cannot read directory: " + dir) }
+      let names : Array[String] = Array::from_iter(entries.iter())
+      names.sort()
+      let ps : Array[String] = []
+      for name in names {
+        if name.length() >= 5 && name.substring(start=name.length() - 5, end=name.length()) == ".json" {
+          ps.push(dir + "/" + name)
+        }
+      }
+      ps
+    } else {
+      [dir]
+  }
   let records : Array[@codec.CaseRecord] = []
-  for name in names {
-    if name.length() < 5 || name.substring(start=name.length() - 5, end=name.length()) != ".json" {
-      continue
-    }
-    let path = dir + "/" + name
+  for path in paths {
     let j = parse_json_or_die(read_text(path), path)
     match @codec.corpus_from_json(j) {
       Ok(rs) =>

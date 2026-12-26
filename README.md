@@ -4,7 +4,7 @@
 
 **Excel 兼容的电子表格公式引擎，用 MoonBit 编写。**
 
-> 状态（2026-12-09，Bessel 净室重写与 ADR 0026 披露桶收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,872/14,872（100%）**，无未归因失败：13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](https://github.com/buguoshixc/mooncalc/blob/main/docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
+> 状态（2026-12-12，0.5.2 发布；Bessel 净室重写与 ADR 0026 披露桶收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,872/14,872（100%）**，无未归因失败：13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](https://github.com/buguoshixc/mooncalc/blob/main/docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
 
 ## 这是什么
 
@@ -29,7 +29,7 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 - **MoonBit CLI**：`moon` + `moonc >= 1.0.0-rc1`（CI 钉 `1.0.0-rc1+3c0520448`，`moonc -v` 可查）。
 - **Python 3**：`scripts/check.sh` 的语料/清单审计使用。
 - **native 构建链**：GCC 或 Clang（`moon build --target native`）；wasm-gc 后端随 MoonBit CLI 提供。
-- **Node.js（可选）**：仅 `scripts/smoke.mjs` 的 headless 冒烟需要。
+- **Node.js 22+ + Chromium（可选）**：仅 `scripts/smoke.mjs` 的 headless 冒烟需要（用到内置 `WebSocket`）；脚本依次查找 `PLAYWRIGHT_CHROMIUM`、PATH 中的 `playwright-chromium`/`chromium`/`google-chrome`，以及 `~/.cache/ms-playwright/chromium-*`。
 - 首次克隆先 `moon update` 拉取 registry index；`moonbitlang/x` 等依赖由构建自动解析。
 
 ## 快速开始
@@ -56,7 +56,7 @@ _build/native/release/build/buguoshixc/mooncalc/cmd/main/main.exe perf --cells 1
 bash scripts/build-playground.sh
 (cd playground && python3 -m http.server 8080)   # 打开 http://localhost:8080/
 
-# headless Chromium 冒烟（39 断言，零 npm 依赖）
+# headless Chromium 冒烟（39 断言，零 npm 依赖；需本机 Chromium，可用 PLAYWRIGHT_CHROMIUM 指定）
 node scripts/smoke.mjs
 ```
 
@@ -179,6 +179,8 @@ WEBSERVICE/GETPIVOTDATA 为宿主注入实现。逐函数状态与用例数：[d
 
 ## 仓库状态
 
+> 以下为里程碑时间线，数字保留各里程碑完成时点的口径；当前权威数字见顶部状态与「正确性指标」。
+
 - [x] 仓库初始化（README / LICENSE / .gitignore）
 - [x] 设计与决策记录（`docs/adr/0001`–`0006`）
 - [x] 项目申报书（[项目申报书.md](https://github.com/buguoshixc/mooncalc/blob/main/%E9%A1%B9%E7%9B%AE%E7%94%B3%E6%8A%A5%E4%B9%A6.md)）
@@ -280,6 +282,19 @@ exe=$(find _build/native/debug/build -path "*/cmd/main/main.exe" | head -1)
 - [工具链实测记录](https://github.com/buguoshixc/mooncalc/blob/main/docs/toolchain.md)
 - [重算性能基准](https://github.com/buguoshixc/mooncalc/blob/main/docs/performance.md)
 - [一致性验收套件（conformance kit）](https://github.com/buguoshixc/mooncalc/blob/main/docs/conformance-kit.md)
+- [端到端演示脚本](https://github.com/buguoshixc/mooncalc/blob/main/docs/demo.md)
+- [语义与覆盖说明](https://github.com/buguoshixc/mooncalc/blob/main/docs/semantics.md)
+- [函数支持矩阵](https://github.com/buguoshixc/mooncalc/blob/main/docs/support-matrix.md)
+- [与 mbtexcel 0.3.2 的差分对照（2026-11-17 历史快照）](https://github.com/buguoshixc/mooncalc/blob/main/docs/comparison-mbtexcel.md)
+
+过程与验收记录（历史快照，口径以各文件日期为准）：
+
+- [验收准备记录（A0–A5，2026-11-28）](https://github.com/buguoshixc/mooncalc/blob/main/docs/acceptance-prep.md)
+- [S0–S5 收口报告（2026-11-28）](https://github.com/buguoshixc/mooncalc/blob/main/docs/closure-report-s0-s5.md)
+- [S5 独立复审记录](https://github.com/buguoshixc/mooncalc/blob/main/docs/review-s5-independent.md)
+- [M10–M14 执行日志](https://github.com/buguoshixc/mooncalc/blob/main/docs/execution-log-m10-m14.md)
+- [复审补充说明（2026-11-21）](https://github.com/buguoshixc/mooncalc/blob/main/docs/%E5%A4%8D%E5%AE%A1%E8%A1%A5%E5%85%85%E8%AF%B4%E6%98%8E.md)
+- [附录 C 执行计划·质量收口版（2026-11-26）](https://github.com/buguoshixc/mooncalc/blob/main/docs/%E9%99%84%E5%BD%95C%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92-%E8%B4%A8%E9%87%8F%E6%94%B6%E5%8F%A3.md)
 
 ## 许可证
 

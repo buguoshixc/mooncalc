@@ -1,5 +1,7 @@
 # MoonCalc vs mbtexcel 0.3.2：能力矩阵与语义差分
 
+> **历史快照说明**：本文是 2026-11-17（M9 完成后）的能力矩阵与差分报告，下文“当前”均指该时点：MoonCalc 62 个函数、语料 1,603 条、R1C1 尚未实现。此后 M10–M34 已把注册函数扩至 510（498 已实现＋12 书面降级）、语料扩至 14,872 条，M11 已实现 R1C1 opt-in。旧批 1,267 条的差分结论仍有效；最新状态见根 [README.md](../README.md) 与 [ADR 0009](adr/0009-full-conformance-endpoint.md)。
+>
 > 日期：2026-11-17（2026-11-18 增补「口径继承」与「架构能力矩阵」；2026-11-21 M9 更新）　被测版本：`moonbitlang/mbtexcel@0.3.2`（钉死，`moon info` 与 `moon.mod` 均记录）　MoonCalc：本仓库 `main`（M9 完成后）
 > 判官：**桌面 Excel 2026-11-17 生成的旧批答案键**（`corpus/cases/` 中 1,267 条；环境见 [corpus/cases/PROVENANCE.md](../corpus/cases/PROVENANCE.md)）。M9 新增的 238 条数组/交集、23 条 spill 引用与 75 条 SEQUENCE 答案键**不在本差分内**（mbtexcel 适配器尚未扩展数组通道）；本文件不把旧 1,267 分母冒充 1,603。
 > 本文件中的每个数字都能用文末命令从仓库重跑；报告与哈希一并入库。
@@ -10,11 +12,13 @@ mbtexcel 0.3.2 是**功能宽度远大于 MoonCalc 的 XLSX 库**（含公式求
 
 诚实让步放在最前面：
 
-- **函数广度**：mbtexcel 约 438 个规范函数名（发布包两张 handler 表去重、折叠 `_XLFN.` 前缀与 `XdotY` 拼写后可复算），MoonCalc 当前是 62 个。差距是数量级的，本文件不试图用 62 个函数去论证“更强的电子表格引擎”。
+- **函数广度**：mbtexcel 约 438 个规范函数名（发布包两张 handler 表去重、折叠 `_XLFN.` 前缀与 `XdotY` 拼写后可复算），MoonCalc 在 M9 时点是 62 个（当前 498 个已实现；见 README）。差距是数量级的，本文件不试图用 62 个函数去论证“更强的电子表格引擎”。
 - **文件能力**：mbtexcel 读写 `.xlsx`（工作表、样式、图元等），MoonCalc 核心不碰文件；本项目通过 `examples/xlsx-demo` 把两者组合成读→算→写链路。
 - **生态位置**：mbtexcel 是 MoonBit 生态里已有的 XLSX 方案；MoonCalc 的差异化在“真实 Excel 答案键驱动的语义深度 + 增量/解释 + 引用语义的求值一致性”。跨表引用、整列整行、定义名称的**存储 API** 这些单项能力上游也已具备，逐项分层见下方能力矩阵与架构能力矩阵；不声称替代它。
 
 ## 复跑方式（钉版本）
+
+> **时点说明**：以下为 2026-11-17 旧批复跑命令；此后语料已扩至 14,872 条，`corpus/probes/` 目录也混入了后续批次的原始输出（非 `mooncalc-corpus/1` 答案键）。当前复跑 M8 探针请直接传 `corpus/probes/probes.json`（见 [demo.md](demo.md)）；`examples/compare` 适配器仍只接“目录内全部 `.json` 均为答案键”的目录，旧 1,267 条的三方数字按文首历史快照理解。
 
 ```bash
 # mbtexcel 差分（独立适配器，不 import mooncalc；冷构建约 1 分钟）
@@ -26,7 +30,7 @@ moon run --target native . -- --corpus ../../corpus/probes --report ../../corpus
 cd ../..
 moon build --target native
 _build/native/debug/build/buguoshixc/mooncalc/cmd/main/main.exe bench --corpus corpus/cases --report corpus/reports/real.json
-_build/native/debug/build/buguoshixc/mooncalc/cmd/main/main.exe bench --corpus corpus/probes
+_build/native/debug/build/buguoshixc/mooncalc/cmd/main/main.exe bench --corpus corpus/probes/probes.json
 ```
 
 注意：上面两条 `--report` 会把结果写回 `corpus/reports/`（这是权威报告的生成方式）；只想核对而不改动入库报告时，把 `--report` 指到 `_build/` 下的临时路径。
@@ -181,12 +185,12 @@ mbtexcel 的公开 API 面取自发布包 0.3.2 的 `pub fn` 与文档注释（�
 
 1. **上游能构 wasm**：README 明写库与 CLI 都可构 wasm；差异不在“能否编译 wasm”，而在“零 IO 纯核心契约 + 双目标同测 + 浏览器内交互 playground”。
 2. **单格入口 ≠ 整网格 API**：`calc_cell_typed` 每次调用重算、无记忆化（源码注释自述）；增量/解释/迭代在其公开 API 里不存在。第三方当然可以在其上自建，但那是第三方代码，不是它的能力。
-3. **R1C1 是当前缺口**：上游另有 R1C1 入口 `calc_cell_typed_rc`/`calc_cell_value_rc`（`:2076`/`:2144`）；MoonCalc 的 R1C1 仍是未实现里程碑（M11），不是“验收范围外”。
+3. **R1C1 在 M9 时点是缺口（M11 已实现 opt-in）**：上游另有 R1C1 入口 `calc_cell_typed_rc`/`calc_cell_value_rc`（`:2076`/`:2144`）；MoonCalc 在本文时点尚未实现 M11，现已提供 R1C1 opt-in 入口。
 4. **计数口径**：438 由两张 handler 表（564 个注册条目：80 个 `_XLFN.` 别名、46 个 `XdotY` 拼写）去重、折叠后得到；这是“注册名”数，不代表每个都达到 Excel 语义（本文 244 条失败即为反证）。
 
 ## 复现边界与分母口径
 
-- MoonCalc 的判官只有桌面 Excel：旧批 1,267 条答案键由 VBA 生成器在同一台 Excel 2610 上逐条重算后读出，M9 数组批 238 条、spill 引用批 23 条与 SEQUENCE 批 75 条由 COM 探针 harness 生成（生成器、溯源、SHA-256 全入库），比较桶规则公开。代价是当前函数面仍窄（62 函数）与语料生成需要桌面 Excel 会话。
+- MoonCalc 的判官只有桌面 Excel：旧批 1,267 条答案键由 VBA 生成器在同一台 Excel 2610 上逐条重算后读出，M9 数组批 238 条、spill 引用批 23 条与 SEQUENCE 批 75 条由 COM 探针 harness 生成（生成器、溯源、SHA-256 全入库），比较桶规则公开。代价是 M9 时点函数面仍窄（62 函数；当前 498 个已实现）与语料生成需要桌面 Excel 会话。
 - 两者的“通过率”不在同一分母上：mbtexcel 的 1,267 条里有 33 条时钟用例它**无法**参与比较（无注入 API），我们把它单列为 `clock-no-injection` 而不是算失败；即便把这 33 条全部按通过计，mbtexcel 也只有 1,056/1,267（83.3%）。
 - 重跑边界：`total`/`passed`/`buckets`/失败 id 集合可复现；33 条 clock 的 `actual` 随宿主时钟变化，因此重跑报告的 SHA 与入库报告不同，这是报告已声明的预期漂移。
 

@@ -1,12 +1,52 @@
 // Headless smoke: serve playground/, load smoke.html in Chromium, wait for the
 // #done verdict via the DevTools protocol (Node built-in WebSocket, zero npm deps).
-// Uses the playwright-chromium wrapper (or $PLAYWRIGHT_CHROMIUM).
+// Chromium resolution: $PLAYWRIGHT_CHROMIUM, then playwright-chromium/chromium on
+// PATH, then the Playwright browser cache (~/.cache/ms-playwright/chromium-*).
 import http from 'node:http';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { spawn } from 'node:child_process';
+import { homedir } from 'node:os';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '../playground');
+const home = homedir();
+
+function findOnPath(name) {
+  for (const dir of (process.env.PATH ?? '').split(path.delimiter)) {
+    const candidate = path.join(dir, name);
+    if (dir && existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+function resolveChromium() {
+  const explicit = process.env.PLAYWRIGHT_CHROMIUM;
+  if (explicit) return explicit;
+  for (const name of ['playwright-chromium', 'chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable']) {
+    const found = findOnPath(name);
+    if (found) return found;
+  }
+  const localWrapper = path.join(home, '.local/bin/playwright-chromium');
+  if (existsSync(localWrapper)) return localWrapper;
+  const cache = path.join(home, '.cache/ms-playwright');
+  if (existsSync(cache)) {
+    const dirs = readdirSync(cache).filter((d) => d.startsWith('chromium-')).sort().reverse();
+    for (const dir of dirs) {
+      for (const rel of ['chrome-linux64/chrome', 'chrome-linux/chrome', 'chrome-headless-shell-linux64/chrome-headless-shell']) {
+        const candidate = path.join(cache, dir, rel);
+        if (existsSync(candidate)) return candidate;
+      }
+    }
+  }
+  return null;
+}
+
+const chrome = resolveChromium();
+if (!chrome) {
+  console.error('SMOKE FAIL: no Chromium found. Install playwright Chromium or set PLAYWRIGHT_CHROMIUM=/path/to/chrome');
+  process.exit(1);
+}
+
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -15,7 +55,8 @@ const types = {
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
   const file = path.normalize(path.join(root, urlPath === '/' ? 'index.html' : urlPath));
-  if (!file.startsWith(root) || !existsSync(file)) {
+  const rel = path.relative(root, file);
+  if (rel.startsWith('..') || path.isAbsolute(rel) || !existsSync(file)) {
     res.writeHead(404);
     res.end('not found');
     return;
@@ -32,7 +73,6 @@ await new Promise((r) => probe.listen(0, '127.0.0.1', r));
 const dbgPort = probe.address().port;
 await new Promise((r) => probe.close(r));
 
-const chrome = process.env.PLAYWRIGHT_CHROMIUM ?? '/home/buguoshixc/.local/bin/playwright-chromium';
 const child = spawn(chrome, [
   '--headless',
   '--no-sandbox',
@@ -41,13 +81,21 @@ const child = spawn(chrome, [
   `http://127.0.0.1:${port}/smoke.html`,
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
 let chromeErr = '';
+let childError = null;
+let childExit = null;
 child.stderr.on('data', (d) => { chromeErr += d; });
+child.on('error', (err) => { childError = err; });
+child.on('exit', (code, signal) => { childExit = { code, signal }; });
 
 const deadline = Date.now() + 90_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function findPageWs() {
   while (Date.now() < deadline) {
+    if (childError) throw childError;
+    if (childExit) {
+      throw new Error(`Chromium exited early (code=${childExit.code}, signal=${childExit.signal}): ${chromeErr.slice(-500)}`);
+    }
     try {
       const list = await (await fetch(`http://127.0.0.1:${dbgPort}/json/list`)).json();
       const page = list.find((t) => t.type === 'page' && t.url.includes('/smoke.html'));

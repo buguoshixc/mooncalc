@@ -260,7 +260,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 - TEXT 见专节。
 
 ### 查找（5）
-- **XLOOKUP**：`XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])`。lookup_array/return_array 必须是**行向量或列向量**且长度相同（否则 `#VALUE!`）；match_mode：0 精确（默认）、-1 精确或次小、1 精确或次大、2 通配符（仅文本，大小写不敏感，`* ? ~`）；search_mode：1 从前往后（默认）、-1 从后往前、2 升序二分、-2 降序二分。命中返回对应 return 格，空白结果归一为 0；未命中时才求值 `if_not_found`，缺省 → `#N/A`。**二分模式按标准 lower_bound 实现**（排序假设；无序输入可能落到未命中，语料 `lookup-xlookup-0027`–`0048`；降序重复键取降序小端最近的一次，符合 2024 实测）；**二分 + 通配符不组合（`#VALUE!`）**；match_mode/search_mode 必须为整数，小数 → `#VALUE!`（语料 `lookup-xlookup-0036`）。可选参数中间不能省略（空实参是其他函数的 M11 缺口；`SEQUENCE` 除外），需要 search_mode 时须显式给出 if_not_found 占位值。
+- **XLOOKUP**：`XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])`。lookup_array/return_array 必须是**行向量或列向量**且长度相同（否则 `#VALUE!`）；match_mode：0 精确（默认）、-1 精确或次小、1 精确或次大、2 通配符（仅文本，大小写不敏感，`* ? ~`）；search_mode：1 从前往后（默认）、-1 从后往前、2 升序二分、-2 降序二分。命中返回对应 return 格，空白结果归一为 0；未命中时才求值 `if_not_found`，未提供该实参（参数表在该处结束）→ `#N/A`。**二分模式按标准 lower_bound 实现**（排序假设；无序输入可能落到未命中，语料 `lookup-xlookup-0027`–`0048`；降序重复键取降序小端最近的一次，符合 2024 实测）；**二分 + 通配符不组合（`#VALUE!`）**；match_mode/search_mode 必须为整数，小数 → `#VALUE!`（语料 `lookup-xlookup-0036`）。M11 起解析器通用支持中置空位/尾随逗号（`Lit(Blank)`）：XLOOKUP 把显式的空 `if_not_found` 当空白值返回（顶层显示 0，与 `VLOOKUP(2.5,{1,10;2,20;3,30},2,)` 的空第 4 参按 0/精确处理一致）；需要 search_mode 时可写 `XLOOKUP(...,,,0,1)`，若未命中也要 `#N/A` 则传 `NA()`：`XLOOKUP(...,NA(),0,1)`。
 - VLOOKUP/HLOOKUP：第 4 参 FALSE/0 精确（找不到 `#N/A`；空白查找值不命中空白格或数值 0，M27）；TRUE/省略近似（首列/行升序假设，取 ≤lookup 的最后一项，小于最小值 → `#N/A`）。col/row_index <1 → `#VALUE!`，超出表宽 → `#REF!`。
 - MATCH：0 精确（支持通配符）、1 升序近似、-1 降序近似；找不到 `#N/A`。精确匹配空文本时空白格不算命中（`MATCH("",{"abc",blank,""},0)=3`，语料 `lookup-match-0107/0111/0112`）；XLOOKUP 空查找同规则。
 - INDEX：row/col = 0 返回整列/整行（Range 值）；顶层标量上下文下**单列结果取第 1 行**（`=INDEX(A1:C3,0,1)` → 1）、行/二维结果 → `#VALUE!`（见值模型）；普通区域正向越界 → `#REF!`，负索引 → `#VALUE!`（M27）。base 为整列/整行时按完整网格边界索引，used-range 内的空白格返回 0，超过 1,048,576/16,384 才 `#REF!`；整轴负索引按实机返回 `#VALUE!`（M16）。
@@ -364,7 +364,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 `SEQUENCE` 是动态数组函数族中第一个注册的函数（第 62 个函数），其契约由 `sequence.json` 75 条真实 Excel 答案键裁定：
 
 - 形状：`SEQUENCE(rows,[columns],[start],[step])`，rows×columns，行主序 `start+(r*columns+c)*step`；`SEQUENCE(2,3)`=`[[1,2,3],[4,5,6]]`，`SEQUENCE(3,2,1,0.5)`=`[[1,1.5],[2,2.5],[3,3.5]]`。
-- 默认：`columns=1`、`start=1`、`step=1`；空实参 `SEQUENCE(3,,5)`→`[5;6;7]`、`SEQUENCE(,2)`→`[1,2]`、尾随逗号同样按省略处理。解析器用 `Lit(Blank)` 表示省略，与空白单元格引用（`to_number`→0）区分；M12 起同一语法也开放给 FILTER/SORT/SORTBY/UNIQUE/RANDARRAY，其余函数仍按解析错误处理。
+- 默认：`columns=1`、`start=1`、`step=1`；空实参 `SEQUENCE(3,,5)`→`[5;6;7]`、`SEQUENCE(,2)`→`[1,2]`、尾随逗号同样按省略处理。解析器用 `Lit(Blank)` 表示省略，与空白单元格引用（`to_number`→0）区分；M11 起该语法已通用化到所有函数（各函数对 `Lit(Blank)` 的默认值/空值语义由实机探针裁定），M12 起 FILTER/SORT/SORTBY/UNIQUE/RANDARRAY 也按省略实参取默认值。
 - 强制与错误：文本型数字 `"3"`→3、`"10"`/`"2"` 可作 start/step，`TRUE`→1；非数字文本→`#VALUE!`，错误值传播；非负参数截断，0→`#CALC!`，原始负值→`#VALUE!`；`rows>1,048,576`→`#VALUE!`；`columns=16,385` 可生成（普通公式仍取左上角），dynamic 锚点越界→`#SPILL!`；`start`/`step` 非有限→`#NUM!`。
 - 模式：普通公式顶层取左上角（不 spill）；dynamic 锚点按 `recalc_arrays` spill，目标格占用/越界→`#SPILL!`；CSE 选区按既有 CSE 填充规则（截断/广播/`#N/A`）。spill 格与 `D4#` 引用走 M9/M9.1 契约。
 - 资源护栏：`sequence_max_cells=16,777,216`，超过时返回 `#VALUE!`；这是引擎为避免失控分配的限制，不是 Excel 行为，已在此披露。
@@ -404,7 +404,7 @@ AVERAGE 无数值 → `#DIV/0!`；MIN/MAX 无数值 → 0；COUNT/COUNTA 见双�
 ## 数值对照策略（bench）
 
 - **match**：数值精确相等（Double 位相等），文本/布尔/错误按值相等。
-- **excel-precision**（通过，单列披露）：数值相对差 ≤ 1e-14。来源是 Excel/VBA 只能以 **15 位有效数字**序列化答案（`CStr`），因此 15 位表征差不算行为差异（当前 1,731 条中 16 条，历史 M5 首条为 `SQRT`）。
+- **excel-precision**（通过，单列披露）：数值相对差 ≤ 1e-14。来源是 Excel/VBA 只能以 **15 位有效数字**序列化答案（`CStr`），因此 15 位表征差不算行为差异（当前 14,872 条中 851 条；历史 M5 首条为 `SQRT`）。
 - **clock-tolerance**（通过，单列披露）：用例带 `clock` 标签且数值**绝对差 ≤ `--clock-tol`（默认 1e-6 天 ≈0.086 s）**。`now` 由生成器在同一重算中经 `=NOW()` 辅助格捕获（见 `corpus/cases/PROVENANCE.md`），派生运算的尾差在此容差内（当前 3 条）。
 - **financial-solver-tolerance**（通过，单列披露）：仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 标签，数值**绝对差 ≤ 1e-8**。Excel 对这些函数使用迭代求根/余额差分，答案键保留实机非精确根；桶边界与白名单见 ADR 0014。该桶不放宽公式语义，容差外的差异仍归入 numeric-tolerance 或 value-mismatch。
 - **bessel-legacy-approximation**（通过，单列披露）：仅顶层 `BESSELI`/`BESSELJ`/`BESSELK`/`BESSELY` 调用，数值**相对差 ≤ 1e-6**（当前 70 条，实测最大 Excel legacy 偏差 4.728e-07）。核函数已按 DLMF / A&S 公开公式净室重写，Excel 自身的低阶近似误差不再复刻；桶边界、白名单与逐键真值表见 ADR 0026。嵌套调用与非 Bessel 公式不豁免，容差外仍归入 numeric-tolerance 或 value-mismatch。

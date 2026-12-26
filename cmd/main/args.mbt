@@ -20,7 +20,7 @@ struct Args {
 fn usage() -> String {
   "usage:\n" +
   "  mooncalc eval --grid <grid.json> [--formula \"=...\" | --addr B1] [--now <serial|ISO>] [--iter N:C] [--names names.json] [--out result.json]\n" +
-  "  mooncalc bench --corpus <dir> [--report report.json] [--tol 1e-9] [--clock-tol 1e-6] [--filter <tag>] [--fail-under 1.0]\n" +
+  "  mooncalc bench --corpus <dir|file> [--report report.json] [--tol 1e-9] [--clock-tol 1e-6] [--filter <tag>] [--fail-under 1.0]\n" +
   "  mooncalc perf [--cells 10000] [--repeat 3]\n" +
   "  mooncalc explain --grid <grid.json> --addr B1 [--now <serial|ISO>] [--names names.json] [--out result.json]\n" +
   "exit codes: 0 = gate met, 1 = diffs below gate, 2 = usage/IO/parse error"

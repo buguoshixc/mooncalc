@@ -10,7 +10,7 @@ bash scripts/run-bench.sh    # 权威语料跑分（默认 corpus/cases）
 node scripts/smoke.mjs       # headless Chromium 冒烟（39 断言）
 ```
 
-预期：`ALL CHECKS PASS`（342 项单测，native + wasm-gc）；`14267/14267 passed (100%)`（真实 Excel 语料，79 个 JSON 文件）；`SMOKE PASS`。
+预期：`ALL CHECKS PASS`（**379 项单测**，native + wasm-gc）；`14872/14872 passed (100%)`（真实 Excel 语料，**98 个 JSON 文件**）；`SMOKE PASS`（39 断言）。
 
 ## 1. CLI：互引 + 错误 + 循环的网格
 
@@ -37,20 +37,20 @@ fixture 看点（对应输出）：
 ## 2. bench：N/X% 与逐条归因
 
 ```bash
-... bench --corpus corpus/cases --report corpus/reports/real.json          # 1603/1603（100%）
+... bench --corpus corpus/cases --report corpus/reports/real.json          # 14872/14872（100%）
 ... bench --corpus corpus/provisional                                    # 过渡语料，34/34
 ... bench --corpus tests/fixtures/badcorpus --fail-under 0.95; echo "exit=$?"   # 1（有差异）
 ```
 
-看点：按 source 分栏、buckets（match / random-property / excel-precision / financial-solver-tolerance / complex-precision / clock-tolerance / numeric-tolerance / value-mismatch / …）、逐条 FAIL 的 expected/actual。权威语料为桌面 Excel 生成的 **14,267 条**（79 个 JSON 文件），当前 100% 通过（13,327 match + 849 excel-precision + 48 financial-solver-tolerance + 38 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision）。历史批为 2610，M10–M34 为 2611 / 20108，Q1–Q3 为 2611 / 20142（ADR 0010/0015）；拒录/排除理由见各 `*.skipped.txt` 与 PROVENANCE。
+看点：按 source 分栏、buckets（match / random-property / excel-precision / financial-solver-tolerance / complex-precision / clock-tolerance / bessel-legacy-approximation / numeric-tolerance / value-mismatch / …）、逐条 FAIL 的 expected/actual。权威语料为桌面 Excel 生成的 **14,872 条**（98 个 JSON 文件），当前 100% 通过（13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision）；另有 136 条稳定差异键按 ADR 0018/0024/0025 公开留证、不计入分母。历史批为 2610，M10–M34 为 2611 / 20108，Q1–Q3 为 2611 / 20142（ADR 0010/0015）；拒录/排除理由见各 `*.skipped.txt` 与 PROVENANCE。
 
-M8 引用语义的差分探针（12 条，含定义名称、跨表环、200 格链）：
+M8 引用语义的差分探针（12 条，含定义名称、跨表环、200 格链；保存在 `corpus/probes/probes.json`）：
 
 ```bash
-... bench --corpus corpus/probes
+... bench --corpus corpus/probes/probes.json
 ```
 
-MoonCalc 通过 10/12：未过的 `SUMSQ`/`COUNTBLANK` 尚未实现（返回 `#NAME?`，M10 缺口），语义探针 10/10。
+当前 12/12（M8 时点为 10/12；当时未过的 `SUMSQ`/`COUNTBLANK` 已在 M10 补齐，遗留 10/12 数字仅见历史记录）。注意 `corpus/probes/` 目录还存放后续批次的原始探针输出，`bench --corpus` 要求目录内每个 `.json` 都是答案键格式，因此这里直接传单个文件路径。
 
 ## 3. playground：现场改格
 
@@ -116,7 +116,7 @@ moon run examples/array-demo --target native -- run
 
 ## 5. 矩阵与署名偏差
 
-打开 [support-matrix.md](support-matrix.md) 与 [semantics.md](semantics.md)：510 注册函数状态（498 已实现＋12 降级）、M9 数组/交集语义、M12 动态数组契约、双纪元日期与 Excel 语料裁定项、公开契约（未注入时钟→#NUM!、当前未覆盖的 TEXT 格式→#VALUE!、IFS 奇数参数属 Excel 拒录的非法输入）。
+打开 [support-matrix.md](support-matrix.md) 与 [semantics.md](semantics.md)：510 注册函数状态（498 已实现＋12 降级）、M9 数组/交集语义、M12 动态数组契约、双纪元日期与 Excel 语料裁定项、Bessel 精度披露桶（ADR 0026）、公开契约（未注入时钟→#NUM!、当前未覆盖的 TEXT 格式→#VALUE!、IFS 奇数参数属 Excel 拒录的非法输入）。
 
 ## 退出码约定（评审可脚本化）
 
