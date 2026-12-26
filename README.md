@@ -87,6 +87,8 @@ moon run examples/array-demo --target native -- run
 
 已发布：[mooncakes.io/docs/buguoshixc/mooncalc](https://mooncakes.io/docs/buguoshixc/mooncalc)（**0.5.2**，第三方声明与数值来源文档入包（[NOTICE.md](NOTICE.md)、[NUMERICS-PROVENANCE.md](NUMERICS-PROVENANCE.md)）＋Bessel 渐近相位改用全精度 π/4 与 3π/4；0.5.1 为 S5 收口＋Bessel 净室重写整改（ADR 0026）：510 个注册函数＝498 已实现＋12 书面降级，真实 Excel 答案键语料 14,872/14,872；API 文档由平台依据 `///` 注释自动生成）。
 
+> **历史版本提示**：0.5.0 及更早版本的 Bessel 整数阶核函数曾复刻 Numerical Recipes 第 2 版 §6.5–6.6 的系数表，已于 0.5.1 按公开公式净室重写并全部移除（见 [ADR 0026](docs/adr/0026-bessel-legacy-approximation-bucket.md) 与 [NOTICE.md](NOTICE.md) 第 6 节）。**请仅使用最新的 0.5.2**，不要使用 0.5.0 及更早版本；完整第三方来源与许可见 [NOTICE.md](NOTICE.md)、[NUMERICS-PROVENANCE.md](NUMERICS-PROVENANCE.md)，上轮验收意见的逐项整改回复见 [项目申报书](项目申报书.md) 附录 F。
+
 ```bash
 moon add buguoshixc/mooncalc
 ```
