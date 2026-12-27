@@ -1,8 +1,24 @@
-# 赛事验收准备记录（A0–A5，2026-11-28）
+# 赛事验收准备记录（A0–A5，2026-11-28；附 2026-12-27 最终自查）
 
-> **2026-12-27 更新**：赛事工具链门槛已提高到 `moonc >= 1.0.0-rc3`。当前仓库已升级并钉在 `v1.0.0-rc3+59b6157b9`，完成 core/json 的 rc3 API 迁移并发布 **0.5.3**；证据与命令追加在 [toolchain.md](toolchain.md) 的「2026-12-27 工具链复核」一节。本文以下内容保留 2026-11-28 的 rc1 历史记录，不再代表当前门槛。
+> **2026-12-27 更新**：赛事工具链门槛已提高到 `moonc >= 1.0.0-rc3`。当前仓库已升级并钉在 `v1.0.0-rc3+59b6157b9`，完成 core/json 的 rc3 API 迁移并发布 **0.5.3**；证据与命令追加在 [toolchain.md](toolchain.md) 的「2026-12-27 工具链复核」一节。本文历史章节保留 2026-11-28 的 rc1 记录，不再代表当前门槛。
 
 > **历史记录**：本文保留 2026-11-28 验收准备时的工具链与数字（378 项单测、0.5.0）。2026-12-09 后续 Bessel 重写/ADR 0026 收口、2026-12-27 rc3 迁移后，当前为 0.5.3、379 项单测、14,872 条语料含 70 条 `bessel-legacy-approximation`；最新状态见 [README.md](../README.md)。
+
+## 2026-12-27 九项验收自查
+
+| # | 验收要求 | 当前状态 | 可核对位置 |
+| --- | --- | --- | --- |
+| 1 | MoonBit 为主要语言，`moonc >= 1.0.0-rc3` | 满足；钉 `v1.0.0-rc3+59b6157b9`，本地与 CI 均实测 | [moon.mod](../moon.mod)、[ci.yml](../.github/workflows/ci.yml)、[toolchain.md](toolchain.md) |
+| 2 | GitHub 仓库公开，提交记录清晰 | 满足；PUBLIC / `main` / MIT；rc3 发布提交 `f3ba519` 已通过 CI | https://github.com/buguoshixc/mooncalc |
+| 3 | 源码结构清晰，能完成声明功能 | 满足；syntax / value / engine / codec 分层 + 纯计算核心，CLI 与 wasm 共用契约 | [README](../README.md)、[src/](../src/) |
+| 4 | README 含目标、安装、用法、可复现示例 | 满足；含环境要求、快速开始、库用法、正确性口径与复现命令 | [README](../README.md) |
+| 5 | CI 覆盖检查、构建、测试 | 满足；core 跑 check/build/双目标测试/语料/示例，smoke 跑浏览器 | [ci.yml](../.github/workflows/ci.yml)、[CI run 52074511816](https://github.com/buguoshixc/mooncalc/actions/runs/52074511816) |
+| 6 | 至少一个可运行示例/最小样例 | 满足；xlsx-demo、array-demo、浏览器 playground，另附 README 最小库样例 | [examples/](../examples/)、[docs/demo.md](demo.md) |
+| 7 | 完整测试覆盖核心路径 | 满足；native + wasm-gc 各 379/379，真实 Excel 语料 14,872/14,872，守卫 126/126 | [README 正确性指标](../README.md)、[corpus/reports/real.json](../corpus/reports/real.json) |
+| 8 | 发布到 mooncakes.io | 满足；`buguoshixc/mooncalc@0.5.3`，全新项目安装并运行通过 | https://mooncakes.io/docs/buguoshixc/mooncalc |
+| 9 | OSI 认可许可证，第三方合规 | 满足；MIT，Cephes BSD-3-Clause 与数值来源声明随包分发 | [LICENSE](../LICENSE)、[NOTICE.md](../NOTICE.md)、[NUMERICS-PROVENANCE.md](../NUMERICS-PROVENANCE.md) |
+
+九项证据的现场复核命令与结果见 [toolchain.md](toolchain.md)「2026-12-27 工具链复核」；CI/Pages 运行记录与在线 deployed wasm 校验见该节末尾。
 
 本文只记录本次「验收准备」的实测证据：三个验收缺口的关闭过程、命令与结果。
 工具链细节见 [toolchain.md](toolchain.md)，历史执行日志见

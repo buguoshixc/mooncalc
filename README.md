@@ -291,7 +291,7 @@ exe=$(find _build/native/debug/build -path "*/cmd/main/main.exe" | head -1)
 
 过程与验收记录（历史快照，口径以各文件日期为准；S5 收口报告与独立复审的字节哈希已登记在语料溯源注册表，因此原文保留当时 378/377 项单测与 match 13,846 + excel-precision 915 的桶计数；ADR 0026 收口后的权威口径以本 README 为准：**379 项单测、13,840 match + 851 excel-precision + 70 bessel-legacy-approximation**）：
 
-- [验收准备记录（A0–A5，2026-11-28）](https://github.com/buguoshixc/mooncalc/blob/main/docs/acceptance-prep.md)
+- [验收准备记录（A0–A5，2026-11-28；附 2026-12-27 九项自查）](https://github.com/buguoshixc/mooncalc/blob/main/docs/acceptance-prep.md)
 - [S0–S5 收口报告（2026-11-28）](https://github.com/buguoshixc/mooncalc/blob/main/docs/closure-report-s0-s5.md)
 - [S5 独立复审记录](https://github.com/buguoshixc/mooncalc/blob/main/docs/review-s5-independent.md)
 - [M10–M14 执行日志](https://github.com/buguoshixc/mooncalc/blob/main/docs/execution-log-m10-m14.md)

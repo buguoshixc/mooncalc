@@ -139,3 +139,17 @@ rc3 下 `moon check` 仍有 637 条既有 deprecated/stdlib 告警（0 errors）
   - 直接 import `buguoshixc/mooncalc/src/codec` 并调用 `evaluate_json` 输出
     `{"ok":true,"results":[{"target":"B1","value":{"type":"number","value":14},"circular":false}],"parse_errors":[],"graph":null}`。
   两条路径都在 native 上编译并运行通过，证明 rc3 下发布包本身可用（不只依赖 workspace 本地源码）。
+
+### 线上 CI、Pages 与仓库状态（提交 `f3ba519`）
+
+- GitHub 仓库 `buguoshixc/mooncalc` 为 **PUBLIC**，默认分支 `main`，License 为 **MIT**；
+  `main` 已包含 `f3ba519`（rc3 迁移 + 0.5.3）。
+- CI run **52074511816**：**success**；`core` 6m17s、`smoke` 54s，两个 job 均通过
+  （https://github.com/buguoshixc/mooncalc/actions/runs/52074511816 ）。
+- Pages run **52074511760**：**success**；build 与 deploy job 均通过
+  （https://github.com/buguoshixc/mooncalc/actions/runs/52074511760 ）。
+- 在线 playground `https://buguoshixc.github.io/mooncalc/` 返回 200，`/web.wasm` 返回 200；
+  线上 wasm 为 1,889,236 字节，SHA-256 `a836ce5d91de9e162a132f37ff33818240d172444d5fb64a11e6cd8de8fb5afb`，
+  与本机 `playground/web.wasm` 一致。
+- mooncakes 文档页 `https://mooncakes.io/docs/buguoshixc/mooncalc` 返回 200；
+  `moon search mooncalc` 显示 `buguoshixc/mooncalc@0.5.3`。
