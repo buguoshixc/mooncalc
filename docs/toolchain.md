@@ -146,6 +146,10 @@ rc3 下 `moon check` 仍有 637 条既有 deprecated/stdlib 告警（0 errors）
 - `moon check --target wasm-gc`、`moon build --target native`、`moon build --target wasm-gc`、`moon fmt --check cmd/main web facade.mbt` 均成功；`bash scripts/check.sh` = `ALL CHECKS PASS`（native = wasm-gc = 379/379，守卫 126/126）。
 - `python3 scripts/test-cli.py` = **15/15 cases passed（32 commands）**；`python3 scripts/coverage.py` = **67.90%（14,082/20,738），下限 65%，PASS**。
 - 格式门禁刻意限定在 `cmd/main`、`web`、`facade.mbt`：`src/engine/locale_names*.mbt`、`scripts/baseline-tests.txt`、`scripts/check_test_inventory.py` 的字节在 S5 溯源注册表中被钉住，全仓格式化需与正式 provenance 重签一起完成，不能作为本轮机械整改。
+- CI run **52082064277**：`success`；core 5m01s，新增的格式门禁、独立 check/build、CLI 集成与覆盖率步骤均通过，coverage artifact 含 `67.90% PASS` 摘要与 76,272 字节完整日志
+  （https://github.com/buguoshixc/mooncalc/actions/runs/52082064277 ）；
+  Pages run **52082064250**：`success`
+  （https://github.com/buguoshixc/mooncalc/actions/runs/52082064250 ）。
 
 ### 线上 CI、Pages 与仓库状态（提交 `f3ba519`）
 
