@@ -140,6 +140,13 @@ rc3 下 `moon check` 仍有 637 条既有 deprecated/stdlib 告警（0 errors）
     `{"ok":true,"results":[{"target":"B1","value":{"type":"number","value":14},"circular":false}],"parse_errors":[],"graph":null}`。
   两条路径都在 native 上编译并运行通过，证明 rc3 下发布包本身可用（不只依赖 workspace 本地源码）。
 
+### 2026-12-27 追加：CLI 集成、覆盖率与独立门禁
+
+- 新增 `scripts/test-cli.py`（native 进程级集成）与 `scripts/coverage.py`（native 核心库行覆盖），并在 `.github/workflows/ci.yml` 的 `core` job 增加格式、检查、双目标构建、CLI 集成与覆盖率步骤。
+- `moon check --target wasm-gc`、`moon build --target native`、`moon build --target wasm-gc`、`moon fmt --check cmd/main web facade.mbt` 均成功；`bash scripts/check.sh` = `ALL CHECKS PASS`（native = wasm-gc = 379/379，守卫 126/126）。
+- `python3 scripts/test-cli.py` = **15/15 cases passed（32 commands）**；`python3 scripts/coverage.py` = **67.90%（14,082/20,738），下限 65%，PASS**。
+- 格式门禁刻意限定在 `cmd/main`、`web`、`facade.mbt`：`src/engine/locale_names*.mbt`、`scripts/baseline-tests.txt`、`scripts/check_test_inventory.py` 的字节在 S5 溯源注册表中被钉住，全仓格式化需与正式 provenance 重签一起完成，不能作为本轮机械整改。
+
 ### 线上 CI、Pages 与仓库状态（提交 `f3ba519`）
 
 - GitHub 仓库 `buguoshixc/mooncalc` 为 **PUBLIC**，默认分支 `main`，License 为 **MIT**；

@@ -16,7 +16,7 @@ env:
   PLAYWRIGHT_VERSION: "1.63.0"
 
 jobs:
-  # 核心门禁：双目标构建 + 单测 + 零 IO 守卫 + 真实 Excel 语料 bench（fail-under 默认 1.0）。
+  # 核心门禁：双目标构建 + 单测 + CLI 集成 + 覆盖率 + 零 IO 守卫 + 真实 Excel 语料 bench。
   core:
     runs-on: ubuntu-latest
     steps:
@@ -49,8 +49,22 @@ jobs:
           fi
           gcc --version | head -1
 
-      - name: Core checks (build native + wasm-gc, tests, zero-IO guard)
+      # 入口包先格式化；src/** 的 locale 生成物与测试基线被 S5 溯源哈希钉住，
+      # 全仓 moon fmt 会改写这些冻结字节，故格式门禁只覆盖未被钉住的包。
+      - name: MoonBit format gate (CLI, web and facade)
+        run: moon fmt --check cmd/main web facade.mbt
+
+      - name: Check and build both targets
+        run: |
+          moon check --target wasm-gc
+          moon build --target native
+          moon build --target wasm-gc
+
+      - name: Core checks (build, tests, audits, zero-IO guard)
         run: bash scripts/check.sh
+
+      - name: CLI integration tests
+        run: python3 scripts/test-cli.py
 
       - name: Real Excel answer-key bench (exit 0 = pass, 1 = below fail-under, 2 = error)
         run: bash scripts/run-bench.sh
@@ -66,6 +80,19 @@ jobs:
           moon run examples/xlsx-demo --target native -- run
           moon run examples/array-demo --target native -- gen
           moon run examples/array-demo --target native -- run
+
+      - name: Core library coverage report
+        run: python3 scripts/coverage.py
+
+      - name: Upload coverage summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-summary
+          path: |
+            _build/coverage-summary.md
+            _build/coverage-analyze.log
+          if-no-files-found: ignore
 
   # 浏览器冒烟单独成 job：不阻塞核心门禁（core 不 needs smoke）。
   # 仅本 job 在 CI 内临时使用 npx Playwright，项目本体保持零 npm 依赖。

@@ -27,7 +27,7 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 ## 环境要求
 
 - **MoonBit CLI**：`moon` + `moonc >= 1.0.0-rc3`（CI 钉 `1.0.0-rc3+59b6157b9`，`moonc -v` 可查）。
-- **Python 3**：`scripts/check.sh` 的语料/清单审计使用。
+- **Python 3.10+**：`scripts/check.sh` 的语料/清单审计，以及 CLI 集成与覆盖率脚本使用。
 - **native 构建链**：GCC 或 Clang（`moon build --target native`）；wasm-gc 后端随 MoonBit CLI 提供。
 - **Node.js 22+ + Chromium（可选）**：仅 `scripts/smoke.mjs` 的 headless 冒烟需要（用到内置 `WebSocket`）；脚本依次查找 `PLAYWRIGHT_CHROMIUM`、PATH 中的 `playwright-chromium`/`chromium`/`google-chrome`，以及 `~/.cache/ms-playwright/chromium-*`。
 - 首次克隆先 `moon update` 拉取 registry index；`moonbitlang/x` 等依赖由构建自动解析。
@@ -38,8 +38,14 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 export PATH="$HOME/.moon/bin:$PATH"
 moon update   # 首次克隆：拉取 registry index
 
-# 全量验证：双目标构建 + 379 项单测 + 两个 corpus 审计 + 零 IO 守卫
+# 核心门禁：双目标构建 + 379 项单测 + 两个 corpus 审计 + 零 IO 守卫
 bash scripts/check.sh
+
+# 进程级 CLI 集成测试（check.sh 已构建 native；32 次真实命令调用）
+python3 scripts/test-cli.py
+
+# 核心库行覆盖率报告（native；低于 65% 退出 1，会 clean 后重建）
+python3 scripts/coverage.py
 
 # CLI：求值一个含引用链/错误传播/循环引用的网格
 moon build --target native
@@ -136,6 +142,8 @@ fn main {
 | 层 | 数字 | 性质 |
 |---|---|---|
 | 单元/快照测试 | 379/379（native + wasm-gc 同测） | 手写期望（引擎语义回归 + codec + 语法 + bench 桶 + 限制边界 + 确定性 fuzz + 增量等价 + 迭代 + explain + 数组/CSE/spill/动态函数/引用完整性/1904/财务边界） |
+| CLI 进程级集成测试 | 15/15（32 次真实命令调用） | `scripts/test-cli.py`：参数解析、退出码、JSON 输出、`--out`/`--report`、`--iter`/`--names`/`--now`、bench `--fail-under`、perf 与错误路径 |
+| 核心库行覆盖率 | 67.90%（14,082/20,738） | native `moon coverage`；范围 `facade.mbt` + `src/**`，门禁下限 65%；CLI 由 `scripts/test-cli.py` 独立覆盖；CI 生成 `coverage-summary.md` artifact |
 | 过渡语料 bench | 34/34（100%） | source: manual，**非权威**，仅证明流程 |
 | 用例规格 | 旧 1,277 条 + M9 238 + spill 25 + SEQUENCE 75 + M12 140 + M11 82 + M10–M34 各新批 + Q1–Q3/S2–S5 与复审补正新批 | 权威答案键 14,872 条；拒录/排除逐条保留在对应 `*.skipped.txt`、disposition 与 PROVENANCE |
 | **真实 Excel 语料** | **14,872/14,872（100%）** | 13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision，0 条未归因失败，见 `corpus/reports/real.json` |
@@ -143,6 +151,21 @@ fn main {
 比较策略：默认精确相等；**15 位有效数字表征差**（相对差 ≤1e-14）单列 `excel-precision` 桶并通过；`clock` 用例按**绝对天数**容差（默认 1e-6 天）单列 `clock-tolerance` 桶；**孤代理对表征差**单列 `surrogate-representation` 桶；**随机函数性质**单列 `random-property` 桶（ADR 0011）；**迭代财务函数**仅 RATE/IRR/XIRR/YIELD/ODDFYIELD/CUMIPMT/CUMPRINC 使用绝对差 ≤1e-8 的 `financial-solver-tolerance` 桶（ADR 0014）；**Bessel 函数**仅顶层 BESSELI/BESSELJ/BESSELK/BESSELY 使用相对差 ≤1e-6 的 `bessel-legacy-approximation` 桶（ADR 0026）；**复数函数**仅 `IM*` 文本的实部/虚部绝对差均 ≤1e-12 时使用 `complex-precision` 桶（ADR 0013），容差外仍失败。相对差 <1e-9 仍单列 `numeric-tolerance` 桶计失败并归因。权威报告：`corpus/reports/real.json`。
 
 这把尺子不只量 MoonCalc：schema、14,872 条答案键、生成器、桶/归因规则与适配器契约已整理成可复用验收套件（[docs/conformance-kit.md](https://github.com/buguoshixc/mooncalc/blob/main/docs/conformance-kit.md)），任何引擎都能接入；mbtexcel 0.3.2 的 1,023/1,267 是旧批上的独立适配器（`examples/compare`，不 import mooncalc）产出，新批尚未纳入该适配器（不把旧分母数字冒充新分母）。
+
+## 持续集成与验证门禁
+
+CI 的 `core` job 把验收要求拆成可单独观察的步骤：
+
+1. **格式门禁**：`moon fmt --check cmd/main web facade.mbt`。
+2. **独立检查/构建**：`moon check --target wasm-gc`、`moon build --target native`、`moon build --target wasm-gc`，不再只由测试隐式触发。
+3. **核心门禁**：`bash scripts/check.sh`，含 379 项双目标单测、测试基线、catalog 基线、两个 corpus 审计、126 个守卫夹具与零 IO 守卫。
+4. **CLI 集成**：`python3 scripts/test-cli.py`，15 组用例覆盖 32 次真实进程调用与退出码。
+5. **真实语料与示例**：`scripts/run-bench.sh`、单文件 probe、xlsx-demo、array-demo。
+6. **覆盖率**：`python3 scripts/coverage.py`，核心库行覆盖低于 65% 令 CI 失败，并上传 `coverage-summary.md` 与完整日志。
+
+`smoke` job 独立运行 39 断言 headless Chromium 冒烟。
+
+> 格式门禁边界：`src/engine/locale_names*.mbt`、`scripts/baseline-tests.txt`、`scripts/check_test_inventory.py` 等字节被 S5 语料/测试溯源哈希钉住。全仓 `moon fmt` 会改写这些冻结字节，必须与 provenance 重签一起做；本轮不重签 corpus 证据，因此格式门禁只覆盖未被钉住的 CLI/web/facade 包。
 
 ## 设计要点
 

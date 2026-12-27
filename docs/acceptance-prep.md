@@ -11,14 +11,21 @@
 | 1 | MoonBit 为主要语言，`moonc >= 1.0.0-rc3` | 满足；钉 `v1.0.0-rc3+59b6157b9`，本地与 CI 均实测 | [moon.mod](../moon.mod)、[ci.yml](../.github/workflows/ci.yml)、[toolchain.md](toolchain.md) |
 | 2 | GitHub 仓库公开，提交记录清晰 | 满足；PUBLIC / `main` / MIT；rc3 发布提交 `f3ba519` 已通过 CI | https://github.com/buguoshixc/mooncalc |
 | 3 | 源码结构清晰，能完成声明功能 | 满足；syntax / value / engine / codec 分层 + 纯计算核心，CLI 与 wasm 共用契约 | [README](../README.md)、[src/](../src/) |
-| 4 | README 含目标、安装、用法、可复现示例 | 满足；含环境要求、快速开始、库用法、正确性口径与复现命令 | [README](../README.md) |
-| 5 | CI 覆盖检查、构建、测试 | 满足；core 跑 check/build/双目标测试/语料/示例，smoke 跑浏览器 | [ci.yml](../.github/workflows/ci.yml)、[CI run 52074511816](https://github.com/buguoshixc/mooncalc/actions/runs/52074511816) |
+| 4 | README 含目标、安装、用法、可复现示例 | 满足；含环境要求、快速开始、库用法、正确性口径，以及 CLI 集成与覆盖率复现命令 | [README](../README.md) |
+| 5 | CI 覆盖检查、构建、测试 | 满足；core 独立执行 fmt/check/build/测试/CLI 集成/语料/示例/覆盖率，smoke 跑浏览器 | [ci.yml](../.github/workflows/ci.yml)、[CI run 52074511816](https://github.com/buguoshixc/mooncalc/actions/runs/52074511816) |
 | 6 | 至少一个可运行示例/最小样例 | 满足；xlsx-demo、array-demo、浏览器 playground，另附 README 最小库样例 | [examples/](../examples/)、[docs/demo.md](demo.md) |
-| 7 | 完整测试覆盖核心路径 | 满足；native + wasm-gc 各 379/379，真实 Excel 语料 14,872/14,872，守卫 126/126 | [README 正确性指标](../README.md)、[corpus/reports/real.json](../corpus/reports/real.json) |
+| 7 | 完整测试覆盖核心路径 | 满足；native + wasm-gc 各 379/379，CLI 集成 15/15（32 次调用），核心库行覆盖 67.90%（门禁 65%），真实 Excel 语料 14,872/14,872，守卫 126/126 | [README 正确性指标](../README.md)、[corpus/reports/real.json](../corpus/reports/real.json) |
 | 8 | 发布到 mooncakes.io | 满足；`buguoshixc/mooncalc@0.5.3`，全新项目安装并运行通过 | https://mooncakes.io/docs/buguoshixc/mooncalc |
 | 9 | OSI 认可许可证，第三方合规 | 满足；MIT，Cephes BSD-3-Clause 与数值来源声明随包分发 | [LICENSE](../LICENSE)、[NOTICE.md](../NOTICE.md)、[NUMERICS-PROVENANCE.md](../NUMERICS-PROVENANCE.md) |
 
 九项证据的现场复核命令与结果见 [toolchain.md](toolchain.md)「2026-12-27 工具链复核」；CI/Pages 运行记录与在线 deployed wasm 校验见该节末尾。
+
+### 2026-12-27 追加加固：CLI 集成、覆盖率与独立门禁
+
+- 新增 `scripts/test-cli.py`：直接启动 native CLI 进程，验证 15 组用例、32 次命令调用的参数解析、退出码、JSON 输出、`--out`/`--report`、`--iter`/`--names`/`--now`、bench `--fail-under`、perf 与错误路径。实测 **15/15**。
+- 新增 `scripts/coverage.py`：清理旧构建后运行 native 覆盖率，范围限定 `facade.mbt` + `src/**`，以 **65%** 为下限；本轮实测 **67.90%（14,082/20,738）**。CLI 的 MoonBit 代码由进程级集成测试覆盖，不在库覆盖率分母内。CI 上传 `coverage-summary.md` 与完整分析日志。
+- CI `core` job 新增独立的格式、检查、双目标构建、CLI 集成、覆盖率步骤；`check.sh` 仍作为原有核心门禁，未修改其被 provenance 钉住的字节。
+- 格式门禁覆盖 `cmd/main`、`web`、`facade.mbt`。`src/engine/locale_names*.mbt` 与 `scripts/baseline-tests.txt`、`scripts/check_test_inventory.py` 的字节被 S5 溯源哈希冻结；本轮不重签 provenance，故不对全仓库执行会改写这些文件的 `moon fmt`。
 
 本文只记录本次「验收准备」的实测证据：三个验收缺口的关闭过程、命令与结果。
 工具链细节见 [toolchain.md](toolchain.md)，历史执行日志见
