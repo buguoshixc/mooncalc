@@ -75,7 +75,7 @@ pub fn validate_array_shape(rows : Int, cols : Int, allow_zero : Bool, label : S
 }
 
 fn decode_setup_arrays(j : Json) -> Array[CaseSetupArray] raise CodecError {
-  let arr = match j.as_array() {
+  let arr = match json_array_opt(j) {
     Some(a) => a
     None => raise CodecError("setupArrays must be an array")
   }
@@ -96,7 +96,7 @@ fn decode_setup_arrays(j : Json) -> Array[CaseSetupArray] raise CodecError {
 }
 
 fn decode_optional_double(j : Json, field : String) -> Double? raise CodecError {
-  match j.value(field) {
+  match jget(j, field) {
     Some(v) =>
       match v {
         Json::Null => None
@@ -111,7 +111,7 @@ fn decode_property(j : Json) -> CaseProperty raise CodecError {
   if kind != "random-range" {
     raise CodecError("unsupported property kind: " + kind)
   }
-  let min_unique = match j.value("min_unique") {
+  let min_unique = match jget(j, "min_unique") {
     Some(v) => jnum(v).to_int()
     None => 0
   }
@@ -122,11 +122,11 @@ fn decode_property(j : Json) -> CaseProperty raise CodecError {
     kind,
     min: jnum(jfield(j, "min")),
     max: jnum(jfield(j, "max")),
-    max_inclusive: match jfield(j, "max_inclusive").as_bool() {
+    max_inclusive: match json_bool_opt(jfield(j, "max_inclusive")) {
       Some(b) => b
       None => raise CodecError("property.max_inclusive must be bool")
     },
-    integer: match jfield(j, "integer").as_bool() {
+    integer: match json_bool_opt(jfield(j, "integer")) {
       Some(b) => b
       None => raise CodecError("property.integer must be bool")
     },
@@ -140,21 +140,21 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
   let id = jstr(jfield(j, "id"))
   let formula = jstr(jfield(j, "formula"))
   let grid = decode_grid(jfield(j, "grid"))
-  let names = match j.value("names") {
+  let names = match jget(j, "names") {
     Some(nj) => decode_names(nj)
     None => Map::new()
   }
   for name, ref in names {
     grid.names[name] = ref
   }
-  let now = match j.value("now") {
+  let now = match jget(j, "now") {
     Some(nj) => Some(jnum(nj))
     None => None
   }
   let expected = decode_value(jfield(j, "expected"))
-  let tags : Array[String] = match j.value("tags") {
+  let tags : Array[String] = match jget(j, "tags") {
     Some(tj) =>
-      match tj.as_array() {
+      match json_array_opt(tj) {
         Some(arr) => {
           let out : Array[String] = []
           for t in arr {
@@ -167,13 +167,13 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
     None => []
   }
   let source = jstr(jfield(j, "source"))
-  let notes = match j.value("notes") {
+  let notes = match jget(j, "notes") {
     Some(nj) => jstr(nj)
     None => ""
   }
-  let iter = match j.value("iter") {
+  let iter = match jget(j, "iter") {
     Some(ij) => {
-      let mi_number = match ij.value("max_iterations") {
+      let mi_number = match jget(ij, "max_iterations") {
         Some(nj) => jnum(nj)
         None => raise CodecError("iter.max_iterations required")
       }
@@ -181,7 +181,7 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
       if !mi_number.is_finite() || mi < 1 || mi > 32767 || mi.to_double() != mi_number {
         raise CodecError("iter.max_iterations must be an integer between 1 and 32767")
       }
-      let mc = match ij.value("max_change") {
+      let mc = match jget(ij, "max_change") {
         Some(nj) => jnum(nj)
         None => raise CodecError("iter.max_change required")
       }
@@ -193,7 +193,7 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
     }
     None => None
   }
-  let array = match j.value("array") {
+  let array = match jget(j, "array") {
     Some(aj) => {
       let kind = jstr(jfield(aj, "kind"))
       if kind != "cse" && kind != "dynamic" {
@@ -207,15 +207,15 @@ fn decode_record(j : Json) -> CaseRecord raise CodecError {
     }
     None => None
   }
-  let anchor = match j.value("anchor") {
+  let anchor = match jget(j, "anchor") {
     Some(aj) => Some(jstr(aj))
     None => None
   }
-  let setup_arrays = match j.value("setupArrays") {
+  let setup_arrays = match jget(j, "setupArrays") {
     Some(sj) => decode_setup_arrays(sj)
     None => []
   }
-  let property = match j.value("property") {
+  let property = match jget(j, "property") {
     Some(pj) => Some(decode_property(pj))
     None => None
   }
@@ -249,7 +249,7 @@ fn decode_corpus(j : Json) -> Array[CaseRecord] raise CodecError {
   if schema != "mooncalc-corpus/1" {
     raise CodecError("unsupported corpus schema: " + schema)
   }
-  let arr = match jfield(j, "records").as_array() {
+  let arr = match json_array_opt(jfield(j, "records")) {
     Some(a) => a
     None => raise CodecError("records must be an array")
   }

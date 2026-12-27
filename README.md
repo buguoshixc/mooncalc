@@ -4,7 +4,7 @@
 
 **Excel 兼容的电子表格公式引擎，用 MoonBit 编写。**
 
-> 状态（2026-12-12，0.5.2 发布；Bessel 净室重写与 ADR 0026 披露桶收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,872/14,872（100%）**，无未归因失败：13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](https://github.com/buguoshixc/mooncalc/blob/main/docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
+> 状态（2026-12-27，`0.5.3` 发布；工具链升级至 `moonc 1.0.0-rc3`；Bessel 净室重写与 ADR 0026 披露桶收口）：**目标标准＝桌面 Excel 2024 / 2611（Build 16.0.20625.20142，zh-CN）的公式语言与计算语义，承诺完整符合性**（[ADR 0009](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0009-full-conformance-endpoint.md)、[ADR 0010](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0010-excel-2611-version-repin.md)、[ADR 0015](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0015-excel-20625-20142-repin.md)）；当前 **510 个注册函数＝498 已实现＋12 书面降级**，并实现交集/并集/`@`、隐式交集、数组字面量、CSE、动态 spill、3D 引用、工作表级名称、外部工作簿链接、R1C1 opt-in、1904 日期系统、数字开头表名与 TEXT 分数/locale 格式。native CLI、wasm-gc playground、mbtexcel 读→算→写示例（多表版 + 数组版）；AST 缓存、增量重算、可选迭代计算、错误解释 API。**真实 Excel 答案键语料 14,872/14,872（100%）**，无未归因失败：13,840 match + 851 excel-precision + 70 bessel-legacy-approximation + 65 financial-solver-tolerance + 41 random-property + 3 clock-tolerance + 1 surrogate-representation + 1 complex-precision；另有 **136 条稳定差异键按 ADR 公开留证、不计入精确分母**（[ADR 0018](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0018-whitespace-before-call-divergence.md)、[ADR 0024](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0024-half-order-beta-tail-divergence.md)、[ADR 0025](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/0025-extreme-inverse-kernel-divergence.md)，范围见 [POLICY-SCOPES.json](https://github.com/buguoshixc/mooncalc/blob/main/docs/adr/POLICY-SCOPES.json)）。与 mbtexcel 0.3.2 的差分对照仍限定旧 1,267 条（[docs/comparison-mbtexcel.md](https://github.com/buguoshixc/mooncalc/blob/main/docs/comparison-mbtexcel.md)）。2026 MoonBit 年度黑客松 11 月赛参赛项目。
 
 ## 这是什么
 
@@ -26,7 +26,7 @@ MoonCalc 接收一组单元格——每个单元格承载字面值或公式—�
 
 ## 环境要求
 
-- **MoonBit CLI**：`moon` + `moonc >= 1.0.0-rc1`（CI 钉 `1.0.0-rc1+3c0520448`，`moonc -v` 可查）。
+- **MoonBit CLI**：`moon` + `moonc >= 1.0.0-rc3`（CI 钉 `1.0.0-rc3+59b6157b9`，`moonc -v` 可查）。
 - **Python 3**：`scripts/check.sh` 的语料/清单审计使用。
 - **native 构建链**：GCC 或 Clang（`moon build --target native`）；wasm-gc 后端随 MoonBit CLI 提供。
 - **Node.js 22+ + Chromium（可选）**：仅 `scripts/smoke.mjs` 的 headless 冒烟需要（用到内置 `WebSocket`）；脚本依次查找 `PLAYWRIGHT_CHROMIUM`、PATH 中的 `playwright-chromium`/`chromium`/`google-chrome`，以及 `~/.cache/ms-playwright/chromium-*`。
@@ -85,9 +85,9 @@ moon run examples/array-demo --target native -- run
 
 ## 作为 mooncakes 库使用
 
-已发布：[mooncakes.io/docs/buguoshixc/mooncalc](https://mooncakes.io/docs/buguoshixc/mooncalc)（**0.5.2**，第三方声明与数值来源文档入包（[NOTICE.md](NOTICE.md)、[NUMERICS-PROVENANCE.md](NUMERICS-PROVENANCE.md)）＋Bessel 渐近相位改用全精度 π/4 与 3π/4；0.5.1 为 S5 收口＋Bessel 净室重写整改（ADR 0026）：510 个注册函数＝498 已实现＋12 书面降级，真实 Excel 答案键语料 14,872/14,872；API 文档由平台依据 `///` 注释自动生成）。
+已发布：[mooncakes.io/docs/buguoshixc/mooncalc](https://mooncakes.io/docs/buguoshixc/mooncalc)（**0.5.3**，2026-12-27：适配 `moonc 1.0.0-rc3` 移除的 core/json 访问器，功能与语料口径不变；0.5.2 为第三方声明与数值来源文档入包（[NOTICE.md](NOTICE.md)、[NUMERICS-PROVENANCE.md](NUMERICS-PROVENANCE.md)）＋Bessel 渐近相位改用全精度 π/4 与 3π/4；0.5.1 为 S5 收口＋Bessel 净室重写整改（ADR 0026）：510 个注册函数＝498 已实现＋12 书面降级，真实 Excel 答案键语料 14,872/14,872；API 文档由平台依据 `///` 注释自动生成）。
 
-> **历史版本提示**：0.5.0 及更早版本的 Bessel 整数阶核函数曾复刻 Numerical Recipes 第 2 版 §6.5–6.6 的系数表，已于 0.5.1 按公开公式净室重写并全部移除（见 [ADR 0026](docs/adr/0026-bessel-legacy-approximation-bucket.md) 与 [NOTICE.md](NOTICE.md) 第 6 节）。**请仅使用最新的 0.5.2**，不要使用 0.5.0 及更早版本；完整第三方来源与许可见 [NOTICE.md](NOTICE.md)、[NUMERICS-PROVENANCE.md](NUMERICS-PROVENANCE.md)，上轮验收意见的逐项整改回复见 [项目申报书](项目申报书.md) 附录 F。
+> **历史版本提示**：0.5.0 及更早版本的 Bessel 整数阶核函数曾复刻 Numerical Recipes 第 2 版 §6.5–6.6 的系数表，已于 0.5.1 按公开公式净室重写并全部移除（见 [ADR 0026](docs/adr/0026-bessel-legacy-approximation-bucket.md) 与 [NOTICE.md](NOTICE.md) 第 6 节）。**请仅使用最新的 0.5.3（或 Bessel 整改版 0.5.2）**，不要使用 0.5.0 及更早版本；完整第三方来源与许可见 [NOTICE.md](NOTICE.md)、[NUMERICS-PROVENANCE.md](NUMERICS-PROVENANCE.md)，上轮验收意见的逐项整改回复见 [项目申报书](项目申报书.md) 附录 F。
 
 ```bash
 moon add buguoshixc/mooncalc

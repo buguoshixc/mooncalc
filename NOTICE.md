@@ -14,7 +14,7 @@ MoonCalc 以 MIT License 发布（见 [LICENSE](LICENSE)）。本文件按各第
 | `src/engine/fn_w1.mbt:431-460`（`w1_erfc_cephes`） | 有理逼近系数表 `T` / `U` / `P` / `Q` / `R` / `S` 与 `z < 1` / `z < 8` 分段结构 | Cephes `ndtr.c` |
 | `src/engine/fn_w6.mbt:445-513`（`w6_normal_inverse`） | 有理逼近系数表 `P0` / `Q0` / `P1` / `Q1` / `P2` / `Q2`、`sqrt(2*pi)` 常量与 `exp(-2)` 拆分常量 `0.13533528323661269189` | Cephes `ndtri.c` |
 
-行号对应 0.5.2 的源码布局。0.5.1 中这两个函数分别位于
+行号对应 0.5.3 的源码布局（与 0.5.2 相同）。0.5.1 中这两个函数分别位于
 `src/engine/fn_w1.mbt:428-457` 与 `src/engine/fn_w6.mbt:442-510`；0.5.2 在函数上方
 各插入了一段指向本文件的注释，因此整体下移 3 行。函数体本身未改动。
 

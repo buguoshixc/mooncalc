@@ -7,7 +7,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE_TESTS_SHA256 = "9f5f3bb2adae55da287b5f89dbc7f4bbd1eb79be9d962853cbc947b9a454d42e"
+# 2026-12-27: baseline regenerated after the rc3 JSON accessor migration
+# (13 test bodies + 2 helpers rewritten mechanically; 379 tests unchanged).
+BASELINE_TESTS_SHA256 = "9a7c072b1f57bc26898d2f99df24efdb0de8178f4baa653fcf2a6a5b1784f11a"
 
 
 def tokens(source : str):

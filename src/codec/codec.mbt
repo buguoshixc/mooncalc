@@ -26,21 +26,21 @@ fn obj(pairs : Array[(String, Json)]) -> Json {
 }
 
 fn jfield(j : Json, name : String) -> Json raise CodecError {
-  match j.value(name) {
+  match jget(j, name) {
     Some(v) => v
     None => raise CodecError("missing field: " + name)
   }
 }
 
 fn jstr(j : Json) -> String raise CodecError {
-  match j.as_string() {
+  match json_string_opt(j) {
     Some(s) => s
     None => raise CodecError("expected a JSON string")
   }
 }
 
 fn jnum(j : Json) -> Double raise CodecError {
-  match j.as_number() {
+  match json_number_opt(j) {
     Some(d) => d
     None => raise CodecError("expected a JSON number")
   }
@@ -109,7 +109,7 @@ fn decode_value(j : Json) -> Value raise CodecError {
     let rows = jnum(jfield(j, "rows")).to_int()
     let cols = jnum(jfield(j, "cols")).to_int()
     validate_array_shape(rows, cols, false, "range")
-    let arr = match jfield(j, "values").as_array() {
+    let arr = match json_array_opt(jfield(j, "values")) {
       Some(a) => a
       None => raise CodecError("range.values must be an array")
     }
@@ -131,7 +131,7 @@ fn decode_value(j : Json) -> Value raise CodecError {
     "number" => Value::Num(jnum(v))
     "text" => Value::Text(jstr(v))
     "bool" =>
-      match v.as_bool() {
+      match json_bool_opt(v) {
         Some(b) => Value::Bool(b)
         None => raise CodecError("expected.value must be a bool")
       }
@@ -153,7 +153,7 @@ pub fn value_from_json(j : Json) -> Result[Value, String] {
 
 /// 名称表解码：`{"Rate":"Data!$A$1"}` → ASCII 大写名称 → 引用文本。
 fn decode_names(j : Json) -> Map[String, String] raise CodecError {
-  let m = match j.as_object() {
+  let m = match json_object_opt(j) {
     Some(m) => m
     None => raise CodecError("names must be a JSON object")
   }
@@ -189,7 +189,7 @@ fn decode_host_value(j : Json) -> Value raise CodecError {
     String(s) => Value::Text(s)
     Number(d) => Value::Num(d)
     Object(_) =>
-      match j.value("error") {
+      match jget(j, "error") {
         Some(error) =>
           match @value.XlError::parse(jstr(error)) {
             Some(e) => Value::Err(e)
@@ -206,23 +206,23 @@ fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
     Some(x) => x
     None => raise CodecError("invalid pivot cache anchor")
   }
-  let rows = match jfield(j, "rows").as_number() {
+  let rows = match json_number_opt(jfield(j, "rows")) {
     Some(d) if d.is_finite() && d > 0.0 && d <= 1_048_576.0 => d.to_int()
     _ => raise CodecError("pivot rows must be a positive integer")
   }
-  let cols = match jfield(j, "cols").as_number() {
+  let cols = match json_number_opt(jfield(j, "cols")) {
     Some(d) if d.is_finite() && d > 0.0 && d <= 16_384.0 => d.to_int()
     _ => raise CodecError("pivot cols must be a positive integer")
   }
   validate_array_shape(rows, cols, false, "pivot")
-  let source_json = match jfield(j, "source").as_array() {
+  let source_json = match json_array_opt(jfield(j, "source")) {
     Some(a) => a
     None => raise CodecError("pivot source must be an array")
   }
   if source_json.length() < 2 {
     raise CodecError("pivot source needs a header and data row")
   }
-  let first_row = match source_json[0].as_array() {
+  let first_row = match json_array_opt(source_json[0]) {
     Some(values) => values
     None => raise CodecError("pivot source rows must be arrays")
   }
@@ -230,7 +230,7 @@ fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
   let source : Array[Array[Value]] = []
   let mut width = -1
   for row in source_json {
-    let values = match row.as_array() {
+    let values = match json_array_opt(row) {
       Some(a) => a
       None => raise CodecError("pivot source rows must be arrays")
     }
@@ -242,7 +242,7 @@ fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
     }
     source.push(values.map(decode_host_value))
   }
-  let fields_json = match jfield(j, "fields").as_array() {
+  let fields_json = match json_array_opt(jfield(j, "fields")) {
     Some(a) => a
     None => raise CodecError("pivot fields must be an array")
   }
@@ -259,7 +259,7 @@ fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
     raise CodecError("pivot fields must match source width")
   }
   let data_field = jstr(jfield(j, "data_field"))
-  let caption = match j.value("caption") {
+  let caption = match jget(j, "caption") {
     Some(value) => jstr(value)
     None => data_field
   }
@@ -271,7 +271,7 @@ fn decode_pivot_cache(j : Json) -> @facade.PivotCacheDef raise CodecError {
 }
 
 fn decode_grid(j : Json) -> Grid raise CodecError {
-  let m = match j.as_object() {
+  let m = match json_object_opt(j) {
     Some(m) => m
     None => raise CodecError("grid must be a JSON object")
   }
@@ -285,14 +285,14 @@ fn decode_grid(j : Json) -> Grid raise CodecError {
       continue
     }
     if addr == "date1904" {
-      g.date1904 = match cj.as_bool() {
+      g.date1904 = match json_bool_opt(cj) {
         Some(b) => b
         None => raise CodecError("date1904 must be a bool")
       }
       continue
     }
     if addr == "sheetOrder" {
-      let arr = match cj.as_array() {
+      let arr = match json_array_opt(cj) {
         Some(a) => a
         None => raise CodecError("sheetOrder must be an array")
       }
@@ -308,7 +308,7 @@ fn decode_grid(j : Json) -> Grid raise CodecError {
       continue
     }
     if addr == "webResponses" {
-      let responses = match cj.as_object() {
+      let responses = match json_object_opt(cj) {
         Some(m) => m
         None => raise CodecError("webResponses must be an object")
       }
@@ -319,7 +319,7 @@ fn decode_grid(j : Json) -> Grid raise CodecError {
       continue
     }
     if addr == "pivotCaches" {
-      let caches = match cj.as_array() {
+      let caches = match json_array_opt(cj) {
         Some(a) => a
         None => raise CodecError("pivotCaches must be an array")
       }
@@ -346,9 +346,9 @@ fn decode_grid(j : Json) -> Grid raise CodecError {
       False => Cell::Literal(Value::Bool(false))
       String(s) => Cell::Literal(Value::Text(s))
       Object(_) =>
-        if cj.value("formula") is Some(fj) {
+        if jget(cj, "formula") is Some(fj) {
           Cell::Formula(jstr(fj))
-        } else if cj.value("error") is Some(ej) {
+        } else if jget(cj, "error") is Some(ej) {
           match @value.XlError::parse(jstr(ej)) {
             Some(e) => Cell::Literal(Value::Err(e))
             None => raise CodecError("unknown error in grid cell " + addr)
@@ -357,7 +357,7 @@ fn decode_grid(j : Json) -> Grid raise CodecError {
           raise CodecError("grid cell object needs formula or error: " + addr)
         }
       _ =>
-        match cj.as_number() {
+        match json_number_opt(cj) {
           Some(d) => Cell::Literal(Value::Num(d))
           None => raise CodecError("unsupported grid cell encoding: " + addr)
         }

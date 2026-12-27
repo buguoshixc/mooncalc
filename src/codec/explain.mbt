@@ -15,7 +15,7 @@ pub fn explain_json(input : String) -> String {
   let j = try @json.parse(input) catch {
     e => return explain_error("invalid JSON: " + e.to_string())
   }
-  let grid = match j.value("grid") {
+  let grid = match jget(j, "grid") {
     Some(gj) =>
       match grid_from_json(gj) {
         Ok(g) => g
@@ -23,9 +23,9 @@ pub fn explain_json(input : String) -> String {
       }
     None => return explain_error("missing grid")
   }
-  let addr_text = match j.value("addr") {
+  let addr_text = match jget(j, "addr") {
     Some(aj) =>
-      match aj.as_string() {
+      match json_string_opt(aj) {
         Some(s) => s
         None => return explain_error("addr must be a string")
       }
@@ -35,9 +35,9 @@ pub fn explain_json(input : String) -> String {
     Some(x) => x
     None => return explain_error("invalid addr: " + addr_text)
   }
-  let now : Double? = match j.value("now") {
+  let now : Double? = match jget(j, "now") {
     Some(nj) =>
-      match nj.as_number() {
+      match json_number_opt(nj) {
         Some(d) => Some(d)
         None => return explain_error("now must be a number")
       }

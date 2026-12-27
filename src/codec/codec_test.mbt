@@ -2,16 +2,89 @@ fn jparse(s : String) -> Json {
   try @json.parse(s) catch { _ => panic() }
 }
 
+// Blackbox tests live in their own package, so mirror the private JSON
+// accessors from src/codec/json_helpers.mbt here.
+fn jget(j : Json, name : String) -> Json? {
+  match j {
+    Object(m) => m.get(name)
+    _ => None
+  }
+}
+
+fn json_string_opt(j : Json) -> String? {
+  match j {
+    String(s) => Some(s)
+    _ => None
+  }
+}
+
+fn json_number_opt(j : Json) -> Double? {
+  match j {
+    Number(d, ..) => Some(d)
+    _ => None
+  }
+}
+
+fn json_array_opt(j : Json) -> Array[Json]? {
+  match j {
+    Array(a) => Some(a)
+    _ => None
+  }
+}
+
+fn json_bool_opt(j : Json) -> Bool? {
+  match j {
+    True => Some(true)
+    False => Some(false)
+    _ => None
+  }
+}
+
+fn fget(j : Json, name : String) -> Json {
+  match jget(j, name) {
+    Some(v) => v
+    None => panic()
+  }
+}
+
+fn fstr(j : Json) -> String {
+  match json_string_opt(j) {
+    Some(v) => v
+    None => panic()
+  }
+}
+
+fn fnum(j : Json) -> Double {
+  match json_number_opt(j) {
+    Some(v) => v
+    None => panic()
+  }
+}
+
+fn fbool(j : Json) -> Bool {
+  match json_bool_opt(j) {
+    Some(v) => v
+    None => panic()
+  }
+}
+
+fn farr(j : Json) -> Array[Json] {
+  match json_array_opt(j) {
+    Some(v) => v
+    None => panic()
+  }
+}
+
 fn ok(s : String) -> Bool {
-  match jparse(s).value("ok") {
-    Some(j) => j.as_bool() == Some(true)
+  match jget(jparse(s), "ok") {
+    Some(j) => json_bool_opt(j) == Some(true)
     None => false
   }
 }
 
 fn first_value(s : String) -> Json {
-  let results = jparse(s).value("results").unwrap().as_array().unwrap()
-  results[0].value("value").unwrap()
+  let results = farr(fget(jparse(s), "results"))
+  fget(results[0], "value")
 }
 
 test "evaluate_json addr target" {
@@ -20,14 +93,14 @@ test "evaluate_json addr target" {
   )
   assert_true(ok(resp))
   let v = first_value(resp)
-  assert_eq(v.value("type").unwrap().as_string().unwrap(), "number")
-  assert_eq(v.value("value").unwrap().as_number().unwrap(), 6.0)
+  assert_eq(fstr(fget(v, "type")), "number")
+  assert_eq(fnum(fget(v, "value")), 6.0)
 }
 
 test "evaluate_json formula target with coercion" {
   let resp = evaluate_json("{\"grid\":{},\"formula\":\"=SUM(\\\"3\\\",4)\"}")
   assert_true(ok(resp))
-  assert_eq(first_value(resp).value("value").unwrap().as_number().unwrap(), 7.0)
+  assert_eq(fnum(fget(first_value(resp), "value")), 7.0)
 }
 
 test "evaluate_json recalc marks circular" {
@@ -35,22 +108,22 @@ test "evaluate_json recalc marks circular" {
     "{\"grid\":{\"D1\":{\"formula\":\"=D1+1\"},\"D2\":{\"formula\":\"=D1+5\"}}}",
   )
   assert_true(ok(resp))
-  let results = jparse(resp).value("results").unwrap().as_array().unwrap()
+  let results = farr(fget(jparse(resp), "results"))
   assert_eq(results.length(), 2)
   let d1 = results[0]
-  assert_eq(d1.value("target").unwrap().as_string().unwrap(), "D1")
-  assert_eq(d1.value("value").unwrap().value("value").unwrap().as_number().unwrap(), 0.0)
-  assert_eq(d1.value("circular").unwrap().as_bool().unwrap(), true)
+  assert_eq(fstr(fget(d1, "target")), "D1")
+  assert_eq(fnum(fget(fget(d1, "value"), "value")), 0.0)
+  assert_eq(fbool(fget(d1, "circular")), true)
   let d2 = results[1]
-  assert_eq(d2.value("value").unwrap().value("value").unwrap().as_number().unwrap(), 5.0)
-  assert_eq(d2.value("circular").unwrap().as_bool().unwrap(), false)
+  assert_eq(fnum(fget(fget(d2, "value"), "value")), 5.0)
+  assert_eq(fbool(fget(d2, "circular")), false)
 }
 
 test "evaluate_json rejects bad input" {
   assert_false(ok(evaluate_json("not json")))
   let empty = evaluate_json("{\"grid\":{}}")
   assert_true(ok(empty))
-  assert_eq(jparse(empty).value("results").unwrap().as_array().unwrap().length(), 0)
+  assert_eq(farr(fget(jparse(empty), "results")).length(), 0)
   assert_false(ok(evaluate_json("{\"grid\":{},\"formula\":\"=1+\"}")))
   assert_false(ok(evaluate_json("{\"grid\":{\"A0\":1}}")))
   assert_false(ok(evaluate_json("{\"grid\":{\"A1\":{\"error\":\"#BOGUS\"}}}")))
@@ -61,9 +134,9 @@ test "evaluate_json collects grid parse errors" {
     "{\"grid\":{\"A1\":{\"formula\":\"=1+\"},\"A2\":{\"formula\":\"=A1+1\"}}}",
   )
   assert_true(ok(resp))
-  let pes = jparse(resp).value("parse_errors").unwrap().as_array().unwrap()
+  let pes = farr(fget(jparse(resp), "parse_errors"))
   assert_eq(pes.length(), 1)
-  assert_eq(pes[0].value("addr").unwrap().as_string().unwrap(), "A1")
+  assert_eq(fstr(fget(pes[0], "addr")), "A1")
 }
 
 fn corpus(records : String) -> Array[CaseRecord] {
@@ -97,7 +170,7 @@ test "grid codec preserves M11 reference contracts" {
     "{\"grid\":{\"A1\":7,\"referenceStyle\":\"r1c1\"},\"formula\":\"=R1C1\"}",
   )
   assert_true(ok(response))
-  assert_eq(first_value(response).value("value").unwrap().as_number().unwrap(), 7.0)
+  assert_eq(fnum(fget(first_value(response), "value")), 7.0)
 }
 
 test "bench buckets classify diffs" {
@@ -122,8 +195,8 @@ test "bench buckets classify diffs" {
   assert_eq(rep.buckets.get("type-mismatch"), Some(1))
   assert_eq(rep.buckets.get("parse-error"), Some(1))
   let report = report_to_json(rep)
-  assert_eq(report.value("total").unwrap().as_number().unwrap(), 4.0)
-  assert_eq(report.value("failures").unwrap().as_array().unwrap().length(), 2)
+  assert_eq(fnum(fget(report, "total")), 4.0)
+  assert_eq(farr(fget(report, "failures")).length(), 2)
 }
 
 test "bench random property bucket checks actual spill shape" {
@@ -343,8 +416,8 @@ test "bench eligibility rejects quoted names dead random branches and unrelated 
 test "registry arity errors do not panic and scoped clocks stay deterministic" {
   for formula in ["=BINOM.DIST(0,1,0.5)", "=PROB({0},{1})"] {
     let value = first_value(evaluate_json("{\"grid\":{},\"formula\":\"" + formula + "\"}"))
-    assert_eq(value.value("type").unwrap().as_string().unwrap(), "error")
-    assert_eq(value.value("value").unwrap().as_string().unwrap(), "#VALUE!")
+    assert_eq(fstr(fget(value, "type")), "error")
+    assert_eq(fstr(fget(value, "value")), "#VALUE!")
   }
   let records = corpus(
     rec("binom-arity", "=BINOM.DIST(0,1,0.5)", "{\"type\":\"error\",\"value\":\"#VALUE!\"}", "\"binom\"") + "," +
@@ -444,8 +517,8 @@ test "corpus rejects invalid iteration resource bounds" {
 
 test "non-finite numbers serialize as Excel errors" {
   let value = @codec.value_to_json(@value.Value::Num(0.0 / 0.0))
-  assert_eq(value.value("type").unwrap().as_string().unwrap(), "error")
-  assert_eq(value.value("value").unwrap().as_string().unwrap(), "#NUM!")
+  assert_eq(fstr(fget(value, "type")), "error")
+  assert_eq(fstr(fget(value, "value")), "#NUM!")
 }
 
 test "strip_utf8_bom accepts Excel BOM and plain text" {
@@ -476,28 +549,28 @@ test "recalc_incremental_json: init, dirty closure, reset" {
   let init_req = "{\"grid\":{\"A1\":1,\"B1\":{\"formula\":\"=A1*2\"},\"C1\":{\"formula\":\"=B1+1\"},\"E1\":{\"formula\":\"=7*7\"}},\"reset\":true}"
   let (resp1, state1) = recalc_incremental_json(init_req, None)
   assert_true(ok(resp1))
-  let inc1 = jparse(resp1).value("incremental").unwrap()
-  assert_eq(inc1.value("full").unwrap().as_bool().unwrap(), true)
-  assert_eq(inc1.value("recomputed").unwrap().as_array().unwrap().length(), 3)
+  let inc1 = fget(jparse(resp1), "incremental")
+  assert_eq(fbool(fget(inc1, "full")), true)
+  assert_eq(farr(fget(inc1, "recomputed")).length(), 3)
   let edit_req = "{\"grid\":{\"A1\":5,\"B1\":{\"formula\":\"=A1*2\"},\"C1\":{\"formula\":\"=B1+1\"},\"E1\":{\"formula\":\"=7*7\"}},\"changed\":[\"A1\"]}"
   let (resp2, state2) = recalc_incremental_json(edit_req, state1)
   assert_true(ok(resp2))
-  let inc2 = jparse(resp2).value("incremental").unwrap()
-  assert_eq(inc2.value("full").unwrap().as_bool().unwrap(), false)
-  let rec2 = inc2.value("recomputed").unwrap().as_array().unwrap()
+  let inc2 = fget(jparse(resp2), "incremental")
+  assert_eq(fbool(fget(inc2, "full")), false)
+  let rec2 = farr(fget(inc2, "recomputed"))
   assert_eq(rec2.length(), 2)
-  assert_eq(rec2[0].as_string().unwrap(), "B1")
-  assert_eq(rec2[1].as_string().unwrap(), "C1")
+  assert_eq(fstr(rec2[0]), "B1")
+  assert_eq(fstr(rec2[1]), "C1")
   let full = evaluate_json(
     "{\"grid\":{\"A1\":5,\"B1\":{\"formula\":\"=A1*2\"},\"C1\":{\"formula\":\"=B1+1\"},\"E1\":{\"formula\":\"=7*7\"}}}",
   )
   assert_eq(
-    jparse(resp2).value("results").unwrap().stringify(),
-    jparse(full).value("results").unwrap().stringify(),
+    fget(jparse(resp2), "results").stringify(),
+    fget(jparse(full), "results").stringify(),
   )
   let (resp3, _) = recalc_incremental_json(init_req, state2)
   assert_eq(
-    jparse(resp3).value("incremental").unwrap().value("full").unwrap().as_bool().unwrap(),
+    fbool(fget(fget(jparse(resp3), "incremental"), "full")),
     true,
   )
   let (resp4, _) = recalc_incremental_json(
@@ -506,7 +579,7 @@ test "recalc_incremental_json: init, dirty closure, reset" {
   )
   assert_true(ok(resp4))
   assert_eq(
-    jparse(resp4).value("incremental").unwrap().value("full").unwrap().as_bool().unwrap(),
+    fbool(fget(fget(jparse(resp4), "incremental"), "full")),
     true,
   )
 }
@@ -522,7 +595,7 @@ test "recalc_incremental_json: cycle fallback and bad input" {
   )
   assert_true(ok(resp))
   assert_eq(
-    jparse(resp).value("incremental").unwrap().value("full").unwrap().as_bool().unwrap(),
+    fbool(fget(fget(jparse(resp), "incremental"), "full")),
     true,
   )
   let (bad, state3) = recalc_incremental_json("not json", state2)
@@ -540,12 +613,12 @@ test "m8: qualified grid keys, cross-sheet addr and record names" {
     "{\"grid\":{\"DATA!A1\":5,\"DATA!B1\":{\"formula\":\"=A1*2\"}},\"addr\":\"Data!B1\"}",
   )
   assert_true(ok(resp))
-  assert_eq(first_value(resp).value("value").unwrap().as_number().unwrap(), 10.0)
+  assert_eq(fnum(fget(first_value(resp), "value")), 10.0)
   let named = evaluate_json(
     "{\"grid\":{\"DATA!A1\":0.07,\"names\":{\"Rate\":\"Data!$A$1\"}},\"formula\":\"=Rate\"}",
   )
   assert_true(ok(named))
-  assert_eq(first_value(named).value("value").unwrap().as_number().unwrap(), 0.07)
+  assert_eq(fnum(fget(first_value(named), "value")), 0.07)
   let rec = record_from_json(jparse(
     "{\"id\":\"refs-names-0001\",\"formula\":\"=Rate\",\"grid\":{\"DATA!A1\":0.07},\"names\":{\"Rate\":\"Data!$A$1\"},\"expected\":{\"type\":\"number\",\"value\":0.07},\"tags\":[\"names\"],\"source\":\"excel-desktop\"}",
   ))
@@ -564,7 +637,7 @@ test "m8: explain and incremental accept qualified addresses" {
     "{\"grid\":{\"DATA!A1\":{\"formula\":\"=1/0\"},\"B1\":{\"formula\":\"=Data!A1+1\"}},\"addr\":\"B1\"}",
   )
   assert_true(ok(ex))
-  assert_true(jparse(ex).value("sources").unwrap().as_array().unwrap().length() > 0)
+  assert_true(farr(fget(jparse(ex), "sources")).length() > 0)
   let (inc, _) = recalc_incremental_json(
     "{\"grid\":{\"DATA!A1\":2,\"B1\":{\"formula\":\"=Data!A1+1\"}}}",
     None,
@@ -581,7 +654,7 @@ test "m8: explain and incremental accept qualified addresses" {
   )
   assert_true(ok(inc3))
   assert_eq(
-    jparse(inc3).value("incremental").unwrap().value("full").unwrap().as_bool().unwrap(),
+    fbool(fget(fget(jparse(inc3), "incremental"), "full")),
     false,
   )
   assert_false(ok(explain_json(

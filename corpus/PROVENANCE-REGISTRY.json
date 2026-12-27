@@ -148,8 +148,8 @@
     "corpus/cases/refs.skipped.txt": "30b49b93eca4c8ee74d77bcc0f8630338b57d44c55011677fd87af8fc8ff29a2",
     "corpus/spec/MANIFEST.json": "8e49e2a542a00422840170cdf466ba028bd74a2118bb698b21ffa2dacd16df16",
     "corpus/dispositions/source-aliases.json": "f9c6b4c834d6c7bb7071fdbb9c2de443d4f56664b6691a462890ff7369d41136",
-    "scripts/baseline-tests.txt": "9f5f3bb2adae55da287b5f89dbc7f4bbd1eb79be9d962853cbc947b9a454d42e",
-    "scripts/check_test_inventory.py": "04f4f6686116956ec5a686307b805a3084ca8206c32092e5b2ed8223238ae958",
+    "scripts/baseline-tests.txt": "9a7c072b1f57bc26898d2f99df24efdb0de8178f4baa653fcf2a6a5b1784f11a",
+    "scripts/check_test_inventory.py": "9eb94aabc6bbf470d1657cc34568b07ad06ac76c8ed81c3463d72bc227168db3",
     "corpus/probes/s5_exclusion_reprobe.tsv": "5393441018b42fcc5ce9be1f273ddedb1bfa5b4905ae49de2539859fcb8dffe1",
     "corpus/probes/s5_exclusion_reprobe.results.json.meta.json": "db2b0b3634b273b4c3b254a59c89cbf2f878785a76f7d83b70c58a8360963201",
     "corpus/probes/s5_exclusion_reclaim_to_corpus.py": "a10376bd6e843f09a9b725e2111631f3087f4ba400e5b3c997195303802a7ef4",
@@ -1647,6 +1647,16 @@
       "path": "docs/support-matrix.md",
       "sha256": "722131266d2a1e45988a958077eeb4db420c82e20f5308f9f9e1812eab1f012b",
       "reason": "Bessel 净室重写整改（ADR 0026）前中间形态；当前值见 current"
+    },
+    {
+      "path": "scripts/baseline-tests.txt",
+      "sha256": "9f5f3bb2adae55da287b5f89dbc7f4bbd1eb79be9d962853cbc947b9a454d42e",
+      "reason": "moonc 1.0.0-rc3 迁移：仅将 core/json 已移除的访问器调用机械替换为等价 helper，379 个测试名/断言不变；当前值见 current"
+    },
+    {
+      "path": "scripts/check_test_inventory.py",
+      "sha256": "04f4f6686116956ec5a686307b805a3084ca8206c32092e5b2ed8223238ae958",
+      "reason": "moonc 1.0.0-rc3 迁移：仅将 core/json 已移除的访问器调用机械替换为等价 helper，379 个测试名/断言不变；当前值见 current"
     }
   ]
 }

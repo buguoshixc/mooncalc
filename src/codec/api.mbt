@@ -25,7 +25,7 @@ pub fn evaluate_json(input : String) -> String {
   let j = try @json.parse(input) catch {
     e => return error_response("invalid JSON: " + e.to_string())
   }
-  let grid = match j.value("grid") {
+  let grid = match jget(j, "grid") {
     Some(gj) =>
       match grid_from_json(gj) {
         Ok(g) => g
@@ -33,28 +33,28 @@ pub fn evaluate_json(input : String) -> String {
       }
     None => return error_response("missing grid")
   }
-  let now : Double? = match j.value("now") {
+  let now : Double? = match jget(j, "now") {
     Some(nj) =>
-      match nj.as_number() {
+      match json_number_opt(nj) {
         Some(d) => Some(d)
         None => return error_response("now must be a number")
       }
     None => None
   }
   let options : EvalOptions = { now }
-  let iter : @facade.IterOptions? = match j.value("iter") {
+  let iter : @facade.IterOptions? = match jget(j, "iter") {
     Some(ij) => {
-      let mi = match ij.value("max_iterations") {
+      let mi = match jget(ij, "max_iterations") {
         Some(nj) =>
-          match nj.as_number() {
+          match json_number_opt(nj) {
             Some(d) => d.to_int()
             None => return error_response("iter.max_iterations must be a number")
           }
         None => return error_response("iter.max_iterations required")
       }
-      let mc = match ij.value("max_change") {
+      let mc = match jget(ij, "max_change") {
         Some(nj) =>
-          match nj.as_number() {
+          match json_number_opt(nj) {
             Some(d) => d
             None => return error_response("iter.max_change must be a number")
           }
@@ -68,8 +68,8 @@ pub fn evaluate_json(input : String) -> String {
   let results : Array[Json] = []
   let parse_errors : Array[Json] = []
   let graph : Json = Json::null()
-  if j.value("formula") is Some(fj) {
-    let formula = match fj.as_string() {
+  if jget(j, "formula") is Some(fj) {
+    let formula = match json_string_opt(fj) {
       Some(s) => s
       None => return error_response("formula must be a string")
     }
@@ -86,11 +86,11 @@ pub fn evaluate_json(input : String) -> String {
         return error_response("parse error: " + msg)
       }
     }
-  } else if j.value("addr") is Some(aj) {
+  } else if jget(j, "addr") is Some(aj) {
     if iter is Some(_) {
       return error_response("iter is not supported with addr")
     }
-    let addr_text = match aj.as_string() {
+    let addr_text = match json_string_opt(aj) {
       Some(s) => s
       None => return error_response("addr must be a string")
     }

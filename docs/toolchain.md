@@ -1,6 +1,6 @@
 # 工具链核实记录（M0，2026-11-14）
 
-> **当前验收工具链（2026-11-28）**：`moon 0.1.20261126` / **`moonc v1.0.0-rc1+3c0520448`**。下方 M0 记录仅作历史；最新复核见本文件「2026-11-28 工具链复核」一节。
+> **当前验收工具链（2026-12-27）**：`moon 0.1.20261218 (6ec65ea 2026-12-18)` / **`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`** / `moonrun 0.1.20261218`，已满足赛事 `moonc >= 1.0.0-rc3` 要求。下方 M0 与 2026-11-28 的 rc1 记录仅作历史；最新复核见文末「2026-12-27 工具链复核：moonc 1.0.0-rc3」一节。
 >
 > **2026-12-09 后续复验**：Bessel 净室重写与 ADR 0026 收口后，双目标单测为 **379/379**（工具链版本未变）；下文「升级后复验」的 378/378 与 14,872 桶计数（当时 70 条 Bessel 键归 `excel-precision`）是 11-28 时点记录。
 
@@ -75,3 +75,67 @@
 - 带护栏 bench（`ulimit -v 4000000` + `timeout 900`）→ 退出 0、**no diffs**、14,872/14,872：match 13,846 + excel-precision 915 + financial-solver-tolerance 65 + random-property 41 + clock-tolerance 3 + surrogate-representation 1 + complex-precision 1；与旧工具链 0.10.20 的桶计数逐项一致。
 - xlsx-demo **65/65**、array-demo **56/56**、headless smoke **39 PASS**、release perf **8 场景 OK**（`perf --cells 100000`）。
 - 编译告警：新工具链 817 条（旧 852 条），全为 deprecated/stdlib 提示，不阻断门禁；未做大范围告警清理，以免引入与本迁移无关的语义风险。
+
+## 2026-12-27 工具链复核：moonc 1.0.0-rc3（赛事门槛提升）
+
+- 赛前指南要求 `moonc >= 1.0.0-rc3`。`https://cli.moonbitlang.cn/version.json` 当时给出：
+  **`moon 0.1.20261218 (6ec65ea 2026-12-18)`**、**`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`**、
+  `moonrun 0.1.20261218`。
+- 安装（钉版本，非 TTY 可用）：
+
+  ```bash
+  curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- 1.0.0-rc3+59b6157b9
+  moon update
+  moon version   # moon 0.1.20261218 (6ec65ea 2026-12-18)
+  moonc -v       # v1.0.0-rc3+59b6157b9 (2026-12-22)
+  ```
+
+- CI：`ci.yml` 与 `pages.yml` 的 `MOONBIT_VERSION` 均改为 `1.0.0-rc3+59b6157b9`；`ci.yml` 的
+  Verify 步骤继续断言 `moonc -v` 与 `MOONBIT_VERSION` 一致，低于/高于或缓存命中错版本都会失败。
+
+### rc3 破坏性变更与迁移
+
+- rc3 移除了 `moonbitlang/core/json` 中 `Json` 的 `value` / `as_string` / `as_number` /
+  `as_array` / `as_bool` / `as_object` 便捷访问器；仓库内共有 122 处调用（含测试与示例）。
+- 新增 `src/codec/json_helpers.mbt`，以私有函数 `jget` / `json_string_opt` /
+  `json_number_opt` / `json_array_opt` / `json_bool_opt` / `json_object_opt` 保持旧访问器
+  “字段缺失或类型不符返回 `None`”的语义；codec、native CLI 与 xlsx-demo 的读取路径改为
+  模式匹配/这些 helper。没有改动公式解析、求值、公开 API、错误语义或语料。
+- 测试同步迁移：`src/codec/codec_test.mbt` 新增同语义的本地 JSON 访问 helper。
+  `scripts/baseline-tests.txt` 中 **13 个测试体 + 2 个 helper** 因访问器机械替换而变，
+  **379 个测试身份与断言数量不变**；另登记 10 个新 helper 声明。`check_test_inventory.py`
+  内的基线 SHA、`corpus/PROVENANCE-REGISTRY.json`（两条旧哈希转入 `superseded`）以及
+  `audit-corpus.py` / `audit-exclusions.py` 的注册表 pin 已同步；守卫自测仍为
+  **126/126 caught**。
+
+### 升级后复验（2026-12-27，全部实跑）
+
+| 项 | 命令 | 结果 |
+| --- | --- | --- |
+| 门禁 | `bash scripts/check.sh` | **ALL CHECKS PASS**；native = wasm-gc = **379/379**；清单、矩阵、两个审计、零 IO 守卫、守卫自测（126/126）全绿 |
+| 全量语料 | 带护栏 `bench --corpus corpus/cases --report /tmp/mooncalc-rc3-real.json --fail-under 1.0` | 退出 0、**no diffs**、**14,872/14,872**；报告与入库 `corpus/reports/real.json` 逐字节一致（SHA-256 `f4bdac203eb0db0e5dcf8693b2e2b5801d8921a51033ea3ce0fa6dd425ccfad5`） |
+| xlsx-demo | `moon run examples/xlsx-demo --target native -- gen` / `run` | **65/65** |
+| array-demo | `moon run examples/array-demo --target native -- gen` / `run` | **56/56** |
+| headless smoke | `bash scripts/build-playground.sh` + `node scripts/smoke.mjs` | **39 PASS** |
+| release perf | `moon build --target native --release` + `perf --cells 100000` | **8/8 场景 OK** |
+
+桶计数不变：match 13,840 + excel-precision 851 + bessel-legacy-approximation 70 +
+financial-solver-tolerance 65 + random-property 41 + clock-tolerance 3 +
+surrogate-representation 1 + complex-precision 1 = **14,872**。
+
+rc3 下 `moon check` 仍有 637 条既有 deprecated/stdlib 告警（0 errors），未在本迁移中做批量清理。
+
+### 0.5.3 发布与安装验证
+
+- 0.5.2 在 rc3 下不能作为“当前源码”重新发布（版本已存在，且其 codec 使用已移除的
+  `Json` 访问器）；为避免消费者在 rc3 上安装旧源码失败，补发兼容版 **0.5.3**。
+- `moon publish --dry-run`：`Check passed`、服务端 `202 Accepted`；正式 `moon publish`：
+  退出 0、服务端 **`200 OK`**，包内含 `src/codec/json_helpers.mbt`、`NOTICE.md`、
+  `NUMERICS-PROVENANCE.md`。
+- `moon update && moon search mooncalc` 显示 **`buguoshixc/mooncalc@0.5.3`**；
+  `moon view buguoshixc/mooncalc --versions` 首位为 0.5.3。
+- 全新临时项目 `moon add buguoshixc/mooncalc@0.5.3` 后：
+  - 根包最小示例输出 `Num(42)`；
+  - 直接 import `buguoshixc/mooncalc/src/codec` 并调用 `evaluate_json` 输出
+    `{"ok":true,"results":[{"target":"B1","value":{"type":"number","value":14},"circular":false}],"parse_errors":[],"graph":null}`。
+  两条路径都在 native 上编译并运行通过，证明 rc3 下发布包本身可用（不只依赖 workspace 本地源码）。

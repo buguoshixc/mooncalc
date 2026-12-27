@@ -78,27 +78,48 @@ fn error_json(err : String) -> Json {
 }
 
 fn json_text(v : Json) -> String {
-  match v.as_string() {
-    Some(s) => s
-    None => ""
+  match v {
+    String(s) => s
+    _ => ""
   }
 }
 
 fn json_number(v : Json) -> Double? {
-  v.as_number()
+  match v {
+    Number(d, ..) => Some(d)
+    _ => None
+  }
 }
 
 fn json_bool(v : Json) -> Bool? {
-  v.as_bool()
+  match v {
+    True => Some(true)
+    False => Some(false)
+    _ => None
+  }
+}
+
+fn json_get(v : Json, name : String) -> Json? {
+  match v {
+    Object(m) => m.get(name)
+    _ => None
+  }
+}
+
+fn json_array(v : Json) -> Array[Json]? {
+  match v {
+    Array(a) => Some(a)
+    _ => None
+  }
 }
 
 // engine 响应里 value:{type,value} 的缓存文本表示。
 fn result_text(v : Json) -> String {
-  let kind = match v.value("type") {
+  let kind = match json_get(v, "type") {
     Some(t) => json_text(t)
     None => ""
   }
-  let value = match v.value("value") {
+  let value = match json_get(v, "value") {
     Some(x) => x
     None => Json::null()
   }
@@ -270,28 +291,28 @@ fn run_demo() -> Unit raise @xlsx.XlsxError {
   request["grid"] = Json::object(grid_json)
   let response = @codec.evaluate_json(Json::stringify(Json::object(request)))
   let resp = try @json.parse(response) catch { _ => die("internal: invalid codec response JSON") }
-  let ok = match resp.value("ok") {
-    Some(v) => v.as_bool() == Some(true)
+  let ok = match json_get(resp, "ok") {
+    Some(v) => json_bool(v) == Some(true)
     None => false
   }
   if !ok {
-    let msg = match resp.value("error") {
+    let msg = match json_get(resp, "error") {
       Some(e) => json_text(e)
       None => "unknown error"
     }
     die("codec error: " + msg)
   }
   let values : Map[String, String] = Map::new()
-  match resp.value("results") {
+  match json_get(resp, "results") {
     Some(results) =>
-      match results.as_array() {
+      match json_array(results) {
         Some(items) =>
           for item in items {
-            let target = match item.value("target") {
+            let target = match json_get(item, "target") {
               Some(t) => json_text(t)
               None => ""
             }
-            match item.value("value") {
+            match json_get(item, "value") {
               Some(v) => values[target] = result_text(v)
               None => ()
             }

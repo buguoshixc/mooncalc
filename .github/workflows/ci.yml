@@ -11,7 +11,7 @@ permissions:
 
 # 工具链版本（与 docs/toolchain.md 一致）同时作为 ~/.moon 缓存 key。
 env:
-  MOONBIT_VERSION: "1.0.0-rc1+3c0520448"
+  MOONBIT_VERSION: "1.0.0-rc3+59b6157b9"
   # 仅 smoke job 使用；钉版本避免上游 Chromium 升级导致缓存/启动参数漂移。
   PLAYWRIGHT_VERSION: "1.63.0"
 
@@ -42,7 +42,7 @@ jobs:
         run: |
           moon version
           moonc -v
-          # 钉版本：moonc 必须与 MOONBIT_VERSION 一致（赛事要求 moonc >= 1.0.0-rc1）。
+          # 钉版本：moonc 必须与 MOONBIT_VERSION 一致（赛事要求 moonc >= 1.0.0-rc3）。
           if ! moonc -v | grep -q "^v${MOONBIT_VERSION}"; then
             echo "moonc mismatch: expected v${MOONBIT_VERSION}" >&2
             exit 1

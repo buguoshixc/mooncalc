@@ -16,7 +16,7 @@ pub fn recalc_incremental_json(
   let j = try @json.parse(input) catch {
     e => return (error_response("invalid JSON: " + e.to_string()), state)
   }
-  let grid = match j.value("grid") {
+  let grid = match jget(j, "grid") {
     Some(gj) =>
       match grid_from_json(gj) {
         Ok(g) => g
@@ -24,26 +24,26 @@ pub fn recalc_incremental_json(
       }
     None => return (error_response("missing grid"), state)
   }
-  let now : Double? = match j.value("now") {
+  let now : Double? = match jget(j, "now") {
     Some(nj) =>
-      match nj.as_number() {
+      match json_number_opt(nj) {
         Some(d) => Some(d)
         None => return (error_response("now must be a number"), state)
       }
     None => None
   }
   let options : EvalOptions = { now }
-  let reset = match j.value("reset") {
-    Some(rj) => rj.as_bool() == Some(true)
+  let reset = match jget(j, "reset") {
+    Some(rj) => json_bool_opt(rj) == Some(true)
     None => false
   }
-  let changed : Array[String]? = match j.value("changed") {
+  let changed : Array[String]? = match jget(j, "changed") {
     Some(cj) =>
-      match cj.as_array() {
+      match json_array_opt(cj) {
         Some(arr) => {
           let keys : Array[String] = []
           for item in arr {
-            match item.as_string() {
+            match json_string_opt(item) {
               Some(s) =>
                 match @value.parse_qualified_addr(s) {
                   Some((sheet, a)) => keys.push(@value.sheet_key(sheet, a))

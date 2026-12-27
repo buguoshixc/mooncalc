@@ -1,5 +1,27 @@
 type Json = @json.Json
 
+fn jget(j : Json, name : String) -> Json? {
+  match j {
+    Object(m) => m.get(name)
+    _ => None
+  }
+}
+
+fn json_bool_opt(j : Json) -> Bool? {
+  match j {
+    True => Some(true)
+    False => Some(false)
+    _ => None
+  }
+}
+
+fn json_object_opt(j : Json) -> Map[String, Json]? {
+  match j {
+    Object(m) => Some(m)
+    _ => None
+  }
+}
+
 fn main {
   let args = match parse_args(@env.args()) {
     Ok(a) => a
@@ -68,7 +90,7 @@ fn inject_names(grid_json : Json, names_path : String?) -> Json {
     None => grid_json
     Some(path) => {
       let names = parse_json_or_die(read_text(path), path)
-      match grid_json.as_object() {
+      match json_object_opt(grid_json) {
         Some(m) => {
           let m2 = m.copy()
           m2["names"] = names
@@ -112,8 +134,9 @@ fn run_eval(a : Args) -> Unit {
     None => println(response)
   }
   let j = try @json.parse(response) catch { _ => die("internal: bad response") }
-  match j.value("ok") {
-    Some(ok) => if ok.as_bool() == Some(true) { @env.exit(0) } else { @env.exit(2) }
+  match jget(j, "ok") {
+    Some(ok) =>
+      if json_bool_opt(ok) == Some(true) { @env.exit(0) } else { @env.exit(2) }
     None => @env.exit(2)
   }
 }
@@ -146,8 +169,9 @@ fn run_explain(a : Args) -> Unit {
     None => println(response)
   }
   let j = try @json.parse(response) catch { _ => die("internal: bad response") }
-  match j.value("ok") {
-    Some(ok) => if ok.as_bool() == Some(true) { @env.exit(0) } else { @env.exit(2) }
+  match jget(j, "ok") {
+    Some(ok) =>
+      if json_bool_opt(ok) == Some(true) { @env.exit(0) } else { @env.exit(2) }
     None => @env.exit(2)
   }
 }
