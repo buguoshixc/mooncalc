@@ -4,13 +4,9 @@ pkgtype(kind: "foreign_library")
 
 import {
   "buguoshixc/mooncalc" @facade,
-  "buguoshixc/mooncalc/src/codec" @codec,
+  "buguoshixc/mooncalc/src/codec",
 }
 
 options(
-  link: {
-    "wasm-gc": {
-      "use-js-builtin-string": true,
-    },
-  },
+  link: { "wasm-gc": { "use-js-builtin-string": true } },
 )

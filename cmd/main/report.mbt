@@ -1,6 +1,7 @@
 // Human-readable bench summary and --now parsing (shell-side only).
 
-fn pct(n : Int, d : Int) -> String {
+///|
+fn pct(n : Int32, d : Int32) -> String {
   if d == 0 {
     return "n/a"
   }
@@ -8,7 +9,8 @@ fn pct(n : Int, d : Int) -> String {
   p.to_string() + "%"
 }
 
-fn render_counts(title : String, m : Map[String, (Int, Int)]) -> String {
+///|
+fn render_counts(title : String, m : Map[String, (Int32, Int32)]) -> String {
   let keys : Array[String] = []
   for k, _ in m {
     keys.push(k)
@@ -17,15 +19,32 @@ fn render_counts(title : String, m : Map[String, (Int, Int)]) -> String {
   let mut out = title + "\n"
   for k in keys {
     match m.get(k) {
-      Some((t, p)) => out = out + "  " + k + ": " + p.to_string() + "/" + t.to_string() + " (" + pct(p, t) + ")\n"
+      Some((t, p)) =>
+        out = out +
+          "  " +
+          k +
+          ": " +
+          p.to_string() +
+          "/" +
+          t.to_string() +
+          " (" +
+          pct(p, t) +
+          ")\n"
       None => ()
     }
   }
   out
 }
 
+///|
 fn render_summary(rep : @codec.BenchReport) -> String {
-  let mut out = "mooncalc bench: " + rep.passed.to_string() + "/" + rep.total.to_string() + " passed (" + pct(rep.passed, rep.total) + ")\n"
+  let mut out = "mooncalc bench: " +
+    rep.passed.to_string() +
+    "/" +
+    rep.total.to_string() +
+    " passed (" +
+    pct(rep.passed, rep.total) +
+    ")\n"
   out = out + render_counts("by source:", rep.by_source)
   out = out + render_counts("by tag:", rep.by_tag)
   let buckets : Array[String] = []
@@ -59,7 +78,8 @@ fn render_summary(rep : @codec.BenchReport) -> String {
   out
 }
 
-fn parse_int_arg(s : String) -> Int? {
+///|
+fn parse_int_arg(s : String) -> Int32? {
   let mut n = 0
   if s.length() == 0 {
     return None
@@ -73,6 +93,7 @@ fn parse_int_arg(s : String) -> Int? {
   Some(n)
 }
 
+///|
 fn split_str(s : String, sep : Char) -> Array[String] {
   let out : Array[String] = []
   let mut cur = ""
@@ -89,6 +110,8 @@ fn split_str(s : String, sep : Char) -> Array[String] {
 }
 
 // Accepts an Excel serial number or ISO "YYYY-MM-DD[THH:MM:SS]".
+
+///|
 fn parse_now_or_die(s : String) -> Double {
   if parse_double_arg(s) is Ok(d) {
     return d

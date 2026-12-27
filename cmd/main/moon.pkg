@@ -1,11 +1,11 @@
 import {
-  "moonbitlang/core/bench" @bench,
-  "moonbitlang/core/env" @env,
-  "moonbitlang/core/json" @json,
-  "moonbitlang/core/string" @string,
-  "moonbitlang/x/fs" @fs,
+  "moonbitlang/core/bench",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+  "moonbitlang/x/fs",
   "buguoshixc/mooncalc" @facade,
-  "buguoshixc/mooncalc/src/codec" @codec,
+  "buguoshixc/mooncalc/src/codec",
 }
 
 supported_targets = "native"

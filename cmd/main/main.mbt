@@ -1,5 +1,7 @@
+///|
 type Json = @json.Json
 
+///|
 fn jget(j : Json, name : String) -> Json? {
   match j {
     Object(m) => m.get(name)
@@ -7,6 +9,7 @@ fn jget(j : Json, name : String) -> Json? {
   }
 }
 
+///|
 fn json_bool_opt(j : Json) -> Bool? {
   match j {
     True => Some(true)
@@ -15,6 +18,7 @@ fn json_bool_opt(j : Json) -> Bool? {
   }
 }
 
+///|
 fn json_object_opt(j : Json) -> Map[String, Json]? {
   match j {
     Object(m) => Some(m)
@@ -22,6 +26,7 @@ fn json_object_opt(j : Json) -> Map[String, Json]? {
   }
 }
 
+///|
 fn main {
   let args = match parse_args(@env.args()) {
     Ok(a) => a
@@ -36,23 +41,29 @@ fn main {
   }
 }
 
+///|
 fn[T] die(msg : String) -> T {
   println(msg)
   @env.exit(2)
   panic()
 }
 
+///|
 fn read_text(path : String) -> String {
-  let text = try @fs.read_file_to_string(path) catch {
+  let text = @fs.read_file_to_string(path) catch {
     _ => die("cannot read file: " + path)
   }
   @codec.strip_utf8_bom(text)
 }
 
+///|
 fn parse_json_or_die(text : String, path : String) -> Json {
-  try @json.parse(text) catch { _ => die("invalid JSON in " + path) }
+  @json.parse(text) catch {
+    _ => die("invalid JSON in " + path)
+  }
 }
 
+///|
 fn parse_iter_or_die(s : String) -> Json {
   let mut sep = -1
   for i in 0..<s.length() {
@@ -84,6 +95,7 @@ fn parse_iter_or_die(s : String) -> Json {
   Json::object(m)
 }
 
+///|
 /// 把 `--names` 指向的 JSON 对象（名称 → 引用文本）并入 grid 对象的保留键 `names`。
 fn inject_names(grid_json : Json, names_path : String?) -> Json {
   match names_path {
@@ -102,6 +114,7 @@ fn inject_names(grid_json : Json, names_path : String?) -> Json {
   }
 }
 
+///|
 fn run_eval(a : Args) -> Unit {
   let grid_path = match a.grid {
     Some(p) => p
@@ -128,19 +141,24 @@ fn run_eval(a : Args) -> Unit {
   let response = @codec.evaluate_json(Json::stringify(Json::object(req)))
   match a.out {
     Some(path) =>
-      try @fs.write_string_to_file(path, response + "\n") catch {
+      @fs.write_string_to_file(path, response + "\n") catch {
         _ => die("cannot write file: " + path)
       }
     None => println(response)
   }
-  let j = try @json.parse(response) catch { _ => die("internal: bad response") }
+  let j = @json.parse(response) catch { _ => die("internal: bad response") }
   match jget(j, "ok") {
     Some(ok) =>
-      if json_bool_opt(ok) == Some(true) { @env.exit(0) } else { @env.exit(2) }
+      if json_bool_opt(ok) == Some(true) {
+        @env.exit(0)
+      } else {
+        @env.exit(2)
+      }
     None => @env.exit(2)
   }
 }
 
+///|
 fn run_explain(a : Args) -> Unit {
   let grid_path = match a.grid {
     Some(p) => p
@@ -163,39 +181,47 @@ fn run_explain(a : Args) -> Unit {
   let response = @codec.explain_json(Json::stringify(Json::object(req)))
   match a.out {
     Some(path) =>
-      try @fs.write_string_to_file(path, response + "\n") catch {
+      @fs.write_string_to_file(path, response + "\n") catch {
         _ => die("cannot write file: " + path)
       }
     None => println(response)
   }
-  let j = try @json.parse(response) catch { _ => die("internal: bad response") }
+  let j = @json.parse(response) catch { _ => die("internal: bad response") }
   match jget(j, "ok") {
     Some(ok) =>
-      if json_bool_opt(ok) == Some(true) { @env.exit(0) } else { @env.exit(2) }
+      if json_bool_opt(ok) == Some(true) {
+        @env.exit(0)
+      } else {
+        @env.exit(2)
+      }
     None => @env.exit(2)
   }
 }
 
+///|
 fn run_bench_cmd(a : Args) -> Unit {
   let dir = match a.corpus {
     Some(d) => d
     None => die("bench requires --corpus\n" + usage())
   }
   // --corpus accepts either a directory of *.json case files or one case file.
-  let dir_is_dir = try @fs.is_dir(dir) catch { _ => false }
+  let dir_is_dir = @fs.is_dir(dir) catch { _ => false }
   let paths : Array[String] = if dir_is_dir {
-      let entries = try @fs.read_dir(dir) catch { _ => die("cannot read directory: " + dir) }
-      let names : Array[String] = Array::from_iter(entries.iter())
-      names.sort()
-      let ps : Array[String] = []
-      for name in names {
-        if name.length() >= 5 && name.substring(start=name.length() - 5, end=name.length()) == ".json" {
-          ps.push(dir + "/" + name)
-        }
+    let entries = @fs.read_dir(dir) catch {
+      _ => die("cannot read directory: " + dir)
+    }
+    let names : Array[String] = Array::from_iter(entries.iter())
+    names.sort()
+    let ps : Array[String] = []
+    for name in names {
+      if name.length() >= 5 &&
+        name.substring(start=name.length() - 5, end=name.length()) == ".json" {
+        ps.push(dir + "/" + name)
       }
-      ps
-    } else {
-      [dir]
+    }
+    ps
+  } else {
+    [dir]
   }
   let records : Array[@codec.CaseRecord] = []
   for path in paths {
@@ -212,7 +238,7 @@ fn run_bench_cmd(a : Args) -> Unit {
   println(render_summary(rep))
   if a.report is Some(path) {
     let text = Json::stringify(@codec.report_to_json(rep), indent=2)
-    try @fs.write_string_to_file(path, text + "\n") catch {
+    @fs.write_string_to_file(path, text + "\n") catch {
       _ => die("cannot write file: " + path)
     }
   }
@@ -221,5 +247,9 @@ fn run_bench_cmd(a : Args) -> Unit {
   } else {
     rep.passed.to_double() / rep.total.to_double()
   }
-  if rate >= a.fail_under { @env.exit(0) } else { @env.exit(1) }
+  if rate >= a.fail_under {
+    @env.exit(0)
+  } else {
+    @env.exit(1)
+  }
 }

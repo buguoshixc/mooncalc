@@ -1,3 +1,4 @@
+///|
 struct Args {
   cmd : String
   mut grid : String?
@@ -13,10 +14,11 @@ struct Args {
   mut clock_tol : Double
   mut filter : String?
   mut fail_under : Double
-  mut cells : Int
-  mut repeat : Int
+  mut cells : Int32
+  mut repeat : Int32
 }
 
+///|
 fn usage() -> String {
   "usage:\n" +
   "  mooncalc eval --grid <grid.json> [--formula \"=...\" | --addr B1] [--now <serial|ISO>] [--iter N:C] [--names names.json] [--out result.json]\n" +
@@ -26,10 +28,14 @@ fn usage() -> String {
   "exit codes: 0 = gate met, 1 = diffs below gate, 2 = usage/IO/parse error"
 }
 
+///|
 fn parse_double_arg(s : String) -> Result[Double, String] {
-  try Ok(@string.parse_double(s)) catch { _ => Err("not a number: " + s) }
+  Ok(@string.parse_double(s)) catch {
+    _ => Err("not a number: " + s)
+  }
 }
 
+///|
 fn parse_args(argv : Array[String]) -> Result[Args, String] {
   if argv.length() < 2 {
     return Err(usage())

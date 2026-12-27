@@ -1,5 +1,5 @@
 import {
-  "buguoshixc/mooncalc/src/value" @value,
-  "buguoshixc/mooncalc/src/syntax" @syntax,
-  "buguoshixc/mooncalc/src/engine" @engine,
+  "buguoshixc/mooncalc/src/value",
+  "buguoshixc/mooncalc/src/syntax",
+  "buguoshixc/mooncalc/src/engine",
 }
